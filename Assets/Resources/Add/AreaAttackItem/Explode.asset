@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8e725646dcc84b645b8f40c485664aee, type: 3}
+  m_Name: Explode
+  m_EditorClassIdentifier: 
+  damage: 0
+  knockBack: 0
+  knockBackDuration: 0
+  applyAll: 0
+  areaAttack: 0
+  hitbox: {fileID: 1609670737341773925, guid: 172eaaca6aa6cbb4db63c7ae4998de6c, type: 3}
+  effects: []
+  areaAttackDat: {fileID: 11400000, guid: aaa66347ffd8b0c46acadaba1f5725e3, type: 2}
+  emitEffect: 0
+  animEffect: {fileID: 0}
+  trap: 0
+  canPierc: 0
+  piercAmount: 0
+  overrideTarget: 0
+  target: 0
+  overrideDeathAnim: 1
+  deathAnim: DeathExplosion

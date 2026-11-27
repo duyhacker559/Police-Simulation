@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d6eb20939e35d7948b34984392dfa1bb, type: 3}
+  m_Name: Turret_Uzi_MK2
+  m_EditorClassIdentifier: 
+  meleeAttacks: []
+  rangedAttacks:
+  - delay: 25
+    waitTime: 0
+    soundIndex: 0
+    animIndex: 0
+    Damage: 8
+    Range: 13
+    Attack_Rate: 0.2
+    Attack_KB: 0
+    Attack_KBDuration: 0
+    Attack_Amount: 1
+    Attack_Reload: 25
+    Attack_Effect: []
+    Attack_Hitbox: {fileID: 0}
+    Detect_Rate: 0.5
+    group: 1
+    ranged_spread: 2.5
+    ranged_bulletSpeed: 30
+    ranged_bulletLifetime: 2
+    clipSize: 25
+    emit: 6
+    ranged_projectileDat: {fileID: 11400000, guid: aaa66347ffd8b0c46acadaba1f5725e3, type: 2}
+    ranged_projectile: {fileID: 7422263984037488310, guid: 0834809b8e8142f4f88bd62ad1d9c3ed, type: 3}
