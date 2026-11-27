@@ -1,98 +1,104 @@
-﻿
-using UnityEngine;
-using Photon.Pun;
+﻿using UnityEngine;
 using UnityEngine.UI;
 using TMPro;
+using Fusion;
+using System.Collections.Generic;
 
-public class PlayerEntryUI : MonoBehaviourPunCallbacks
+public class PlayerEntryUI : MonoBehaviour
 {
-    ExitGames.Client.Photon.Hashtable playerProperties = new ExitGames.Client.Photon.Hashtable();
+    // Static registry of avatar selections keyed by PlayerRef.
+    // The local player writes to this dict and broadcasts the change via LobbyNetworkManager.
+    public static Dictionary<PlayerRef, int> PlayerAvatars = new Dictionary<PlayerRef, int>();
+
     public Image playerAvatar;
     public GameObject leftArrow;
     public GameObject rightArrow;
-
     public Transform classText;
 
     public static PlayerClass[] playerClass;
 
-    private PhotonView view;
+    private PlayerRef _playerRef;
+    private NetworkRunner _runner;
 
     void Awake()
     {
-       view = GetComponent<PhotonView>();
-       playerClass = Resources.LoadAll<PlayerClass>("Add/PlayerClass");
+        playerClass = Resources.LoadAll<PlayerClass>("Add/PlayerClass");
     }
 
-    Photon.Realtime.Player player;
-    public void SetPlayerInfo(Photon.Realtime.Player _player)
+    /// <summary>
+    /// Binds this UI entry to a Fusion PlayerRef.
+    /// Call this instead of the old SetPlayerInfo(Photon.Realtime.Player).
+    /// </summary>
+    public void SetPlayerInfo(PlayerRef player, NetworkRunner runner)
     {
-        player = _player;
-        UpdatePlayerItem(player);
+        _playerRef = player;
+        _runner    = runner;
+        UpdatePlayerItem(_playerRef);
     }
 
     private void ChangeAvatar(int direction)
     {
-        if (playerClass.Length == 0)
+        if (playerClass == null || playerClass.Length == 0)
         {
             Debug.LogError("Mảng avatars không có phần tử.");
             return;
         }
 
-        int currentAvatar = playerProperties.ContainsKey("playerAvatar") ? (int)playerProperties["playerAvatar"] : 0;
-
+        PlayerAvatars.TryGetValue(_playerRef, out int currentAvatar);
         currentAvatar = (currentAvatar + direction + playerClass.Length) % playerClass.Length;
-
-        playerProperties["playerAvatar"] = currentAvatar;
-        PhotonNetwork.SetPlayerCustomProperties(playerProperties);
+        PlayerAvatars[_playerRef] = currentAvatar;
 
         Debug.Log($"Avatar đã thay đổi sang {currentAvatar}.");
         playerAvatar.sprite = playerClass[currentAvatar].icon;
-
         transform.Find("PlayerClass").GetComponent<TextMeshProUGUI>().SetText(playerClass[currentAvatar].name);
-
         Debug.Log($"Cập nhật avatar: {playerAvatar.sprite.name}");
     }
+
     public void OnclickLeftArrow()
     {
-        if (PhotonNetwork.LocalPlayer.NickName == gameObject.name)
+        if (_runner == null) return;
+        // Only allow the owning player to change their own entry
+        if (LobbyNetworkManager.PlayerNickNames.TryGetValue(_runner.LocalPlayer, out var nick)
+            && nick == gameObject.name)
         {
             Debug.Log("Nhấn nút mũi tên trái");
             ChangeAvatar(-1);
         }
     }
+
     public void OnClickRightArrow()
     {
-        if (PhotonNetwork.LocalPlayer.NickName == gameObject.name)
+        if (_runner == null) return;
+        if (LobbyNetworkManager.PlayerNickNames.TryGetValue(_runner.LocalPlayer, out var nick)
+            && nick == gameObject.name)
         {
             Debug.Log("Nhấn nút mũi tên phải");
             ChangeAvatar(1);
         }
     }
 
-    // Cập nhật thông tin người chơi khi có sự thay đổi thuộc tính
-    public override void OnPlayerPropertiesUpdate(Photon.Realtime.Player targetPlayer, ExitGames.Client.Photon.Hashtable changedProps)
+    /// <summary>
+    /// Call this whenever PlayerAvatars[playerRef] changes so the UI stays in sync.
+    /// (Replaces OnPlayerPropertiesUpdate from PUN2.)
+    /// </summary>
+    public void RefreshAvatar()
     {
-        Debug.Log("UPdate");
-        if (player == targetPlayer)
-        {
-            UpdatePlayerItem(targetPlayer);
-        }
+        UpdatePlayerItem(_playerRef);
     }
 
-    // Cập nhật avatar người chơi
-    private void UpdatePlayerItem(Photon.Realtime.Player targetPlayer)
+    private void UpdatePlayerItem(PlayerRef targetPlayer)
     {
-        if (targetPlayer.CustomProperties.ContainsKey("playerAvatar"))
+        if (!PlayerAvatars.TryGetValue(targetPlayer, out int avatarIndex))
         {
-            int avatarIndex = (int)targetPlayer.CustomProperties["playerAvatar"];
-            playerAvatar.sprite = playerClass[avatarIndex].icon;
-            transform.Find("PlayerClass").GetComponent<TextMeshProUGUI>().SetText(playerClass[avatarIndex].name);
-            Debug.Log($"Cập nhật avatar từ Photon: {playerAvatar.sprite.name}");
-            playerProperties["playerAvatar"] = avatarIndex;
+            avatarIndex = 0;
+            PlayerAvatars[targetPlayer] = 0;
         }
-        else
-        {
-            playerProperties["playerAvatar"] = 0;
-        }
+
+        if (playerClass == null || playerClass.Length == 0) return;
+        avatarIndex = Mathf.Clamp(avatarIndex, 0, playerClass.Length - 1);
+
+        playerAvatar.sprite = playerClass[avatarIndex].icon;
+        transform.Find("PlayerClass").GetComponent<TextMeshProUGUI>().SetText(playerClass[avatarIndex].name);
+        Debug.Log($"Cập nhật avatar: {playerAvatar.sprite.name}");
     }
 }

@@ -1,12 +1,14 @@
 using TMPro;
 using UnityEngine;
-using Photon.Pun;
+using Fusion;
 using System.Collections.Generic;
 
-public class ItemObject : MonoBehaviourPun, IPunInstantiateMagicCallback
+public class ItemObject : NetworkBehaviour
 {
     public ItemInstance Data;
-    private PhotonView view;
+
+    [Networked] public NetworkString<_128> InitJson { get; set; }
+    [Networked] public int ItemID { get; set; }
 
     [SerializeField] private Transform inputText;
 
@@ -25,9 +27,14 @@ public class ItemObject : MonoBehaviourPun, IPunInstantiateMagicCallback
     Transform muzzle;
     Transform particle;
 
-    void Awake()
+    /// <summary>
+    /// Called by GameManager in the onBeforeSpawned callback to initialise
+    /// the two [Networked] properties before remote peers see the object.
+    /// </summary>
+    public void InitNetworkData(string json, int itemID)
     {
-        view = GetComponent<PhotonView>();
+        InitJson = new NetworkString<_128>(json);
+        ItemID   = itemID;
     }
 
     bool CheckIfNear(UnityEngine.Vector3 pos, float radius)
@@ -39,11 +46,10 @@ public class ItemObject : MonoBehaviourPun, IPunInstantiateMagicCallback
         return false;
     }
 
-    public void OnPhotonInstantiate(PhotonMessageInfo info)
+    public override void Spawned()
     {
-
-        string json = (string)PhotonView.Get(this).InstantiationData[0];
-        int itemID = (int)PhotonView.Get(this).InstantiationData[1];
+        string json = InitJson.ToString();
+        int itemID = ItemID;
 
         transform.SetParent(Game.g_items.transform);
         Data = new ItemInstance(JsonUtility.FromJson<ItemInstanceSender>(json));
@@ -59,7 +65,8 @@ public class ItemObject : MonoBehaviourPun, IPunInstantiateMagicCallback
 
             head = model.Find("Main");
 
-            if (head != null) {
+            if (head != null)
+            {
                 item = head.Find("Item").GetChild(0);
             }
         }
@@ -135,6 +142,7 @@ public class ItemObject : MonoBehaviourPun, IPunInstantiateMagicCallback
 
     private void Update()
     {
+        if (Runner == null) return;
         Timer += Time.fixedDeltaTime;
 
         for (int i = 0; i < meleeAttacks.Count; i++)
@@ -147,14 +155,14 @@ public class ItemObject : MonoBehaviourPun, IPunInstantiateMagicCallback
             rangedAttacks[i].timer += Time.fixedDeltaTime;
         }
 
-        if (PhotonNetwork.IsMasterClient)
+        if (Object.HasStateAuthority)
         {
 
             if (meleeAttacks.Count > 0)
             {
                 for (int i = 0; i < meleeAttacks.Count; i++)
                 {
-                    if (Data.itemRef._itemType.Equals(ItemType.Weapon) && Data.ammo <=1)
+                    if (Data.itemRef._itemType.Equals(ItemType.Weapon) && Data.ammo <= 1)
                     {
                         Data.ammo = 1;
                         break;
@@ -178,7 +186,6 @@ public class ItemObject : MonoBehaviourPun, IPunInstantiateMagicCallback
                         {
                             meleeAttacks[i].timer = -enemyMeleeAttack.Attack_Rate;
                             Vector3 pos = transform.position;
-                            //if (muzzle != null) pos = muzzle.position;
                             Vector3 direction = target.position - pos;
                             float lookDir = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
                             GameManager.SummonAttackArea(
@@ -281,7 +288,7 @@ public class ItemObject : MonoBehaviourPun, IPunInstantiateMagicCallback
                                     if (audioSource != null) audioSource.Play();
                                 }
 
-                                view.RPC("RPC_RangedAttack", RpcTarget.Others, i, look, transform.position);
+                                Rpc_RangedAttack(i, look, transform.position);
 
                             }
 
@@ -304,13 +311,13 @@ public class ItemObject : MonoBehaviourPun, IPunInstantiateMagicCallback
 
             if (Timer > DayNightCycle2D.DayDuration * Data.itemRef.lifeTime && Data.itemRef.haveLifeTime)
             {
-                PhotonNetwork.Destroy(gameObject);
+                Runner.Despawn(Object);
             }
         }
     }
 
-    [PunRPC]
-    private void RPC_RangedAttack(int i, float dir, UnityEngine.Vector3 pos)
+    [Rpc(RpcSources.All, RpcTargets.All)]
+    private void Rpc_RangedAttack(int i, float dir, UnityEngine.Vector3 pos)
     {
         EnemyRangedAttack enemyRangedAttack = Data.itemRef.attack.rangedAttacks[i];
         GameManager.SummonProjectile(transform.gameObject,

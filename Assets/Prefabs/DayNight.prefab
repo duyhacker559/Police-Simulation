@@ -11009,6 +11009,7 @@ GameObject:
   - component: {fileID: 3333844281283175015}
   - component: {fileID: 5872843501795981432}
   - component: {fileID: 1568654635707365649}
+  - component: {fileID: 2074698836669292233}
   m_Layer: 7
   m_Name: DayNight
   m_TagString: Untagged
@@ -11611,6 +11612,26 @@ MonoBehaviour:
         amount: 1
       itemPackages: []
       zoneGroup: 4
+--- !u!114 &2074698836669292233
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9083403673745546151}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: -1552182283, guid: e725a070cec140c4caffb81624c8c787, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  SortKey: 983968229
+  SendPriority: 1
+  EnableInterpolation: 1
+  Flags: 262146
+  NestedObjects: []
+  NetworkedBehaviours:
+  - {fileID: 1568654635707365649}
+  ForceRemoteRenderTimeframe: 0
 --- !u!1 &9103095642692371231
 GameObject:
   m_ObjectHideFlags: 0

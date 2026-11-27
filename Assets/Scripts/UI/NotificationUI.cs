@@ -1,5 +1,4 @@
 using UnityEngine;
-//using Photon.Pun;
 using TMPro;
 
 public class NotificationUI : MonoBehaviour
@@ -23,10 +22,5 @@ public class NotificationUI : MonoBehaviour
         timer = displayTime;
     }
 
-   /*
-    * public override void OnJoinedRoom()
-    {
-        ShowNotification("Joined Room: " + PhotonNetwork.CurrentRoom.Name);
-    }
-   */
+
 }

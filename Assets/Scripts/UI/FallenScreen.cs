@@ -1,24 +1,12 @@
-using Photon.Pun;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
 public class FallenScreen : MonoBehaviour
 {
-
-    public Transform currentCamera;
-    public Transform Spectate;
-
-    public Transform displayName;
-
+    public Transform currentCamera, Spectate, displayName;
     private bool canSpectate = false;
-
     private int playerIndex = 0;
-
-    private void Awake()
-    {
-        
-    }
 
     public void Next()
     {
@@ -30,7 +18,7 @@ public class FallenScreen : MonoBehaviour
     public void Back()
     {
         playerIndex--;
-        if (playerIndex < 0 ) playerIndex = Game.g_players.transform.childCount - 1;
+        if (playerIndex < 0) playerIndex = Game.g_players.transform.childCount - 1;
         Spectate = Game.g_players.transform.GetChild(playerIndex);
     }
 
@@ -45,14 +33,10 @@ public class FallenScreen : MonoBehaviour
                     Vector3 targetCamPos = new Vector3(Spectate.position.x, Spectate.position.y, -10);
                     currentCamera.transform.position = Vector3.Lerp(currentCamera.transform.position, targetCamPos, Time.deltaTime * 3f);
 
-                    if (PhotonNetwork.LocalPlayer.NickName == Spectate.name)
-                    {
+                    if (LobbyNetworkManager.LocalPlayerNickName == Spectate.name)
                         displayName.GetComponent<TextMeshProUGUI>().SetText("Yourself");
-                    }
                     else
-                    {
                         displayName.GetComponent<TextMeshProUGUI>().SetText(Spectate.name);
-                    }
                 }
                 else
                 {
@@ -60,10 +44,8 @@ public class FallenScreen : MonoBehaviour
                     playerIndex = 0;
                 }
             }
-        } catch
-        {
-
         }
+        catch { }
     }
 
     private void OnEnable()

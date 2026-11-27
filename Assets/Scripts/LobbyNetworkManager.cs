@@ -1,12 +1,15 @@
-using UnityEngine;
-using UnityEngine.UI;
-using Photon.Pun;
-using Photon.Realtime;
+using System;
 using System.Collections.Generic;
+using System.IO;
+using System.Threading.Tasks;
+using Fusion;
+using Fusion.Sockets;
 using TMPro;
+using UnityEngine;
 using UnityEngine.SceneManagement;
+using UnityEngine.UI;
 
-public class LobbyNetworkManager: MonoBehaviourPunCallbacks
+public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
 {
     [SerializeField] public TMP_InputField playerNameInput;
     [SerializeField] public TMP_InputField roomNameInput;
@@ -25,205 +28,519 @@ public class LobbyNetworkManager: MonoBehaviourPunCallbacks
     [SerializeField] public Button _leaveRoomBtn;
     [SerializeField] public Button _startGameBtn;
 
-    private List<RoomEntryUI> _roomList = new List<RoomEntryUI>();
-    private List<RoomEntryUI> _playerList = new List<RoomEntryUI>();
+    private readonly List<RoomEntryUI> _roomList = new List<RoomEntryUI>();
+    private readonly List<RoomEntryUI> _playerList = new List<RoomEntryUI>();
+
+    public static Dictionary<PlayerRef, string> PlayerNickNames = new Dictionary<PlayerRef, string>();
+    public static Dictionary<PlayerRef, int> PlayerAvatars = new Dictionary<PlayerRef, int>();
+
+    public static string LocalPlayerNickName => _pendingNickName ?? "Player";
+    private static string _pendingNickName;
+
+    private NetworkRunner _runner;
+    private NetworkSceneManagerDefault _sceneManager;
+    private bool _inRoom = false;
+    private bool _isTransitioning = false;
 
     private void Initialize()
     {
-        _leaveRoomBtn.interactable = false;
-        _startGameBtn.interactable = false;
+        Debug.Log("[Lobby] Initialize()");
+        if (_leaveRoomBtn != null) _leaveRoomBtn.interactable = false;
+        if (_startGameBtn != null) _startGameBtn.interactable = false;
         ShowWindow(true);
     }
+
     private void Start()
     {
-        
+        Debug.Log("[Lobby] Start() on object: " + gameObject.name);
         Initialize();
-        Connect();
-    }
-    
-    #region PhotonCallbacks
-
-    public override void OnConnectedToMaster()
-    {
-        statusText.text = "Connected to master server";
-        PhotonNetwork.JoinLobby();
+        _ = Connect();
     }
 
-    public override void OnRoomListUpdate(List<RoomInfo> roomList)
+    private async Task PrepareRunnerAsync(bool provideInput)
     {
-        UpdateRoomList(roomList);
-    }
-    public override void OnJoinedLobby()
-    {
-        _currentLocationText.text = "Rooms";
-        statusText.text = "Lobby";
-        Debug.Log("Joined Lobby");
-    }
-    
-    public override void OnDisconnected(DisconnectCause cause)
-    {
-        if (statusText == null) return;
-        Debug.Log("Disconnected");
-    }
+        Debug.Log($"[Runner] PrepareRunnerAsync(provideInput={provideInput}) start.");
 
-    [PunRPC]
-    public void SetClass()
-    {
-
-    }
-
-    public override void OnJoinedRoom()
-    {
-        statusText.text = "Joined " + PhotonNetwork.CurrentRoom.Name;
-        _currentLocationText.text = PhotonNetwork.CurrentRoom.Name;
-        Debug.Log("Joined Room: " + PhotonNetwork.CurrentRoom.Name);
-        _leaveRoomBtn.interactable = true;
-
-        if (PhotonNetwork.IsMasterClient)
+        // Shutdown và destroy runner + GameObject cũ
+        if (_runner != null)
         {
-            _startGameBtn.interactable = true;
+            var oldRunner = _runner;
+            _runner = null;
+            oldRunner.RemoveCallbacks(this);
+
+            if (!oldRunner.IsShutdown)
+            {
+                Debug.Log("[Runner] Shutting down old runner...");
+                await oldRunner.Shutdown();
+                Debug.Log("[Runner] Old runner shutdown complete.");
+            }
+
+            // Destroy cả GameObject chứa runner cũ (không phải gameObject của Lobby)
+            if (oldRunner != null)
+            {
+                Debug.Log("[Runner] Destroying old runner GameObject.");
+                Destroy(oldRunner.gameObject);
+            }
+
+            await Task.Yield();
         }
 
-        ShowWindow(false);
-        UpdatePlayerList();
- 
+        if (this == null) return;
+
+        // Tạo GameObject mới, độc lập với LobbyNetworkManager
+        var runnerGO = new GameObject("NetworkRunner");
+        DontDestroyOnLoad(runnerGO);
+
+        _sceneManager = runnerGO.AddComponent<NetworkSceneManagerDefault>();
+        _runner = runnerGO.AddComponent<NetworkRunner>();
+        _runner.ProvideInput = provideInput;
+        _runner.AddCallbacks(this);
+
+        Debug.Log($"[Runner] Created new NetworkRunner on separate GameObject (ProvideInput={provideInput}).");
     }
 
-
-    public override void OnLeftRoom()
+    private async Task Connect()
     {
+        if (_isTransitioning)
+        {
+            Debug.LogWarning("[Lobby] Connect() skipped because _isTransitioning is true.");
+            return;
+        }
+
+        _isTransitioning = true;
+        Debug.Log("[Lobby] Connecting to session lobby...");
+
+        try
+        {
+            await PrepareRunnerAsync(provideInput: false);
+            if (_runner == null || this == null) return;
+
+            var result = await _runner.JoinSessionLobby(SessionLobby.ClientServer);
+            if (this == null) return;
+
+            if (result.Ok)
+            {
+                Debug.Log("[Lobby] Joined SessionLobby.ClientServer successfully.");
+            }
+            else
+            {
+                if (statusText != null)
+                    statusText.text = "Lobby connection failed: " + result.ShutdownReason;
+                Debug.LogError("[Lobby] Fusion JoinSessionLobby failed: " + result.ShutdownReason);
+            }
+        }
+        finally
+        {
+            _isTransitioning = false;
+        }
+    }
+
+    public void OnConnectedToServer(NetworkRunner runner)
+    {
+        Debug.Log("[Callback] OnConnectedToServer");
         if (statusText != null)
+            statusText.text = "Connected to master server";
+    }
+
+    public void OnSessionListUpdated(NetworkRunner runner, List<SessionInfo> sessionList)
+    {
+        Debug.Log($"[Callback] OnSessionListUpdated: received {sessionList.Count} sessions.");
+        UpdateRoomList(sessionList);
+        if (_currentLocationText != null) _currentLocationText.text = "Rooms";
+        if (statusText != null && !_inRoom) statusText.text = "Lobby";
+    }
+
+    public void OnPlayerJoined(NetworkRunner runner, PlayerRef player)
+    {
+        Debug.Log($"[Callback] OnPlayerJoined: player={player}, isLocal={player == runner.LocalPlayer}, _inRoom={_inRoom}");
+        if (player == runner.LocalPlayer && !PlayerNickNames.ContainsKey(player))
         {
-            statusText.text = "Lobby";
+            PlayerNickNames[player] = _pendingNickName ?? ("Player " + UnityEngine.Random.Range(0, 5000));
+            Debug.Log($"[Lobby] Registered local player nickname: {PlayerNickNames[player]}");
         }
-        if(_currentLocationText != null)
-        {
-            _currentLocationText.text = "Rooms";
-            
-        }
-        Debug.Log("Left room");
-        _leaveRoomBtn.interactable = false;
-        _startGameBtn.interactable = false;
+
+        if (_inRoom)
+            UpdatePlayerList();
+    }
+
+    public void OnPlayerLeft(NetworkRunner runner, PlayerRef player)
+    {
+        Debug.Log($"[Callback] OnPlayerLeft: player={player}, _inRoom={_inRoom}");
+        PlayerNickNames.Remove(player);
+        PlayerAvatars.Remove(player);
+        if (_inRoom)
+            UpdatePlayerList();
+    }
+
+    public void OnDisconnectedFromServer(NetworkRunner runner, NetDisconnectReason reason)
+    {
+        Debug.LogWarning("[Callback] OnDisconnectedFromServer: " + reason);
+    }
+
+    public void OnShutdown(NetworkRunner runner, ShutdownReason shutdownReason)
+    {
+        Debug.Log($"[Callback] OnShutdown: reason={shutdownReason}, _isTransitioning={_isTransitioning}");
+        if (_isTransitioning || this == null) return;
+
+        _inRoom = false;
+        PlayerNickNames.Clear();
+        PlayerAvatars.Clear();
+
+        if (statusText != null) statusText.text = "Lobby";
+        if (_currentLocationText != null) _currentLocationText.text = "Rooms";
+        if (_leaveRoomBtn != null) _leaveRoomBtn.interactable = false;
+        if (_startGameBtn != null) _startGameBtn.interactable = false;
+
         ShowWindow(true);
         UpdatePlayerList();
-
-    }
-    public override void OnPlayerEnteredRoom(Photon.Realtime.Player newPlayer)
-    {
-        UpdatePlayerList();
-
-    }
-    public override void OnPlayerLeftRoom(Photon.Realtime.Player otherPlayer)
-    {
-        UpdatePlayerList();
-
-    }
-    #endregion
-
-    private void Connect()
-    {
-        PhotonNetwork.ConnectUsingSettings();
-        PhotonNetwork.AutomaticallySyncScene = true;
     }
 
-    private void UpdateRoomList(List<RoomInfo> list) 
+    public void OnSceneLoadDone(NetworkRunner runner)
     {
-        //clear current list of rooms
-        for(int i = 0; i < _roomList.Count; i++)
+        Debug.Log("[Callback] OnSceneLoadDone");
+    }
+
+    public void OnSceneLoadStart(NetworkRunner runner)
+    {
+        Debug.Log("[Callback] OnSceneLoadStart");
+    }
+
+    public void OnObjectExitAOI(NetworkRunner runner, NetworkObject obj, PlayerRef player) { }
+    public void OnObjectEnterAOI(NetworkRunner runner, NetworkObject obj, PlayerRef player) { }
+    public void OnInput(NetworkRunner runner, NetworkInput input) { }
+    public void OnInputMissing(NetworkRunner runner, PlayerRef player, NetworkInput input) { }
+    public void OnConnectRequest(NetworkRunner runner, NetworkRunnerCallbackArgs.ConnectRequest request, byte[] token) { }
+    public void OnConnectFailed(NetworkRunner runner, NetAddress remoteAddress, NetConnectFailedReason reason)
+    {
+        Debug.LogError($"[Callback] OnConnectFailed: address={remoteAddress}, reason={reason}");
+    }
+    public void OnReliableDataReceived(NetworkRunner runner, PlayerRef player, ReliableKey key, ReadOnlySpan<byte> data) { }
+    public void OnReliableDataProgress(NetworkRunner runner, PlayerRef player, ReliableKey key, float progress) { }
+
+    public async void OnHostMigration(NetworkRunner runner, HostMigrationToken hostMigrationToken)
+    {
+        Debug.LogWarning("[HostMigration] Starting host migration...");
+        _isTransitioning = true;
+        try
         {
-            Destroy(_roomList[i].gameObject);
+            if (runner != null && !runner.IsShutdown)
+                await runner.Shutdown(shutdownReason: ShutdownReason.HostMigration);
+
+            if (this == null) return;
+
+            var runnerGO = new GameObject("NetworkRunner");
+            DontDestroyOnLoad(runnerGO);
+
+            _sceneManager = runnerGO.AddComponent<NetworkSceneManagerDefault>();
+            _runner = runnerGO.AddComponent<NetworkRunner>();
+            _runner.ProvideInput = true;
+            _runner.AddCallbacks(this);
+
+            var result = await _runner.StartGame(new StartGameArgs
+            {
+                GameMode = GameMode.AutoHostOrClient,
+                HostMigrationToken = hostMigrationToken,
+                SceneManager = _sceneManager
+            });
+
+            if (!result.Ok)
+            {
+                Debug.LogError("[HostMigration] Failed: " + result.ShutdownReason);
+            }
+            else if (this != null)
+            {
+                _inRoom = true;
+                if (_startGameBtn != null) _startGameBtn.interactable = _runner.IsServer;
+                UpdatePlayerList();
+                Debug.Log("[HostMigration] Completed successfully. IsServer=" + _runner.IsServer);
+            }
+        }
+        finally
+        {
+            _isTransitioning = false;
+        }
+    }
+
+    public void OnCustomAuthenticationResponse(NetworkRunner runner, Dictionary<string, object> data) { }
+
+    private void UpdateRoomList(List<SessionInfo> list)
+    {
+        for (int i = 0; i < _roomList.Count; i++)
+        {
+            if (_roomList[i] != null) Destroy(_roomList[i].gameObject);
         }
         _roomList.Clear();
-        //Generate a new list with the updated info
-        for(int i = 0; i < list.Count; i++)
+
+        int visibleCount = 0;
+        for (int i = 0; i < list.Count; i++)
         {
-            if (list[i].PlayerCount == 0)
-            {
-                continue;
-            }
+            if (list[i].PlayerCount == 0 || !list[i].IsVisible || !list[i].IsOpen) continue;
             RoomEntryUI newRoomEntry = Instantiate(_roomEntryUIPrefab, _roomListParent);
             newRoomEntry.LobbyNetworkParent = this;
             newRoomEntry.setName(list[i].Name);
-            newRoomEntry.SetPlayerCount(list[i].PlayerCount, list[i].MaxPlayers);
-
             _roomList.Add(newRoomEntry);
-
+            visibleCount++;
         }
+
+        Debug.Log($"[Lobby] UpdateRoomList: displayed {visibleCount}/{list.Count} rooms.");
     }
 
     private void UpdatePlayerList()
     {
-        // Clear the current player list
         for (int i = 0; i < _playerList.Count; i++)
         {
-            Destroy(_playerList[i].gameObject);
+            if (_playerList[i] != null) Destroy(_playerList[i].gameObject);
         }
         _playerList.Clear();
 
-        if (PhotonNetwork.CurrentRoom == null) return;
-         // Generate a new list of player
-        foreach (KeyValuePair<int,Photon.Realtime.Player> player in PhotonNetwork.CurrentRoom.Players)
+        if (_runner == null || !_inRoom)
         {
-            RoomEntryUI newPlayerEntry = Instantiate(_playerEntryUIPrefab);
-            newPlayerEntry.transform.SetParent(_playerListParent,false);
-            newPlayerEntry.transform.SetAsFirstSibling();
-            newPlayerEntry.setName(player.Value.NickName);
-            newPlayerEntry.gameObject.name = player.Value.NickName;
-            _playerList.Add(newPlayerEntry);
-            newPlayerEntry.transform.GetComponent<PlayerEntryUI>().SetPlayerInfo(player.Value);
-            newPlayerEntry.transform.Find("PlayerClass").GetComponent<TextMeshProUGUI>().SetText(player.Value.NickName);
+            Debug.Log("[Room] UpdatePlayerList skipped (_runner null or not in room).");
+            return;
         }
-    }
 
-    private void Update()
-    {
-        if (PhotonNetwork.IsMasterClient)
+        int count = 0;
+        foreach (PlayerRef playerRef in _runner.ActivePlayers)
         {
-            _startGameBtn.interactable = true;
+            if (!PlayerNickNames.TryGetValue(playerRef, out string nick))
+                nick = playerRef.ToString();
+
+            RoomEntryUI newPlayerEntry = Instantiate(_playerEntryUIPrefab);
+            newPlayerEntry.transform.SetParent(_playerListParent, false);
+            newPlayerEntry.transform.SetAsFirstSibling();
+            newPlayerEntry.setName(nick);
+            newPlayerEntry.gameObject.name = nick;
+            _playerList.Add(newPlayerEntry);
+
+            var entryUI = newPlayerEntry.transform.GetComponent<PlayerEntryUI>();
+            if (entryUI != null) entryUI.SetPlayerInfo(playerRef, _runner);
+
+            count++;
         }
+
+        Debug.Log($"[Room] UpdatePlayerList: displayed {count} active players.");
     }
 
     private void ShowWindow(bool isRoomList)
     {
-        LobbyPanel.SetActive(isRoomList);
-        RoomPanel.SetActive(!isRoomList);
+        Debug.Log($"[UI] ShowWindow(isRoomList={isRoomList})");
+        if (LobbyPanel != null) LobbyPanel.SetActive(isRoomList);
+        if (RoomPanel != null) RoomPanel.SetActive(!isRoomList);
     }
 
-
-    public void JoinRoom(string roomName)
+    private string ResolveNickName(string fallbackPrefix)
     {
-        PhotonNetwork.NickName = string.IsNullOrWhiteSpace(playerNameInput.text)
-            ? "Player " + Random.Range(0, 5000)
-            : playerNameInput.text;
-        PhotonNetwork.JoinRoom(roomName);
-
+        return string.IsNullOrWhiteSpace(playerNameInput != null ? playerNameInput.text : null)
+            ? fallbackPrefix
+            : playerNameInput.text.Trim();
     }
 
-    public void CreateRoom()
+    private int GetBuildIndexBySceneName(string sceneName)
     {
-        if(string.IsNullOrEmpty(roomNameInput.text) == false)
+        int count = SceneManager.sceneCountInBuildSettings;
+        for (int i = 0; i < count; i++)
         {
-            PhotonNetwork.NickName = string.IsNullOrWhiteSpace(playerNameInput.text)
-            ? "Player " + Random.Range(0, 5000)
-            : playerNameInput.text;
-            PhotonNetwork.CreateRoom("Room " + roomNameInput.text, new RoomOptions() { MaxPlayers = 4, BroadcastPropsChangeToAll = true });
+            string path = SceneUtility.GetScenePathByBuildIndex(i);
+            if (Path.GetFileNameWithoutExtension(path) == sceneName)
+                return i;
+        }
+        return -1;
+    }
+
+    public async void JoinRoom(string roomName)
+    {
+        Debug.Log($"[Action] JoinRoom('{roomName}'), _isTransitioning={_isTransitioning}");
+        if (_isTransitioning || string.IsNullOrEmpty(roomName)) return;
+        _isTransitioning = true;
+
+        try
+        {
+            _pendingNickName = ResolveNickName("Player " + UnityEngine.Random.Range(0, 5000));
+            await PrepareRunnerAsync(provideInput: true);
+            if (_runner == null || this == null) return;
+
+            var result = await _runner.StartGame(new StartGameArgs
+            {
+                GameMode = GameMode.Client,
+                SessionName = roomName,
+                SceneManager = _sceneManager
+            });
+
+            if (this == null) return;
+
+            if (result.Ok)
+            {
+                _inRoom = true;
+                if (!PlayerNickNames.ContainsKey(_runner.LocalPlayer))
+                    PlayerNickNames[_runner.LocalPlayer] = _pendingNickName;
+
+                Debug.Log($"[Room] Joined room '{_runner.SessionInfo.Name}' as local player {_runner.LocalPlayer}.");
+                if (statusText != null) statusText.text = "Joined " + _runner.SessionInfo.Name;
+                if (_currentLocationText != null) _currentLocationText.text = _runner.SessionInfo.Name;
+                if (_leaveRoomBtn != null) _leaveRoomBtn.interactable = true;
+                if (_startGameBtn != null) _startGameBtn.interactable = _runner.IsServer;
+
+                ShowWindow(false);
+                UpdatePlayerList();
+            }
+            else
+            {
+                Debug.LogError("[Room] JoinRoom failed: " + result.ShutdownReason);
+                _isTransitioning = false;
+                await Connect();
+            }
+        }
+        finally
+        {
+            _isTransitioning = false;
         }
     }
 
-    public void LeaveRoom()
+    public async void PlayOffline()
     {
-        PhotonNetwork.LeaveRoom();
+        Debug.Log($"[Action] PlayOffline(), _isTransitioning={_isTransitioning}");
+        if (_isTransitioning) return;
+        _isTransitioning = true;
+
+        try
+        {
+            _pendingNickName = ResolveNickName("Player");
+            await PrepareRunnerAsync(provideInput: true);
+            if (_runner == null || this == null) return;
+
+            var result = await _runner.StartGame(new StartGameArgs
+            {
+                GameMode = GameMode.Single,
+                Scene = SceneRef.FromIndex(1),
+                SceneManager = _sceneManager
+            });
+
+            if (this == null) return;
+
+            if (result.Ok)
+            {
+                _inRoom = true;
+                PlayerNickNames[_runner.LocalPlayer] = _pendingNickName;
+                PlayerAvatars[_runner.LocalPlayer] = 0;
+
+                int buildIndex = GetBuildIndexBySceneName("Game");
+                Debug.Log($"[Offline] Started Single mode. Loading scene 'Game' (buildIndex={buildIndex}).");
+                if (buildIndex >= 0)
+                    _runner.LoadScene(SceneRef.FromIndex(buildIndex));
+                else
+                    Debug.LogError("[Offline] Scene 'Game' not found in Build Settings.");
+            }
+            else
+            {
+                Debug.LogError("[Offline] Start failed: " + result.ShutdownReason);
+            }
+        }
+        finally
+        {
+            _isTransitioning = false;
+        }
+    }
+
+    public async void CreateRoom()
+    {
+        string rawName = roomNameInput != null ? roomNameInput.text : null;
+        Debug.Log($"[Action] CreateRoom(), input='{rawName}', _isTransitioning={_isTransitioning}");
+
+        if (_isTransitioning) return;
+        if (string.IsNullOrWhiteSpace(rawName))
+        {
+            Debug.LogWarning("[Room] CreateRoom aborted: room name is empty.");
+            return;
+        }
+
+        _isTransitioning = true;
+        try
+        {
+            _pendingNickName = ResolveNickName("Player " + UnityEngine.Random.Range(0, 5000));
+            await PrepareRunnerAsync(provideInput: true);
+            if (_runner == null || this == null) return;
+
+            string targetSessionName = "Room " + rawName.Trim();
+            Debug.Log($"[Room] Starting Host session '{targetSessionName}'...");
+
+            var result = await _runner.StartGame(new StartGameArgs
+            {
+                GameMode = GameMode.Host,
+                SessionName = targetSessionName,
+                PlayerCount = 4,
+                SceneManager = _sceneManager
+            });
+
+            if (this == null) return;
+
+            if (result.Ok)
+            {
+                _inRoom = true;
+                PlayerNickNames[_runner.LocalPlayer] = _pendingNickName;
+
+                Debug.Log($"[Room] Created and joined '{_runner.SessionInfo.Name}' as Host.");
+                if (statusText != null) statusText.text = "Joined " + _runner.SessionInfo.Name;
+                if (_currentLocationText != null) _currentLocationText.text = _runner.SessionInfo.Name;
+                if (_leaveRoomBtn != null) _leaveRoomBtn.interactable = true;
+                if (_startGameBtn != null) _startGameBtn.interactable = true;
+
+                ShowWindow(false);
+                UpdatePlayerList();
+            }
+            else
+            {
+                Debug.LogError("[Room] CreateRoom failed: " + result.ShutdownReason);
+                _isTransitioning = false;
+                await Connect();
+            }
+        }
+        finally
+        {
+            _isTransitioning = false;
+        }
+    }
+
+    public async void LeaveRoom()
+    {
+        Debug.Log($"[Action] LeaveRoom(), _isTransitioning={_isTransitioning}");
+        if (_isTransitioning) return;
+        _isTransitioning = true;
+
+        try
+        {
+            _inRoom = false;
+            await PrepareRunnerAsync(provideInput: false);
+            if (_runner == null || this == null) return;
+
+            Debug.Log("[Room] Rejoining session lobby after leaving room...");
+            if (statusText != null) statusText.text = "Connecting to lobby...";
+            await _runner.JoinSessionLobby(SessionLobby.ClientServer);
+        }
+        finally
+        {
+            _isTransitioning = false;
+        }
     }
 
     public void OnStartGamePressed()
     {
-        PhotonNetwork.CurrentRoom.IsOpen = false;
-        PhotonNetwork.CurrentRoom.IsVisible = false;
-        PhotonNetwork.LoadLevel("Game");
+        Debug.Log($"[Action] OnStartGamePressed(), _runner={(_runner != null)}, IsServer={(_runner != null && _runner.IsServer)}");
+        if (_runner == null || !_runner.IsServer) return;
+
+        _runner.SessionInfo.IsOpen = false;
+        _runner.SessionInfo.IsVisible = false;
+
+        int buildIndex = GetBuildIndexBySceneName("Game");
+        Debug.Log($"[Room] Loading scene 'Game' (buildIndex={buildIndex}).");
+        if (buildIndex >= 0)
+            _runner.LoadScene(SceneRef.FromIndex(buildIndex));
+        else
+            Debug.LogError("[Room] Scene 'Game' not found in Build Settings.");
     }
 
     public void OnPressBackMenu()
     {
+        Debug.Log("[Action] OnPressBackMenu() -> loading 'Start'.");
         SceneManager.LoadScene("Start");
     }
 }

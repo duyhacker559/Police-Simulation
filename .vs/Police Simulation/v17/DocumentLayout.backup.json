@@ -1,0 +1,69 @@
+{
+  "Version": 1,
+  "WorkspaceRootPath": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{8C656E9D-1DC3-04C4-C7B0-39B9B9246DD1}|Assembly-CSharp.csproj|D:\\UnityGame-Beyond-Survival\\Police Simulation\\assets\\scripts\\ui\\playerentryui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8C656E9D-1DC3-04C4-C7B0-39B9B9246DD1}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\ui\\playerentryui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8C656E9D-1DC3-04C4-C7B0-39B9B9246DD1}|Assembly-CSharp.csproj|D:\\UnityGame-Beyond-Survival\\Police Simulation\\assets\\scripts\\lobbynetworkmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8C656E9D-1DC3-04C4-C7B0-39B9B9246DD1}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\lobbynetworkmanager.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8C656E9D-1DC3-04C4-C7B0-39B9B9246DD1}|Assembly-CSharp.csproj|D:\\UnityGame-Beyond-Survival\\Police Simulation\\assets\\scripts\\ui\\roomentryui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8C656E9D-1DC3-04C4-C7B0-39B9B9246DD1}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\ui\\roomentryui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    }
+  ],
+  "DocumentGroupContainers": [
+    {
+      "Orientation": 0,
+      "VerticalTabListWidth": 256,
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "PlayerEntryUI.cs",
+              "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\UI\\PlayerEntryUI.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\UI\\PlayerEntryUI.cs",
+              "ToolTip": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\UI\\PlayerEntryUI.cs",
+              "RelativeToolTip": "Assets\\Scripts\\UI\\PlayerEntryUI.cs",
+              "ViewState": "AgIAAEkAAAAAAAAAAAAcwGUAAABCAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-27T14:58:47.787Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "RoomEntryUI.cs",
+              "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\UI\\RoomEntryUI.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\UI\\RoomEntryUI.cs",
+              "ToolTip": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\UI\\RoomEntryUI.cs",
+              "RelativeToolTip": "Assets\\Scripts\\UI\\RoomEntryUI.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAYAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-27T14:57:12.41Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "LobbyNetworkManager.cs",
+              "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\LobbyNetworkManager.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\LobbyNetworkManager.cs",
+              "ToolTip": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\LobbyNetworkManager.cs",
+              "RelativeToolTip": "Assets\\Scripts\\LobbyNetworkManager.cs",
+              "ViewState": "AgIAAJIBAAAAAAAAAAAewAMCAABGAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-11-27T12:42:17.507Z"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

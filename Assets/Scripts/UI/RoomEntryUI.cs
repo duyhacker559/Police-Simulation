@@ -4,7 +4,7 @@ using TMPro;
 public class RoomEntryUI : MonoBehaviour
 {
     [SerializeField] private TMP_Text roomNameText;
-    [SerializeField] private TMP_Text playerCountText;
+    [SerializeField] private TMP_Text playerClassText;
 
     public LobbyNetworkManager LobbyNetworkParent;
 
@@ -16,9 +16,9 @@ public class RoomEntryUI : MonoBehaviour
         roomNameText.text = name;
     }
 
-    public void SetPlayerCount(int current, int max)
+    public void SetPlayerClass(string name)
     {
-        playerCountText.text = $"{current}/{max}";
+        playerClassText.text = name;
     }
 
     public void OnJoinClicked()

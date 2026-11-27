@@ -1,17 +1,24 @@
-using Photon.Pun;
+using Fusion;
 using UnityEngine;
 using UnityEngine.SceneManagement;
+using System.Collections;
 
-public class LeaveGame : MonoBehaviourPunCallbacks
+public class LeaveGame : SimulationBehaviour
 {
-
     public void BackToMenu()
     {
-        PhotonNetwork.LeaveRoom();
+        StartCoroutine(ShutdownAndReturn());
     }
 
-    public override void OnLeftRoom()
+    private IEnumerator ShutdownAndReturn()
     {
+        NetworkRunner runner = FindObjectOfType<NetworkRunner>();
+        if (runner != null)
+        {
+            var task = runner.Shutdown();
+            while (!task.IsCompleted)
+                yield return null;
+        }
         SceneManager.LoadScene("Start");
     }
 }

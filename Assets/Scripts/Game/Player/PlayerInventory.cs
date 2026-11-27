@@ -1,11 +1,11 @@
 using System.Collections.Generic;
 using UnityEngine;
-using Photon.Pun;
+using Fusion;
 using UnityEngine.UI;
 using System.Linq;
 using TMPro;
 
-public class PlayerInventory : MonoBehaviour
+public class PlayerInventory : NetworkBehaviour
 {
 
     [SerializeField] public List<ItemInstance> Items;
@@ -37,7 +37,6 @@ public class PlayerInventory : MonoBehaviour
 
     private HealthSystem healthSystem;
     private Player player;
-    private PhotonView view;
 
     // Attack
 
@@ -48,21 +47,18 @@ public class PlayerInventory : MonoBehaviour
 
     private float reloadCheckTimer = 0f;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is created
-
     private void Awake()
     {
         player = GetComponent<Player>();
-        view = GetComponent<PhotonView>();
         healthSystem = GetComponent<HealthSystem>();
 
-        for (int i=0; i<3; i++)
+        for (int i = 0; i < 3; i++)
         {
             Armor.Add(null);
             currentWearing.Add("");
         }
 
-        for  (int i=0; i<Items.Count; i++)
+        for (int i = 0; i < Items.Count; i++)
         {
             Items[i].itemID = i;
             _itemIndex = i + 1;
@@ -71,16 +67,16 @@ public class PlayerInventory : MonoBehaviour
 
     void Start()
     {
-        
     }
 
-    [PunRPC]
-    public void RPC_Holding(int itemIndex)
+    [Rpc(RpcSources.All, RpcTargets.All)]
+    public void Rpc_Holding(int itemIndex)
     {
         if (itemIndex == -1)
         {
             holdingItem = null;
-        } else
+        }
+        else
         {
             ItemInstance item = GetItemInstanceFromID(itemIndex);
             if (item != null)
@@ -98,17 +94,18 @@ public class PlayerInventory : MonoBehaviour
         {
             if (Items.Contains(item))
             {
-                view.RPC("RPC_Holding", RpcTarget.Others, item.itemID);
+                Rpc_Holding(item.itemID);
             }
-        } else
+        }
+        else
         {
-            view.RPC("RPC_Holding", RpcTarget.Others, -1);
+            Rpc_Holding(-1);
         }
         healthSystem.calculateArmor(Armor, holdingItem);
     }
 
-    [PunRPC]
-    public void RPC_Wearing(int itemIndex, int slot)
+    [Rpc(RpcSources.All, RpcTargets.All)]
+    public void Rpc_Wearing(int itemIndex, int slot)
     {
         if (itemIndex == -1)
         {
@@ -135,17 +132,15 @@ public class PlayerInventory : MonoBehaviour
         {
             if (Items.Contains(item))
             {
-                view.RPC("RPC_Wearing", RpcTarget.Others, item.itemID, slot);
+                Rpc_Wearing(item.itemID, slot);
             }
         }
         else
         {
-            view.RPC("RPC_Wearing", RpcTarget.Others, -1, slot);
+            Rpc_Wearing(-1, slot);
         }
         healthSystem.calculateArmor(Armor, holdingItem);
     }
-
-    // Game function
 
     public int FindItem(ItemInstance item)
     {
@@ -195,17 +190,11 @@ public class PlayerInventory : MonoBehaviour
         return -1;
     }
 
-    // Update Item
-
-    [PunRPC]
-    private void RPC_UpdateItem(int id, string json)
+    [Rpc(RpcSources.All, RpcTargets.All)]
+    private void Rpc_UpdateItem(int id, string json)
     {
         ItemInstance data = new ItemInstance(JsonUtility.FromJson<ItemInstanceSender>(json));
-       // Debug.Log(data.itemID);
-       // Debug.Log(data.amount);
         int index = GetItemIndexFromID((int)id);
-
-        //Debug.Log(index);
 
         Items[index].amount = data.amount;
 
@@ -216,12 +205,10 @@ public class PlayerInventory : MonoBehaviour
         }
     }
 
-    // Drop Item
-
-    [PunRPC]
-    private void Master_DropItem(int id, int amount)
+    [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
+    private void Rpc_DropItem(int id, int amount)
     {
-        int index = GetItemIndexFromID (id);
+        int index = GetItemIndexFromID(id);
         if (Items[index] != null)
         {
             if (Items[index].itemRef.isConsumable || Items[index].itemRef._itemType == ItemType.QuestItem)
@@ -230,7 +217,7 @@ public class PlayerInventory : MonoBehaviour
                 GameManager.Instance.SpawnItem(Items[index].itemRef, DropAmount, transform.position, new Quaternion(0, 0, 0, 0));
 
                 Items[index].amount -= DropAmount;
-                view.RPC("RPC_UpdateItem", RpcTarget.Others, id, (new ItemInstanceSender(Items[index])).ToJson());
+                Rpc_UpdateItem(id, (new ItemInstanceSender(Items[index])).ToJson());
                 if (Items[index].amount <= 0)
                 {
                     Items.RemoveAt(index);
@@ -240,7 +227,7 @@ public class PlayerInventory : MonoBehaviour
             {
                 GameManager.SpawnItem(Items[index], transform.position, new Quaternion(0, 0, 0, 0));
                 Items[index].amount = 0;
-                view.RPC("RPC_UpdateItem", RpcTarget.Others, id, (new ItemInstanceSender(Items[index])).ToJson());
+                Rpc_UpdateItem(id, (new ItemInstanceSender(Items[index])).ToJson());
                 Items.RemoveAt(index);
             }
         }
@@ -250,29 +237,27 @@ public class PlayerInventory : MonoBehaviour
     {
         if (Items.Contains(item)) { }
         else return;
-            int index = Items.IndexOf(item);
+        int index = Items.IndexOf(item);
         if (Items[index] != null)
         {
             if (Items[index].itemRef.isConsumable || Items[index].itemRef._itemType == ItemType.QuestItem)
             {
                 int DropAmount = (int)Mathf.Min(amount, Items[index].amount);
-                if (!PhotonNetwork.IsMasterClient)
+                if (!Object.HasStateAuthority)
                 {
                     Items[index].amount -= DropAmount;
                 }
-                view.RPC("Master_DropItem", RpcTarget.MasterClient, Items[index].itemID, DropAmount);
+                Rpc_DropItem(Items[index].itemID, DropAmount);
             }
             else
             {
-                view.RPC("Master_DropItem", RpcTarget.MasterClient, Items[index].itemID, Items[index].amount);
+                Rpc_DropItem(Items[index].itemID, Items[index].amount);
             }
         }
     }
 
-    // Use Item
-
-    [PunRPC]
-    private void Master_UseItem(int id, Vector3 pos, float look)
+    [Rpc(RpcSources.All, RpcTargets.All)]
+    private void Rpc_UseItem(int id, Vector3 pos, float look)
     {
         int index = GetItemIndexFromID(id);
         if (Items[index] != null)
@@ -304,7 +289,7 @@ public class PlayerInventory : MonoBehaviour
                     }
                 }
 
-                if (PhotonNetwork.IsMasterClient)
+                if (Object.HasStateAuthority)
                 {
                     foreach (Modify mod in Items[index].itemRef.consumeEffect)
                     {
@@ -330,13 +315,13 @@ public class PlayerInventory : MonoBehaviour
                     }
 
                     Items[index].amount -= 1;
-                    view.RPC("RPC_UpdateItem", RpcTarget.Others, id, (new ItemInstanceSender(Items[index])).ToJson());
+                    Rpc_UpdateItem(id, (new ItemInstanceSender(Items[index])).ToJson());
                     if (Items[index].amount <= 0)
                     {
                         Items.RemoveAt(index);
                     }
 
-                    if (PhotonNetwork.IsMasterClient)
+                    if (Object.HasStateAuthority)
                     {
                         PlayerUI.UI.transform.GetComponent<PlayerUI>().UpdateInventory();
                     }
@@ -352,16 +337,16 @@ public class PlayerInventory : MonoBehaviour
         int index = Items.IndexOf(item);
         if (Items[index] != null)
         {
-            if (Items[index].itemRef.isConsumable && Items[index].amount>0)
+            if (Items[index].itemRef.isConsumable && Items[index].amount > 0)
             {
                 Vector2 fireDirection = (Camera.main.ScreenToWorldPoint(Input.mousePosition) - transform.position).normalized;
                 float angle = Mathf.Atan2(fireDirection.y, fireDirection.x) * Mathf.Rad2Deg;
 
                 Vector3 CurrentPos = transform.position;
 
-                view.RPC("Master_UseItem", RpcTarget.All, item.itemID, CurrentPos, angle);
+                Rpc_UseItem(item.itemID, CurrentPos, angle);
 
-                if (!PhotonNetwork.IsMasterClient)
+                if (!Object.HasStateAuthority)
                 {
                     Items[index].amount -= 1;
                     PlayerUI.UI.transform.GetComponent<PlayerUI>().UpdateInventory();
@@ -370,17 +355,16 @@ public class PlayerInventory : MonoBehaviour
         }
     }
 
-    // Add Item
-    [PunRPC]
-    private void WIN()
+    [Rpc(RpcSources.All, RpcTargets.All)]
+    private void Rpc_WIN()
     {
         PlayerUI.UI.transform.GetComponent<PlayerUI>().WIN_Game();
     }
 
-    [PunRPC]
-    private void Master_AddItem(string id)
+    [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
+    private void Rpc_AddItem(string id)
     {
-        if (PhotonNetwork.IsMasterClient)
+        if (Object.HasStateAuthority)
         {
             foreach (Transform item in Game.g_items.transform)
             {
@@ -419,15 +403,15 @@ public class PlayerInventory : MonoBehaviour
                                 player.health.addEffect(effect);
                             }
 
-                            PhotonNetwork.Destroy(item.gameObject);
+                            Runner.Despawn(item.gameObject.GetComponent<NetworkObject>());
                             healthSystem.UpdateStats();
                             player.UpdateCash(player.cash);
-                        } else
+                        }
+                        else
                         {
-
                             if (itemData.itemRef.itemID == "TheCure")
                             {
-                                view.RPC("WIN", RpcTarget.All);
+                                Rpc_WIN();
                                 DayNightCycle2D.timeScale = 0f;
                                 foreach (Transform enemy in Game.g_enemies.transform)
                                 {
@@ -435,16 +419,16 @@ public class PlayerInventory : MonoBehaviour
                                     {
                                         HealthSystem healthSystem = enemy.GetComponent<HealthSystem>();
                                         healthSystem.TakeDamage(999999999);
-                                    } catch
+                                    }
+                                    catch
                                     {
-
                                     }
                                 }
                             }
 
                             AddItem(itemData);
-                            PhotonNetwork.Destroy(item.gameObject);
-                            view.RPC("Client_AddItem", RpcTarget.Others, new ItemInstanceSender(itemData).ToJson());
+                            Runner.Despawn(item.gameObject.GetComponent<NetworkObject>());
+                            Rpc_ClientAddItem(new ItemInstanceSender(itemData).ToJson());
                         }
                         return;
                     }
@@ -453,8 +437,8 @@ public class PlayerInventory : MonoBehaviour
         }
     }
 
-    [PunRPC]
-    private void Client_AddItem(string json)
+    [Rpc(RpcSources.All, RpcTargets.All)]
+    private void Rpc_ClientAddItem(string json)
     {
         AddItem(new ItemInstance(JsonUtility.FromJson<ItemInstanceSender>(json)));
     }
@@ -465,14 +449,14 @@ public class PlayerInventory : MonoBehaviour
         if (index >= 0 && (item.itemRef.isConsumable || item.itemRef._itemType == ItemType.QuestItem))
         {
             Items[index].amount += item.amount;
-            if (view.IsMine) PlayerUI.Instance.PrintNotif("Picked up " + item.amount + " " + item.itemRef.itemName);
+            if (Object.HasInputAuthority) PlayerUI.Instance.PrintNotif("Picked up " + item.amount + " " + item.itemRef.itemName);
         }
         else
         {
             Items.Add(new ItemInstance(_itemIndex++, item));
-            if (view.IsMine) PlayerUI.Instance.PrintNotif("Picked up " + item.amount + " " + item.itemRef.itemName);
+            if (Object.HasInputAuthority) PlayerUI.Instance.PrintNotif("Picked up " + item.amount + " " + item.itemRef.itemName);
         }
-        if (view.IsMine)
+        if (Object.HasInputAuthority)
         {
             if (PlayerUI.UI != null)
             {
@@ -481,16 +465,14 @@ public class PlayerInventory : MonoBehaviour
         }
     }
 
-    //---------------------------------------------------------
-
-    [PunRPC]
-    private void RPC_Cash(int cash)
+    [Rpc(RpcSources.All, RpcTargets.All)]
+    private void Rpc_Cash(int cash)
     {
         player.cash = cash;
     }
 
-    [PunRPC]
-    private void Master_Sell(int id)
+    [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
+    private void Rpc_Sell(int id)
     {
         int index = GetItemIndexFromID(id);
         if (Items[index] != null)
@@ -501,8 +483,8 @@ public class PlayerInventory : MonoBehaviour
                 player.cash += earn;
 
                 Items[index].amount = 0;
-                view.RPC("RPC_UpdateItem", RpcTarget.Others, id, (new ItemInstanceSender(Items[index])).ToJson());
-                view.RPC("RPC_Cash", RpcTarget.Others, player.cash);
+                Rpc_UpdateItem(id, (new ItemInstanceSender(Items[index])).ToJson());
+                Rpc_Cash(player.cash);
                 Items.RemoveAt(index);
             }
         }
@@ -513,11 +495,9 @@ public class PlayerInventory : MonoBehaviour
         int index = FindItem(item);
         if (index >= 0 && item.itemRef.canSell)
         {
-            view.RPC("Master_Sell", RpcTarget.MasterClient, item.itemID);
+            Rpc_Sell(item.itemID);
         }
     }
-
-    //---------------------------------------------------------
 
     private Transform FindNearItem()
     {
@@ -531,7 +511,7 @@ public class PlayerInventory : MonoBehaviour
                 dis = (item.position - transform.position).sqrMagnitude;
                 if (dis < pickUpRange)
                 {
-                    if (nearest == null || (dis < nearestDis)) 
+                    if (nearest == null || (dis < nearestDis))
                     {
                         nearest = item;
                         nearestDis = dis;
@@ -553,7 +533,7 @@ public class PlayerInventory : MonoBehaviour
             foreach (Transform item in Game.g_players.transform)
             {
                 dis = (item.position - transform.position).sqrMagnitude;
-                if (dis < pickUpRange && item.GetComponent<Player>().fallen && item.name != PhotonNetwork.LocalPlayer.NickName)
+                if (dis < pickUpRange && item.GetComponent<Player>().fallen && item.name != LobbyNetworkManager.LocalPlayerNickName)
                 {
                     if (nearest == null || (dis < nearestDis))
                     {
@@ -574,7 +554,7 @@ public class PlayerInventory : MonoBehaviour
         float dis;
         if (Game.items != null)
         {
-            for (int i=0;i< Game.g_shops.transform.childCount; i++)
+            for (int i = 0; i < Game.g_shops.transform.childCount; i++)
             {
                 Transform item = Game.g_shops.transform.GetChild(i);
                 dis = (item.position - transform.position).sqrMagnitude;
@@ -667,7 +647,8 @@ public class PlayerInventory : MonoBehaviour
             {
                 model.GetComponent<SpriteRenderer>().sprite = wearing.itemRef.armor_Sprite;
             }
-        } else
+        }
+        else
         {
             model.GetComponent<SpriteRenderer>().sprite = oldSprite;
         }
@@ -713,7 +694,8 @@ public class PlayerInventory : MonoBehaviour
                     default:
                         break;
                 }
-            } else
+            }
+            else
             {
                 switch (slot)
                 {
@@ -735,14 +717,14 @@ public class PlayerInventory : MonoBehaviour
         }
     }
 
-    [PunRPC]
-    private void Master_RevivePlayer(string player)
+    [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
+    private void Rpc_RevivePlayer(string playerName)
     {
         Transform revivePlayer = null;
 
         foreach (Transform ally in Game.g_players.transform)
         {
-            if (ally.name == player)
+            if (ally.name == playerName)
             {
                 revivePlayer = ally;
                 break;
@@ -758,12 +740,12 @@ public class PlayerInventory : MonoBehaviour
 
                 if (medkit != null)
                 {
-                    if (medkit.amount>0)
+                    if (medkit.amount > 0)
                     {
                         medkit.amount--;
                         revivePlayer.GetComponent<Player>().Revive();
 
-                        view.RPC("RPC_UpdateItem", RpcTarget.Others, medkit.itemID, (new ItemInstanceSender(Items[index])).ToJson());
+                        Rpc_UpdateItem(medkit.itemID, (new ItemInstanceSender(Items[index])).ToJson());
                         if (Items[index].amount <= 0)
                         {
                             Items.RemoveAt(index);
@@ -776,7 +758,8 @@ public class PlayerInventory : MonoBehaviour
 
     void Update()
     {
-        if (view.IsMine)
+        if (Runner == null) return;
+        if (Object.HasInputAuthority)
         {
             scanTimer += Time.fixedDeltaTime;
             reloadCheckTimer += Time.fixedDeltaTime;
@@ -812,8 +795,6 @@ public class PlayerInventory : MonoBehaviour
 
                 nearestItem = FindNearItem();
 
-                //
-
                 if (nearestFallen != null)
                 {
                     GameObject canvas = nearestFallen.transform.Find("Canvas").Find("Revive").gameObject;
@@ -821,8 +802,6 @@ public class PlayerInventory : MonoBehaviour
                 }
 
                 nearestFallen = FindFallenAlly();
-
-                //
 
                 if (nearestShop != null)
                 {
@@ -837,8 +816,6 @@ public class PlayerInventory : MonoBehaviour
                     PlayerUI.UI.transform.GetComponent<PlayerUI>().CloseShop();
                     PlayerUI.UI.transform.GetComponent<PlayerUI>().HideSell();
                 }
-
-                //
 
                 if (nearestBlackSmith != null)
                 {
@@ -858,7 +835,7 @@ public class PlayerInventory : MonoBehaviour
 
                 if (!PlayerUI.isChatting && Input.GetKeyDown(item.Data.itemRef.inputKey))
                 {
-                    view.RPC("Master_AddItem", RpcTarget.MasterClient, nearestItem.name);
+                    Rpc_AddItem(nearestItem.name);
                     nearestItem = null;
                 }
             }
@@ -878,7 +855,7 @@ public class PlayerInventory : MonoBehaviour
                             int itemIndex = CheckForMedkit();
                             if (itemIndex >= 0)
                             {
-                                view.RPC("Master_RevivePlayer", RpcTarget.MasterClient, nearestFallen.name);
+                                Rpc_RevivePlayer(nearestFallen.name);
                             }
                             revivePower = 0f;
                             canvas.SetActive(false);
@@ -891,9 +868,9 @@ public class PlayerInventory : MonoBehaviour
                     }
 
                     canvas.GetComponent<Image>().fillAmount = Mathf.Clamp01(revivePower / 5f);
-                } catch
+                }
+                catch
                 {
-
                 }
             }
 
@@ -915,7 +892,8 @@ public class PlayerInventory : MonoBehaviour
                             {
                                 playerUI.OpenSell();
                             }
-                        } else
+                        }
+                        else
                         {
                             if (!playerUI.Shop_UI.gameObject.activeSelf)
                             {
@@ -954,14 +932,15 @@ public class PlayerInventory : MonoBehaviour
                             {
                                 if (blackSmith.data.addHP)
                                 {
-                                    view.RPC("Master_Upgrade", RpcTarget.MasterClient, blackSmithOwner);
-                                } else
+                                    Rpc_Upgrade(blackSmithOwner);
+                                }
+                                else
                                 {
                                     if (holdingItem != null && holdingItem.itemRef)
                                     {
                                         if (holdingItem.itemRef.canAttack)
                                         {
-                                            view.RPC("Master_Upgrade", RpcTarget.MasterClient, blackSmithOwner);
+                                            Rpc_Upgrade(blackSmithOwner);
                                         }
                                     }
                                 }
@@ -989,9 +968,9 @@ public class PlayerInventory : MonoBehaviour
             player.swingOffset = holdingItem.itemRef.swingOffset;
             GetWeaponModel(holdingItem.itemRef.itemID);
             player.HandItem.gameObject.SetActive(true);
-            if (holdingItem.itemRef.canShoot && holdingItem.reloading && reloadCheckTimer>=0)
+            if (holdingItem.itemRef.canShoot && holdingItem.reloading && reloadCheckTimer >= 0)
             {
-                if (view.IsMine)
+                if (Object.HasInputAuthority)
                 {
                     CheckReload();
                 }
@@ -1005,7 +984,7 @@ public class PlayerInventory : MonoBehaviour
             player.HandItem.gameObject.SetActive(false);
         }
 
-        for (int i=0; i<3; i++)
+        for (int i = 0; i < 3; i++)
         {
             if (Armor[i] != null && Armor[i].itemRef)
             {
@@ -1018,8 +997,8 @@ public class PlayerInventory : MonoBehaviour
         }
     }
 
-    [PunRPC]
-    public void Master_Upgrade(int shopID)
+    [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
+    public void Rpc_Upgrade(int shopID)
     {
         Transform shopKeeper = Game.g_blackSmiths.transform.GetChild(shopID);
 
@@ -1053,15 +1032,15 @@ public class PlayerInventory : MonoBehaviour
 
                         player.cash -= blackSmith.data.cost;
 
-                        view.RPC("RPC_UpdateItem", RpcTarget.Others, holdingItem.itemID, (new ItemInstanceSender(holdingItem)).ToJson());
+                        Rpc_UpdateItem(holdingItem.itemID, (new ItemInstanceSender(holdingItem)).ToJson());
                     }
                 }
             }
         }
     }
 
-    [PunRPC]
-    public void Master_Purchase(string item, int amount, int shopID)
+    [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
+    public void Rpc_Purchase(string item, int amount, int shopID)
     {
         Transform shopKeeper = Game.g_shops.transform.GetChild(shopID);
 
@@ -1079,7 +1058,7 @@ public class PlayerInventory : MonoBehaviour
 
                     if (trade.item.isWeapon)
                     {
-                        for(int i =0; i<amount; i++)
+                        for (int i = 0; i < amount; i++)
                         {
                             if (trade.item.weaponType == WeaponType.Melee)
                             {
@@ -1090,14 +1069,14 @@ public class PlayerInventory : MonoBehaviour
                                 newItem = new ItemInstance(trade.item, trade.item.clipSize, trade.item.durability);
                             }
                             AddItem(newItem);
-                            view.RPC("Client_AddItem", RpcTarget.Others, new ItemInstanceSender(newItem).ToJson());
+                            Rpc_ClientAddItem(new ItemInstanceSender(newItem).ToJson());
                         }
                     }
                     else
                     {
                         newItem = new ItemInstance(trade.item, 0, amount);
                         AddItem(newItem);
-                        view.RPC("Client_AddItem", RpcTarget.Others, new ItemInstanceSender(newItem).ToJson());
+                        Rpc_ClientAddItem(new ItemInstanceSender(newItem).ToJson());
                     }
                 }
                 return;
@@ -1115,26 +1094,26 @@ public class PlayerInventory : MonoBehaviour
         {
             if (trade.item.itemID == item)
             {
-                if (player.cash >= amount*trade.cost)
+                if (player.cash >= amount * trade.cost)
                 {
-                    if (!PhotonNetwork.IsMasterClient)
+                    if (!Object.HasStateAuthority)
                     {
                         player.cash -= amount * trade.cost;
                     }
 
-                    view.RPC("Master_Purchase", RpcTarget.MasterClient, item, amount, shopID);
+                    Rpc_Purchase(item, amount, shopID);
                 }
                 return;
             }
         }
     }
 
-    [PunRPC]
-    private void RPC_Attack(Vector3 pos, float look)
+    [Rpc(RpcSources.All, RpcTargets.All)]
+    private void Rpc_Attack(Vector3 pos, float look)
     {
         if (holdingItem != null && holdingItem.itemRef)
         {
-            if (atkCooldown <= 0f && (holdingItem.ammo > 0 && holdingItem.itemRef.canShoot || holdingItem.itemRef.canMelee) && holdingItem.amount>0)
+            if (atkCooldown <= 0f && (holdingItem.ammo > 0 && holdingItem.itemRef.canShoot || holdingItem.itemRef.canMelee) && holdingItem.amount > 0)
             {
                 if (holdingItem.itemRef.canShoot)
                 {
@@ -1143,7 +1122,7 @@ public class PlayerInventory : MonoBehaviour
 
                     Vector3 CurrentPos = pos;
 
-                    if (holdingItem.ammo > 0)
+                    if (holdingItem.ammo > 0 && weaponMuzzle != null)
                     {
                         AudioSource audioSource = weaponMuzzle.GetComponent<AudioSource>();
                         if (audioSource != null) audioSource.Play();
@@ -1151,7 +1130,7 @@ public class PlayerInventory : MonoBehaviour
 
                     float damageDealt = holdingItem.itemRef.damage;
 
-                    if (holdingItem.attachments != null && holdingItem.attachments.Count>0)
+                    if (holdingItem.attachments != null && holdingItem.attachments.Count > 0)
                     {
                         foreach (string modify in holdingItem.attachments)
                         {
@@ -1240,7 +1219,7 @@ public class PlayerInventory : MonoBehaviour
                              holdingItem.itemRef.knockBack,
                              holdingItem.itemRef.knockBack_Duration,
                              holdingItem.itemRef.effects,
-                             holdingItem.itemRef.hitbox, 
+                             holdingItem.itemRef.hitbox,
                              Game.g_enemies.transform,
                              holdingItem.itemRef.hitboxData
                              )
@@ -1262,7 +1241,7 @@ public class PlayerInventory : MonoBehaviour
             if (holdingItem.amount == 0)
             {
                 int index = GetItemIndexFromID(holdingItem.itemID);
-                view.RPC("RPC_UpdateItem", RpcTarget.Others, holdingItem.itemID, (new ItemInstanceSender(Items[index])).ToJson());
+                Rpc_UpdateItem(holdingItem.itemID, (new ItemInstanceSender(Items[index])).ToJson());
                 Items.RemoveAt(index);
             }
         }
@@ -1275,7 +1254,7 @@ public class PlayerInventory : MonoBehaviour
             Vector2 fireDirection = (Camera.main.ScreenToWorldPoint(Input.mousePosition) - transform.position).normalized;
             float angle = Mathf.Atan2(fireDirection.y, fireDirection.x) * Mathf.Rad2Deg;
 
-            if (atkCooldown <= 0f && (holdingItem.itemRef.canShoot || holdingItem.itemRef.canMelee) && holdingItem.amount>0)
+            if (atkCooldown <= 0f && (holdingItem.itemRef.canShoot || holdingItem.itemRef.canMelee) && holdingItem.amount > 0)
             {
                 Vector3 CurrentPos = transform.position;
                 if (weaponMuzzle != null)
@@ -1283,17 +1262,17 @@ public class PlayerInventory : MonoBehaviour
                     CurrentPos = weaponMuzzle.transform.position;
                 }
 
-                view.RPC("RPC_Attack", RpcTarget.All, CurrentPos, angle);
+                Rpc_Attack(CurrentPos, angle);
             }
         }
     }
 
-    [PunRPC]
-    private void RPC_Reload(bool toggle)
+    [Rpc(RpcSources.All, RpcTargets.All)]
+    private void Rpc_Reload(bool toggle)
     {
         if (holdingItem != null && holdingItem.itemRef)
         {
-            if (holdingItem.itemRef.canShoot && holdingItem.amount>0 && !holdingItem.reloading)
+            if (holdingItem.itemRef.canShoot && holdingItem.amount > 0 && !holdingItem.reloading)
             {
                 holdingItem.ammo = 0;
                 atkCooldown = holdingItem.itemRef.reload;
@@ -1302,8 +1281,8 @@ public class PlayerInventory : MonoBehaviour
         }
     }
 
-    [PunRPC]
-    private void RPC_CheckReload(bool toggle)
+    [Rpc(RpcSources.All, RpcTargets.All)]
+    private void Rpc_CheckReload(bool toggle)
     {
         if (holdingItem != null && holdingItem.itemRef)
         {
@@ -1328,7 +1307,7 @@ public class PlayerInventory : MonoBehaviour
                 {
                     if (holdingItem.itemRef.canShoot && holdingItem.amount > 0 && holdingItem.ammo < holdingItem.itemRef.clipSize)
                     {
-                        view.RPC("RPC_CheckReload", RpcTarget.All, true);
+                        Rpc_CheckReload(true);
                     }
                 }
             }
@@ -1339,9 +1318,9 @@ public class PlayerInventory : MonoBehaviour
     {
         if (holdingItem != null && holdingItem.itemRef)
         {
-            if (holdingItem.itemRef.canShoot && holdingItem.amount>0 && holdingItem.ammo<holdingItem.itemRef.clipSize)
+            if (holdingItem.itemRef.canShoot && holdingItem.amount > 0 && holdingItem.ammo < holdingItem.itemRef.clipSize)
             {
-                view.RPC("RPC_Reload", RpcTarget.All, true);
+                Rpc_Reload(true);
             }
         }
     }

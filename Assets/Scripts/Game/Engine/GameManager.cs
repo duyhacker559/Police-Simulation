@@ -1,13 +1,13 @@
-using NUnit.Framework.Interfaces;
-using Photon.Pun;
 using System;
 using System.Collections.Generic;
-using System.Runtime.CompilerServices;
+using Fusion;
 using UnityEngine;
 using UnityEngine.AI;
 using UnityEngine.SceneManagement;
 
-public class GameManager : MonoBehaviour
+// GameManager is a NetworkBehaviour so it can send RPCs and use Runner.
+// A NetworkObject component must be present on the same GameObject in the scene.
+public class GameManager : NetworkBehaviour
 {
     public static GameManager Instance;
 
@@ -15,80 +15,99 @@ public class GameManager : MonoBehaviour
     public GameObject damageIndicator;
     public GameObject healIndicator;
 
-    private PhotonView photonView;
-
     public static int item_Index = 0;
-
     public static int bossCount = 0;
+
+    // -------------------------------------------------------------------------
+    // Unity lifecycle
+    // -------------------------------------------------------------------------
 
     void Awake()
     {
-        // Khởi tạo Singleton tạm thời, không dùng DontDestroyOnLoad để tránh lỗi UI
-        if (Instance == null)
-        {
-            Instance = this;
-        }
-        else
-        {
-            Destroy(gameObject);
-        }
+        if (Instance == null) Instance = this;
+        else Destroy(gameObject);
     }
 
-    private void Start()
+    public override void Spawned()
     {
-        // Đảm bảo ẩn UI khi bắt đầu
-        photonView = GetComponent<PhotonView>();
         if (gameOverUI != null)
-        {
             gameOverUI.SetActive(false);
-        }
     }
+
+    // -------------------------------------------------------------------------
+    // UI helpers
+    // -------------------------------------------------------------------------
 
     public void ShowGameOver()
     {
         if (gameOverUI != null)
-        {
             gameOverUI.SetActive(true);
-        }
     }
 
     public void RestartGame()
     {
         PlayerPrefs.DeleteAll();
-        SceneManager.LoadScene("Game"); // Đổi thành tên scene gốc
+        SceneManager.LoadScene("Game");
     }
 
     public void ReturnToMenu()
     {
-        SceneManager.LoadScene("Menu"); // Đổi thành tên scene menu
+        SceneManager.LoadScene("Menu");
     }
 
-    // Game Engine
-    [PunRPC]
-    private void RPC_ShowDamage(Vector3 pos, int damage)
-    {
-        GameObject showDamage = Instantiate(damageIndicator, pos + new Vector3(UnityEngine.Random.Range(-1f,1f), UnityEngine.Random.Range(-1f, 1f), 0f), Quaternion.identity, Game.g_projectiles.transform);
-        DamageIndicator damageData = showDamage.GetComponent<DamageIndicator>();
-        damageData.damage = damage;
-    }
+    // -------------------------------------------------------------------------
+    // Damage / heal indicators — broadcast from server to all peers
+    // -------------------------------------------------------------------------
 
-    [PunRPC]
-    private void RPC_Heal(Vector3 pos, int damage)
-    {
-        GameObject showDamage = Instantiate(healIndicator, pos + new Vector3(UnityEngine.Random.Range(-1f, 1f), UnityEngine.Random.Range(-1f, 1f), 0f), Quaternion.identity, Game.g_projectiles.transform);
-        DamageIndicator damageData = showDamage.GetComponent<DamageIndicator>();
-        damageData.damage = damage;
-    }
-
+    // Called by game-play code on any peer; forwards the request to the server
+    // which then fans out the visual to everyone.
     public void ShowDamage(Vector3 pos, int damage)
     {
-        photonView.RPC("RPC_ShowDamage", RpcTarget.All, pos, damage);
+        Rpc_ShowDamage(pos, damage);
     }
 
-    public void ShowHeal(Vector3 pos, int damage)
+    public void ShowHeal(Vector3 pos, int amount)
     {
-        photonView.RPC("RPC_Heal", RpcTarget.All, pos, damage);
+        Rpc_Heal(pos, amount);
     }
+
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    private void Rpc_ShowDamage(Vector3 pos, int damage)
+    {
+        Vector3 offset = new Vector3(
+            UnityEngine.Random.Range(-1f, 1f),
+            UnityEngine.Random.Range(-1f, 1f),
+            0f
+        );
+        GameObject showDamage = Instantiate(
+            damageIndicator,
+            pos + offset,
+            Quaternion.identity,
+            Game.g_projectiles.transform
+        );
+        showDamage.GetComponent<DamageIndicator>().damage = damage;
+    }
+
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    private void Rpc_Heal(Vector3 pos, int amount)
+    {
+        Vector3 offset = new Vector3(
+            UnityEngine.Random.Range(-1f, 1f),
+            UnityEngine.Random.Range(-1f, 1f),
+            0f
+        );
+        GameObject showHeal = Instantiate(
+            healIndicator,
+            pos + offset,
+            Quaternion.identity,
+            Game.g_projectiles.transform
+        );
+        showHeal.GetComponent<DamageIndicator>().damage = amount;
+    }
+
+    // -------------------------------------------------------------------------
+    // Local-only visuals (no network instantiation needed)
+    // -------------------------------------------------------------------------
 
     public static void SummonAttackArea(Vector3 pos, Quaternion dir, AreaInstance data)
     {
@@ -99,7 +118,12 @@ public class GameManager : MonoBehaviour
         areaAttack.Attack();
     }
 
-    public static void SummonProjectile(GameObject player, Vector3 pos, Quaternion dir, ProjectileData data, GameObject model)
+    public static void SummonProjectile(
+        GameObject player,
+        Vector3 pos,
+        Quaternion dir,
+        ProjectileData data,
+        GameObject model)
     {
         GameObject bullet = Instantiate(model, pos, dir, Game.g_projectiles.transform);
         Projectile bullet_Projectile = bullet.GetComponent<Projectile>();
@@ -107,132 +131,187 @@ public class GameManager : MonoBehaviour
         bullet_Projectile.enabled = true;
     }
 
-    // Command
+    // -------------------------------------------------------------------------
+    // Player state helpers (local only — called on the authoritative peer)
+    // -------------------------------------------------------------------------
 
     public static void SetHealth(GameObject target, float health)
     {
-        Player player = target.transform.GetComponent<Player>();
-        player.SetHealth(health);
+        target.GetComponent<Player>().SetHealth(health);
     }
 
     public static void SetMana(GameObject target, float mana)
     {
-        Player player = target.transform.GetComponent<Player>();
+        Player player = target.GetComponent<Player>();
         player._currentMana = Mathf.Min(player.MaxMana, mana);
     }
 
+    // -------------------------------------------------------------------------
+    // Enemy spawning — server only
+    // -------------------------------------------------------------------------
+
+    // Static overload used by DayNightCycle2D and other callers that hold a
+    // reference to the singleton.
     public static void SpawnEnemy(string id, Vector3 pos)
     {
+        if (Instance != null)
+            Instance.SpawnEnemyInternal(id, pos);
+    }
+
+    private void SpawnEnemyInternal(string id, Vector3 pos)
+    {
+        if (!Runner.IsServer) return;
+
         EnemyData dat = Game.GetEnemyData(id);
-        object[] data = new object[] { id };
+        if (dat == null) return;
+
         Debug.Log(dat.path);
-        GameObject e_model = PhotonNetwork.InstantiateRoomObject(dat.path, pos, Quaternion.identity, 0, data);
-    }
 
-    [PunRPC]
-    public void RPC_SummonEffect(string id, Vector3 pos)
-    {
-        foreach (GameObject effect in Game.effects)
+        GameObject prefab = Resources.Load<GameObject>(dat.path);
+        if (prefab == null)
         {
-            if (effect.name == id)
-            {
-                Instantiate(effect, pos, Quaternion.identity, Game.g_projectiles.transform);
-            }
+            Debug.LogError($"[GameManager] Could not load enemy prefab at Resources path: {dat.path}");
+            return;
         }
-    }
 
-    public void SummonEffect(string id, Vector3 pos)
-    {
-        Debug.Log(id);
-        photonView.RPC("RPC_SummonEffect", RpcTarget.All, id, pos);
+        // Capture id for the spawn callback.
+        string capturedId = id;
+        Runner.Spawn(
+            prefab,
+            pos,
+            Quaternion.identity,
+            inputAuthority: null,
+            (runner, networkObject) =>
+            {
+                Enemy enemy = networkObject.GetComponent<Enemy>();
+                if (enemy != null)
+                    enemy.EnemyID = capturedId;
+            }
+        );
     }
 
     public void TrySpawnEnemy(EnemyData dat, Vector3 pos)
     {
-        if (dat != null)
+        if (dat == null) return;
+
+        Debug.Log(dat.ID);
+
+        if (!Runner.IsServer) return;
+
+        const float checkDistance = 6f;
+        const float spawnOffset   = 0.5f;
+        LayerMask obstacleMask    = 1 << LayerMask.NameToLayer("Barrier");
+
+        for (int angle = 0; angle < 360; angle += 10)
         {
-            Debug.Log(dat.ID);
+            float rad         = angle * Mathf.Deg2Rad;
+            Vector2 dir       = new Vector2(Mathf.Cos(rad), Mathf.Sin(rad));
+            RaycastHit2D hit  = Physics2D.Raycast(pos, dir, checkDistance, obstacleMask);
 
-            if (PhotonNetwork.IsMasterClient)
+            if (hit.collider == null)
             {
-                float checkDistance = 6f;
-                float spawnOffset = 0.5f;
+                Vector3 pointToCheck = pos + (Vector3)(dir * (checkDistance - spawnOffset));
+                pointToCheck.z = 0f;
 
-                LayerMask obstacleMask;
-
-                obstacleMask = (1 << LayerMask.NameToLayer("Barrier"));
-
-                Vector3 origin = pos;
-
-                for (int angle = 0; angle < 360; angle += 10)
+                if (NavMesh.SamplePosition(pointToCheck, out NavMeshHit navHit, 1f, NavMesh.AllAreas))
                 {
-                    float rad = angle * Mathf.Deg2Rad;
-                    Vector2 dir = new Vector2(Mathf.Cos(rad), Mathf.Sin(rad));
-
-                    RaycastHit2D hit = Physics2D.Raycast(origin, dir, checkDistance, obstacleMask);
-
-                    if (hit.collider == null)
-                    {
-                        Vector3 pointToCheck = origin + (Vector3)(dir * (checkDistance - spawnOffset));
-                        pointToCheck.z = 0f;
-
-                        // Kiểm tra NavMesh
-                        if (NavMesh.SamplePosition(pointToCheck, out NavMeshHit navHit, 1f, NavMesh.AllAreas))
-                        {
-                            SpawnEnemy(dat.ID, navHit.position);
-                            return;
-                        }
-                    }
+                    SpawnEnemyInternal(dat.ID, navHit.position);
+                    return;
                 }
             }
         }
     }
+
+    // -------------------------------------------------------------------------
+    // Effect RPC — broadcast from server to all peers
+    // -------------------------------------------------------------------------
+
+    public void SummonEffect(string id, Vector3 pos)
+    {
+        Debug.Log(id);
+        Rpc_SummonEffect(id, pos);
+    }
+
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    public void Rpc_SummonEffect(string id, Vector3 pos)
+    {
+        foreach (GameObject effect in Game.effects)
+        {
+            if (effect.name == id)
+                Instantiate(effect, pos, Quaternion.identity, Game.g_projectiles.transform);
+        }
+    }
+
+    // -------------------------------------------------------------------------
+    // Item spawning — server only
+    // -------------------------------------------------------------------------
 
     public void SpawnItem(Item itemRef, int amount, Vector3 pos, Quaternion rot)
     {
-        if (itemRef != null)
+        if (itemRef == null) return;
+
+        if (itemRef.isWeapon)
         {
-            if (itemRef.isWeapon)
-            {
-                if (itemRef.weaponType == WeaponType.Melee)
-                {
-                    SpawnItem(new ItemInstance(itemRef, 0, 1), pos, rot);
-                } else
-                {
-                    SpawnItem(new ItemInstance(itemRef, itemRef.clipSize, itemRef.durability), pos, rot);
-                }
-            } else
-            {
-                SpawnItem(new ItemInstance(itemRef, 0, amount), pos, rot);
-            }
+            if (itemRef.weaponType == WeaponType.Melee)
+                SpawnItemInternal(new ItemInstance(itemRef, 0, 1), pos, rot);
+            else
+                SpawnItemInternal(new ItemInstance(itemRef, itemRef.clipSize, itemRef.durability), pos, rot);
+        }
+        else
+        {
+            SpawnItemInternal(new ItemInstance(itemRef, 0, amount), pos, rot);
         }
     }
 
-    public void SpawnItem(string name, int amount, Vector3 pos, Quaternion rot)
+    public void SpawnItem(string itemName, int amount, Vector3 pos, Quaternion rot)
     {
-        Item itemRef = Game.GetItemDataFromName(name);
-        if (itemRef)
-        {
-            SpawnItem(itemRef, amount, pos, rot);
-        }
+        Item itemRef = Game.GetItemDataFromName(itemName);
+        if (itemRef) SpawnItem(itemRef, amount, pos, rot);
     }
 
+    // Static overload called by DayNightCycle2D and other systems.
     public static void SpawnItem(ItemInstance dat, Vector3 pos, Quaternion rot)
     {
-        if (dat != null)
-        {
-            string json = (new ItemInstanceSender(dat)).ToJson();
-            Debug.Log(json);
-            object[] data = new object[] { json, item_Index++ };
-            PhotonNetwork.InstantiateRoomObject("ItemObject", pos, rot, 0, data);
-        }
+        if (Instance != null)
+            Instance.SpawnItemInternal(dat, pos, rot);
     }
 
+    private void SpawnItemInternal(ItemInstance dat, Vector3 pos, Quaternion rot)
+    {
+        if (dat == null) return;
+        if (!Runner.IsServer) return;
+
+        string json      = new ItemInstanceSender(dat).ToJson();
+        int    capturedIndex = item_Index++;
+        string capturedJson  = json;
+
+        Debug.Log(json);
+
+        GameObject prefab = Resources.Load<GameObject>("ItemObject");
+        if (prefab == null)
+        {
+            Debug.LogError("[GameManager] Could not load 'ItemObject' prefab from Resources.");
+            return;
+        }
+
+        Runner.Spawn(
+            prefab,
+            pos,
+            rot,
+            inputAuthority: null,
+            (runner, networkObject) =>
+            {
+                ItemObject itemObject = networkObject.GetComponent<ItemObject>();
+                if (itemObject != null)
+                    itemObject.InitNetworkData(capturedJson, capturedIndex);
+            }
+        );
+    }
+
+    // RequestSpawnItem: any peer can call this; execution is guarded to server only.
     public void RequestSpawnItem(ItemInstance dat, Vector3 pos, Quaternion rot)
     {
-        if (PhotonNetwork.IsMasterClient)
-        {
-            photonView.RPC("ReceiveSpawnItem", RpcTarget.All, new ItemInstanceSender(dat).ToJson());
-        }
+        if (Runner.IsServer)
+            SpawnItemInternal(dat, pos, rot);
     }
 }

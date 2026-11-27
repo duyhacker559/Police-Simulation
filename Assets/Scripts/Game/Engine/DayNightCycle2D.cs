@@ -1,5 +1,5 @@
-﻿using JetBrains.Annotations;
-using Photon.Pun;
+﻿using Fusion;
+using JetBrains.Annotations;
 using System.Buffers;
 using System.Collections.Generic;
 using Unity.Mathematics;
@@ -31,7 +31,7 @@ public class ItemPackage
 {
     [SerializeField] public ItemGroup Item;
     [SerializeField] public int amount;
-}   
+}
 
 [System.Serializable]
 public class DaySpawn
@@ -56,7 +56,8 @@ public class Gen
     public int zoneGroup;
 }
 
-public class DayNightCycle2D : MonoBehaviour
+// Requires a NetworkObject on this GameObject so Runner is available.
+public class DayNightCycle2D : NetworkBehaviour
 {
     public static Transform EnemyZone;
     public static Transform ItemZone;
@@ -82,7 +83,6 @@ public class DayNightCycle2D : MonoBehaviour
     public float dayDuration = 60f; // 1 ngày kéo dài 60 giây
 
     [Space]
-
     public ZoneGroup[] zoneGroups;
 
     [Space]
@@ -92,13 +92,13 @@ public class DayNightCycle2D : MonoBehaviour
     {
         timeScale = 1f;
         enemyZone = transform.Find("EnemyZone");
-        itemZone = transform.Find("ItemZone");
+        itemZone  = transform.Find("ItemZone");
     }
 
     public static Vector2 GetRandomPositionInBarrier(Collider2D area, Vector2 enemyColliderSize)
     {
         Vector2 center = area.bounds.center;
-        Vector2 size = area.bounds.size;
+        Vector2 size   = area.bounds.size;
 
         float paddingX = enemyColliderSize.x / 2f;
         float paddingY = enemyColliderSize.y / 2f;
@@ -112,17 +112,15 @@ public class DayNightCycle2D : MonoBehaviour
     public T GetRandomWeightedItem<T>(List<WeightedItem<T>> list)
     {
         int totalWeight = 0;
+        foreach (var entry in list) totalWeight += entry.weight;
 
-        foreach (var entry in list)
-            totalWeight += entry.weight;
-
-        int randomValue = UnityEngine.Random.Range(0, totalWeight);
+        int randomValue   = UnityEngine.Random.Range(0, totalWeight);
         int currentWeight = 0;
 
         foreach (var entry in list)
         {
             currentWeight += entry.weight;
-            if (randomValue<currentWeight)
+            if (randomValue < currentWeight)
                 return entry.item;
         }
 
@@ -131,76 +129,92 @@ public class DayNightCycle2D : MonoBehaviour
 
     void Generate(int _day)
     {
-        if (PhotonNetwork.IsMasterClient)
-        {
-            int maxDay = daySpawn.Count - 1;
-            int day = ((_day - 1) % maxDay + maxDay) % maxDay + 1;
-            int multiplier = math.clamp((int)Mathf.Ceil(_day / maxDay),1,10);
-            //Debug.Log(day);
-            foreach (Gen genAction in daySpawn[day].Data)
-            {
-                if (genAction.time < timeOfDay && _timeOfDay < genAction.time)
-                {
-                    _timeOfDay = genAction.time;
+        // Runner chưa sẵn sàng (trước Spawned) hoặc không phải server thì bỏ qua.
+        if (Runner == null || !Runner.IsServer) return;
 
-                    foreach (EnemyPackage enemyPackage in genAction.enemyPackages)
+        int maxDay    = daySpawn.Count - 1;
+        int day       = ((_day - 1) % maxDay + maxDay) % maxDay + 1;
+        int multiplier = math.clamp((int)Mathf.Ceil(_day / maxDay), 1, 10);
+
+        foreach (Gen genAction in daySpawn[day].Data)
+        {
+            if (genAction.time < timeOfDay && _timeOfDay < genAction.time)
+            {
+                _timeOfDay = genAction.time;
+
+                foreach (EnemyPackage enemyPackage in genAction.enemyPackages)
+                {
+                    for (int i = 0; i < enemyPackage.amount * multiplier; i++)
                     {
-                        for (int i = 0; i < enemyPackage.amount * multiplier; i++)
+                        int randomPlace      = UnityEngine.Random.Range(0, zoneGroups[genAction.zoneGroup].EnemyZone.Count);
+                        EnemyData randomEnemy = GetRandomWeightedItem<EnemyData>(enemyPackage.Item.groups);
+                        if ((randomEnemy.isBoss && GameManager.bossCount < 1) || !randomEnemy.isBoss)
                         {
-                            int randomPlace = UnityEngine.Random.Range(0, zoneGroups[genAction.zoneGroup].EnemyZone.Count);
-                            EnemyData randomEnemy = GetRandomWeightedItem<EnemyData>(enemyPackage.Item.groups);
-                            if ((randomEnemy.isBoss && GameManager.bossCount < 1 ) || !randomEnemy.isBoss)
-                            {
-                                GameManager.SpawnEnemy(randomEnemy.ID, GetRandomPositionInBarrier(zoneGroups[genAction.zoneGroup].EnemyZone[randomPlace].GetComponent<BoxCollider2D>(), new Vector2(0.1f, 0.1f)));
-                            }
+                            GameManager.SpawnEnemy(
+                                randomEnemy.ID,
+                                GetRandomPositionInBarrier(
+                                    zoneGroups[genAction.zoneGroup].EnemyZone[randomPlace].GetComponent<BoxCollider2D>(),
+                                    new Vector2(0.1f, 0.1f)
+                                )
+                            );
                         }
                     }
+                }
 
-                    foreach (ItemPackage itemPackage in genAction.itemPackages)
+                foreach (ItemPackage itemPackage in genAction.itemPackages)
+                {
+                    for (int i = 0; i < itemPackage.amount; i++)
                     {
-                        for (int i = 0; i < itemPackage.amount; i++)
-                        {
-                            int randomPlace = UnityEngine.Random.Range(0, zoneGroups[genAction.zoneGroup].ItemZone.Count);
-                            ItemInstance randomItem = GetRandomWeightedItem<ItemInstance>(itemPackage.Item.Items);
-                            GameManager.SpawnItem(randomItem, GetRandomPositionInBarrier(zoneGroups[genAction.zoneGroup].ItemZone[randomPlace].GetComponent<BoxCollider2D>(), new Vector2(0.1f, 0.1f)), quaternion.identity);
-                        }
+                        int randomPlace         = UnityEngine.Random.Range(0, zoneGroups[genAction.zoneGroup].ItemZone.Count);
+                        ItemInstance randomItem  = GetRandomWeightedItem<ItemInstance>(itemPackage.Item.Items);
+                        GameManager.SpawnItem(
+                            randomItem,
+                            GetRandomPositionInBarrier(
+                                zoneGroups[genAction.zoneGroup].ItemZone[randomPlace].GetComponent<BoxCollider2D>(),
+                                new Vector2(0.1f, 0.1f)
+                            ),
+                            quaternion.identity
+                        );
                     }
                 }
             }
         }
     }
 
-    private void Start()
+    public override void Spawned()
     {
         timeScale = 1f;
-        if (PhotonNetwork.IsMasterClient)
+        // Only the server resets the day/time counters on session start.
+        if (Runner.IsServer)
         {
             currentDay = 1;
-            hour = 0;
-            minute = 0;
+            hour       = 0;
+            minute     = 0;
         }
     }
 
     void Update()
     {
-        timeOfDay += (24f / dayDuration) * Time.deltaTime * timeScale;
+        if (Runner == null) return;
+
+        timeOfDay  += (24f / dayDuration) * Time.deltaTime * timeScale;
         DayDuration = dayDuration;
         Generate(currentDay);
 
         if (timeOfDay >= 24f)
         {
-            timeOfDay = 0f;
+            timeOfDay  = 0f;
             _timeOfDay = 0f;
             currentDay++;
         }
 
-        hour = Mathf.FloorToInt(timeOfDay);
+        hour   = Mathf.FloorToInt(timeOfDay);
         minute = Mathf.FloorToInt((timeOfDay - hour) * 60f);
 
         float percent = timeOfDay / 24f;
 
         // Đổi màu ánh sáng
-        globalLight.color = lightColorOverTime.Evaluate(percent);
+        globalLight.color     = lightColorOverTime.Evaluate(percent);
         globalLight.intensity = intensityOverTime.Evaluate(percent);
     }
 }

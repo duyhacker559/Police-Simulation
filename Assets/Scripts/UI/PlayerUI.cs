@@ -1,10 +1,10 @@
-using Photon.Pun;
+using Fusion;
 using System.Collections.Generic;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
 
-public class PlayerUI : MonoBehaviour
+public class PlayerUI : NetworkBehaviour
 {
     public static PlayerUI Instance;
 
@@ -24,7 +24,7 @@ public class PlayerUI : MonoBehaviour
     [Header("UI Display")]
 
     [SerializeField] GameObject Cash_UI = null;
-    [SerializeField] GameObject Selected_UI = null; 
+    [SerializeField] GameObject Selected_UI = null;
 
     [Header("UI Inventory")]
 
@@ -57,7 +57,7 @@ public class PlayerUI : MonoBehaviour
     [SerializeField] Transform Admin_Button = null;
     [SerializeField] Transform Pause_UI = null;
     [SerializeField] public Transform Shop_UI = null;
-    
+
     [SerializeField] public Transform Shop_Cash = null;
 
     [SerializeField] public Transform SellSlot = null;
@@ -73,8 +73,6 @@ public class PlayerUI : MonoBehaviour
 
     [SerializeField] private PlayerInventory Inventory = null;
 
-    // Start is called once before the first execution of Update after the MonoBehaviour is create
-
     public static bool useMainWP = true;
 
     private GameObject wp_loadout;
@@ -82,8 +80,6 @@ public class PlayerUI : MonoBehaviour
 
     HealthSystem health = null;
     public Player player = null;
-
-    private PhotonView view;
 
     // Item Interaction
 
@@ -93,7 +89,7 @@ public class PlayerUI : MonoBehaviour
     public void PrintNotif(string text)
     {
         GameObject newNotif = Instantiate(Notif_Prefab.gameObject);
-        newNotif.transform.parent = Notif_UI;
+        newNotif.transform.SetParent(Notif_UI, false);
 
         TextMeshProUGUI textMeshProUGUI = newNotif.transform.GetComponent<TextMeshProUGUI>();
         textMeshProUGUI.SetText(text);
@@ -119,49 +115,46 @@ public class PlayerUI : MonoBehaviour
             Admin_Button.gameObject.SetActive(false);
         }
 
-        foreach (GameObject item in Weapon_Slot)
-        {
-            Holder.Add(item.transform);
-        }
-
-        foreach (GameObject item in Consumer_Slot)
-        {
-            Holder.Add(item.transform);
-        }
-
-        foreach (GameObject item in Armor_Slot)
-        {
-            Holder.Add(item.transform);
-        }
-        
-        view = GetComponent<PhotonView>();
-        Game.localPlayer = Current_Player;
+        foreach (GameObject item in Weapon_Slot) Holder.Add(item.transform);
+        foreach (GameObject item in Consumer_Slot) Holder.Add(item.transform);
+        foreach (GameObject item in Armor_Slot) Holder.Add(item.transform);
 
         UI = transform;
 
-        health = Current_Player.GetComponent<HealthSystem>();
-        player = Current_Player.GetComponent<Player>();
+        Loadout_UI   = transform.parent.Find("Loadout").gameObject;
+        ItemStats_UI = transform.parent.Find("ItemStats").gameObject;
+        Admin_UI     = transform.parent.Find("AdminPanel").Find("UI").gameObject;
+        Fallen_UI    = transform.parent.Find("FallenScreen");
+        Shop_UI      = transform.parent.Find("ShopUI");
+        wp_loadout   = Loadout_UI.transform.Find("Weapon").Find("Icon").gameObject;
 
+        // Current_Player được gán bởi Player.Spawned() sau khi Fusion spawn xong.
+        // Nếu đã có sẵn (ví dụ set trong Inspector lúc test), init ngay.
+        if (Current_Player != null)
+            InitPlayer(Current_Player);
+    }
+
+    /// <summary>
+    /// Gọi từ Player.Spawned() sau khi local player được spawn.
+    /// </summary>
+    public void InitPlayer(GameObject playerGO)
+    {
+        Current_Player = playerGO;
+        Game.localPlayer = playerGO;
+
+        health    = Current_Player.GetComponent<HealthSystem>();
+        player    = Current_Player.GetComponent<Player>();
         Inventory = Current_Player.GetComponent<PlayerInventory>();
 
-        Loadout_UI = transform.parent.Find("Loadout").gameObject;
-
-        ItemStats_UI = transform.parent.Find("ItemStats").gameObject;
-
-        Admin_UI = transform.parent.Find("AdminPanel").Find("UI").gameObject;
-
-        Fallen_UI = transform.parent.Find("FallenScreen");
-
-        Shop_UI = transform.parent.Find("ShopUI");
-
-        wp_loadout = Loadout_UI.transform.Find("Weapon").Find("Icon").gameObject;
         LoadInventory();
         UpdateLoadOut();
     }
 
-    // Update is called once per frame
     void Update()
     {
+        // Chờ đến khi InitPlayer() được gọi từ Player.Spawned()
+        if (player == null || health == null) return;
+
         if (HP_UI != null)
         {
             Transform bar = HP_UI.transform.Find("Hider");
@@ -228,7 +221,8 @@ public class PlayerUI : MonoBehaviour
                         icon.transform.GetComponent<UnityEngine.UI.Image>().sprite = usingWP.itemRef.icon;
                         amount.transform.GetComponent<TextMeshProUGUI>().SetText("x" + usingWP.amount);
                         amount.SetActive(true);
-                    } else
+                    }
+                    else
                     {
                         amount.SetActive(false);
                     }
@@ -236,7 +230,6 @@ public class PlayerUI : MonoBehaviour
             }
             catch
             {
-
             }
 
             UnityEngine.UI.Image Icon = ItemStats_UI.transform.Find("Icon").Find("Image").GetComponent<UnityEngine.UI.Image>();
@@ -252,14 +245,13 @@ public class PlayerUI : MonoBehaviour
             if (usingWP.itemRef.canShoot && !usingWP.itemRef.isConsumable)
             {
                 reserve.SetText($"{usingWP.ammo}/{usingWP.itemRef.clipSize}");
-                scale.localScale = new Vector3(Mathf.Lerp(scale.localScale.x, (float)usingWP.ammo/(float)usingWP.itemRef.clipSize, Time.deltaTime * 10), 1f, 1f);
+                scale.localScale = new Vector3(Mathf.Lerp(scale.localScale.x, (float)usingWP.ammo / (float)usingWP.itemRef.clipSize, Time.deltaTime * 10), 1f, 1f);
             }
             else
             {
                 scale.localScale = new Vector3(1f, 1f, 1f);
                 reserve.SetText("N/A");
             }
-
 
             ItemStats_UI.SetActive(true);
         }
@@ -276,7 +268,6 @@ public class PlayerUI : MonoBehaviour
             }
             catch
             {
-
             }
 
             ItemStats_UI.SetActive(false);
@@ -296,7 +287,8 @@ public class PlayerUI : MonoBehaviour
             if (player.fallen)
             {
                 Fallen_UI.gameObject.SetActive(true);
-            } else
+            }
+            else
             {
                 Fallen_UI.gameObject.SetActive(false);
             }
@@ -305,7 +297,7 @@ public class PlayerUI : MonoBehaviour
         timer += Time.deltaTime;
         atkCooldown -= Time.deltaTime;
 
-        if (player!= null)
+        if (player != null)
         {
             if (player.fallen)
             {
@@ -348,14 +340,12 @@ public class PlayerUI : MonoBehaviour
                 CloseShop();
             }
 
-            if (PhotonNetwork.IsMasterClient)
+            if (Object.HasStateAuthority && Input.GetKeyDown(KeyCode.Keypad9))
             {
-                if (Input.GetKeyDown(KeyCode.Keypad9))
-                {
-                    Admin_UI.gameObject.SetActive(true);
-                }
+                Admin_UI.gameObject.SetActive(true);
             }
-        } else
+        }
+        else
         {
             if (Input.GetKeyDown(KeyCode.KeypadEnter) || Input.GetKeyDown(KeyCode.Return))
             {
@@ -366,8 +356,8 @@ public class PlayerUI : MonoBehaviour
 
     // Chat
 
-    [PunRPC]
-    private void RPC_ChatText(string player, string chat)
+    [Rpc(RpcSources.All, RpcTargets.All)]
+    private void Rpc_ChatText(string playerName, string chat)
     {
         if (chat != "")
         {
@@ -375,11 +365,11 @@ public class PlayerUI : MonoBehaviour
 
             TextMeshProUGUI textMeshProUGUI = newChat.GetComponent<TextMeshProUGUI>();
 
-            textMeshProUGUI.SetText(player + ": " + chat);
+            textMeshProUGUI.SetText(playerName + ": " + chat);
             newChat.transform.SetAsLastSibling();
             newChat.SetActive(true);
 
-            if (player == PhotonNetwork.LocalPlayer.NickName)
+            if (playerName == LobbyNetworkManager.LocalPlayerNickName)
             {
                 textMeshProUGUI.color = Color.yellow;
             }
@@ -423,7 +413,7 @@ public class PlayerUI : MonoBehaviour
         textMeshProUGUI.SetTextWithoutNotify("");
         if (text != "")
         {
-            view.RPC("RPC_ChatText", RpcTarget.All, PhotonNetwork.LocalPlayer.NickName, text);
+            Rpc_ChatText(LobbyNetworkManager.LocalPlayerNickName, text);
         }
     }
 
@@ -473,7 +463,8 @@ public class PlayerUI : MonoBehaviour
             if (item != null)
             {
                 item.gameObject.SetActive(true);
-            } else
+            }
+            else
             {
                 item = Instantiate(ShopButton.transform, Vector3.zero, Quaternion.Euler(0f, 0f, 0f), ShopStorage.transform);
                 item.SetAsLastSibling();
@@ -494,7 +485,7 @@ public class PlayerUI : MonoBehaviour
             if (item != null && !item.gameObject.activeSelf)
             {
                 Destroy(item.gameObject);
-            } 
+            }
         }
 
         Shop_UI.gameObject.SetActive(true);
@@ -538,8 +529,6 @@ public class PlayerUI : MonoBehaviour
         if (Iventory_UI.activeSelf)
         {
             Admin_UI.SetActive(false);
-        } else
-        {
         }
     }
 
@@ -594,7 +583,8 @@ public class PlayerUI : MonoBehaviour
                 {
                     if (holder != null) holder.GetComponent<ItemHolder>().Unequip(true);
                 }
-            } else
+            }
+            else
             {
                 Transform holder = SelectedItem.ItemData.holder;
                 if (holder != null) holder.GetComponent<ItemHolder>().Unequip(true);
@@ -624,6 +614,9 @@ public class PlayerUI : MonoBehaviour
 
     void LoadInventory()
     {
+        // Chưa InitPlayer() xong thì Storage/Inventory chưa có
+        if (Storage == null || Inventory == null) return;
+
         foreach (Transform item in Storage.transform)
         {
             item.gameObject.SetActive(false);
@@ -633,7 +626,7 @@ public class PlayerUI : MonoBehaviour
         {
             ItemInstance item = Inventory.Items[index];
 
-            if (item.amount>0)
+            if (item.amount > 0)
             {
                 Transform storageItem = null;
                 if (index < Storage.transform.childCount)
@@ -707,13 +700,12 @@ public class PlayerUI : MonoBehaviour
         }
         catch
         {
-
         }
     }
 
     public void UpdateLoadOut()
     {
-        for (int i=0; i<Consumer_Slot.Count; i++)
+        for (int i = 0; i < Consumer_Slot.Count; i++)
         {
             try
             {
@@ -733,13 +725,12 @@ public class PlayerUI : MonoBehaviour
                     icon.SetActive(false);
                     amount.SetActive(false);
                 }
-            } catch
+            }
+            catch
             {
-
             }
         }
 
         UpdateWP();
     }
-
 }
