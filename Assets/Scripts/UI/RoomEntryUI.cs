@@ -16,9 +16,9 @@ public class RoomEntryUI : MonoBehaviour
         roomNameText.text = name;
     }
 
-    public void SetPlayerClass(string name)
+    public void SetPlayerCount(float number)
     {
-        playerClassText.text = name;
+        playerClassText.text = number.ToString() + " / 4";
     }
 
     public void OnJoinClicked()

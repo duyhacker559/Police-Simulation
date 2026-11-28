@@ -9,20 +9,41 @@ public class PlayerEntryUI : MonoBehaviour
     public GameObject leftArrow;
     public GameObject rightArrow;
 
+    [Header("UI")]
+    [SerializeField] private Image prevClass;
+    [SerializeField] private Image nextClass;
+
     public static PlayerClass[] playerClass;
 
     private PlayerRef _playerRef;
     private NetworkRunner _runner;
+    private bool _isOffline; // entry trên panel solo, chưa có runner
 
     void Awake()
     {
-        playerClass = Resources.LoadAll<PlayerClass>("Add/PlayerClass");
+        LoadClasses();
+    }
+
+    // Chỉ đọc asset một lần
+    public static void LoadClasses()
+    {
+        if (playerClass == null || playerClass.Length == 0)
+            playerClass = Resources.LoadAll<PlayerClass>("Add/PlayerClass");
+    }
+
+    public void SetOfflineInfo()
+    {
+        _isOffline = true;
+        _runner = null;
+
+        ApplyAvatar(PlayerPrefs.GetInt("SelectedClass", 0));
     }
 
     public void SetPlayerInfo(PlayerRef player, NetworkRunner runner, int classIndex)
     {
         _playerRef = player;
         _runner = runner;
+        _isOffline = false;
 
         ApplyAvatar(classIndex);
     }
@@ -45,6 +66,7 @@ public class PlayerEntryUI : MonoBehaviour
 
     private bool IsOwnEntry()
     {
+        if (_isOffline) return true;
         if (_runner == null) return false;
         return _playerRef == _runner.LocalPlayer;
     }
@@ -52,6 +74,24 @@ public class PlayerEntryUI : MonoBehaviour
     private void ChangeAvatar(int direction)
     {
         if (playerClass == null || playerClass.Length == 0) return;
+
+        if (_isOffline)
+        {
+            int current = Mathf.Clamp(PlayerPrefs.GetInt("SelectedClass", 0), 0, playerClass.Length - 1);
+            int selected = (current + direction + playerClass.Length) % playerClass.Length;
+
+            // PlayerRegistry sẽ đọc giá trị này khi bấm Start
+            PlayerPrefs.SetInt("SelectedClass", selected);
+            PlayerPrefs.Save();
+            ApplyAvatar(selected);
+            return;
+        }
+
+        if (!IsOwnEntry())
+        {
+            nextClass.enabled = false;
+            prevClass.enabled = false;
+        }
 
         PlayerRegistry registry = PlayerRegistry.Instance;
         if (registry == null || !registry.TryGet(_playerRef, out var data)) return;

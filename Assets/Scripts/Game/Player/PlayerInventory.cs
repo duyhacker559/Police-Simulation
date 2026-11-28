@@ -567,7 +567,8 @@ public class PlayerInventory : NetworkBehaviour
             foreach (Transform item in Game.g_players.transform)
             {
                 dis = (item.position - transform.position).sqrMagnitude;
-                if (dis < pickUpRange && item.GetComponent<Player>().fallen && item.name != LobbyNetworkManager.LocalPlayerNickName)
+                Player nearby = item.GetComponent<Player>();
+                if (nearby != player && dis < pickUpRange && nearby.fallen && item.name != LobbyNetworkManager.LocalPlayerNickName)
                 {
                     if (nearest == null || (dis < nearestDis))
                     {
@@ -825,7 +826,8 @@ public class PlayerInventory : NetworkBehaviour
 
                 if (nearestFallen != null)
                 {
-                    GameObject canvas = nearestFallen.transform.Find("Canvas").Find("Revive").gameObject;
+                    Player fallenPlayer = nearestFallen.GetComponent<Player>();
+                    GameObject canvas = fallenPlayer.onTopDisplay.Find("Revive").gameObject;
                     canvas.SetActive(false);
                 }
 

@@ -1,4 +1,4 @@
-using TMPro;
+﻿using TMPro;
 using UnityEngine;
 using Fusion;
 using System.Collections.Generic;
@@ -7,8 +7,9 @@ public class ItemObject : NetworkBehaviour
 {
     public ItemInstance Data;
 
-    [Networked] public NetworkString<_128> InitJson { get; set; }
+    [Networked] public NetworkString<_512> InitJson { get; set; }
     [Networked] public int ItemID { get; set; }
+    [Networked] public Vector3 SpawnPosition { get; set; }
 
     [SerializeField] private Transform inputText;
 
@@ -29,12 +30,13 @@ public class ItemObject : NetworkBehaviour
 
     /// <summary>
     /// Called by GameManager in the onBeforeSpawned callback to initialise
-    /// the two [Networked] properties before remote peers see the object.
+    /// the [Networked] properties before remote peers see the object.
     /// </summary>
-    public void InitNetworkData(string json, int itemID)
+    public void InitNetworkData(string json, int itemID, Vector3 position)
     {
-        InitJson = new NetworkString<_128>(json);
-        ItemID   = itemID;
+        InitJson = new NetworkString<_512>(json);
+        ItemID = itemID;
+        SpawnPosition = position;
     }
 
     bool CheckIfNear(UnityEngine.Vector3 pos, float radius)
@@ -51,6 +53,9 @@ public class ItemObject : NetworkBehaviour
         string json = InitJson.ToString();
         int itemID = ItemID;
 
+        // Vị trí truyền vào Runner.Spawn chỉ áp dụng trên host,
+        // nên mọi máy phải tự đặt lại từ dữ liệu networked
+        transform.position = SpawnPosition;
         transform.SetParent(Game.g_items.transform);
         Data = new ItemInstance(JsonUtility.FromJson<ItemInstanceSender>(json));
 
@@ -73,6 +78,51 @@ public class ItemObject : NetworkBehaviour
         transform.Find("Canvas").Find("Name").GetComponent<TextMeshProUGUI>().SetText($"x{Data.amount} {Data.itemRef.itemName}");
 
         transform.gameObject.name = $"{itemID}";
+
+        // Log tạm để so sánh host và client, xóa sau khi đã chạy đúng
+        Debug.Log($"[ItemObject] server={Runner.IsServer} id={itemID} item={Data.itemRef.itemName} pos={transform.position}");
+
+        // Chỉ kiểm tra vài item (cùng ID trên host và client) để Console không bị ngập
+        if (itemID % 16 == 0) StartCoroutine(LogVisibility(itemID));
+    }
+
+    // TẠM THỜI: ghi lại trạng thái hiển thị sau 1 giây, xóa khi đã sửa xong
+    private System.Collections.IEnumerator LogVisibility(int itemID)
+    {
+        yield return new WaitForSeconds(1f);
+
+        string path = transform.name;
+        for (Transform t = transform.parent; t != null; t = t.parent) path = t.name + "/" + path;
+
+        var log = new System.Text.StringBuilder();
+        log.AppendLine($"[ItemDebug] server={Runner.IsServer} id={itemID} path={path} active={gameObject.activeInHierarchy}");
+        log.AppendLine($"pos={transform.position} netPos={SpawnPosition} scale={transform.lossyScale}");
+
+        log.Append("components:");
+        foreach (Component c in GetComponents<Component>()) log.Append(" " + c.GetType().Name);
+        log.AppendLine();
+
+        Camera cam = Camera.main;
+        log.AppendLine($"camera={(cam != null ? cam.name + " pos=" + cam.transform.position : "null")}");
+
+        Renderer[] renderers = GetComponentsInChildren<Renderer>(true);
+        log.AppendLine($"renderers={renderers.Length}");
+
+        foreach (Renderer r in renderers)
+        {
+            bool cameraSeesLayer = cam != null && (cam.cullingMask & (1 << r.gameObject.layer)) != 0;
+            log.Append($"- {r.name}: enabled={r.enabled} active={r.gameObject.activeInHierarchy} ");
+            log.Append($"sortingLayer={r.sortingLayerName} order={r.sortingOrder} ");
+            log.Append($"layer={LayerMask.LayerToName(r.gameObject.layer)} cameraSeesLayer={cameraSeesLayer} ");
+            log.Append($"material={(r.sharedMaterial != null ? r.sharedMaterial.name : "null")} pos={r.transform.position}");
+
+            if (r is SpriteRenderer sprite)
+                log.Append($" sprite={(sprite.sprite != null ? sprite.sprite.name : "null")} alpha={sprite.color.a} mask={sprite.maskInteraction}");
+
+            log.AppendLine();
+        }
+
+        Debug.Log(log.ToString());
     }
 
     private Transform FindPlayer(Target targetGroup)

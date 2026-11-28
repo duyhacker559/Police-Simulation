@@ -201,14 +201,14 @@ public class GameManager : NetworkBehaviour
         if (!Runner.IsServer) return;
 
         const float checkDistance = 6f;
-        const float spawnOffset   = 0.5f;
-        LayerMask obstacleMask    = 1 << LayerMask.NameToLayer("Barrier");
+        const float spawnOffset = 0.5f;
+        LayerMask obstacleMask = 1 << LayerMask.NameToLayer("Barrier");
 
         for (int angle = 0; angle < 360; angle += 10)
         {
-            float rad         = angle * Mathf.Deg2Rad;
-            Vector2 dir       = new Vector2(Mathf.Cos(rad), Mathf.Sin(rad));
-            RaycastHit2D hit  = Physics2D.Raycast(pos, dir, checkDistance, obstacleMask);
+            float rad = angle * Mathf.Deg2Rad;
+            Vector2 dir = new Vector2(Mathf.Cos(rad), Mathf.Sin(rad));
+            RaycastHit2D hit = Physics2D.Raycast(pos, dir, checkDistance, obstacleMask);
 
             if (hit.collider == null)
             {
@@ -284,9 +284,14 @@ public class GameManager : NetworkBehaviour
         if (dat == null) return;
         if (!Runner.IsServer) return;
 
-        string json      = new ItemInstanceSender(dat).ToJson();
-        int    capturedIndex = item_Index++;
-        string capturedJson  = json;
+        // Ô UI (holder/storage) là dữ liệu riêng của từng máy, không gửi theo item
+        ItemInstance copy = new ItemInstance(dat);
+        copy.holder = null;
+        copy.storage = null;
+
+        string json = new ItemInstanceSender(copy).ToJson();
+        int capturedIndex = item_Index++;
+        string capturedJson = json;
 
         Debug.Log(json);
 
@@ -306,7 +311,7 @@ public class GameManager : NetworkBehaviour
             {
                 ItemObject itemObject = networkObject.GetComponent<ItemObject>();
                 if (itemObject != null)
-                    itemObject.InitNetworkData(capturedJson, capturedIndex);
+                    itemObject.InitNetworkData(capturedJson, capturedIndex, pos);
             }
         );
     }

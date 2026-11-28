@@ -1,9 +1,10 @@
+using Fusion;
+using Fusion.Sockets;
 using System;
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using System.Threading.Tasks;
-using Fusion;
-using Fusion.Sockets;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -30,6 +31,10 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
 
     [SerializeField] private NetworkObject _playerRegistryPrefab;
 
+    [Header("Solo Class Select Containter")]
+    [SerializeField] public Transform soloClassContainer;
+    [SerializeField] public Button _startSoloBtn;
+
     private readonly List<RoomEntryUI> _roomList = new List<RoomEntryUI>();
     private readonly List<RoomEntryUI> _playerList = new List<RoomEntryUI>();
 
@@ -43,12 +48,18 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
     private NetworkSceneManagerDefault _sceneManager;
     private bool _inRoom = false;
     private bool _isTransitioning = false;
+    private bool _isSoloPanel = false; // true: entry được tạo trong soloClassContainer
+    private bool _isStartingSolo = false;
+
+    // Chờ màn hình loading che kín rồi mới làm việc nặng
+    private const int SCENE_LOAD_DELAY_MS = 1000;
 
     private void Initialize()
     {
         Debug.Log("[Lobby] Initialize()");
         if (_leaveRoomBtn != null) _leaveRoomBtn.interactable = false;
         if (_startGameBtn != null) _startGameBtn.interactable = false;
+        if (_startSoloBtn != null) _startSoloBtn.interactable = false;
         ShowWindow(true);
     }
 
@@ -65,6 +76,7 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
     {
         Debug.Log("[Lobby] Start() on object: " + gameObject.name);
         Initialize();
+        PlayerEntryUI.LoadClasses(); // tải sẵn để lúc mở panel không phải đọc asset
         _ = Connect();
     }
 
@@ -188,8 +200,13 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
         Debug.Log($"[Callback] OnShutdown: reason={shutdownReason}, _isTransitioning={_isTransitioning}");
         if (_isTransitioning || this == null) return;
 
+        // Panel solo không phụ thuộc mạng: lobby rớt thì vẫn giữ nguyên
+        if (_isSoloPanel && !_inRoom) return;
+
         // Chỉ reset trạng thái UI.
         _inRoom = false;
+        _isSoloPanel = false;
+        if (_startSoloBtn != null) _startSoloBtn.interactable = false;
 
         if (statusText != null) statusText.text = "Lobby";
         if (_currentLocationText != null) _currentLocationText.text = "Rooms";
@@ -284,6 +301,7 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
             RoomEntryUI newRoomEntry = Instantiate(_roomEntryUIPrefab, _roomListParent);
             newRoomEntry.LobbyNetworkParent = this;
             newRoomEntry.setName(list[i].Name);
+            newRoomEntry.SetPlayerCount(list[i].PlayerCount);
             _roomList.Add(newRoomEntry);
             visibleCount++;
         }
@@ -291,13 +309,28 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
         Debug.Log($"[Lobby] UpdateRoomList: displayed {visibleCount}/{list.Count} rooms.");
     }
 
-    private void UpdatePlayerList()
+    private void ClearPlayerList()
     {
         for (int i = 0; i < _playerList.Count; i++)
         {
             if (_playerList[i] != null) Destroy(_playerList[i].gameObject);
         }
         _playerList.Clear();
+    }
+
+    private PlayerEntryUI CreatePlayerEntry(Transform parent, string nick)
+    {
+        RoomEntryUI newPlayerEntry = Instantiate(_playerEntryUIPrefab, parent, false);
+        newPlayerEntry.transform.SetAsLastSibling();
+        newPlayerEntry.setName(nick);
+        newPlayerEntry.gameObject.name = nick;
+        _playerList.Add(newPlayerEntry);
+        return newPlayerEntry.GetComponent<PlayerEntryUI>();
+    }
+
+    private void UpdatePlayerList()
+    {
+        ClearPlayerList();
 
         if (_runner == null || !_inRoom)
         {
@@ -305,8 +338,34 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
             return;
         }
 
+        var activeList = _runner.ActivePlayers.Distinct().ToList();
+        var orderedPlayers = new List<PlayerRef>(activeList.Count);
+
+        // 1. Host luôn ở vị trí đầu tiên
+        PlayerRef hostRef = activeList.FirstOrDefault(p => p.IsMasterClient);
+        if (hostRef != PlayerRef.None)
+        {
+            orderedPlayers.Add(hostRef);
+        }
+
+        var remaining = activeList.Where(p => p != hostRef).ToList();
+
+        // 2. Nếu máy hiện tại là Client (không phải Host), đưa mình lên vị trí thứ 2
+        PlayerRef localRef = _runner.LocalPlayer;
+        if (localRef != PlayerRef.None && localRef != hostRef && remaining.Contains(localRef))
+        {
+            orderedPlayers.Add(localRef);
+            remaining.Remove(localRef);
+        }
+
+        // 3. Các người chơi khác còn lại (không cần sắp xếp thêm)
+        orderedPlayers.AddRange(remaining);
+
+        // Solo chỉ có 1 người, vẽ vào panel solo; còn lại vẽ vào danh sách phòng
+        Transform entryParent = _isSoloPanel ? soloClassContainer : _playerListParent;
+
         int count = 0;
-        foreach (PlayerRef playerRef in _runner.ActivePlayers)
+        foreach (PlayerRef playerRef in orderedPlayers)
         {
             string nick = "Connecting...";
             int classIndex = 0;
@@ -316,14 +375,7 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
                 classIndex = data.ClassIndex;
             }
 
-            RoomEntryUI newPlayerEntry = Instantiate(_playerEntryUIPrefab);
-            newPlayerEntry.transform.SetParent(_playerListParent, false);
-            newPlayerEntry.transform.SetAsFirstSibling();
-            newPlayerEntry.setName(nick);
-            newPlayerEntry.gameObject.name = nick;
-            _playerList.Add(newPlayerEntry);
-
-            var entryUI = newPlayerEntry.transform.GetComponent<PlayerEntryUI>();
+            PlayerEntryUI entryUI = CreatePlayerEntry(entryParent, nick);
             if (entryUI != null) entryUI.SetPlayerInfo(playerRef, _runner, classIndex);
 
             count++;
@@ -363,6 +415,7 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
         Debug.Log($"[Action] JoinRoom('{roomName}'), _isTransitioning={_isTransitioning}");
         if (_isTransitioning || string.IsNullOrEmpty(roomName)) return;
         _isTransitioning = true;
+        CloseSoloPanel();
 
         try
         {
@@ -404,50 +457,125 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
         }
     }
 
-    public async void PlayOffline()
+    // ── Solo / Offline ───────────────────────────────────────────────────────
+
+    // Gắn vào nút "Solo": chỉ tạo UI, chưa đụng tới mạng nên animation không bị khựng
+    public void PlayOffline()
     {
-        Debug.Log($"[Action] PlayOffline(), _isTransitioning={_isTransitioning}");
-        if (_isTransitioning) return;
+        Debug.Log("[Action] PlayOffline()");
+        if (_isStartingSolo || _inRoom) return;
+
+        _isSoloPanel = true;
+        ShowSoloEntry();
+    }
+
+    private void ShowSoloEntry()
+    {
+        ClearPlayerList();
+
+        PlayerEntryUI entryUI = CreatePlayerEntry(soloClassContainer, ResolveNickName("Player"));
+        if (entryUI != null) entryUI.SetOfflineInfo();
+
+        if (_startSoloBtn != null) _startSoloBtn.interactable = true;
+    }
+
+    private void CloseSoloPanel()
+    {
+        if (!_isSoloPanel) return;
+
+        _isSoloPanel = false;
+        ClearPlayerList();
+        if (_startSoloBtn != null) _startSoloBtn.interactable = false;
+    }
+
+    // Gắn vào nút "Start" của solo panel
+    public async void OnStartGameOfflinePressed()
+    {
+        Debug.Log($"[Action] OnStartGameOfflinePressed(), _isTransitioning={_isTransitioning}");
+        if (!_isSoloPanel || _isStartingSolo) return;
+
+        _isStartingSolo = true;
+        if (_startSoloBtn != null) _startSoloBtn.interactable = false;
+
+        // Có thể lobby đang kết nối dở: chờ xong rồi mới chuyển
+        while (_isTransitioning)
+        {
+            await Task.Yield();
+            if (this == null) return;
+        }
+
         _isTransitioning = true;
+        bool ok = false;
 
         try
         {
             _pendingNickName = ResolveNickName("Player");
-            await PrepareRunnerAsync(provideInput: true);
-            if (_runner == null || this == null) return;
 
-            var result = await _runner.StartGame(new StartGameArgs
-            {
-                GameMode = GameMode.Single,
-                SceneManager = _sceneManager
-            });
-
+            await Task.Delay(SCENE_LOAD_DELAY_MS);
             if (this == null) return;
 
-            if (result.Ok)
-            {
-                _inRoom = true;
-                _runner.Spawn(_playerRegistryPrefab);
-
-                await Task.Delay(2000);
-
-                int buildIndex = GetBuildIndexBySceneName("Game");
-                Debug.Log($"[Offline] Started Single mode. Loading scene 'Game' (buildIndex={buildIndex}).");
-                if (buildIndex >= 0)
-                    _runner.LoadScene(SceneRef.FromIndex(buildIndex));
-                else
-                    Debug.LogError("[Offline] Scene 'Game' not found in Build Settings.");
-            }
-            else
-            {
-                Debug.LogError("[Offline] Start failed: " + result.ShutdownReason);
-            }
+            ok = await StartSingleAsync();
+            if (ok) LoadGameScene();
         }
         finally
         {
             _isTransitioning = false;
+            _isStartingSolo = false;
+        }
+
+        // Thất bại: kết nối lại lobby và cho bấm lại
+        if (!ok && this != null)
+        {
+            await Connect();
+            if (this != null && _isSoloPanel) ShowSoloEntry();
         }
     }
+
+    // Dùng chung cho Start solo và trường hợp phòng chỉ có 1 người
+    private async Task<bool> StartSingleAsync()
+    {
+        _inRoom = false;
+        PlayerNickNames.Clear();
+        PlayerAvatars.Clear();
+
+        await PrepareRunnerAsync(provideInput: true);
+        if (_runner == null || this == null) return false;
+
+        var result = await _runner.StartGame(new StartGameArgs
+        {
+            GameMode = GameMode.Single,
+            SceneManager = _sceneManager
+        });
+
+        if (this == null) return false;
+
+        if (!result.Ok)
+        {
+            Debug.LogError("[Offline] Start failed: " + result.ShutdownReason);
+            return false;
+        }
+
+        _inRoom = true;
+        _runner.Spawn(_playerRegistryPrefab); // đọc nick + class đã chọn trên panel
+        return true;
+    }
+
+    private void LoadGameScene()
+    {
+        if (_runner == null || _runner.IsShutdown) return;
+
+        int buildIndex = GetBuildIndexBySceneName("Game");
+        if (buildIndex < 0)
+        {
+            Debug.LogError("[Room] Scene 'Game' not found in Build Settings.");
+            return;
+        }
+
+        Debug.Log($"[Room] Loading scene 'Game' (buildIndex={buildIndex}).");
+        _runner.LoadScene(SceneRef.FromIndex(buildIndex));
+    }
+
+    // ── Multiplayer ──────────────────────────────────────────────────────────
 
     public async void CreateRoom()
     {
@@ -462,6 +590,7 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
         }
 
         _isTransitioning = true;
+        CloseSoloPanel();
         try
         {
             _pendingNickName = ResolveNickName("Player " + UnityEngine.Random.Range(0, 5000));
@@ -511,6 +640,14 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
     public async void LeaveRoom()
     {
         Debug.Log($"[Action] LeaveRoom(), _isTransitioning={_isTransitioning}");
+
+        // Thoát panel solo: chỉ dọn UI, không cần kết nối lại lobby
+        if (_isSoloPanel && !_inRoom && !_isStartingSolo)
+        {
+            CloseSoloPanel();
+            return;
+        }
+
         if (_isTransitioning) return;
         _isTransitioning = true;
 
@@ -520,6 +657,13 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
             // Clear dict khi thực sự thoát phòng
             PlayerNickNames.Clear();
             PlayerAvatars.Clear();
+
+            UpdatePlayerList(); // xóa entry (cả room lẫn solo)
+            _isSoloPanel = false;
+            if (_startSoloBtn != null) _startSoloBtn.interactable = false;
+            if (_leaveRoomBtn != null) _leaveRoomBtn.interactable = false;
+            if (_startGameBtn != null) _startGameBtn.interactable = false;
+            ShowWindow(true);
 
             await PrepareRunnerAsync(provideInput: false);
             if (_runner == null || this == null) return;
@@ -537,25 +681,40 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
     public async void OnStartGamePressed()
     {
         Debug.Log($"[Action] OnStartGamePressed(), _runner={(_runner != null)}, IsServer={(_runner != null && _runner.IsServer)}");
-        if (_runner == null || !_runner.IsServer) return;
+        if (_isTransitioning || !_inRoom || _runner == null || !_runner.IsServer) return;
 
-        _runner.SessionInfo.IsOpen = false;
-        _runner.SessionInfo.IsVisible = false;
+        _isTransitioning = true;
+        if (_startGameBtn != null) _startGameBtn.interactable = false;
 
-        int buildIndex = GetBuildIndexBySceneName("Game");
-        Debug.Log($"[Room] Loading scene 'Game' (buildIndex={buildIndex}).");
+        try
+        {
+            // Đóng phòng trước rồi mới đếm, để không ai vào thêm giữa chừng
+            _runner.SessionInfo.IsOpen = false;
+            _runner.SessionInfo.IsVisible = false;
 
-        await Task.Delay(2000);
+            await Task.Delay(SCENE_LOAD_DELAY_MS);
+            if (this == null || _runner == null || _runner.IsShutdown) return;
 
-        if (buildIndex >= 0)
-            _runner.LoadScene(SceneRef.FromIndex(buildIndex));
-        else
-            Debug.LogError("[Room] Scene 'Game' not found in Build Settings.");
+            // Chỉ có host: tắt session online và chạy solo (giữ nguyên nick + class)
+            if (_runner.ActivePlayers.Count() <= 1)
+            {
+                Debug.Log("[Room] Only 1 player, switching to Single mode.");
+                if (!await StartSingleAsync()) return;
+            }
+
+            LoadGameScene();
+        }
+        finally
+        {
+            _isTransitioning = false;
+            // Chuyển sang solo thất bại: quay về lobby
+            if (this != null && !_inRoom) LeaveRoom();
+        }
     }
 
     public void OnPressBackMenu()
     {
         Debug.Log("[Action] OnPressBackMenu() -> loading 'Start'.");
-        SceneManager.LoadScene("Start");
+        SceneManager.LoadScene("Menu");
     }
 }
