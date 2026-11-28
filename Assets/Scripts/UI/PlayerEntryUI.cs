@@ -8,7 +8,6 @@ public class PlayerEntryUI : MonoBehaviour
     public Image playerAvatar;
     public GameObject leftArrow;
     public GameObject rightArrow;
-    public Transform classText;
 
     public static PlayerClass[] playerClass;
 
@@ -20,20 +19,12 @@ public class PlayerEntryUI : MonoBehaviour
         playerClass = Resources.LoadAll<PlayerClass>("Add/PlayerClass");
     }
 
-    public void SetPlayerInfo(PlayerRef player, NetworkRunner runner)
+    public void SetPlayerInfo(PlayerRef player, NetworkRunner runner, int classIndex)
     {
         _playerRef = player;
-        _runner    = runner;
+        _runner = runner;
 
-        // Đăng ký với broadcaster để nhận refresh khi avatar thay đổi
-        AvatarBroadcaster.Instance?.RegisterEntry(this);
-
-        RefreshAvatar();
-    }
-
-    private void OnDestroy()
-    {
-        AvatarBroadcaster.Instance?.UnregisterEntry(this);
+        ApplyAvatar(classIndex);
     }
 
     // ── Arrow buttons ────────────────────────────────────────────────────────
@@ -55,7 +46,6 @@ public class PlayerEntryUI : MonoBehaviour
     private bool IsOwnEntry()
     {
         if (_runner == null) return false;
-        // Chỉ cho phép local player thay đổi entry của chính mình
         return _playerRef == _runner.LocalPlayer;
     }
 
@@ -63,30 +53,17 @@ public class PlayerEntryUI : MonoBehaviour
     {
         if (playerClass == null || playerClass.Length == 0) return;
 
-        // Đọc từ dict chung
-        LobbyNetworkManager.PlayerAvatars.TryGetValue(_playerRef, out int current);
-        current = (current + direction + playerClass.Length) % playerClass.Length;
+        PlayerRegistry registry = PlayerRegistry.Instance;
+        if (registry == null || !registry.TryGet(_playerRef, out var data)) return;
 
-        // Ghi vào dict chung
-        LobbyNetworkManager.PlayerAvatars[_playerRef] = current;
+        int next = (data.ClassIndex + direction + playerClass.Length) % playerClass.Length;
 
-        // Cập nhật UI local ngay
-        ApplyAvatar(current);
+        // Lưu để lần vào phòng sau vẫn giữ class đã chọn
+        PlayerPrefs.SetInt("SelectedClass", next);
+        PlayerPrefs.Save();
 
-        // Broadcast sang các client khác trong room
-        AvatarBroadcaster.Instance?.BroadcastAvatar(_runner, _playerRef, current);
-
-        Debug.Log($"[PlayerEntryUI] Avatar changed to {current} ({playerClass[current].name})");
-    }
-
-    // Gọi từ bên ngoài khi dict thay đổi (do nhận broadcast)
-    public void RefreshAvatar()
-    {
-        if (!LobbyNetworkManager.PlayerAvatars.TryGetValue(_playerRef, out int idx))
-            idx = 0;
-
-        idx = Mathf.Clamp(idx, 0, playerClass != null ? playerClass.Length - 1 : 0);
-        ApplyAvatar(idx);
+        // Chỉ gửi yêu cầu; UI tự cập nhật khi host đồng bộ về
+        registry.Submit(data.Nick.ToString(), next);
     }
 
     private void ApplyAvatar(int idx)

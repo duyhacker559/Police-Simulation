@@ -507,6 +507,8 @@ public class PlayerUI : NetworkBehaviour
                 }
                 removed = true;
             }
+
+            PlayerUI.Instance.audio_drop.Play();
             Inventory.DropItem(SelectedItem.ItemData, amount);
             UpdateInventory();
 
@@ -761,6 +763,7 @@ public class PlayerUI : NetworkBehaviour
             if (wp.item != null && wp.item.itemRef)
             {
                 usingWP = wp.item;
+                PlayerUI.Instance.audio_equip.Play();
                 wp_loadout.transform.GetComponent<UnityEngine.UI.Image>().sprite = wp.item.itemRef.icon;
                 wp_loadout.SetActive(true);
             }

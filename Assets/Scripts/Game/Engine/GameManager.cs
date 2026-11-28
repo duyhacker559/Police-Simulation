@@ -63,11 +63,13 @@ public class GameManager : NetworkBehaviour
     // which then fans out the visual to everyone.
     public void ShowDamage(Vector3 pos, int damage)
     {
+        if (Runner == null || !Runner.IsServer) return;
         Rpc_ShowDamage(pos, damage);
     }
 
     public void ShowHeal(Vector3 pos, int amount)
     {
+        if (Runner == null || !Runner.IsServer) return;
         Rpc_Heal(pos, amount);
     }
 
@@ -228,6 +230,7 @@ public class GameManager : NetworkBehaviour
 
     public void SummonEffect(string id, Vector3 pos)
     {
+        if (Runner == null || !Runner.IsServer) return;
         Debug.Log(id);
         Rpc_SummonEffect(id, pos);
     }

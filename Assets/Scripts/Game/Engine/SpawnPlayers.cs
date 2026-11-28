@@ -14,6 +14,7 @@ public class SpawnPlayers : MonoBehaviour, INetworkRunnerCallbacks
 
     private NetworkRunner _runner;
     private bool _spawned = false;
+    private readonly HashSet<PlayerRef> _spawnedPlayers = new HashSet<PlayerRef>();
 
     private void Awake()
     {
@@ -73,37 +74,61 @@ public class SpawnPlayers : MonoBehaviour, INetworkRunnerCallbacks
 
     private IEnumerator DoSpawn(NetworkRunner runner, PlayerRef player)
     {
+        // Start() và OnPlayerJoined có thể cùng gọi: chỉ spawn mỗi người 1 lần
+        if (!_spawnedPlayers.Add(player)) yield break;
+
         yield return null;
+
+        // Chờ dữ liệu của người chơi tới host (tối đa 5 giây)
+        LobbyPlayerData data = default;
+        bool found = false;
+        float timeout = 5f;
+
+        while (!found && timeout > 0f)
+        {
+            found = PlayerRegistry.Instance != null && PlayerRegistry.Instance.TryGet(player, out data);
+            if (!found)
+            {
+                timeout -= Time.deltaTime;
+                yield return null;
+            }
+        }
+
+        // Người chơi đã thoát trong lúc chờ
+        if (!_spawnedPlayers.Contains(player)) yield break;
+
+        string nick = found ? data.Nick.ToString() : "Player";
+        int classIndex = found ? data.ClassIndex : 0;
 
         BoxCollider2D area = GetComponent<BoxCollider2D>();
         Vector2 spawnPos = area != null
             ? DayNightCycle2D.GetRandomPositionInBarrier(area, new Vector2(2, 2))
             : (Vector2)transform.position;
 
-        int classIndex = 0;
-        if (LobbyNetworkManager.PlayerAvatars != null)
-            LobbyNetworkManager.PlayerAvatars.TryGetValue(player, out classIndex);
-
         int capturedClass = classIndex;
+        string capturedNick = nick;
 
-        Debug.Log($"[SpawnPlayers] Host spawning player={player} class={capturedClass} at {spawnPos}");
+        Debug.Log($"[SpawnPlayers] Spawning player={player} nick={capturedNick} class={capturedClass}");
 
         runner.Spawn(
-            playerPrefab,
-            spawnPos,
-            Quaternion.identity,
-            player,                     // input authority = player đó
+            playerPrefab, spawnPos, Quaternion.identity, player,
             (r, networkObject) =>
             {
                 Player p = networkObject.GetComponent<Player>();
                 if (p != null)
+                {
                     p.ClassIndex = capturedClass;
+                    p.PlayerNick = new NetworkString<_32>(capturedNick);
+                }
             }
         );
     }
 
     // --- Unused INetworkRunnerCallbacks stubs ---
-    public void OnPlayerLeft(NetworkRunner runner, PlayerRef player) { }
+    public void OnPlayerLeft(NetworkRunner runner, PlayerRef player)
+    {
+        _spawnedPlayers.Remove(player);
+    }
     public void OnInput(NetworkRunner runner, NetworkInput input) { }
     public void OnInputMissing(NetworkRunner runner, PlayerRef player, NetworkInput input) { }
     public void OnShutdown(NetworkRunner runner, ShutdownReason shutdownReason) { }

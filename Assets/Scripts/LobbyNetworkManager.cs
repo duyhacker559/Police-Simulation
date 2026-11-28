@@ -28,6 +28,8 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
     [SerializeField] public Button _leaveRoomBtn;
     [SerializeField] public Button _startGameBtn;
 
+    [SerializeField] private NetworkObject _playerRegistryPrefab;
+
     private readonly List<RoomEntryUI> _roomList = new List<RoomEntryUI>();
     private readonly List<RoomEntryUI> _playerList = new List<RoomEntryUI>();
 
@@ -48,6 +50,15 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
         if (_leaveRoomBtn != null) _leaveRoomBtn.interactable = false;
         if (_startGameBtn != null) _startGameBtn.interactable = false;
         ShowWindow(true);
+    }
+
+    private void OnEnable() => PlayerRegistry.Changed += UpdatePlayerList;
+
+    private void OnDisable() => PlayerRegistry.Changed -= UpdatePlayerList;
+
+    private void OnDestroy()
+    {
+        if (_runner != null) _runner.RemoveCallbacks(this);
     }
 
     private void Start()
@@ -153,11 +164,6 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
     public void OnPlayerJoined(NetworkRunner runner, PlayerRef player)
     {
         Debug.Log($"[Callback] OnPlayerJoined: player={player}, isLocal={player == runner.LocalPlayer}, _inRoom={_inRoom}");
-        if (player == runner.LocalPlayer && !PlayerNickNames.ContainsKey(player))
-        {
-            PlayerNickNames[player] = _pendingNickName ?? ("Player " + UnityEngine.Random.Range(0, 5000));
-            Debug.Log($"[Lobby] Registered local player nickname: {PlayerNickNames[player]}");
-        }
 
         if (_inRoom)
             UpdatePlayerList();
@@ -182,9 +188,8 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
         Debug.Log($"[Callback] OnShutdown: reason={shutdownReason}, _isTransitioning={_isTransitioning}");
         if (_isTransitioning || this == null) return;
 
+        // Chỉ reset trạng thái UI.
         _inRoom = false;
-        PlayerNickNames.Clear();
-        PlayerAvatars.Clear();
 
         if (statusText != null) statusText.text = "Lobby";
         if (_currentLocationText != null) _currentLocationText.text = "Rooms";
@@ -250,6 +255,7 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
             else if (this != null)
             {
                 _inRoom = true;
+                if (_runner.IsServer) _runner.Spawn(_playerRegistryPrefab);
                 if (_startGameBtn != null) _startGameBtn.interactable = _runner.IsServer;
                 UpdatePlayerList();
                 Debug.Log("[HostMigration] Completed successfully. IsServer=" + _runner.IsServer);
@@ -302,8 +308,13 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
         int count = 0;
         foreach (PlayerRef playerRef in _runner.ActivePlayers)
         {
-            if (!PlayerNickNames.TryGetValue(playerRef, out string nick))
-                nick = playerRef.ToString();
+            string nick = "Connecting...";
+            int classIndex = 0;
+            if (PlayerRegistry.Instance != null && PlayerRegistry.Instance.TryGet(playerRef, out var data))
+            {
+                nick = data.Nick.ToString();
+                classIndex = data.ClassIndex;
+            }
 
             RoomEntryUI newPlayerEntry = Instantiate(_playerEntryUIPrefab);
             newPlayerEntry.transform.SetParent(_playerListParent, false);
@@ -313,7 +324,7 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
             _playerList.Add(newPlayerEntry);
 
             var entryUI = newPlayerEntry.transform.GetComponent<PlayerEntryUI>();
-            if (entryUI != null) entryUI.SetPlayerInfo(playerRef, _runner);
+            if (entryUI != null) entryUI.SetPlayerInfo(playerRef, _runner, classIndex);
 
             count++;
         }
@@ -371,9 +382,6 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
             if (result.Ok)
             {
                 _inRoom = true;
-                if (!PlayerNickNames.ContainsKey(_runner.LocalPlayer))
-                    PlayerNickNames[_runner.LocalPlayer] = _pendingNickName;
-
                 Debug.Log($"[Room] Joined room '{_runner.SessionInfo.Name}' as local player {_runner.LocalPlayer}.");
                 if (statusText != null) statusText.text = "Joined " + _runner.SessionInfo.Name;
                 if (_currentLocationText != null) _currentLocationText.text = _runner.SessionInfo.Name;
@@ -419,8 +427,7 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
             if (result.Ok)
             {
                 _inRoom = true;
-                PlayerNickNames[_runner.LocalPlayer] = _pendingNickName;
-                PlayerAvatars[_runner.LocalPlayer] = 0;
+                _runner.Spawn(_playerRegistryPrefab);
 
                 await Task.Delay(2000);
 
@@ -477,7 +484,7 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
             if (result.Ok)
             {
                 _inRoom = true;
-                PlayerNickNames[_runner.LocalPlayer] = _pendingNickName;
+                _runner.Spawn(_playerRegistryPrefab);
 
                 Debug.Log($"[Room] Created and joined '{_runner.SessionInfo.Name}' as Host.");
                 if (statusText != null) statusText.text = "Joined " + _runner.SessionInfo.Name;
@@ -510,6 +517,10 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
         try
         {
             _inRoom = false;
+            // Clear dict khi thực sự thoát phòng
+            PlayerNickNames.Clear();
+            PlayerAvatars.Clear();
+
             await PrepareRunnerAsync(provideInput: false);
             if (_runner == null || this == null) return;
 

@@ -89,6 +89,9 @@ public class Player : NetworkBehaviour
     // Networked property that replaces InstantiationData[0]
     [Networked] public int ClassIndex { get; set; }
 
+    // Host set khi spawn — Fusion replicate sang mọi client
+    [Networked] public NetworkString<_32> PlayerNick { get; set; }
+
     public Vector3 mousePosition;
 
     private UnityEngine.UI.Slider healthBar;
@@ -156,6 +159,78 @@ public class Player : NetworkBehaviour
 
         cash   = _class.cash;
         fallen = false;
+
+        // Client tự khai báo nick + class đã chọn (lưu trong PlayerPrefs)
+        // Host set ClassIndex ban đầu có thể là 0 nếu dict trống.
+        if (Object.HasInputAuthority)
+        {
+            string myNick  = PlayerPrefs.GetString("PlayerNick", "Player");
+            int    myClass = PlayerPrefs.GetInt("SelectedClass", 0);
+            Rpc_MyInfo(myNick, myClass);
+        }
+    }
+
+    // Được gọi khi ClassIndex/PlayerNick thay đổi SAU khi Spawned() đã chạy
+    // (do Rpc_MyInfo từ client gửi lên host) — áp dụng lại visual của class
+    public void ApplyClass()
+    {
+        _class = Game.player_Class[ClassIndex];
+
+        // Visual model theo class
+        model_Pant_L.GetComponent<SpriteRenderer>().sprite = _class.Leg;
+        model_Pant_R.GetComponent<SpriteRenderer>().sprite = _class.Leg;
+        model_Body.GetComponent<SpriteRenderer>().sprite    = _class.Body;
+        model_Head.GetComponent<SpriteRenderer>().sprite   = _class.Head;
+        model_Hair.GetComponent<SpriteRenderer>().sprite  = _class.Hair;
+        main_hand.GetComponent<SpriteRenderer>().sprite    = _class.Hand;
+
+        // Stats theo class
+        moveSpeed = _class.speed;
+        maxSpeed  = _class.maxSpeed;
+        range     = _class.range;
+        MaxMana   = _class.mana;
+        _currentMana = MaxMana;
+
+        cash = _class.cash;
+
+        Debug.Log($"[Player] ApplyClass: {_class.name} (index {ClassIndex})");
+    }
+
+    // Client → Host: client tự báo nick + class đã chọn
+    [Rpc(RpcSources.InputAuthority, RpcTargets.StateAuthority)]
+    private void Rpc_MyInfo(string nick, int classIndex)
+    {
+        // Ghi lại vào [Networked] — Fusion replicate sang mọi client
+        PlayerNick = new NetworkString<_32>(nick);
+        if (classIndex != ClassIndex)
+            ClassIndex = classIndex;
+
+        // Cập nhật dict tĩnh trên host để các hệ thống khác đọc được
+        LobbyNetworkManager.PlayerNickNames[Object.InputAuthority] = nick;
+        LobbyNetworkManager.PlayerAvatars[Object.InputAuthority]   = classIndex;
+
+        Debug.Log($"[Player] Rpc_MyInfo host received: {nick} class={classIndex}");
+
+        // Thông báo cho mọi client cập nhật
+        Rpc_ApplyMyInfo(nick, classIndex);
+    }
+
+    // Host → All: nick/class chính thức đã được host xác nhận
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    private void Rpc_ApplyMyInfo(string nick, int classIndex)
+    {
+        gameObject.name = nick;
+        LobbyNetworkManager.PlayerNickNames[Object.InputAuthority] = nick;
+        LobbyNetworkManager.PlayerAvatars[Object.InputAuthority]   = classIndex;
+
+        // Áp dụng lại visual nếu class khác với class đã load ban đầu
+        if (ClassIndex != classIndex || _class == null)
+        {
+            ClassIndex = classIndex;
+            if (model_Pant_L != null) ApplyClass();
+        }
+
+        Debug.Log($"[Player] Applied info: {nick} class={classIndex}");
     }
 
     // ---------------------------------------------------------------------------
@@ -166,10 +241,10 @@ public class Player : NetworkBehaviour
         if (Object.HasInputAuthority)
             Destroy(minimapPart.gameObject);
 
-        // Resolve the owner's nick name from the shared registry
-        string ownerNick = "Player";
-        if (LobbyNetworkManager.PlayerNickNames.TryGetValue(Object.InputAuthority, out string nick))
-            ownerNick = nick;
+        // Đọc nick từ [Networked] PlayerNick — được host set khi spawn,
+        // Fusion replicate sang mọi client. Không phụ thuộc dict tĩnh.
+        string ownerNick = PlayerNick.ToString();
+        if (string.IsNullOrEmpty(ownerNick)) ownerNick = "Player";
 
         gameObject.name = ownerNick;
 
@@ -200,8 +275,9 @@ public class Player : NetworkBehaviour
 
         if (Object.HasInputAuthority)
         {
-            transform.name = LobbyNetworkManager.LocalPlayerNickName;
-            Debug.Log(LobbyNetworkManager.LocalPlayerNickName);
+            // Dùng ownerNick đã đọc từ SessionProperty ở trên
+            transform.name = ownerNick;
+            Debug.Log($"[Player] Local player name: {ownerNick}");
 
             Transform UI    = GameObject.Find("PlayerUI").transform;
             Transform UICam = GameObject.Find("UICam").transform;

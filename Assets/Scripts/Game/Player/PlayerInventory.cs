@@ -873,7 +873,8 @@ public class PlayerInventory : NetworkBehaviour
             {
                 try
                 {
-                    GameObject canvas = nearestFallen.transform.Find("Canvas").Find("Revive").gameObject;
+                    Player player = nearestFallen.GetComponent<Player>();
+                    GameObject canvas = player.onTopDisplay.Find("Revive").gameObject;
                     canvas.SetActive(true);
 
                     if (!PlayerUI.isChatting && Input.GetKey(KeyCode.E))
