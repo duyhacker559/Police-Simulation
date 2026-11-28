@@ -345,6 +345,11 @@ MonoBehaviour:
   playerAvatar: {fileID: 632452983502785764}
   leftArrow: {fileID: 4881254225018944568}
   rightArrow: {fileID: 9156802674741308453}
+  prevClass: {fileID: 2169292515345985301}
+  nextClass: {fileID: 7727449518507570718}
+  playerNameText: {fileID: 7202717974709180761}
+  localPlayerNameColor: {r: 0, g: 1, b: 0, a: 1}
+  otherPlayerNameColor: {r: 1, g: 1, b: 1, a: 1}
 --- !u!114 &282984664350036759
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -34,19 +34,36 @@ public class Player : NetworkBehaviour
     public float deceleration = 10f;
     public float linearDrag = 4f;
 
-    private Vector3 moveDirrection;
 
     public Vector2 minBounds = new Vector2(-999999, 999999);
     public Vector2 maxBounds = new Vector2(-999999, 999999);
 
     public float dashSpeed = 10f;
     public float dashDuration = 0.2f;
-    private bool isDashing = false;
-    private float dashTime;
-
-    private float dashCooldownTimer = 0f;
     public float dashCooldown = 1f;
     public float dashManaConsume = 5f;
+
+    // ── Trạng thái di chuyển được replicate (resim-safe) ────────────────────
+    // Mọi thứ ảnh hưởng tới vị trí đều nằm trong [Networked] để khi client
+    // resimulate (rollback) thì chạy lại đúng y hệt host → hết giật/rubber-band.
+    [Networked] private Vector2 NetVelocity { get; set; }
+    [Networked] private Vector2 DashDir { get; set; }
+    [Networked] private TickTimer DashTimer { get; set; }
+    [Networked] private TickTimer DashCooldownTimer { get; set; }
+    [Networked] private TickTimer StunTimer { get; set; }
+    [Networked] private Vector2 AimPos { get; set; }   // để máy khác xoay tay theo chuột
+
+    [Header("Collision (tự quét thay cho physics)")]
+    [SerializeField] private float collisionSkin = 0.02f;
+    private readonly RaycastHit2D[] _hits = new RaycastHit2D[8];
+    private ContactFilter2D _moveFilter;
+    private Collider2D _col;
+    private bool _warnedNoCollider;
+
+    // Dữ liệu animation (chỉ để hiển thị, tính theo frame)
+    private Vector2 _lastVisualPos;
+    private Vector2 _visualVelocity;
+    private bool _visualInit;
 
     private Rigidbody2D rb;
     private Camera cam;
@@ -127,8 +144,6 @@ public class Player : NetworkBehaviour
 
     [SerializeField] public Transform onTopDisplay;
 
-    public float stunTimer = 0f;
-
     // ---------------------------------------------------------------------------
     // Fusion spawn callback — replaces IPunInstantiateMagicCallback.OnPhotonInstantiate
     // ---------------------------------------------------------------------------
@@ -152,8 +167,12 @@ public class Player : NetworkBehaviour
         MaxMana   = _class.mana;
         _currentMana = MaxMana;
 
-        health.SetMaxHealth((int)_class.health);
-        health.SetHealth((int)_class.health);
+        // Khi resume sau host migration thì giữ máu đã copy từ snapshot
+        if (!HostMigrationManager.IsResuming)
+        {
+            health.SetMaxHealth((int)_class.health);
+            health.SetHealth((int)_class.health);
+        }
         health.SetBaseDefense((int)_class.defense);
         health.SetBaseArmor(_class.armor);
 
@@ -266,7 +285,31 @@ public class Player : NetworkBehaviour
 
         rb.gravityScale = 0;
         rb.freezeRotation = true;
-        rb.linearDamping = linearDrag;
+        // Di chuyển do code điều khiển theo network tick → kinematic, không để
+        // physics tự cộng dồn velocity lệch với Fusion.
+        rb.bodyType = RigidbodyType2D.Kinematic;
+        rb.linearVelocity = Vector2.zero;
+        rb.interpolation = RigidbodyInterpolation2D.None;
+
+        // Lấy collider vật lý (không phải trigger) của Player, kể cả khi nằm ở object con
+        _col = null;
+        foreach (Collider2D c in GetComponentsInChildren<Collider2D>())
+        {
+            if (!c.isTrigger) { _col = c; break; }
+        }
+        if (_col == null)
+            Debug.LogError("[Player] Không tìm thấy Collider2D (non-trigger) → player sẽ đi xuyên vật cản!", this);
+
+        // Chỉ chặn bởi địa hình. Bỏ Player/Enemy để dự đoán trên client luôn
+        // trùng host (vị trí enemy/người khác ở mỗi máy hơi khác nhau).
+        int mask = Physics2D.GetLayerCollisionMask(gameObject.layer);
+        int playerLayer = LayerMask.NameToLayer("Player");
+        int enemyLayer  = LayerMask.NameToLayer("Enemy");
+        if (playerLayer >= 0) mask &= ~(1 << playerLayer);
+        if (enemyLayer  >= 0) mask &= ~(1 << enemyLayer);
+        Debug.Log($"[Player] Move collision: playerLayer={LayerMask.LayerToName(gameObject.layer)} mask={mask} collider={(_col != null ? _col.GetType().Name : "NONE")}");
+        _moveFilter = new ContactFilter2D { useTriggers = false };
+        _moveFilter.SetLayerMask(mask);
         cam = Camera.main;
         targetVision = vision;
 
@@ -314,92 +357,154 @@ public class Player : NetworkBehaviour
     // Start() is intentionally empty — setup is done in Spawned() → InitPlayer()
     void Start() { }
 
-    // Fusion gọi Render() mỗi frame (không phải mỗi tick)
-    // Dùng để smooth camera và visual — không xử lý gameplay logic ở đây
+    // Fusion gọi Render() mỗi frame — chỉ cập nhật UI nhẹ
     public override void Render()
     {
-        if (health == null || healthBar == null || rb == null) return;
-
+        if (health == null || healthBar == null) return;
         healthBar.value = (float)health.CurrentHealth / (float)health.MaxHealth;
-
-        if (!Object.HasInputAuthority || fallen) return;
-
-        // Camera follow mượt theo frame rate thay vì tick rate
-        if (cam != null)
-        {
-            Vector3 mouseWorld = cam.ScreenToWorldPoint(Input.mousePosition);
-            Vector2 toMouse = (Vector2)mouseWorld - rb.position;
-
-            // Giới hạn độ lệch tối đa để camera không chạy quá xa khi đưa chuột ra rìa màn hình
-            Vector2 desiredOffset = Vector2.ClampMagnitude(toMouse * 0.35f, lookAheadDistance);
-            currentLookOffset = Vector2.Lerp(currentLookOffset, desiredOffset, Time.deltaTime * lookSmooth);
-
-            Vector3 targetCamPos = new Vector3(
-                rb.position.x + currentLookOffset.x,
-                rb.position.y + currentLookOffset.y,
-                -10f
-            );
-
-            cam.transform.position = Vector3.Lerp(cam.transform.position, targetCamPos, Time.deltaTime * 10f);
-
-            // Zoom
-            if (cam.orthographic)
-                cam.orthographicSize = Mathf.Lerp(cam.orthographicSize, vision, Time.deltaTime * zoomSpeed);
-            else
-                cam.fieldOfView = Mathf.Lerp(cam.fieldOfView, vision * zoomSpeed, Time.deltaTime * zoomSpeed);
-        }
     }
 
     void Update()
     {
         if (health == null || healthBar == null || rb == null) return;
-
-        stunTimer += Time.fixedDeltaTime;
-
-        if (stunTimer <= 0)
-            rb.linearVelocity = Vector2.zero;
-
         if (!Object.HasInputAuthority || fallen) return;
 
-        dashCooldownTimer += Time.fixedDeltaTime;
-
-        // Vision zoom target (tính trong Update để smooth)
-        if (movement.magnitude > 0.1f)
+        // Zoom theo việc đang di chuyển hay không
+        bool moving = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")).sqrMagnitude > 0.01f
+                      && !PlayerUI.isChatting;
+        if (moving)
             targetVision = Mathf.Max(range + minVision, range + maxVision - moveZoomDecrease);
         else
             targetVision = range + maxVision;
 
-        vision = Mathf.Lerp(vision, targetVision * cellSize, Time.deltaTime * zoomSpeed);
-
-        // Mouse world position
-        if (cam != null)
-            mousePosition = cam.ScreenToWorldPoint(Input.mousePosition);
+        vision = Mathf.Lerp(vision, targetVision * cellSize, 1f - Mathf.Exp(-zoomSpeed * Time.deltaTime));
     }
 
-    // Fusion gọi FixedUpdateNetwork mỗi network tick — dùng thay FixedUpdate để xử lý movement
+    // Camera + animation chạy ở LateUpdate: lúc này NetworkTransform đã nội suy xong
+    // vị trí hiển thị, nên camera/chân/tay bám theo vị trí mượt thay vì vị trí tick.
+    void LateUpdate()
+    {
+        if (health == null || healthBar == null || rb == null || _class == null) return;
+
+        Vector2 pos = transform.position;
+        float dt = Time.deltaTime;
+
+        // Vận tốc hiển thị = đạo hàm vị trí đã nội suy (đúng cho cả máy khác)
+        if (!_visualInit) { _lastVisualPos = pos; _visualInit = true; }
+        if (dt > 0.0001f)
+        {
+            Vector2 raw = (pos - _lastVisualPos) / dt;
+            _visualVelocity = Vector2.Lerp(_visualVelocity, raw, 1f - Mathf.Exp(-25f * dt));
+        }
+        _lastVisualPos = pos;
+
+        // Chuột: máy mình lấy trực tiếp, máy khác lấy AimPos từ mạng
+        if (Object.HasInputAuthority && cam != null)
+            mousePosition = cam.ScreenToWorldPoint(Input.mousePosition);
+        else
+            mousePosition = AimPos;
+
+        AnimateVisual(pos, dt);
+
+        if (Object.HasInputAuthority && !fallen)
+            UpdateCamera(pos, dt);
+    }
+
+    private void UpdateCamera(Vector2 pos, float dt)
+    {
+        if (cam == null) return;
+
+        Vector3 mouseWorld = cam.ScreenToWorldPoint(Input.mousePosition);
+        Vector2 toMouse = (Vector2)mouseWorld - pos;
+
+        Vector2 desiredOffset = Vector2.ClampMagnitude(toMouse * 0.35f, lookAheadDistance);
+        currentLookOffset = Vector2.Lerp(currentLookOffset, desiredOffset, 1f - Mathf.Exp(-lookSmooth * dt));
+
+        Vector3 targetCamPos = new Vector3(pos.x + currentLookOffset.x, pos.y + currentLookOffset.y, -10f);
+        cam.transform.position = Vector3.Lerp(cam.transform.position, targetCamPos, 1f - Mathf.Exp(-10f * dt));
+
+        if (cam.orthographic)
+            cam.orthographicSize = Mathf.Lerp(cam.orthographicSize, vision, 1f - Mathf.Exp(-zoomSpeed * dt));
+        else
+            cam.fieldOfView = Mathf.Lerp(cam.fieldOfView, vision * zoomSpeed, 1f - Mathf.Exp(-zoomSpeed * dt));
+    }
+
+    private void AnimateVisual(Vector2 pos, float dt)
+    {
+        if (fallen)
+        {
+            model.localRotation = Quaternion.Euler(0f, 0f, 90f);
+            if (Object.HasInputAuthority && _audioSource != null && _audioSource.isPlaying) _audioSource.Stop();
+            return;
+        }
+        model.localRotation = Quaternion.identity;
+
+        bool lastMovingState = isMoving;
+        isMoving = _visualVelocity.magnitude > 0.2f;
+        float forward = _visualVelocity.x < 0 ? -1f : 1f;
+
+        if (Object.HasInputAuthority && _audioSource != null)
+        {
+            if (isMoving && !_audioSource.isPlaying) _audioSource.Play();
+            else if (!isMoving && _audioSource.isPlaying) _audioSource.Stop();
+        }
+
+        if (isMoving)
+        {
+            if (!lastMovingState) { legProgresion = 0f; body_swing = 0f; }
+            // 0.04 mỗi tick 50Hz cũ = 2.0 mỗi giây
+            legProgresion += _visualVelocity.magnitude * forward * inverse * 2f * dt;
+            body_swing  = 0.05f * Mathf.Sin(legProgresion);
+            leg_L_swing = Mathf.MoveTowards(leg_L_swing, 60 * Mathf.Cos(legProgresion),            dt * 1000);
+            leg_R_swing = Mathf.MoveTowards(leg_R_swing, 60 * Mathf.Cos(legProgresion + Mathf.PI), dt * 1000);
+        }
+        else
+        {
+            body_swing  = Mathf.MoveTowards(body_swing,  0, dt * 100);
+            leg_L_swing = Mathf.MoveTowards(leg_L_swing, 0, dt * 250);
+            leg_R_swing = Mathf.MoveTowards(leg_R_swing, 0, dt * 250);
+        }
+
+        leg_L.localRotation = Quaternion.Euler(0, 0, leg_L_swing);
+        leg_R.localRotation = Quaternion.Euler(0, 0, leg_R_swing);
+        model.localPosition = new Vector3(0, body_swing, 0);
+
+        // Flip model và tay theo hướng chuột
+        Vector3 localScale = main_hand.transform.localScale;
+        Vector3 scale      = model.localScale;
+
+        if (mousePosition.x > pos.x)
+        { scale.x = Math.Abs(scale.x); inverse = 1f;  localScale.y =  Mathf.Abs(localScale.y); }
+        else
+        { scale.x = -Math.Abs(scale.x); inverse = -1f; localScale.y = -Mathf.Abs(localScale.y); }
+
+        model.localScale               = scale;
+        main_hand.transform.localScale = localScale;
+
+        recoilOffset = Mathf.SmoothDamp(recoilOffset, 0f, ref recoilVelocity, recoilRecoverySpeed * 0.02f, Mathf.Infinity, dt);
+        currentSwing = Mathf.MoveTowards(currentSwing, targetSwing, swingSpeed * dt);
+        if (currentSwing == targetSwing) targetSwing = 0f;
+
+        Vector3 direction = mousePosition - main_hand.transform.position;
+        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+        lookDir = angle;
+
+        main_hand.transform.rotation = Quaternion.Lerp(
+            main_hand.transform.rotation,
+            Quaternion.Euler(0, 0, angle + (currentSwing + swingOffset) * inverse),
+            1f - Mathf.Exp(-rotationSpeed * 1.1f * dt));
+
+        main_hand.transform.position =
+            new Vector2(model.position.x, model.position.y) +
+            (new Vector2(mousePosition.x - pos.x, mousePosition.y - pos.y)).normalized *
+            (1 + recoilOffset) * Hand_Radius;
+    }
+
+    // Fusion gọi FixedUpdateNetwork mỗi network tick — logic di chuyển nằm ở đây.
+    // Chỉ dùng state [Networked] + Runner.DeltaTime nên chạy lại (resim) luôn cho cùng kết quả.
     public override void FixedUpdateNetwork()
     {
-        if (health == null || rb == null) return;
-
-        // Lấy input từ Fusion (server nhận từ client, client dùng local)
-        if (GetInput(out PlayerNetworkInput input))
-        {
-            movement = input.Movement;
-            mousePosition = input.MouseWorldPos;
-
-            // Dash
-            if (input.Dash && !isDashing && dashCooldownTimer > dashCooldown)
-            {
-                if (ConsumeMana(dashManaConsume))
-                {
-                    if (rb.linearVelocity.magnitude > 0)
-                        moveDirrection = rb.linearVelocity.normalized;
-                    isDashing = true;
-                    dashCooldownTimer = 0f;
-                    dashTime = 0;
-                }
-            }
-        }
+        if (health == null || rb == null || _class == null) return;
 
         if (Object.HasStateAuthority)
         {
@@ -423,99 +528,135 @@ public class Player : NetworkBehaviour
             maxSpeed  = _class.maxSpeed;
         }
 
+        float dt = Runner.DeltaTime;
+
         if (fallen)
         {
-            model.localRotation = Quaternion.Euler(0f, 0f, 90f);
-            rb.linearVelocity   = Vector2.zero;
+            NetVelocity = Vector2.zero;
             return;
         }
+
+        // ── Input ───────────────────────────────────────────────────────────
+        Vector2 move = Vector2.zero;
+        bool wantDash = false;
+        if (GetInput(out PlayerNetworkInput input))
+        {
+            move = Vector2.ClampMagnitude(input.Movement, 1f);
+            AimPos = input.MouseWorldPos;
+            wantDash = input.Dash;
+        }
+        movement = move;
+
+        Vector2 pos = transform.position;
+        bool stunned  = StunTimer.IsRunning && !StunTimer.Expired(Runner);
+        bool dashing  = DashTimer.IsRunning && !DashTimer.Expired(Runner);
+
+        // ── Dash ────────────────────────────────────────────────────────────
+        if (wantDash && !dashing && !stunned
+            && DashCooldownTimer.ExpiredOrNotRunning(Runner)
+            && _currentMana >= dashManaConsume)
+        {
+            Vector2 dir;
+            if (move.sqrMagnitude > 0.01f)                 dir = move.normalized;
+            else if (NetVelocity.sqrMagnitude > 0.25f)     dir = NetVelocity.normalized;
+            else                                            dir = ((Vector2)AimPos - pos).normalized;
+            if (dir.sqrMagnitude < 0.0001f) dir = Vector2.right;
+
+            // Mana chỉ trừ trên host (client nhận lại qua Rpc_UpdateMana) → không bị trừ 2 lần khi resim
+            if (Object.HasStateAuthority) ConsumeMana(dashManaConsume);
+
+            DashDir = dir;
+            DashTimer = TickTimer.CreateFromSeconds(Runner, dashDuration);
+            DashCooldownTimer = TickTimer.CreateFromSeconds(Runner, dashCooldown);
+            dashing = true;
+        }
+
+        // ── Vận tốc (độc lập frame-rate/tick-rate) ──────────────────────────
+        Vector2 vel = NetVelocity;
+        if (dashing)
+        {
+            vel = DashDir * dashSpeed;
+        }
+        else if (!stunned && move.sqrMagnitude > 0.0001f)
+        {
+            vel = Vector2.Lerp(vel, move.normalized * maxSpeed, 1f - Mathf.Exp(-acceleration * dt));
+        }
         else
         {
-            model.localRotation = Quaternion.identity;
+            vel = Vector2.Lerp(vel, Vector2.zero, 1f - Mathf.Exp(-deceleration * dt));
         }
 
-        if (stunTimer < 0)
-            rb.linearVelocity = Vector2.zero;
+        // ── Di chuyển + va chạm, tách từng trục để trượt dọc tường ──────────
+        Vector2 delta = vel * dt;
+        pos = SweepAxis(pos, new Vector2(delta.x, 0f), out bool blockedX);
+        pos = SweepAxis(pos, new Vector2(0f, delta.y), out bool blockedY);
+        if (blockedX) vel.x = 0f;
+        if (blockedY) vel.y = 0f;
 
-        if (isDashing)
+        if (maxBounds.x >= minBounds.x && maxBounds.y >= minBounds.y)
         {
-            rb.linearVelocity = moveDirrection * dashSpeed;
-            Physics2D.IgnoreLayerCollision(LayerMask.NameToLayer("Player"), LayerMask.NameToLayer("Enemy"), true);
-            dashTime += Runner.DeltaTime;
-            if (dashTime >= dashDuration)
-            {
-                Physics2D.IgnoreLayerCollision(LayerMask.NameToLayer("Player"), LayerMask.NameToLayer("Enemy"), false);
-                isDashing = false;
-            }
+            pos.x = Mathf.Clamp(pos.x, minBounds.x, maxBounds.x);
+            pos.y = Mathf.Clamp(pos.y, minBounds.y, maxBounds.y);
         }
-        else if (movement.magnitude > 0 && stunTimer > 0)
+
+        NetVelocity = vel;
+        transform.position = new Vector3(pos.x, pos.y, transform.position.z);
+        rb.position = pos;
+    }
+
+    // Quét collider theo 1 trục, dừng sát vật cản (chừa collisionSkin)
+    private Vector2 SweepAxis(Vector2 pos, Vector2 axisDelta, out bool blocked)
+    {
+        blocked = false;
+        float dist = axisDelta.magnitude;
+        if (dist < 1e-5f) return pos;
+
+        if (_col == null)
         {
-            rb.linearVelocity = Vector2.Lerp(rb.linearVelocity, movement.normalized * maxSpeed, Runner.DeltaTime * acceleration);
-            if (Object.HasInputAuthority && !_audioSource.isPlaying) _audioSource.Play();
+            if (!_warnedNoCollider) { _warnedNoCollider = true; Debug.LogError("[Player] Không có collider để quét va chạm", this); }
+            return pos + axisDelta;
         }
-        else
+
+        Vector2 dir = axisDelta / dist;
+        int count = CastShape(pos, dir, dist + collisionSkin);
+
+        float allowed = dist;
+        for (int i = 0; i < count; i++)
         {
-            rb.linearVelocity = Vector2.Lerp(rb.linearVelocity, Vector2.zero, Runner.DeltaTime * deceleration);
-            if (Object.HasInputAuthority && _audioSource.isPlaying) _audioSource.Stop();
+            RaycastHit2D h = _hits[i];
+            if (h.collider == null) continue;
+            if (h.collider.transform.IsChildOf(transform)) continue;   // collider của chính mình
+            // Đang kẹt sẵn trong collider mà đi ra xa thì cho đi
+            if (h.distance <= 0f && Vector2.Dot(h.normal, dir) >= 0f) continue;
+
+            allowed = Mathf.Min(allowed, Mathf.Max(0f, h.distance - collisionSkin));
+            blocked = true;
         }
 
-        // Animation
-        Boolean lastMovingState = isMoving;
-        isMoving = (rb.linearVelocity.magnitude > 0.2f);
-        float forward = rb.linearVelocity.x < 0 ? -1f : 1f;
+        return pos + dir * allowed;
+    }
 
-        if (isMoving)
+    // Cast đúng hình dạng collider tại vị trí `pos` (không phụ thuộc pose physics đã cũ)
+    private int CastShape(Vector2 pos, Vector2 dir, float distance)
+    {
+        Transform ct = _col.transform;
+        Vector3 ls = ct.lossyScale;
+        Vector2 abs = new Vector2(Mathf.Abs(ls.x), Mathf.Abs(ls.y));
+        Vector2 shift = (Vector2)ct.position - (Vector2)transform.position;
+        Vector2 center = pos + shift + Vector2.Scale(_col.offset, new Vector2(ls.x, ls.y));
+        float angle = ct.eulerAngles.z;
+
+        switch (_col)
         {
-            if (!lastMovingState) { legProgresion = 0f; body_swing = 0f; }
-            legProgresion += rb.linearVelocity.magnitude * forward * inverse * 0.04f;
-            body_swing     = 0.05f * Mathf.Sin(legProgresion);
-            leg_L_swing    = Mathf.MoveTowards(leg_L_swing, 60 * Mathf.Cos(legProgresion),              Runner.DeltaTime * 1000);
-            leg_R_swing    = Mathf.MoveTowards(leg_R_swing, 60 * Mathf.Cos(legProgresion + Mathf.PI),   Runner.DeltaTime * 1000);
+            case BoxCollider2D b:
+                return Physics2D.BoxCast(center, Vector2.Scale(b.size, abs), angle, dir, _moveFilter, _hits, distance);
+            case CircleCollider2D c:
+                return Physics2D.CircleCast(center, c.radius * Mathf.Max(abs.x, abs.y), dir, _moveFilter, _hits, distance);
+            case CapsuleCollider2D cp:
+                return Physics2D.CapsuleCast(center, Vector2.Scale(cp.size, abs), cp.direction, angle, dir, _moveFilter, _hits, distance);
+            default:
+                return Physics2D.BoxCast(center, _col.bounds.size, 0f, dir, _moveFilter, _hits, distance);
         }
-        else
-        {
-            body_swing  = Mathf.MoveTowards(body_swing,  0, Runner.DeltaTime * 100);
-            leg_L_swing = Mathf.MoveTowards(leg_L_swing, 0, Runner.DeltaTime * 250);
-            leg_R_swing = Mathf.MoveTowards(leg_R_swing, 0, Runner.DeltaTime * 250);
-        }
-
-        leg_L.localRotation = Quaternion.Euler(0, 0, leg_L_swing);
-        leg_R.localRotation = Quaternion.Euler(0, 0, leg_R_swing);
-        model.localPosition = new Vector3(0, body_swing, 0);
-
-        rb.position = new Vector2(
-            Mathf.Clamp(rb.position.x, minBounds.x, maxBounds.x),
-            Mathf.Clamp(rb.position.y, minBounds.y, maxBounds.y));
-
-        // Flip model và tay theo hướng chuột
-        Vector3 localScale = main_hand.transform.localScale;
-        Vector3 scale      = model.localScale;
-
-        if (mousePosition.x > transform.position.x)
-        { scale.x = Math.Abs(scale.x); inverse = 1f;  localScale.y =  Mathf.Abs(localScale.y); }
-        else
-        { scale.x = -Math.Abs(scale.x); inverse = -1f; localScale.y = -Mathf.Abs(localScale.y); }
-
-        model.localScale              = scale;
-        main_hand.transform.localScale = localScale;
-
-        recoilOffset = Mathf.SmoothDamp(recoilOffset, 0f, ref recoilVelocity, recoilRecoverySpeed * Runner.DeltaTime);
-        currentSwing = Mathf.MoveTowards(currentSwing, targetSwing, swingSpeed * Runner.DeltaTime);
-        if (currentSwing == targetSwing) targetSwing = 0f;
-
-        Vector3 direction = mousePosition - main_hand.transform.position;
-        float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-        lookDir = angle;
-
-        main_hand.transform.rotation = Quaternion.Lerp(
-            main_hand.transform.rotation,
-            Quaternion.Euler(0, 0, angle + (currentSwing + swingOffset) * inverse),
-            rotationSpeed * Runner.DeltaTime);
-
-        main_hand.transform.position =
-            new Vector2(model.position.x, model.position.y) +
-            new Vector2(mousePosition.x - rb.position.x, mousePosition.y - rb.position.y).normalized *
-            (1 + recoilOffset) * Hand_Radius;
     }
 
     public void TriggerSwing(float angle) { targetSwing = angle; }
@@ -537,33 +678,32 @@ public class Player : NetworkBehaviour
         cash = amount;
     }
 
-    [Rpc(RpcSources.All, RpcTargets.All)]
-    private void Rpc_Stunned(float time)
-    {
-        stunTimer = -time;
-    }
-
+    // Stun/Knockback do host quyết định và ghi vào state [Networked];
+    // client chỉ việc nhận + dự đoán, không còn tự AddForce trên máy mình.
     public void Stunned(float time)
     {
-        Rpc_Stunned(time);
-    }
-
-    [Rpc(RpcSources.All, RpcTargets.All)]
-    private void Rpc_Knockback(float kb, Vector3 dir, float stun)
-    {
-        if (Object.HasInputAuthority)
-        {
-            if (rb == null) return;
-            Stunned(stun);
-            Vector2 direction = dir.normalized;
-            rb.linearVelocity = Vector2.zero;
-            rb.AddForce(direction * kb, ForceMode2D.Impulse);
-        }
+        if (Object.HasStateAuthority)
+            StunTimer = TickTimer.CreateFromSeconds(Runner, time);
     }
 
     public void Knockback(float kb, Vector3 dir, float stun)
     {
-        Rpc_Knockback(kb, dir, stun);
+        if (Object.HasStateAuthority) ApplyKnockback(kb, dir, stun);
+        else Rpc_Knockback(kb, dir, stun);
+    }
+
+    [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
+    private void Rpc_Knockback(float kb, Vector3 dir, float stun)
+    {
+        ApplyKnockback(kb, dir, stun);
+    }
+
+    private void ApplyKnockback(float kb, Vector3 dir, float stun)
+    {
+        Vector2 d = ((Vector2)dir).normalized;
+        NetVelocity = d * kb;
+        DashTimer = default;                       // knockback ngắt dash
+        StunTimer = TickTimer.CreateFromSeconds(Runner, stun);
     }
 
     public void UpdateCash(int amount)

@@ -15,7 +15,7 @@ MonoBehaviour:
   id: 0
   class_Name: Survival
   des: 
-  icon: {fileID: -7905857065169784764, guid: cb449c9091e1cb64799f6979c93c090b, type: 3}
+  icon: {fileID: -2630730854999396172, guid: 641629581a0f06c429da2de0db189505, type: 3}
   cash: 50
   health: 150
   mana: 100
@@ -25,11 +25,11 @@ MonoBehaviour:
   speed: 7
   maxSpeed: 7
   range: 7
-  Head: {fileID: -1071523155210718792, guid: 12d276b6eb16b2a4e85f334e79864319, type: 3}
-  Hair: {fileID: 6291076074326483787, guid: 36dbf44e961ef0745a607155094e9de7, type: 3}
-  Body: {fileID: -6199720543617963891, guid: 2c96a1fee1d899b48a7fa2bf029a363b, type: 3}
-  Leg: {fileID: 1730826577450134818, guid: ca865881edbe3924490d41083bdccc87, type: 3}
-  Hand: {fileID: -8529268355625852236, guid: 36c3b74a4a3fa3145aaa1e97cd553919, type: 3}
+  Head: {fileID: -4096356932427603640, guid: c88eeaf5e1892394c9268bc8a96be8f4, type: 3}
+  Hair: {fileID: 5025935408254683159, guid: c1bbb5aac09fd26479e6653b47c5cfad, type: 3}
+  Body: {fileID: 6131877298524403553, guid: 8b542c5b710780a4f85356b16629ed2b, type: 3}
+  Leg: {fileID: -352076005800130176, guid: 9545b7333bc706847aa7cf3d22627fb1, type: 3}
+  Hand: {fileID: 774444593842522385, guid: 13868d464d84c2c459b11c24590fc0c2, type: 3}
   loadout:
   - itemID: 0
     amount: 1

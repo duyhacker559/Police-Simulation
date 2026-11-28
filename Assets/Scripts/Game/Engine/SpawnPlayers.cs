@@ -45,10 +45,26 @@ public class SpawnPlayers : MonoBehaviour, INetworkRunnerCallbacks
             _runner.RemoveCallbacks(this);
     }
 
+    /// <summary>Gọi sau host migration: bám runner mới, không spawn lại người chơi đã có.</summary>
+    public void Rebind(NetworkRunner newRunner)
+    {
+        if (_runner != null) _runner.RemoveCallbacks(this);
+        _runner = newRunner;
+        _spawned = true; // người chơi đã được HostMigrationResume khôi phục
+        if (_runner != null) _runner.AddCallbacks(this);
+    }
+
     public void OnPlayerJoined(NetworkRunner runner, PlayerRef player)
     {
         // Chỉ Host mới spawn — spawn cho TẤT CẢ player join (kể cả chính mình)
         if (!runner.IsServer) return;
+
+        // Đang resume sau host migration: Player đã được khôi phục từ snapshot
+        if (HostMigrationManager.IsResuming)
+        {
+            _spawnedPlayers.Add(player);
+            return;
+        }
 
         StartCoroutine(SpawnAfterFrame(runner, player));
     }

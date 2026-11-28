@@ -31,9 +31,10 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
 
     [SerializeField] private NetworkObject _playerRegistryPrefab;
 
+    [SerializeField] private Animator loadingScreen;
+
     [Header("Solo Class Select Containter")]
     [SerializeField] public Transform soloClassContainer;
-    [SerializeField] public Button _startSoloBtn;
 
     private readonly List<RoomEntryUI> _roomList = new List<RoomEntryUI>();
     private readonly List<RoomEntryUI> _playerList = new List<RoomEntryUI>();
@@ -59,13 +60,37 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
         Debug.Log("[Lobby] Initialize()");
         if (_leaveRoomBtn != null) _leaveRoomBtn.interactable = false;
         if (_startGameBtn != null) _startGameBtn.interactable = false;
-        if (_startSoloBtn != null) _startSoloBtn.interactable = false;
         ShowWindow(true);
     }
 
-    private void OnEnable() => PlayerRegistry.Changed += UpdatePlayerList;
+    private void OnEnable()
+    {
+        PlayerRegistry.Changed += UpdatePlayerList;
+        HostMigrationManager.Migrated += OnHostMigrated;
+    }
 
-    private void OnDisable() => PlayerRegistry.Changed -= UpdatePlayerList;
+    private void OnDisable()
+    {
+        PlayerRegistry.Changed -= UpdatePlayerList;
+        HostMigrationManager.Migrated -= OnHostMigrated;
+    }
+
+    // HostMigrationManager đã dựng runner mới: bám lại để lobby tiếp tục chạy
+    private void OnHostMigrated(NetworkRunner newRunner)
+    {
+        if (this == null || newRunner == null) return;
+
+        _runner = newRunner;
+        _runner.AddCallbacks(this);
+        _sceneManager = newRunner.GetComponent<NetworkSceneManagerDefault>();
+        _inRoom = true;
+        _isTransitioning = false;
+
+        if (_leaveRoomBtn != null) _leaveRoomBtn.interactable = true;
+        if (_startGameBtn != null) _startGameBtn.interactable = _runner.IsServer;
+        UpdatePlayerList();
+        Debug.Log("[Lobby] Rebound to migrated runner. IsServer=" + _runner.IsServer);
+    }
 
     private void OnDestroy()
     {
@@ -118,6 +143,7 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
         _runner = runnerGO.AddComponent<NetworkRunner>();
         _runner.ProvideInput = provideInput;
         _runner.AddCallbacks(this);
+        HostMigrationManager.Attach(_runner);
 
         Debug.Log($"[Runner] Created new NetworkRunner on separate GameObject (ProvideInput={provideInput}).");
     }
@@ -198,6 +224,8 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
     public void OnShutdown(NetworkRunner runner, ShutdownReason shutdownReason)
     {
         Debug.Log($"[Callback] OnShutdown: reason={shutdownReason}, _isTransitioning={_isTransitioning}");
+        // Host migration: HostMigrationManager lo việc dựng runner mới, không reset UI
+        if (shutdownReason == ShutdownReason.HostMigration) return;
         if (_isTransitioning || this == null) return;
 
         // Panel solo không phụ thuộc mạng: lobby rớt thì vẫn giữ nguyên
@@ -206,7 +234,6 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
         // Chỉ reset trạng thái UI.
         _inRoom = false;
         _isSoloPanel = false;
-        if (_startSoloBtn != null) _startSoloBtn.interactable = false;
 
         if (statusText != null) statusText.text = "Lobby";
         if (_currentLocationText != null) _currentLocationText.text = "Rooms";
@@ -239,50 +266,8 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
     public void OnReliableDataReceived(NetworkRunner runner, PlayerRef player, ReliableKey key, ReadOnlySpan<byte> data) { }
     public void OnReliableDataProgress(NetworkRunner runner, PlayerRef player, ReliableKey key, float progress) { }
 
-    public async void OnHostMigration(NetworkRunner runner, HostMigrationToken hostMigrationToken)
-    {
-        Debug.LogWarning("[HostMigration] Starting host migration...");
-        _isTransitioning = true;
-        try
-        {
-            if (runner != null && !runner.IsShutdown)
-                await runner.Shutdown(shutdownReason: ShutdownReason.HostMigration);
-
-            if (this == null) return;
-
-            var runnerGO = new GameObject("NetworkRunner");
-            DontDestroyOnLoad(runnerGO);
-
-            _sceneManager = runnerGO.AddComponent<NetworkSceneManagerDefault>();
-            _runner = runnerGO.AddComponent<NetworkRunner>();
-            _runner.ProvideInput = true;
-            _runner.AddCallbacks(this);
-
-            var result = await _runner.StartGame(new StartGameArgs
-            {
-                GameMode = GameMode.AutoHostOrClient,
-                HostMigrationToken = hostMigrationToken,
-                SceneManager = _sceneManager
-            });
-
-            if (!result.Ok)
-            {
-                Debug.LogError("[HostMigration] Failed: " + result.ShutdownReason);
-            }
-            else if (this != null)
-            {
-                _inRoom = true;
-                if (_runner.IsServer) _runner.Spawn(_playerRegistryPrefab);
-                if (_startGameBtn != null) _startGameBtn.interactable = _runner.IsServer;
-                UpdatePlayerList();
-                Debug.Log("[HostMigration] Completed successfully. IsServer=" + _runner.IsServer);
-            }
-        }
-        finally
-        {
-            _isTransitioning = false;
-        }
-    }
+    // Host migration do HostMigrationManager xử lý (dùng chung cho lobby + scene Game)
+    public void OnHostMigration(NetworkRunner runner, HostMigrationToken hostMigrationToken) { }
 
     public void OnCustomAuthenticationResponse(NetworkRunner runner, Dictionary<string, object> data) { }
 
@@ -417,6 +402,8 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
         _isTransitioning = true;
         CloseSoloPanel();
 
+        loadingScreen.SetBool("Loading", true);
+
         try
         {
             _pendingNickName = ResolveNickName("Player " + UnityEngine.Random.Range(0, 5000));
@@ -450,10 +437,13 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
                 _isTransitioning = false;
                 await Connect();
             }
+
+            loadingScreen.SetBool("Loading", false);
         }
         finally
         {
             _isTransitioning = false;
+            loadingScreen.SetBool("Loading", false);
         }
     }
 
@@ -475,8 +465,6 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
 
         PlayerEntryUI entryUI = CreatePlayerEntry(soloClassContainer, ResolveNickName("Player"));
         if (entryUI != null) entryUI.SetOfflineInfo();
-
-        if (_startSoloBtn != null) _startSoloBtn.interactable = true;
     }
 
     private void CloseSoloPanel()
@@ -485,7 +473,6 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
 
         _isSoloPanel = false;
         ClearPlayerList();
-        if (_startSoloBtn != null) _startSoloBtn.interactable = false;
     }
 
     // Gắn vào nút "Start" của solo panel
@@ -495,7 +482,6 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
         if (!_isSoloPanel || _isStartingSolo) return;
 
         _isStartingSolo = true;
-        if (_startSoloBtn != null) _startSoloBtn.interactable = false;
 
         // Có thể lobby đang kết nối dở: chờ xong rồi mới chuyển
         while (_isTransitioning)
@@ -590,6 +576,7 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
         }
 
         _isTransitioning = true;
+        loadingScreen.SetBool("Loading", true);
         CloseSoloPanel();
         try
         {
@@ -630,10 +617,13 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
                 _isTransitioning = false;
                 await Connect();
             }
+
+            loadingScreen.SetBool("Loading", false);
         }
         finally
         {
             _isTransitioning = false;
+            loadingScreen.SetBool("Loading", false);
         }
     }
 
@@ -660,7 +650,6 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
 
             UpdatePlayerList(); // xóa entry (cả room lẫn solo)
             _isSoloPanel = false;
-            if (_startSoloBtn != null) _startSoloBtn.interactable = false;
             if (_leaveRoomBtn != null) _leaveRoomBtn.interactable = false;
             if (_startGameBtn != null) _startGameBtn.interactable = false;
             ShowWindow(true);

@@ -32,6 +32,8 @@ public class OptionsController : MonoBehaviour
         muteToggle.onValueChanged.AddListener(SetMute);
         fullscreenToggle.onValueChanged.AddListener(SetFullscreen);
         backButton.onClick.AddListener(CloseOptions);
+
+        CloseOptions();
     }
 
     // AUDIO

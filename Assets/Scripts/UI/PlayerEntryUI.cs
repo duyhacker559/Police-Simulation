@@ -6,12 +6,13 @@ using Fusion;
 public class PlayerEntryUI : MonoBehaviour
 {
     public Image playerAvatar;
-    public GameObject leftArrow;
-    public GameObject rightArrow;
 
     [Header("UI")]
     [SerializeField] private Image prevClass;
     [SerializeField] private Image nextClass;
+    [SerializeField] private TMP_Text playerNameText;
+    [SerializeField] private Color localPlayerNameColor = Color.green;
+    [SerializeField] private Color otherPlayerNameColor = Color.white;
 
     public static PlayerClass[] playerClass;
 
@@ -22,6 +23,12 @@ public class PlayerEntryUI : MonoBehaviour
     void Awake()
     {
         LoadClasses();
+        if (playerNameText == null)
+        {
+            Transform nt = transform.Find("PlayerName");
+            if (nt != null)
+                playerNameText = nt.GetComponent<TMP_Text>();
+        }
     }
 
     // Chỉ đọc asset một lần
@@ -36,6 +43,8 @@ public class PlayerEntryUI : MonoBehaviour
         _isOffline = true;
         _runner = null;
 
+        RefreshInteractableState();
+        RefreshNameColor();
         ApplyAvatar(PlayerPrefs.GetInt("SelectedClass", 0));
     }
 
@@ -45,6 +54,8 @@ public class PlayerEntryUI : MonoBehaviour
         _runner = runner;
         _isOffline = false;
 
+        RefreshInteractableState();
+        RefreshNameColor();
         ApplyAvatar(classIndex);
     }
 
@@ -71,6 +82,29 @@ public class PlayerEntryUI : MonoBehaviour
         return _playerRef == _runner.LocalPlayer;
     }
 
+    private void RefreshInteractableState()
+    {
+        bool canInteract = IsOwnEntry();
+
+        if (prevClass != null)
+        {
+            prevClass.enabled = canInteract;
+            prevClass.raycastTarget = canInteract;
+        }
+
+        if (nextClass != null)
+        {
+            nextClass.enabled = canInteract;
+            nextClass.raycastTarget = canInteract;
+        }
+    }
+
+    private void RefreshNameColor()
+    {
+        if (playerNameText == null) return;
+        playerNameText.color = IsOwnEntry() ? localPlayerNameColor : otherPlayerNameColor;
+    }
+
     private void ChangeAvatar(int direction)
     {
         if (playerClass == null || playerClass.Length == 0) return;
@@ -85,12 +119,6 @@ public class PlayerEntryUI : MonoBehaviour
             PlayerPrefs.Save();
             ApplyAvatar(selected);
             return;
-        }
-
-        if (!IsOwnEntry())
-        {
-            nextClass.enabled = false;
-            prevClass.enabled = false;
         }
 
         PlayerRegistry registry = PlayerRegistry.Instance;

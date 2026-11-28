@@ -13,7 +13,9 @@ public class PlayerInputCollector : MonoBehaviour, INetworkRunnerCallbacks
 
     private void Awake()
     {
-        _runner = FindObjectOfType<NetworkRunner>();
+        // Component nằm cùng GameObject với runner → lấy trực tiếp, tránh bắt nhầm runner cũ khi host migration
+        _runner = GetComponent<NetworkRunner>();
+        if (_runner == null) _runner = FindObjectOfType<NetworkRunner>();
         if (_runner != null)
             _runner.AddCallbacks(this);
     }

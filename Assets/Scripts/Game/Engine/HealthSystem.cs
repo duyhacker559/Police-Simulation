@@ -72,7 +72,8 @@ public class HealthSystem : NetworkBehaviour
     public override void Spawned()
     {
         // Khởi tạo networked values trên server; clients nhận qua replication.
-        if (Object.HasStateAuthority)
+        // Bỏ qua khi resume sau host migration (máu đã được copy từ snapshot).
+        if (Object.HasStateAuthority && !HostMigrationManager.IsResuming)
         {
             MaxHealth   = _maxHealthDefault;
             CurrentHealth = MaxHealth;
