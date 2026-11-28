@@ -19,14 +19,21 @@ public class SpawnPlayers : MonoBehaviour, INetworkRunnerCallbacks
     {
         _runner = FindObjectOfType<NetworkRunner>();
         if (_runner != null)
+        {
             _runner.AddCallbacks(this);
+
+            // Đảm bảo PlayerInputCollector tồn tại để thu thập input mỗi tick
+            if (_runner.GetComponent<PlayerInputCollector>() == null)
+                _runner.gameObject.AddComponent<PlayerInputCollector>();
+        }
         else
+        {
             Debug.LogError("[SpawnPlayers] Không tìm thấy NetworkRunner.");
+        }
     }
 
     private void Start()
     {
-        // Fallback: nếu OnPlayerJoined đã fired trước Awake
         if (!_spawned && _runner != null && _runner.IsRunning)
             StartCoroutine(SpawnAfterFrame(_runner));
     }
@@ -39,16 +46,34 @@ public class SpawnPlayers : MonoBehaviour, INetworkRunnerCallbacks
 
     public void OnPlayerJoined(NetworkRunner runner, PlayerRef player)
     {
-        if (player != runner.LocalPlayer) return;
-        StartCoroutine(SpawnAfterFrame(runner));
+        // Chỉ Host mới spawn — spawn cho TẤT CẢ player join (kể cả chính mình)
+        if (!runner.IsServer) return;
+
+        StartCoroutine(SpawnAfterFrame(runner, player));
     }
 
-    private IEnumerator SpawnAfterFrame(NetworkRunner runner)
+    private IEnumerator SpawnAfterFrame(NetworkRunner runner, PlayerRef? targetPlayer = null)
     {
-        if (_spawned) yield break;
-        _spawned = true;
+        if (_spawned && targetPlayer == null) yield break;
+        if (targetPlayer == null)
+        {
+            // fallback từ Start() — chỉ chạy khi là Host
+            if (!runner.IsServer) yield break;
+            _spawned = true;
+            // spawn cho tất cả player đang active
+            foreach (PlayerRef p in runner.ActivePlayers)
+                StartCoroutine(DoSpawn(runner, p));
+            yield break;
+        }
 
         yield return null; // chờ 1 frame để prefab load xong
+
+        yield return StartCoroutine(DoSpawn(runner, targetPlayer.Value));
+    }
+
+    private IEnumerator DoSpawn(NetworkRunner runner, PlayerRef player)
+    {
+        yield return null;
 
         BoxCollider2D area = GetComponent<BoxCollider2D>();
         Vector2 spawnPos = area != null
@@ -57,17 +82,17 @@ public class SpawnPlayers : MonoBehaviour, INetworkRunnerCallbacks
 
         int classIndex = 0;
         if (LobbyNetworkManager.PlayerAvatars != null)
-            LobbyNetworkManager.PlayerAvatars.TryGetValue(runner.LocalPlayer, out classIndex);
+            LobbyNetworkManager.PlayerAvatars.TryGetValue(player, out classIndex);
 
         int capturedClass = classIndex;
 
-        Debug.Log($"[SpawnPlayers] Spawning player class={capturedClass} at {spawnPos}");
+        Debug.Log($"[SpawnPlayers] Host spawning player={player} class={capturedClass} at {spawnPos}");
 
         runner.Spawn(
             playerPrefab,
             spawnPos,
             Quaternion.identity,
-            runner.LocalPlayer,
+            player,                     // input authority = player đó
             (r, networkObject) =>
             {
                 Player p = networkObject.GetComponent<Player>();

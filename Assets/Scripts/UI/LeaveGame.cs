@@ -19,6 +19,6 @@ public class LeaveGame : SimulationBehaviour
             while (!task.IsCompleted)
                 yield return null;
         }
-        SceneManager.LoadScene("Start");
+        SceneManager.LoadScene("Menu");
     }
 }

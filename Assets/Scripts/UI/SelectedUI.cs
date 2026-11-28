@@ -109,6 +109,7 @@ public class SelectedUI : MonoBehaviour
             Transform holder = SelectedItem.ItemData.holder;
             if (holder != null && SelectedItem.action == "Unequip")
             {
+                PlayerUI.Instance.audio_drop.Play();
                 holder.GetComponent<ItemHolder>().Unequip(true);
             } else
             {

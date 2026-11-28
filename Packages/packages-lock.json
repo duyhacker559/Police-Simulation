@@ -1,5 +1,12 @@
 {
   "dependencies": {
+    "com.photonengine.fusion-physics": {
+      "version": "https://github.com/Photon-Server/Photon-UPM.git#fusion/v2/fusion-physics",
+      "depth": 0,
+      "source": "git",
+      "dependencies": {},
+      "hash": "5fbc5031bdc2e2ced4be78a1739f95f6bc1c9ba9"
+    },
     "com.unity.2d.animation": {
       "version": "10.1.4",
       "depth": 1,

@@ -53,6 +53,8 @@ public class Enemy : NetworkBehaviour
     private float lifeTimer = 0f;
     private float dyingTimer = 0f;
 
+    [Header("Model")]
+    [SerializeField] private Transform render;
     [Networked] public NetworkString<_32> EnemyID { get; set; }
 
     public override void Spawned()
@@ -68,13 +70,16 @@ public class Enemy : NetworkBehaviour
         enemy_collider = GetComponent<BoxCollider2D>();
         ai_movement = GetComponent<EnemyAI>();
         health = GetComponent<HealthSystem>();
-        main_hand = transform.Find("Main").gameObject;
+
+        if (render == null) render = transform;
+
+        main_hand = render.Find("Main").gameObject;
         HandItem = main_hand.transform.Find("Item").transform;
-        model = transform.Find("Model").transform;
+        model = render.Find("Model").transform;
         leg_L = model.Find("LegL").transform;
         leg_R = model.Find("LegR").transform;
         try { leg_L2 = model.Find("LegL2").transform; leg_R2 = model.Find("LegR2").transform; } catch { }
-        onTopDisplay = transform.Find("Canvas");
+        onTopDisplay = render.Find("Canvas");
         if (onTopDisplay != null)
         {
             if (onTopDisplay.Find("HealthBar") != null) healthBar = onTopDisplay.Find("HealthBar").GetComponent<UnityEngine.UI.Slider>();

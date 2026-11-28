@@ -411,7 +411,6 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
             var result = await _runner.StartGame(new StartGameArgs
             {
                 GameMode = GameMode.Single,
-                Scene = SceneRef.FromIndex(1),
                 SceneManager = _sceneManager
             });
 
@@ -422,6 +421,8 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
                 _inRoom = true;
                 PlayerNickNames[_runner.LocalPlayer] = _pendingNickName;
                 PlayerAvatars[_runner.LocalPlayer] = 0;
+
+                await Task.Delay(2000);
 
                 int buildIndex = GetBuildIndexBySceneName("Game");
                 Debug.Log($"[Offline] Started Single mode. Loading scene 'Game' (buildIndex={buildIndex}).");
@@ -522,7 +523,7 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
         }
     }
 
-    public void OnStartGamePressed()
+    public async void OnStartGamePressed()
     {
         Debug.Log($"[Action] OnStartGamePressed(), _runner={(_runner != null)}, IsServer={(_runner != null && _runner.IsServer)}");
         if (_runner == null || !_runner.IsServer) return;
@@ -532,6 +533,9 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
 
         int buildIndex = GetBuildIndexBySceneName("Game");
         Debug.Log($"[Room] Loading scene 'Game' (buildIndex={buildIndex}).");
+
+        await Task.Delay(2000);
+
         if (buildIndex >= 0)
             _runner.LoadScene(SceneRef.FromIndex(buildIndex));
         else

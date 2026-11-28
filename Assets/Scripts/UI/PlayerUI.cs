@@ -46,6 +46,17 @@ public class PlayerUI : NetworkBehaviour
     [SerializeField] Transform Notif_UI = null;
     [SerializeField] Transform Notif_Prefab = null;
 
+    [Header("Sounds")]
+    [SerializeField] public AudioSource audio_purchase;
+    [SerializeField] public AudioSource audio_sell;
+    [SerializeField] public AudioSource audio_grab;
+    [SerializeField] public AudioSource audio_boost;
+    [SerializeField] public AudioSource audio_upgrade;
+    [SerializeField] public AudioSource audio_shop;
+    [SerializeField] public AudioSource audio_equip;
+    [SerializeField] public AudioSource audio_unequip;
+    [SerializeField] public AudioSource audio_drop;
+
     [Header("Other UI")]
 
     [SerializeField] GameObject Loadout_UI = null;
@@ -354,6 +365,68 @@ public class PlayerUI : NetworkBehaviour
         }
     }
 
+    // -------------------------------------------------------------------------
+    // Sound helpers
+    // -------------------------------------------------------------------------
+    public static void PlayRandomSound(List<AudioSource> sources)
+    {
+        if (Instance == null) return;
+        Instance.PlayRandomSoundInternal(sources);
+    }
+
+    private void PlayRandomSoundInternal(List<AudioSource> sources)
+    {
+        if (sources == null || sources.Count == 0) return;
+
+        // Đếm trước để không tạo rác bộ nhớ (GC Alloc) mỗi lần trúng đòn
+        int availableCount = 0;
+        int validCount = 0;
+
+        for (int i = 0; i < sources.Count; i++)
+        {
+            if (sources[i] == null) continue;
+            validCount++;
+            if (!sources[i].isPlaying) availableCount++;
+        }
+
+        if (availableCount > 0)
+        {
+            UnityEngine.Random.InitState((int)Time.time);
+            int target = UnityEngine.Random.Range(0, availableCount);
+            int current = 0;
+            for (int i = 0; i < sources.Count; i++)
+            {
+                if (sources[i] != null && !sources[i].isPlaying)
+                {
+                    if (current == target)
+                    {
+                        sources[i].Play();
+                        return;
+                    }
+                    current++;
+                }
+            }
+        }
+        else if (validCount > 0)
+        {
+            UnityEngine.Random.InitState((int)Time.time);
+            int target = UnityEngine.Random.Range(0, validCount);
+            int current = 0;
+            for (int i = 0; i < sources.Count; i++)
+            {
+                if (sources[i] != null)
+                {
+                    if (current == target)
+                    {
+                        sources[i].Play();
+                        return;
+                    }
+                    current++;
+                }
+            }
+        }
+    }
+
     // Chat
 
     [Rpc(RpcSources.All, RpcTargets.All)]
@@ -447,6 +520,7 @@ public class PlayerUI : NetworkBehaviour
     public void OpenShop(int shopIndex)
     {
         inShop = true;
+        PlayerUI.Instance.audio_shop.Play();
 
         SelectedShopItem.ShopID = shopIndex;
         Iventory_UI.SetActive(false);

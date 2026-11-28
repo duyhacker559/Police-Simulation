@@ -1338,12 +1338,15 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 770d151b31a877144a213695cab4e5f7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _maxHealth: 100
+  _maxHealthDefault: 100
   _destroyOnDeath: 1
-  _maxArmor: 100
-  _currentArmor: 0
+  _maxArmorDefault: 0
   _damageColor: {r: 1, g: 0, b: 0, a: 1}
   _healColor: {r: 0, g: 1, b: 0, a: 1}
+  _CurrentHealth: 0
+  _MaxHealth: 0
+  _CurrentArmor: 0
+  _MaxArmor: 0
   _defense: 0
   baseArmor: 50
   baseDefense: 0
@@ -1352,7 +1355,10 @@ MonoBehaviour:
   damageBonus: 0
   defenseBonus: 0
   deathAnim: 
-  hurt: {fileID: 8392984157820755690}
+  hurt:
+  - {fileID: 3224225056959503945}
+  heal: []
+  model: {fileID: 0}
 --- !u!195 &5591387431694869499
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -1407,6 +1413,7 @@ MonoBehaviour:
   animator: {fileID: 2406903251079349152}
   deathAnim:
   - {fileID: 7400000, guid: be6ab2b9c9343df48b5a9de1bf5986b8, type: 2}
+  render: {fileID: 0}
   _EnemyID:
     _length: 0
     _data:

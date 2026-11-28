@@ -69,9 +69,65 @@ public class PlayerInventory : NetworkBehaviour
     {
     }
 
-    [Rpc(RpcSources.All, RpcTargets.All)]
+    // ===================== Inventory helpers =====================
+
+    private void RefreshInventoryUI()
+    {
+        if (Object.HasInputAuthority && PlayerUI.UI != null)
+        {
+            PlayerUI.UI.transform.GetComponent<PlayerUI>().UpdateInventory();
+        }
+    }
+
+    private void RemoveItemLocal(ItemInstance item)
+    {
+        int index = Items.IndexOf(item);
+        if (index < 0) return;
+
+        if (item.storage != null) item.storage.gameObject.SetActive(false);
+        if (holdingItem == item) holdingItem = null;
+
+        for (int i = 0; i < Armor.Count; i++)
+        {
+            if (Armor[i] == item) Armor[i] = null;
+        }
+
+        Items.RemoveAt(index);
+        healthSystem.calculateArmor(Armor, holdingItem);
+    }
+
+    // Chỉ gọi trên StateAuthority: đồng bộ item cho client, xóa nếu đã hết
+    private void SyncItem(ItemInstance item)
+    {
+        Rpc_UpdateItem(item.itemID, (new ItemInstanceSender(item)).ToJson());
+        if (item.amount <= 0)
+        {
+            RemoveItemLocal(item);
+        }
+        RefreshInventoryUI();
+    }
+
+    // ===================== Holding / Wearing =====================
+
+    [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
+    private void Rpc_RequestHolding(int itemIndex)
+    {
+        ItemInstance item = null;
+        if (itemIndex != -1)
+        {
+            item = GetItemInstanceFromID(itemIndex);
+            if (item == null) return;
+        }
+
+        holdingItem = item;
+        healthSystem.calculateArmor(Armor, holdingItem);
+        Rpc_Holding(itemIndex);
+    }
+
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
     public void Rpc_Holding(int itemIndex)
     {
+        if (Object.HasStateAuthority) return;
         if (itemIndex == -1)
         {
             holdingItem = null;
@@ -90,29 +146,39 @@ public class PlayerInventory : NetworkBehaviour
     public void Holding(ItemInstance item)
     {
         holdingItem = item;
-        if (holdingItem != null)
-        {
-            if (Items.Contains(item))
-            {
-                Rpc_Holding(item.itemID);
-            }
-        }
-        else
-        {
-            Rpc_Holding(-1);
-        }
         healthSystem.calculateArmor(Armor, holdingItem);
+
+        if (item != null && !Items.Contains(item)) return;
+        int id = item != null ? item.itemID : -1;
+
+        if (Object.HasStateAuthority) Rpc_Holding(id);
+        else Rpc_RequestHolding(id);
     }
 
-    [Rpc(RpcSources.All, RpcTargets.All)]
+    [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
+    private void Rpc_RequestWearing(int itemIndex, int slot)
+    {
+        if (slot < 0 || slot >= Armor.Count) return;
+
+        ItemInstance item = null;
+        if (itemIndex != -1)
+        {
+            item = GetItemInstanceFromID(itemIndex);
+            if (item == null) return;
+        }
+
+        Armor[slot] = item;
+        healthSystem.calculateArmor(Armor, holdingItem);
+        Rpc_Wearing(itemIndex, slot);
+    }
+
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
     public void Rpc_Wearing(int itemIndex, int slot)
     {
+        if (Object.HasStateAuthority) return;
         if (itemIndex == -1)
         {
-            if (Armor[slot] != null)
-            {
-                Armor[slot] = null;
-            }
+            Armor[slot] = null;
         }
         else
         {
@@ -128,19 +194,16 @@ public class PlayerInventory : NetworkBehaviour
     public void Wearing(ItemInstance item, int slot)
     {
         Armor[slot] = item;
-        if (Armor[slot] != null)
-        {
-            if (Items.Contains(item))
-            {
-                Rpc_Wearing(item.itemID, slot);
-            }
-        }
-        else
-        {
-            Rpc_Wearing(-1, slot);
-        }
         healthSystem.calculateArmor(Armor, holdingItem);
+
+        if (item != null && !Items.Contains(item)) return;
+        int id = item != null ? item.itemID : -1;
+
+        if (Object.HasStateAuthority) Rpc_Wearing(id, slot);
+        else Rpc_RequestWearing(id, slot);
     }
+
+    // ===================== Item lookup =====================
 
     public int FindItem(ItemInstance item)
     {
@@ -160,18 +223,8 @@ public class PlayerInventory : NetworkBehaviour
 
     public ItemInstance GetItemInstanceFromID(int id)
     {
-        int index = 0;
-        for (index = 0; index < Items.Count; index++)
-        {
-            if (Items[index] != null)
-            {
-                if (Items[index].itemID == id)
-                {
-                    return Items[index];
-                }
-            }
-        }
-        return null;
+        int index = GetItemIndexFromID(id);
+        return index >= 0 ? Items[index] : null;
     }
 
     public int GetItemIndexFromID(int id)
@@ -190,172 +243,156 @@ public class PlayerInventory : NetworkBehaviour
         return -1;
     }
 
-    [Rpc(RpcSources.All, RpcTargets.All)]
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
     private void Rpc_UpdateItem(int id, string json)
     {
+        if (Object.HasStateAuthority) return;
+        ItemInstance item = GetItemInstanceFromID(id);
+        if (item == null) return;
+
         ItemInstance data = new ItemInstance(JsonUtility.FromJson<ItemInstanceSender>(json));
-        int index = GetItemIndexFromID((int)id);
+        item.amount = data.amount;
+        if (data.attachments != null && data.attachments.Count > 0) item.attachments = data.attachments;
 
-        Items[index].amount = data.amount;
-
-        if (Items[index].amount <= 0)
+        if (item.amount <= 0)
         {
-            Items[index].storage.gameObject.SetActive(false);
-            Items.RemoveAt(index);
+            RemoveItemLocal(item);
         }
+        RefreshInventoryUI();
     }
+
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    private void Rpc_RemoveItem(int id)
+    {
+        ItemInstance item = GetItemInstanceFromID(id);
+        if (item == null) return;
+
+        RemoveItemLocal(item);
+        RefreshInventoryUI();
+    }
+
+    // ===================== Drop =====================
 
     [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
     private void Rpc_DropItem(int id, int amount)
     {
-        int index = GetItemIndexFromID(id);
-        if (Items[index] != null)
-        {
-            if (Items[index].itemRef.isConsumable || Items[index].itemRef._itemType == ItemType.QuestItem)
-            {
-                int DropAmount = (int)Mathf.Min(amount, Items[index].amount);
-                GameManager.Instance.SpawnItem(Items[index].itemRef, DropAmount, transform.position, new Quaternion(0, 0, 0, 0));
+        ItemInstance item = GetItemInstanceFromID(id);
+        if (item == null || amount <= 0) return;
 
-                Items[index].amount -= DropAmount;
-                Rpc_UpdateItem(id, (new ItemInstanceSender(Items[index])).ToJson());
-                if (Items[index].amount <= 0)
-                {
-                    Items.RemoveAt(index);
-                }
-            }
-            else
-            {
-                GameManager.SpawnItem(Items[index], transform.position, new Quaternion(0, 0, 0, 0));
-                Items[index].amount = 0;
-                Rpc_UpdateItem(id, (new ItemInstanceSender(Items[index])).ToJson());
-                Items.RemoveAt(index);
-            }
+        if (item.itemRef.isConsumable || item.itemRef._itemType == ItemType.QuestItem)
+        {
+            int DropAmount = (int)Mathf.Min(amount, item.amount);
+            GameManager.Instance.SpawnItem(item.itemRef, DropAmount, transform.position, new Quaternion(0, 0, 0, 0));
+
+            item.amount -= DropAmount;
+            SyncItem(item);
+        }
+        else
+        {
+            // Không sửa amount của item gốc vì vật phẩm vừa rơi ra có thể đang dùng chung dữ liệu này
+            GameManager.SpawnItem(item, transform.position, new Quaternion(0, 0, 0, 0));
+            Rpc_RemoveItem(id);
         }
     }
 
     public void DropItem(ItemInstance item, int amount)
     {
-        if (Items.Contains(item)) { }
-        else return;
-        int index = Items.IndexOf(item);
-        if (Items[index] != null)
+        if (item == null || !Items.Contains(item)) return;
+
+        if (item.itemRef.isConsumable || item.itemRef._itemType == ItemType.QuestItem)
         {
-            if (Items[index].itemRef.isConsumable || Items[index].itemRef._itemType == ItemType.QuestItem)
-            {
-                int DropAmount = (int)Mathf.Min(amount, Items[index].amount);
-                if (!Object.HasStateAuthority)
-                {
-                    Items[index].amount -= DropAmount;
-                }
-                Rpc_DropItem(Items[index].itemID, DropAmount);
-            }
-            else
-            {
-                Rpc_DropItem(Items[index].itemID, Items[index].amount);
-            }
+            Rpc_DropItem(item.itemID, (int)Mathf.Min(amount, item.amount));
+        }
+        else
+        {
+            Rpc_DropItem(item.itemID, item.amount);
         }
     }
 
-    [Rpc(RpcSources.All, RpcTargets.All)]
+    // ===================== Use =====================
+
+    [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
+    private void Rpc_RequestUseItem(int id, Vector3 pos, float look)
+    {
+        ItemInstance item = GetItemInstanceFromID(id);
+        if (item == null || !item.itemRef.isConsumable || item.amount <= 0) return;
+
+        Rpc_UseItem(id, pos, look);
+    }
+
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
     private void Rpc_UseItem(int id, Vector3 pos, float look)
     {
-        int index = GetItemIndexFromID(id);
-        if (Items[index] != null)
+        ItemInstance item = GetItemInstanceFromID(id);
+        if (item == null) return;
+
+        if (item.itemRef.canShoot)
         {
-            if (Items[index].itemRef.isConsumable && Items[index].amount > 0)
+            for (int i = 0; i < item.itemRef.fireAmount; i++)
             {
-
-                if (Items[index].itemRef.canShoot)
-                {
-                    Vector3 CurrentPos = pos;
-
-                    for (int i = 0; i < Items[index].itemRef.fireAmount; i++)
-                    {
-                        GameManager.SummonProjectile(transform.gameObject,
-                            CurrentPos,
-                            Quaternion.Euler(0, 0, look + UnityEngine.Random.Range(-Items[index].itemRef.spread, Items[index].itemRef.spread)),
-                            new ProjectileData(
-                                Items[index].itemRef.bulletSpeed,
-                                Items[index].itemRef.damage,
-                                Items[index].itemRef.knockBack,
-                                Items[index].itemRef.knockBack_Duration,
-                                Items[index].itemRef.bulletLifetime,
-                                Items[index].itemRef.effects,
-                                Items[index].itemRef.projectileDat,
-                                Game.g_enemies.transform
-                            ),
-                            Items[index].itemRef.projectile
-                        );
-                    }
-                }
-
-                if (Object.HasStateAuthority)
-                {
-                    foreach (Modify mod in Items[index].itemRef.consumeEffect)
-                    {
-                        switch (mod.modify_ID)
-                        {
-                            case "HP":
-                                player.health.Heal(mod.modify_IntValue);
-                                break;
-                            case "MP":
-                                player.GainMana((float)mod.modify_IntValue);
-                                break;
-                            case "AP":
-                                player.health.AddArmor((int)mod.modify_IntValue);
-                                break;
-                            default:
-                                break;
-                        }
-                    }
-
-                    foreach (DamageEffect effect in Items[index].itemRef.effects.ToList<DamageEffect>())
-                    {
-                        player.health.addEffect(effect);
-                    }
-
-                    Items[index].amount -= 1;
-                    Rpc_UpdateItem(id, (new ItemInstanceSender(Items[index])).ToJson());
-                    if (Items[index].amount <= 0)
-                    {
-                        Items.RemoveAt(index);
-                    }
-
-                    if (Object.HasStateAuthority)
-                    {
-                        PlayerUI.UI.transform.GetComponent<PlayerUI>().UpdateInventory();
-                    }
-                }
+                GameManager.SummonProjectile(transform.gameObject,
+                    pos,
+                    Quaternion.Euler(0, 0, look + UnityEngine.Random.Range(-item.itemRef.spread, item.itemRef.spread)),
+                    new ProjectileData(
+                        item.itemRef.bulletSpeed,
+                        item.itemRef.damage,
+                        item.itemRef.knockBack,
+                        item.itemRef.knockBack_Duration,
+                        item.itemRef.bulletLifetime,
+                        item.itemRef.effects,
+                        item.itemRef.projectileDat,
+                        Game.g_enemies.transform
+                    ),
+                    item.itemRef.projectile
+                );
             }
         }
+
+        if (!Object.HasStateAuthority) return;
+
+        foreach (Modify mod in item.itemRef.consumeEffect)
+        {
+            switch (mod.modify_ID)
+            {
+                case "HP":
+                    player.health.Heal(mod.modify_IntValue);
+                    break;
+                case "MP":
+                    player.GainMana((float)mod.modify_IntValue);
+                    break;
+                case "AP":
+                    player.health.AddArmor((int)mod.modify_IntValue);
+                    break;
+                default:
+                    break;
+            }
+        }
+
+        foreach (DamageEffect effect in item.itemRef.effects.ToList<DamageEffect>())
+        {
+            player.health.addEffect(effect);
+        }
+
+        item.amount -= 1;
+        SyncItem(item);
     }
 
     public void UseItem(ItemInstance item)
     {
-        if (Items.Contains(item)) { }
-        else return;
-        int index = Items.IndexOf(item);
-        if (Items[index] != null)
+        if (item == null || !Items.Contains(item)) return;
+
+        if (item.itemRef.isConsumable && item.amount > 0)
         {
-            if (Items[index].itemRef.isConsumable && Items[index].amount > 0)
-            {
-                Vector2 fireDirection = (Camera.main.ScreenToWorldPoint(Input.mousePosition) - transform.position).normalized;
-                float angle = Mathf.Atan2(fireDirection.y, fireDirection.x) * Mathf.Rad2Deg;
+            Vector2 fireDirection = (Camera.main.ScreenToWorldPoint(Input.mousePosition) - transform.position).normalized;
+            float angle = Mathf.Atan2(fireDirection.y, fireDirection.x) * Mathf.Rad2Deg;
 
-                Vector3 CurrentPos = transform.position;
-
-                Rpc_UseItem(item.itemID, CurrentPos, angle);
-
-                if (!Object.HasStateAuthority)
-                {
-                    Items[index].amount -= 1;
-                    PlayerUI.UI.transform.GetComponent<PlayerUI>().UpdateInventory();
-                }
-            }
+            Rpc_RequestUseItem(item.itemID, transform.position, angle);
         }
     }
 
-    [Rpc(RpcSources.All, RpcTargets.All)]
+    // ===================== Pick up / Sell =====================
+
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
     private void Rpc_WIN()
     {
         PlayerUI.UI.transform.GetComponent<PlayerUI>().WIN_Game();
@@ -368,78 +405,79 @@ public class PlayerInventory : NetworkBehaviour
         {
             foreach (Transform item in Game.g_items.transform)
             {
-                if ((item.position - transform.position).magnitude < pickUpRange)
+                if (item.name == id && (item.position - transform.position).magnitude < pickUpRange)
                 {
                     ItemObject itemObject = item.GetComponent<ItemObject>();
                     ItemInstance itemData = itemObject.Data;
-                    if (item.name == id)
+
+                    if (itemData.itemRef.useOnDelete)
                     {
-                        if (itemData.itemRef.useOnDelete)
+                        int amount = itemData.amount;
+                        foreach (Modify mod in itemData.itemRef.consumeEffect)
                         {
-                            int amount = itemData.amount;
-                            foreach (Modify mod in itemData.itemRef.consumeEffect)
+                            switch (mod.modify_ID)
                             {
-                                switch (mod.modify_ID)
-                                {
-                                    case "HP":
-                                        player.health.Heal(mod.modify_IntValue * amount);
-                                        break;
-                                    case "MP":
-                                        player.GainMana((float)mod.modify_IntValue * amount);
-                                        break;
-                                    case "AP":
-                                        player.health.AddArmor((int)mod.modify_IntValue * amount);
-                                        break;
-                                    case "Cash":
-                                        player.cash += (int)mod.modify_IntValue * amount;
-                                        break;
-                                    default:
-                                        break;
-                                }
+                                case "HP":
+                                    player.health.Heal(mod.modify_IntValue * amount);
+                                    break;
+                                case "MP":
+                                    player.GainMana((float)mod.modify_IntValue * amount);
+                                    break;
+                                case "AP":
+                                    player.health.AddArmor((int)mod.modify_IntValue * amount);
+                                    break;
+                                case "Cash":
+                                    player.cash += (int)mod.modify_IntValue * amount;
+                                    break;
+                                default:
+                                    break;
                             }
-
-                            foreach (DamageEffect effect in itemData.itemRef.effects.ToList<DamageEffect>())
-                            {
-                                player.health.addEffect(effect);
-                            }
-
-                            Runner.Despawn(item.gameObject.GetComponent<NetworkObject>());
-                            healthSystem.UpdateStats();
-                            player.UpdateCash(player.cash);
                         }
-                        else
+
+                        foreach (DamageEffect effect in itemData.itemRef.effects.ToList<DamageEffect>())
                         {
-                            if (itemData.itemRef.itemID == "TheCure")
-                            {
-                                Rpc_WIN();
-                                DayNightCycle2D.timeScale = 0f;
-                                foreach (Transform enemy in Game.g_enemies.transform)
-                                {
-                                    try
-                                    {
-                                        HealthSystem healthSystem = enemy.GetComponent<HealthSystem>();
-                                        healthSystem.TakeDamage(999999999);
-                                    }
-                                    catch
-                                    {
-                                    }
-                                }
-                            }
-
-                            AddItem(itemData);
-                            Runner.Despawn(item.gameObject.GetComponent<NetworkObject>());
-                            Rpc_ClientAddItem(new ItemInstanceSender(itemData).ToJson());
+                            player.health.addEffect(effect);
                         }
-                        return;
+
+                        Runner.Despawn(item.gameObject.GetComponent<NetworkObject>());
+                        healthSystem.UpdateStats();
+                        player.UpdateCash(player.cash);
                     }
+                    else
+                    {
+                        if (itemData.itemRef.itemID == "TheCure")
+                        {
+                            Rpc_WIN();
+                            DayNightCycle2D.timeScale = 0f;
+                            foreach (Transform enemy in Game.g_enemies.transform)
+                            {
+                                try
+                                {
+                                    enemy.GetComponent<HealthSystem>().TakeDamage(999999999);
+                                }
+                                catch (System.Exception e)
+                                {
+                                    Debug.LogException(e);
+                                }
+                            }
+                        }
+
+                        string json = new ItemInstanceSender(itemData).ToJson();
+                        AddItem(itemData);
+                        Runner.Despawn(item.gameObject.GetComponent<NetworkObject>());
+                        Rpc_ClientAddItem(json);
+                    }
+                    return;
                 }
             }
         }
     }
 
-    [Rpc(RpcSources.All, RpcTargets.All)]
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
     private void Rpc_ClientAddItem(string json)
     {
+        // StateAuthority đã gọi AddItem() trực tiếp rồi — chỉ chạy trên client khác
+        if (Object.HasStateAuthority) return;
         AddItem(new ItemInstance(JsonUtility.FromJson<ItemInstanceSender>(json)));
     }
 
@@ -449,45 +487,38 @@ public class PlayerInventory : NetworkBehaviour
         if (index >= 0 && (item.itemRef.isConsumable || item.itemRef._itemType == ItemType.QuestItem))
         {
             Items[index].amount += item.amount;
-            if (Object.HasInputAuthority) PlayerUI.Instance.PrintNotif("Picked up " + item.amount + " " + item.itemRef.itemName);
         }
         else
         {
             Items.Add(new ItemInstance(_itemIndex++, item));
-            if (Object.HasInputAuthority) PlayerUI.Instance.PrintNotif("Picked up " + item.amount + " " + item.itemRef.itemName);
         }
+
         if (Object.HasInputAuthority)
         {
-            if (PlayerUI.UI != null)
-            {
-                PlayerUI.UI.GetComponent<PlayerUI>().UpdateInventory();
-            }
+            PlayerUI.Instance.PrintNotif("Picked up " + item.amount + " " + item.itemRef.itemName);
         }
+        RefreshInventoryUI();
     }
 
-    [Rpc(RpcSources.All, RpcTargets.All)]
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
     private void Rpc_Cash(int cash)
     {
+        if (Object.HasStateAuthority) return;
         player.cash = cash;
     }
 
     [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
     private void Rpc_Sell(int id)
     {
-        int index = GetItemIndexFromID(id);
-        if (Items[index] != null)
-        {
-            if (Items[index].itemRef.canSell)
-            {
-                int earn = (int)(Items[index].itemRef.value * (Items[index].amount / Items[index].itemRef.amountThreshold));
-                player.cash += earn;
+        ItemInstance item = GetItemInstanceFromID(id);
+        if (item == null || !item.itemRef.canSell) return;
 
-                Items[index].amount = 0;
-                Rpc_UpdateItem(id, (new ItemInstanceSender(Items[index])).ToJson());
-                Rpc_Cash(player.cash);
-                Items.RemoveAt(index);
-            }
-        }
+        int earn = (int)(item.itemRef.value * (item.amount / item.itemRef.amountThreshold));
+        player.cash += earn;
+        Rpc_Cash(player.cash);
+
+        item.amount = 0;
+        SyncItem(item);
     }
 
     public void SellItem(ItemInstance item)
@@ -495,9 +526,12 @@ public class PlayerInventory : NetworkBehaviour
         int index = FindItem(item);
         if (index >= 0 && item.itemRef.canSell)
         {
+            PlayerUI.Instance.audio_sell.Play();
             Rpc_Sell(item.itemID);
         }
     }
+
+    // ===================== Scan =====================
 
     private Transform FindNearItem()
     {
@@ -598,6 +632,8 @@ public class PlayerInventory : NetworkBehaviour
 
         return nearest;
     }
+
+    // ===================== Models =====================
 
     void GetWeaponModel(string model)
     {
@@ -717,52 +753,44 @@ public class PlayerInventory : NetworkBehaviour
         }
     }
 
+    // ===================== Revive =====================
+
     [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
     private void Rpc_RevivePlayer(string playerName)
     {
-        Transform revivePlayer = null;
+        Player target = null;
 
         foreach (Transform ally in Game.g_players.transform)
         {
             if (ally.name == playerName)
             {
-                revivePlayer = ally;
+                target = ally.GetComponent<Player>();
                 break;
             }
         }
 
-        if (revivePlayer != null)
-        {
-            int index = CheckForMedkit();
-            if (index >= 0)
-            {
-                ItemInstance medkit = Items[index];
+        if (target == null || !target.fallen) return;
 
-                if (medkit != null)
-                {
-                    if (medkit.amount > 0)
-                    {
-                        medkit.amount--;
-                        revivePlayer.GetComponent<Player>().Revive();
+        int index = CheckForMedkit();
+        if (index < 0) return;
 
-                        Rpc_UpdateItem(medkit.itemID, (new ItemInstanceSender(Items[index])).ToJson());
-                        if (Items[index].amount <= 0)
-                        {
-                            Items.RemoveAt(index);
-                        }
-                    }
-                }
-            }
-        }
+        ItemInstance medkit = Items[index];
+        if (medkit.amount <= 0) return;
+
+        medkit.amount--;
+        target.Revive();
+        SyncItem(medkit);
     }
+
+    // ===================== Update =====================
 
     void Update()
     {
         if (Runner == null) return;
         if (Object.HasInputAuthority)
         {
-            scanTimer += Time.fixedDeltaTime;
-            reloadCheckTimer += Time.fixedDeltaTime;
+            scanTimer += Time.deltaTime;
+            reloadCheckTimer += Time.deltaTime;
 
             if (!PlayerUI.isChatting)
             {
@@ -835,6 +863,7 @@ public class PlayerInventory : NetworkBehaviour
 
                 if (!PlayerUI.isChatting && Input.GetKeyDown(item.Data.itemRef.inputKey))
                 {
+                    PlayerUI.Instance.audio_grab.Play();
                     Rpc_AddItem(nearestItem.name);
                     nearestItem = null;
                 }
@@ -849,7 +878,7 @@ public class PlayerInventory : NetworkBehaviour
 
                     if (!PlayerUI.isChatting && Input.GetKey(KeyCode.E))
                     {
-                        revivePower += Time.fixedDeltaTime;
+                        revivePower += Time.deltaTime;
                         if (revivePower >= 5f)
                         {
                             int itemIndex = CheckForMedkit();
@@ -869,8 +898,9 @@ public class PlayerInventory : NetworkBehaviour
 
                     canvas.GetComponent<Image>().fillAmount = Mathf.Clamp01(revivePower / 5f);
                 }
-                catch
+                catch (System.Exception e)
                 {
+                    Debug.LogException(e);
                 }
             }
 
@@ -881,7 +911,7 @@ public class PlayerInventory : NetworkBehaviour
 
                 if (!PlayerUI.isChatting && Input.GetKey(KeyCode.E))
                 {
-                    shopPower += Time.fixedDeltaTime;
+                    shopPower += Time.deltaTime;
                     if (shopPower >= 1f)
                     {
                         PlayerUI playerUI = PlayerUI.UI.transform.GetComponent<PlayerUI>();
@@ -920,7 +950,7 @@ public class PlayerInventory : NetworkBehaviour
 
                 if (!PlayerUI.isChatting && Input.GetKey(KeyCode.E))
                 {
-                    blackSmithPower += Time.fixedDeltaTime;
+                    blackSmithPower += Time.deltaTime;
                     if (blackSmithPower >= 1f)
                     {
 
@@ -932,6 +962,7 @@ public class PlayerInventory : NetworkBehaviour
                             {
                                 if (blackSmith.data.addHP)
                                 {
+                                    PlayerUI.Instance.audio_boost.Play();
                                     Rpc_Upgrade(blackSmithOwner);
                                 }
                                 else
@@ -940,6 +971,7 @@ public class PlayerInventory : NetworkBehaviour
                                     {
                                         if (holdingItem.itemRef.canAttack)
                                         {
+                                            PlayerUI.Instance.audio_upgrade.Play();
                                             Rpc_Upgrade(blackSmithOwner);
                                         }
                                     }
@@ -974,7 +1006,7 @@ public class PlayerInventory : NetworkBehaviour
                 {
                     CheckReload();
                 }
-                reloadCheckTimer -= 0.5f;
+                reloadCheckTimer = -0.5f;
             }
         }
         else
@@ -997,6 +1029,8 @@ public class PlayerInventory : NetworkBehaviour
         }
     }
 
+    // ===================== Shop / BlackSmith =====================
+
     [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
     public void Rpc_Upgrade(int shopID)
     {
@@ -1004,44 +1038,41 @@ public class PlayerInventory : NetworkBehaviour
 
         BlackSmith blackSmith = shopKeeper.GetComponent<BlackSmith>();
 
-        if (blackSmith != null)
+        if (blackSmith == null || player.cash < blackSmith.data.cost) return;
+
+        if (blackSmith.data.addHP)
         {
-            if (player.cash >= blackSmith.data.cost)
+            player.cash -= blackSmith.data.cost;
+            Rpc_Cash(player.cash);
+
+            healthSystem.AddMaxHP((float)blackSmith.data.health);
+            return;
+        }
+
+        if (holdingItem != null && holdingItem.itemRef && holdingItem.itemRef.canAttack)
+        {
+            if (blackSmith.data.canUpgrade)
             {
-                if (blackSmith.data.addHP)
-                {
-                    player.cash -= blackSmith.data.cost;
-
-                    healthSystem.AddMaxHP((float)blackSmith.data.health);
-                    return;
-                }
-
-                if (holdingItem != null && holdingItem.itemRef)
-                {
-                    if (holdingItem.itemRef.canAttack)
-                    {
-                        if (blackSmith.data.canUpgrade)
-                        {
-                            holdingItem.attachments.Add(blackSmith.data.upgrade);
-                        }
-
-                        if (blackSmith.data.canRepair && holdingItem.itemRef.canShoot)
-                        {
-                            holdingItem.amount += (int)(holdingItem.itemRef.durability * blackSmith.data.repartAmount);
-                        }
-
-                        player.cash -= blackSmith.data.cost;
-
-                        Rpc_UpdateItem(holdingItem.itemID, (new ItemInstanceSender(holdingItem)).ToJson());
-                    }
-                }
+                holdingItem.attachments.Add(blackSmith.data.upgrade);
             }
+
+            if (blackSmith.data.canRepair && holdingItem.itemRef.canShoot)
+            {
+                holdingItem.amount += (int)(holdingItem.itemRef.durability * blackSmith.data.repartAmount);
+            }
+
+            player.cash -= blackSmith.data.cost;
+            Rpc_Cash(player.cash);
+
+            SyncItem(holdingItem);
         }
     }
 
     [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
     public void Rpc_Purchase(string item, int amount, int shopID)
     {
+        if (amount <= 0) return;
+
         Transform shopKeeper = Game.g_shops.transform.GetChild(shopID);
 
         Shop shop = shopKeeper.GetComponent<Shop>();
@@ -1054,31 +1085,34 @@ public class PlayerInventory : NetworkBehaviour
                 {
                     player.cash -= amount * trade.cost;
 
-                    ItemInstance newItem = new ItemInstance(trade.item);
-
                     if (trade.item.isWeapon)
                     {
                         for (int i = 0; i < amount; i++)
                         {
+                            ItemInstance weapon;
                             if (trade.item.weaponType == WeaponType.Melee)
                             {
-                                newItem = new ItemInstance(trade.item, 0, 1);
+                                weapon = new ItemInstance(trade.item, 0, 1);
                             }
                             else
                             {
-                                newItem = new ItemInstance(trade.item, trade.item.clipSize, trade.item.durability);
+                                weapon = new ItemInstance(trade.item, trade.item.clipSize, trade.item.durability);
                             }
-                            AddItem(newItem);
-                            Rpc_ClientAddItem(new ItemInstanceSender(newItem).ToJson());
+                            AddItem(weapon);
+                            Rpc_ClientAddItem(new ItemInstanceSender(weapon).ToJson());
                         }
                     }
                     else
                     {
-                        newItem = new ItemInstance(trade.item, 0, amount);
+                        ItemInstance newItem = new ItemInstance(trade.item, 0, amount);
+                        string json = new ItemInstanceSender(newItem).ToJson();
                         AddItem(newItem);
-                        Rpc_ClientAddItem(new ItemInstanceSender(newItem).ToJson());
+                        Rpc_ClientAddItem(json);
                     }
                 }
+
+                // Luôn gửi lại số tiền thật, kể cả khi giao dịch bị từ chối
+                Rpc_Cash(player.cash);
                 return;
             }
         }
@@ -1101,6 +1135,7 @@ public class PlayerInventory : NetworkBehaviour
                         player.cash -= amount * trade.cost;
                     }
 
+                    PlayerUI.Instance.audio_purchase.Play();
                     Rpc_Purchase(item, amount, shopID);
                 }
                 return;
@@ -1108,220 +1143,217 @@ public class PlayerInventory : NetworkBehaviour
         }
     }
 
-    [Rpc(RpcSources.All, RpcTargets.All)]
+    // ===================== Attack =====================
+
+    private bool CanAttack()
+    {
+        if (holdingItem == null || !holdingItem.itemRef) return false;
+        if (atkCooldown > 0f || holdingItem.amount <= 0) return false;
+
+        bool canFire = holdingItem.itemRef.canShoot && holdingItem.ammo > 0;
+        return canFire || holdingItem.itemRef.canMelee;
+    }
+
+    [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
+    private void Rpc_RequestAttack(Vector3 pos, float look)
+    {
+        // Chỉ StateAuthority kiểm tra cooldown / đạn
+        if (CanAttack()) Rpc_Attack(pos, look);
+    }
+
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
     private void Rpc_Attack(Vector3 pos, float look)
     {
-        if (holdingItem != null && holdingItem.itemRef)
+        if (holdingItem == null || !holdingItem.itemRef) return;
+
+        bool shooting = holdingItem.itemRef.canShoot && holdingItem.ammo > 0;
+        float nextCooldown = 0f;
+
+        if (shooting)
         {
-            if (atkCooldown <= 0f && (holdingItem.ammo > 0 && holdingItem.itemRef.canShoot || holdingItem.itemRef.canMelee) && holdingItem.amount > 0)
+            player.TriggerRecoil(holdingItem.itemRef.recoil);
+            player.TriggerSwing(holdingItem.itemRef.swing);
+
+            if (weaponMuzzle != null)
             {
-                if (holdingItem.itemRef.canShoot)
-                {
-                    player.TriggerRecoil(holdingItem.itemRef.recoil);
-                    player.TriggerSwing(holdingItem.itemRef.swing);
-
-                    Vector3 CurrentPos = pos;
-
-                    if (holdingItem.ammo > 0 && weaponMuzzle != null)
-                    {
-                        AudioSource audioSource = weaponMuzzle.GetComponent<AudioSource>();
-                        if (audioSource != null) audioSource.Play();
-                    }
-
-                    float damageDealt = holdingItem.itemRef.damage;
-
-                    if (holdingItem.attachments != null && holdingItem.attachments.Count > 0)
-                    {
-                        foreach (string modify in holdingItem.attachments)
-                        {
-                            switch (modify)
-                            {
-                                case "Damage":
-                                    damageDealt += holdingItem.itemRef.damage * 0.25f;
-                                    break;
-                                default:
-                                    break;
-                            }
-                        }
-                    }
-
-                    for (int i = 0; i < holdingItem.itemRef.fireAmount; i++)
-                    {
-                        GameManager.SummonProjectile(transform.gameObject,
-                            CurrentPos,
-                            Quaternion.Euler(0, 0, look + UnityEngine.Random.Range(-holdingItem.itemRef.spread, holdingItem.itemRef.spread)),
-                            new ProjectileData(
-                                holdingItem.itemRef.bulletSpeed,
-                                damageDealt,
-                                holdingItem.itemRef.knockBack,
-                                holdingItem.itemRef.knockBack_Duration,
-                                holdingItem.itemRef.bulletLifetime,
-                                holdingItem.itemRef.effects,
-                                holdingItem.itemRef.projectileDat,
-                                Game.g_enemies.transform
-                            ),
-                            holdingItem.itemRef.projectile
-                        );
-                    }
-
-                    if (particleEmitter != null)
-                    {
-                        ParticleSystem particle = particleEmitter.GetComponent<ParticleSystem>();
-                        particle.Emit(holdingItem.itemRef.emit);
-                    }
-
-                    holdingItem.amount -= 1;
-                    holdingItem.ammo = (holdingItem.ammo > 0) ? holdingItem.ammo - 1 : 0;
-                    player.ConsumeMana(holdingItem.itemRef.shooting_manaConsume);
-
-                    if (holdingItem.ammo == 0)
-                    {
-                        atkCooldown = holdingItem.itemRef.reload;
-                        holdingItem.reloading = true;
-                    }
-                }
-                else
-                {
-                    player.ConsumeMana(holdingItem.itemRef.mele_manaConsume);
-                }
-
-                if (holdingItem.itemRef.canMelee)
-                {
-                    player.TriggerRecoil(holdingItem.itemRef.recoil);
-                    player.TriggerSwing(holdingItem.itemRef.swing);
-
-                    Vector3 CurrentPos = pos;
-
-                    if (weaponMuzzle != null) CurrentPos = weaponMuzzle.transform.position;
-
-                    float damageDealt = holdingItem.itemRef.damage;
-
-                    if (holdingItem.attachments != null && holdingItem.attachments.Count > 0)
-                    {
-                        foreach (string modify in holdingItem.attachments)
-                        {
-                            switch (modify)
-                            {
-                                case "Damage":
-                                    damageDealt += holdingItem.itemRef.damage * 0.25f;
-                                    break;
-                                default:
-                                    break;
-                            }
-                        }
-                    }
-
-                    GameManager.SummonAttackArea(
-                         CurrentPos,
-                         Quaternion.Euler(0, 0, look),
-                         new AreaInstance(
-                             damageDealt,
-                             holdingItem.itemRef.knockBack,
-                             holdingItem.itemRef.knockBack_Duration,
-                             holdingItem.itemRef.effects,
-                             holdingItem.itemRef.hitbox,
-                             Game.g_enemies.transform,
-                             holdingItem.itemRef.hitboxData
-                             )
-                        );
-                }
-
-                atkCooldown += holdingItem.itemRef.cooldown;
+                AudioSource audioSource = weaponMuzzle.GetComponent<AudioSource>();
+                if (audioSource != null) audioSource.Play();
             }
 
-            if (atkCooldown <= 0f && holdingItem.reloading)
+            float damageDealt = GetWeaponDamage();
+
+            for (int i = 0; i < holdingItem.itemRef.fireAmount; i++)
             {
-                if (player.ConsumeMana(holdingItem.itemRef.reload_manaConsume))
-                {
-                    holdingItem.reloading = false;
-                    holdingItem.ammo = holdingItem.itemRef.clipSize;
-                }
+                GameManager.SummonProjectile(transform.gameObject,
+                    pos,
+                    Quaternion.Euler(0, 0, look + UnityEngine.Random.Range(-holdingItem.itemRef.spread, holdingItem.itemRef.spread)),
+                    new ProjectileData(
+                        holdingItem.itemRef.bulletSpeed,
+                        damageDealt,
+                        holdingItem.itemRef.knockBack,
+                        holdingItem.itemRef.knockBack_Duration,
+                        holdingItem.itemRef.bulletLifetime,
+                        holdingItem.itemRef.effects,
+                        holdingItem.itemRef.projectileDat,
+                        Game.g_enemies.transform
+                    ),
+                    holdingItem.itemRef.projectile
+                );
             }
 
-            if (holdingItem.amount == 0)
+            if (particleEmitter != null)
             {
-                int index = GetItemIndexFromID(holdingItem.itemID);
-                Rpc_UpdateItem(holdingItem.itemID, (new ItemInstanceSender(Items[index])).ToJson());
-                Items.RemoveAt(index);
+                ParticleSystem particle = particleEmitter.GetComponent<ParticleSystem>();
+                if (particle != null) particle.Emit(holdingItem.itemRef.emit);
+            }
+
+            holdingItem.amount -= 1;
+            holdingItem.ammo -= 1;
+            player.ConsumeMana(holdingItem.itemRef.shooting_manaConsume);
+
+            if (holdingItem.ammo <= 0)
+            {
+                holdingItem.ammo = 0;
+                holdingItem.reloading = true;
+                nextCooldown = holdingItem.itemRef.reload;
             }
         }
+        else
+        {
+            player.ConsumeMana(holdingItem.itemRef.mele_manaConsume);
+        }
+
+        if (holdingItem.itemRef.canMelee)
+        {
+            player.TriggerRecoil(holdingItem.itemRef.recoil);
+            player.TriggerSwing(holdingItem.itemRef.swing);
+
+            Vector3 CurrentPos = pos;
+
+            if (weaponMuzzle != null) CurrentPos = weaponMuzzle.transform.position;
+
+            GameManager.SummonAttackArea(
+                 CurrentPos,
+                 Quaternion.Euler(0, 0, look),
+                 new AreaInstance(
+                     GetWeaponDamage(),
+                     holdingItem.itemRef.knockBack,
+                     holdingItem.itemRef.knockBack_Duration,
+                     holdingItem.itemRef.effects,
+                     holdingItem.itemRef.hitbox,
+                     Game.g_enemies.transform,
+                     holdingItem.itemRef.hitboxData
+                     )
+                );
+        }
+
+        // Gán lại (không cộng dồn) vì atkCooldown giảm xuống âm khi không tấn công
+        atkCooldown = nextCooldown + holdingItem.itemRef.cooldown;
+
+        // Chỉ StateAuthority được xóa vũ khí đã hỏng
+        if (Object.HasStateAuthority && holdingItem.amount <= 0)
+        {
+            SyncItem(holdingItem);
+        }
+    }
+
+    private float GetWeaponDamage()
+    {
+        float damage = holdingItem.itemRef.damage;
+
+        if (holdingItem.attachments != null)
+        {
+            foreach (string modify in holdingItem.attachments)
+            {
+                if (modify == "Damage")
+                {
+                    damage += holdingItem.itemRef.damage * 0.25f;
+                }
+            }
+        }
+
+        return damage;
     }
 
     public void Attack()
     {
-        if (holdingItem != null && holdingItem.itemRef)
+        if (CanAttack())
         {
             Vector2 fireDirection = (Camera.main.ScreenToWorldPoint(Input.mousePosition) - transform.position).normalized;
             float angle = Mathf.Atan2(fireDirection.y, fireDirection.x) * Mathf.Rad2Deg;
 
-            if (atkCooldown <= 0f && (holdingItem.itemRef.canShoot || holdingItem.itemRef.canMelee) && holdingItem.amount > 0)
+            Vector3 CurrentPos = transform.position;
+            if (weaponMuzzle != null)
             {
-                Vector3 CurrentPos = transform.position;
-                if (weaponMuzzle != null)
-                {
-                    CurrentPos = weaponMuzzle.transform.position;
-                }
-
-                Rpc_Attack(CurrentPos, angle);
+                CurrentPos = weaponMuzzle.transform.position;
             }
+
+            Rpc_RequestAttack(CurrentPos, angle);
         }
     }
 
-    [Rpc(RpcSources.All, RpcTargets.All)]
-    private void Rpc_Reload(bool toggle)
+    // ===================== Reload =====================
+
+    private bool CanStartReload()
     {
-        if (holdingItem != null && holdingItem.itemRef)
-        {
-            if (holdingItem.itemRef.canShoot && holdingItem.amount > 0 && !holdingItem.reloading)
-            {
-                holdingItem.ammo = 0;
-                atkCooldown = holdingItem.itemRef.reload;
-                holdingItem.reloading = true;
-            }
-        }
+        return holdingItem != null && holdingItem.itemRef
+            && holdingItem.itemRef.canShoot && holdingItem.amount > 0
+            && !holdingItem.reloading && holdingItem.ammo < holdingItem.itemRef.clipSize;
     }
 
-    [Rpc(RpcSources.All, RpcTargets.All)]
-    private void Rpc_CheckReload(bool toggle)
+    private bool CanFinishReload()
     {
-        if (holdingItem != null && holdingItem.itemRef)
-        {
-            if (atkCooldown <= 0f && holdingItem.reloading)
-            {
-                if (player.ConsumeMana(holdingItem.itemRef.reload_manaConsume))
-                {
-                    holdingItem.reloading = false;
-                    holdingItem.ammo = holdingItem.itemRef.clipSize;
-                }
-            }
-        }
+        return holdingItem != null && holdingItem.itemRef
+            && holdingItem.itemRef.canShoot && holdingItem.amount > 0
+            && holdingItem.reloading && atkCooldown <= 0f
+            && player.CurrentMana >= holdingItem.itemRef.reload_manaConsume;
+    }
+
+    [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
+    private void Rpc_RequestReload()
+    {
+        if (CanStartReload()) Rpc_Reload();
+    }
+
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    private void Rpc_Reload()
+    {
+        if (holdingItem == null || !holdingItem.itemRef) return;
+
+        holdingItem.ammo = 0;
+        atkCooldown = holdingItem.itemRef.reload;
+        holdingItem.reloading = true;
+    }
+
+    [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
+    private void Rpc_RequestCheckReload()
+    {
+        if (CanFinishReload()) Rpc_CheckReload();
+    }
+
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    private void Rpc_CheckReload()
+    {
+        if (holdingItem == null || !holdingItem.itemRef) return;
+
+        player.ConsumeMana(holdingItem.itemRef.reload_manaConsume);
+        holdingItem.reloading = false;
+        holdingItem.ammo = holdingItem.itemRef.clipSize;
     }
 
     public void CheckReload()
     {
-        if (holdingItem != null && holdingItem.itemRef)
+        if (CanFinishReload())
         {
-            if (atkCooldown <= 0f && holdingItem.reloading)
-            {
-                if (player.CurrentMana >= holdingItem.itemRef.reload_manaConsume)
-                {
-                    if (holdingItem.itemRef.canShoot && holdingItem.amount > 0 && holdingItem.ammo < holdingItem.itemRef.clipSize)
-                    {
-                        Rpc_CheckReload(true);
-                    }
-                }
-            }
+            Rpc_RequestCheckReload();
         }
     }
 
     public void Reload()
     {
-        if (holdingItem != null && holdingItem.itemRef)
+        if (CanStartReload())
         {
-            if (holdingItem.itemRef.canShoot && holdingItem.amount > 0 && holdingItem.ammo < holdingItem.itemRef.clipSize)
-            {
-                Rpc_Reload(true);
-            }
+            Rpc_RequestReload();
         }
     }
 }
