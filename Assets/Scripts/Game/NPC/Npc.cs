@@ -48,6 +48,10 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
     private HealthSystem reactionAttacker;
     private Vector2 reactionFrom, threatPos, dest;
     private bool hasDest, lootDropped;
+    private Transform lastNode;                      // node đã chọn gần nhất (đi dạo / chạy trốn)
+    private Vector2 handDir = Vector2.right;         // hướng tay (visual)
+    private bool facingRight = true;
+    private bool fleeingToNode;
     private float stateTimer, stunTimer, attackTimer, reloadTimer, lostTimer, wanderWait, repathTimer, witnessTimer, vandalTimer;
 
     //  Components / visual
@@ -252,7 +256,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
         {
             Stop();
             wanderWait -= dt;
-            if (wanderWait <= 0f && TryRandomPoint(rb.position, data.wanderRadius, out dest))
+            if (wanderWait <= 0f && PickWanderDestination(out dest))
             {
                 hasDest = true;
                 wanderWait = Random.Range(data.wanderWait.x, data.wanderWait.y);
@@ -281,13 +285,33 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
     private void TickFleeing(float dt)
     {
         repathTimer -= dt;
-        if (!hasDest || repathTimer <= 0f || Vector2.Distance(rb.position, dest) < 1f)
+        bool reached = hasDest && Vector2.Distance(rb.position, dest) < 1f;
+        if (!hasDest || reached || (!fleeingToNode && repathTimer <= 0f))
         {
             repathTimer = 1.5f;
-            Vector2 away = (rb.position - threatPos);
-            if (away.sqrMagnitude < 0.01f) away = Random.insideUnitCircle;
-            Vector2 want = rb.position + away.normalized * data.fleeDistance + Random.insideUnitCircle * 3f;
-            hasDest = TryRandomPoint(want, 3f, out dest);
+            fleeingToNode = false;
+
+            // Ưu tiên chạy tới node xa mối đe doạ (NpcSpawner.Instance.nodes)
+            NpcSpawner spawner = NpcSpawner.Instance;
+            Transform node = (spawner != null && spawner.HasNodes)
+                ? spawner.PickFleeNode(rb.position, threatPos, data.fleeDistance * 1.5f, lastNode)
+                : null;
+
+            if (node != null)
+            {
+                lastNode = node;
+                fleeingToNode = true;
+                SnapToNavMesh(node.position, out dest);
+                hasDest = true;
+            }
+            else
+            {
+                // Không có node phù hợp: chạy ngược hướng mối đe doạ như cũ
+                Vector2 away = (rb.position - threatPos);
+                if (away.sqrMagnitude < 0.01f) away = Random.insideUnitCircle;
+                Vector2 want = rb.position + away.normalized * data.fleeDistance + Random.insideUnitCircle * 3f;
+                hasDest = TryRandomPoint(want, 3f, out dest);
+            }
         }
 
         MoveToward(dest, data.runSpeed, 0.5f);
@@ -589,6 +613,34 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
         }
 
         rb.linearVelocity = (next - rb.position).normalized * speed;
+    }
+
+    /// <summary>Điểm đến khi đi dạo: node gần trong bán kính wander (hoặc node gần nhất), không có node thì điểm ngẫu nhiên.</summary>
+    private bool PickWanderDestination(out Vector2 result)
+    {
+        NpcSpawner spawner = NpcSpawner.Instance;
+        if (spawner != null && spawner.HasNodes)
+        {
+            Transform node = spawner.PickWanderNode(rb.position, data.wanderRadius, lastNode);
+            if (node != null)
+            {
+                lastNode = node;
+                SnapToNavMesh(node.position, out result);
+                return true;
+            }
+        }
+        return TryRandomPoint(rb.position, data.wanderRadius, out result);
+    }
+
+    private static bool SnapToNavMesh(Vector3 p, out Vector2 result)
+    {
+        if (NavMesh.SamplePosition(new Vector3(p.x, p.y, 0f), out NavMeshHit hit, 2f, NavMesh.AllAreas))
+        {
+            result = hit.position;
+            return true;
+        }
+        result = p;
+        return false;
     }
 
     private bool TryRandomPoint(Vector2 center, float radius, out Vector2 result)
@@ -917,32 +969,38 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
         if (legL != null) legL.localRotation = Quaternion.Euler(0, 0, legLSwing);
         if (legR != null) legR.localRotation = Quaternion.Euler(0, 0, legRSwing);
 
-        // Hướng nhìn: về phía mục tiêu khi cầm vũ khí, ngược lại theo hướng đi
-        Vector2 look = WeaponDrawn ? AimPos : pos + visualVel;
+        bool armed = WeaponDrawn && data.weapon != null;
+
+        // Hướng nhìn: về phía mục tiêu khi cầm vũ khí, ngược lại theo hướng đi (đứng yên thì giữ hướng cũ)
+        if (armed) facingRight = AimPos.x >= pos.x;
+        else if (Mathf.Abs(visualVel.x) > 0.05f) facingRight = visualVel.x > 0f;
+
         Vector3 scale = model.localScale;
-        scale.x = look.x >= pos.x ? Mathf.Abs(scale.x) : -Mathf.Abs(scale.x);
+        scale.x = facingRight ? Mathf.Abs(scale.x) : -Mathf.Abs(scale.x);
         model.localScale = scale;
 
-        // Vũ khí main hand chỉ hiện khi bị đe doạ
+        // Main hand luôn bám theo một hướng như tay của Player: nhắm về AimPos khi rút vũ khí,
+        // ngược lại theo hướng đi / hướng nhìn. Chỉ vũ khí (Item) mới ẩn khi không bị đe doạ.
         if (mainHand != null)
         {
-            bool show = WeaponDrawn && data.weapon != null;
-            if (mainHand.gameObject.activeSelf != show) mainHand.gameObject.SetActive(show);
-            if (show)
-            {
-                Vector2 dir = (AimPos - pos);
-                if (dir.sqrMagnitude > 0.0001f)
-                {
-                    float angle = Mathf.Atan2(dir.y, dir.x) * Mathf.Rad2Deg;
-                    mainHand.rotation = Quaternion.Lerp(mainHand.rotation, Quaternion.Euler(0, 0, angle),
-                                                        1f - Mathf.Exp(-14f * dt));
-                    mainHand.position = (Vector2)model.position + dir.normalized * handRadius;
+            if (!mainHand.gameObject.activeSelf) mainHand.gameObject.SetActive(true);
+            if (handItem != null && handItem.gameObject.activeSelf != armed) handItem.gameObject.SetActive(armed);
 
-                    Vector3 hs = mainHand.localScale;
-                    hs.y = look.x >= pos.x ? Mathf.Abs(hs.y) : -Mathf.Abs(hs.y);
-                    mainHand.localScale = hs;
-                }
-            }
+            Vector2 dir;
+            if (armed) dir = AimPos - pos;
+            else if (visualVel.sqrMagnitude > 0.04f) dir = visualVel;
+            else dir = facingRight ? Vector2.right : Vector2.left;
+
+            if (dir.sqrMagnitude > 0.0001f) handDir = dir.normalized;
+
+            float angle = Mathf.Atan2(handDir.y, handDir.x) * Mathf.Rad2Deg;
+            mainHand.rotation = Quaternion.Lerp(mainHand.rotation, Quaternion.Euler(0, 0, angle),
+                                                1f - Mathf.Exp(-14f * dt));
+            mainHand.position = (Vector2)model.position + handDir * handRadius;
+
+            Vector3 hs = mainHand.localScale;
+            hs.y = handDir.x >= 0f ? Mathf.Abs(hs.y) : -Mathf.Abs(hs.y);
+            mainHand.localScale = hs;
         }
     }
 }

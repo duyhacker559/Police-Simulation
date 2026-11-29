@@ -216,7 +216,7 @@ public class HealthSystem : NetworkBehaviour
         // Armor regen — only server mutates state
         if (!Object.HasStateAuthority) return;
 
-        armorCD += Time.fixedDeltaTime;
+        armorCD += Time.deltaTime;
         if (CurrentArmor < MaxArmor && armorCD >= 0f)
         {
             armorCD -= 2f;
@@ -230,7 +230,7 @@ public class HealthSystem : NetworkBehaviour
             {
                 if (effects[i].lifeTime <= 0f) { effects[i].lifeTime = 0f; continue; }
 
-                effects[i].timer += Time.fixedDeltaTime;
+                effects[i].timer += Time.deltaTime;
                 if (effects[i].timer >= effects[i].tick)
                 {
                     float amount = Mathf.Floor(effects[i].timer / effects[i].tick);

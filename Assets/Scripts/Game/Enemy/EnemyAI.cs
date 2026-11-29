@@ -114,16 +114,16 @@ public class EnemyAI : NetworkBehaviour, IStunnable
             return;
         }
 
-        waitingThresdhold += Time.fixedDeltaTime;
-        detectTimer += Time.fixedDeltaTime;
-        attackTimer += Time.fixedDeltaTime;
-        chasingTimer += Time.fixedDeltaTime;
-        for (int i = 0; i < meleeAttacks.Count; i++) meleeAttacks[i].timer += Time.fixedDeltaTime;
-        for (int i = 0; i < rangedAttacks.Count; i++) rangedAttacks[i].timer += Time.fixedDeltaTime;
-        ranged_AttackTimer += Time.fixedDeltaTime;
-        chaseTimer += Time.fixedDeltaTime;
-        waitingTimer += Time.fixedDeltaTime;
-        stunTime -= Time.fixedDeltaTime;
+        waitingThresdhold += Time.deltaTime;
+        detectTimer += Time.deltaTime;
+        attackTimer += Time.deltaTime;
+        chasingTimer += Time.deltaTime;
+        for (int i = 0; i < meleeAttacks.Count; i++) meleeAttacks[i].timer += Time.deltaTime;
+        for (int i = 0; i < rangedAttacks.Count; i++) rangedAttacks[i].timer += Time.deltaTime;
+        ranged_AttackTimer += Time.deltaTime;
+        chaseTimer += Time.deltaTime;
+        waitingTimer += Time.deltaTime;
+        stunTime -= Time.deltaTime;
         if (stunTime > 0f) return;
         else { if (!agent.enabled) agent.enabled = true; }
 
@@ -172,8 +172,8 @@ public class EnemyAI : NetworkBehaviour, IStunnable
             HealthSystem healthSystem = target.GetComponent<HealthSystem>();
             if (healthSystem)
             {
-                if (healthSystem.CurrentHealth > 0 && CheckIfNear(target.position, data.Detection_Range)) chasingTimer = Mathf.Clamp(chasingTimer - Time.fixedDeltaTime, 0, 20f);
-                else chasingTimer += Time.fixedDeltaTime;
+                if (healthSystem.CurrentHealth > 0 && CheckIfNear(target.position, data.Detection_Range)) chasingTimer = Mathf.Clamp(chasingTimer - Time.deltaTime, 0, 20f);
+                else chasingTimer += Time.deltaTime;
             }
 
             if (meleeAttacks.Count > 0)

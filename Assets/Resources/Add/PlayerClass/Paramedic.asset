@@ -24,7 +24,7 @@ MonoBehaviour:
   regenArmor: 0
   speed: 8
   maxSpeed: 8
-  range: 8
+  range: 5
   aggroMultiplier: 1
   moraleDamageMultiplier: 1
   reputationGainMultiplier: 1
@@ -33,7 +33,7 @@ MonoBehaviour:
   Hair: {fileID: -2699652695517634220, guid: 6f7cc21881447994fa28699df497cdc2, type: 3}
   Body: {fileID: 6564581022646513582, guid: edff7a976e8e3034ab85786f8fbed853, type: 3}
   Leg: {fileID: -1562670360304386222, guid: d96a791973c39a743b56afcba037fe85, type: 3}
-  Hand: {fileID: -1562670360304386222, guid: d96a791973c39a743b56afcba037fe85, type: 3}
+  Hand: {fileID: 774444593842522385, guid: 13868d464d84c2c459b11c24590fc0c2, type: 3}
   loadout:
   - itemID: 0
     amount: 1

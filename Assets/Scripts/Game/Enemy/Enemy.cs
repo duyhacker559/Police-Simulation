@@ -226,7 +226,7 @@ public class Enemy : NetworkBehaviour, IInteractable
     void Update()
     {
         if (Runner == null) return;
-        lifeTimer += Time.fixedDeltaTime;
+        lifeTimer += Time.deltaTime;
         if (Surrendered) ApplySurrenderVisual();
         if (Object.HasStateAuthority) TickMorale();
 
@@ -239,7 +239,7 @@ public class Enemy : NetworkBehaviour, IInteractable
 
         if (canAnimate && !Surrendered)
         {
-            lastPos = Vector3.Lerp(lastPos, new Vector3(transform.position.x, transform.position.y, 0), Time.fixedDeltaTime * 10f);
+            lastPos = Vector3.Lerp(lastPos, new Vector3(transform.position.x, transform.position.y, 0), Time.deltaTime * 10f);
             Boolean lastMovingState = isMoving;
             if (Object.HasStateAuthority) isMoving = (ai_movement.MoveDirection.magnitude > 0.1f);
             else isMoving = (ai_movement.MoveDirection.magnitude > 0.01f);
@@ -250,14 +250,14 @@ public class Enemy : NetworkBehaviour, IInteractable
                 if (lastMovingState == false) { legProgresion = 0f; body_swing = 0f; }
                 legProgresion += ai_movement.MoveDirection.magnitude * forward * inverse * 0.2f;
                 body_swing = 0.05f * Mathf.Sin(legProgresion);
-                leg_L_swing = Mathf.MoveTowards(leg_L_swing, 60 * Mathf.Cos(legProgresion), Time.fixedDeltaTime * 1000);
-                leg_R_swing = Mathf.MoveTowards(leg_R_swing, 60 * Mathf.Cos(legProgresion + Mathf.PI), Time.fixedDeltaTime * 1000);
+                leg_L_swing = Mathf.MoveTowards(leg_L_swing, 60 * Mathf.Cos(legProgresion), Time.deltaTime * 1000);
+                leg_R_swing = Mathf.MoveTowards(leg_R_swing, 60 * Mathf.Cos(legProgresion + Mathf.PI), Time.deltaTime * 1000);
             }
             else
             {
-                body_swing = Mathf.MoveTowards(body_swing, 0, Time.fixedDeltaTime * 100);
-                leg_L_swing = Mathf.MoveTowards(leg_L_swing, 0, Time.fixedDeltaTime * 250);
-                leg_R_swing = Mathf.MoveTowards(leg_R_swing, 0, Time.fixedDeltaTime * 250);
+                body_swing = Mathf.MoveTowards(body_swing, 0, Time.deltaTime * 100);
+                leg_L_swing = Mathf.MoveTowards(leg_L_swing, 0, Time.deltaTime * 250);
+                leg_R_swing = Mathf.MoveTowards(leg_R_swing, 0, Time.deltaTime * 250);
             }
             Quaternion legLRotation = Quaternion.Euler(new Vector3(0, 0, leg_L_swing));
             leg_L.localRotation = legLRotation;
@@ -311,7 +311,7 @@ public class Enemy : NetworkBehaviour, IInteractable
             {
                 if (lifeTimer >= DayNightCycle2D.DayDuration * data.lifeTime) Runner.Despawn(Object);
             }
-            if (dying) { dyingTimer += Time.fixedDeltaTime; if (dyingTimer > 20f && Object.HasStateAuthority) Runner.Despawn(Object); }
+            if (dying) { dyingTimer += Time.deltaTime; if (dyingTimer > 20f && Object.HasStateAuthority) Runner.Despawn(Object); }
         }
     }
 

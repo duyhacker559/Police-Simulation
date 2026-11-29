@@ -172,12 +172,12 @@ public class ItemObject : NetworkBehaviour
 
         for (int i = 0; i < meleeAttacks.Count; i++)
         {
-            meleeAttacks[i].timer += Time.fixedDeltaTime;
+            meleeAttacks[i].timer += Time.deltaTime;
         }
 
         for (int i = 0; i < rangedAttacks.Count; i++)
         {
-            rangedAttacks[i].timer += Time.fixedDeltaTime;
+            rangedAttacks[i].timer += Time.deltaTime;
         }
 
         if (Object.HasStateAuthority)

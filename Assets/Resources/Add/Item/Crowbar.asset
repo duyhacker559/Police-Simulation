@@ -19,7 +19,7 @@ MonoBehaviour:
   itemID: Crowbar
   itemDescription: Medium+ damage with wide AOE range
   inputKey: 101
-  model: {fileID: 6994442434215011227, guid: 5ce44ccc8a1923e4a9cfd0dbca434a4a, type: 3}
+  model: {fileID: 6994442434215011227, guid: 9986d54697beebe449aaee0a7193046d, type: 3}
   weight: 1
   canSell: 1
   value: 15
