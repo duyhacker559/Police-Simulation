@@ -1341,13 +1341,13 @@ MonoBehaviour:
   m_GameObject: {fileID: 5316107548548077316}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: e5d6dffa54906704eb61f5df184713ee, type: 3}
+  m_Script: {fileID: 11500000, guid: 213263241936e384693f65bfaaf78ed3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  data: {fileID: 11400000, guid: 40eb87930f94dbb48b5b15f459616c1c, type: 2}
+  data: {fileID: 0}
   obstacleMask:
     serializedVersion: 2
-    m_Bits: 4294967295
+    m_Bits: 128
   interactRange: 2
   handRadius: 0.5
   carriedOffset: {x: 0.3, y: 0.2}
@@ -1357,6 +1357,8 @@ MonoBehaviour:
       Data: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
   _State: 0
   _IsCriminal:
+    RawValue: 0
+  _TargetsBuilding:
     RawValue: 0
   _Bravery: 0
   _Guilt: 0

@@ -10,12 +10,13 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a4d15be90e4f8c1488dc2646cee44dad, type: 3}
-  m_Name: Medic
+  m_Name: Paramedic
   m_EditorClassIdentifier: 
-  id: 0
-  class_Name: Scout
+  id: 1
+  class_Name: Paramedic
   des: 
-  icon: {fileID: 1386112391, guid: d1ab0a27372f77545ba949cfade4bf7b, type: 3}
+  icon: {fileID: -4820246924992232941, guid: 0212ab323e548c54da3b5bad8e786546, type: 3}
+  cash: 25
   health: 75
   mana: 125
   defense: -5
@@ -24,11 +25,15 @@ MonoBehaviour:
   speed: 8
   maxSpeed: 8
   range: 8
-  Head: {fileID: 4379842534003371108, guid: d1ab0a27372f77545ba949cfade4bf7b, type: 3}
-  Hair: {fileID: 0}
-  Body: {fileID: 569807018, guid: d1ab0a27372f77545ba949cfade4bf7b, type: 3}
-  Leg: {fileID: -2067408173, guid: d1ab0a27372f77545ba949cfade4bf7b, type: 3}
-  Hand: {fileID: -8529268355625852236, guid: 36c3b74a4a3fa3145aaa1e97cd553919, type: 3}
+  aggroMultiplier: 1
+  moraleDamageMultiplier: 1
+  reputationGainMultiplier: 1
+  reputationLossMultiplier: 1
+  Head: {fileID: -7421367678608772744, guid: 94474d060edf822489bb0da68c804899, type: 3}
+  Hair: {fileID: -2699652695517634220, guid: 6f7cc21881447994fa28699df497cdc2, type: 3}
+  Body: {fileID: 6564581022646513582, guid: edff7a976e8e3034ab85786f8fbed853, type: 3}
+  Leg: {fileID: -1562670360304386222, guid: d96a791973c39a743b56afcba037fe85, type: 3}
+  Hand: {fileID: -1562670360304386222, guid: d96a791973c39a743b56afcba037fe85, type: 3}
   loadout:
   - itemID: 0
     amount: 1

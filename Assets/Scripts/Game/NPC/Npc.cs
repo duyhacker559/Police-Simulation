@@ -28,6 +28,8 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
     [Networked] public NetworkString<_32> NpcID { get; set; }
     [Networked] public NpcState State { get; set; }
     [Networked] public NetworkBool IsCriminal { get; set; }
+    /// <summary>Đang aggro với một Building (đồng bộ để mọi máy tính cùng một faction).</summary>
+    [Networked] public NetworkBool TargetsBuilding { get; set; }
     [Networked] public float Bravery { get; set; }
     [Networked] public int Guilt { get; set; }          // điểm tội phạm (tăng khi nhặt vật chứng)
     [Networked] public int Ammo { get; set; }
@@ -143,6 +145,27 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
             }
             wanderWait = Random.Range(data.wanderWait.x, data.wanderWait.y);
         }
+    }
+
+    /// <summary>
+    /// NPC đang là mối đe doạ: tội phạm đang aggro, hoặc đang tấn công building.
+    /// Trụ súng / vũ khí nhắm TargetMask.Enemy sẽ coi NPC này là Enemy.
+    /// </summary>
+    public bool IsThreat => State == NpcState.Aggro && (IsCriminal || TargetsBuilding);
+
+    private TargetMask _appliedFaction = TargetMask.Civilian;
+
+    // Mọi máy: faction suy ra từ dữ liệu [Networked] nên host và client nhìn thấy cùng một kết quả
+    // (đạn của trụ súng cũng trúng/bị huỷ giống nhau trên mọi máy)
+    private void Update()
+    {
+        if (Object == null || !Object.IsValid || health == null) return;
+
+        TargetMask f = IsThreat ? (TargetMask.Civilian | TargetMask.Enemy) : TargetMask.Civilian;
+        if (f == _appliedFaction) return;
+
+        _appliedFaction = f;
+        health.SetFaction(f);
     }
 
     public string DisplayName => data != null ? data.displayName : "NPC";
@@ -361,7 +384,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
         lostTimer = 0f;
         Stop();
 
-        if (s != NpcState.Aggro) { aggroTarget = null; }
+        if (s != NpcState.Aggro) { aggroTarget = null; TargetsBuilding = false; }
         if (s != NpcState.Aggro) WeaponDrawn = false;
 
         if (s == NpcState.Down) OnEnterDown();
@@ -452,6 +475,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
         aggroTarget = target;
         SetState(NpcState.Aggro);
         aggroTarget = target;
+        TargetsBuilding = target.GetComponent<Building>() != null;
         WeaponDrawn = data.weapon != null;
     }
 

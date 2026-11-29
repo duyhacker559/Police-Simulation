@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ca46334995a3b404283aa87710d221f7, type: 3}
   m_Name: John
   m_EditorClassIdentifier: 
-  ID: 0
-  displayName: Citizen
+  ID: John
+  displayName: John
   NpcModel: {fileID: 5316107548548077316, guid: abbcc7264c216754380f1bdd02861655, type: 3}
-  path: 
+  path: Add/NpcModel/Citizen1
   health: 80
   armor: 0
   defense: 0
@@ -32,6 +32,8 @@ MonoBehaviour:
   wanderWait: {x: 2, y: 6}
   surrenderHealthRatio: 0.25
   surrenderBraveryLimit: 0.7
+  moraleSurrenderBonus: 0.5
+  breakBravery: 0.1
   fleeDuration: 8
   fleeDistance: 12
   aggroLoseTime: 8

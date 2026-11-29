@@ -73,6 +73,7 @@ public class ItemObject : NetworkBehaviour
             if (head != null)
             {
                 item = head.Find("Item").GetChild(0);
+                Attack();   // cache Muzzle / Particle ngay khi spawn
             }
         }
         transform.Find("Canvas").Find("Name").GetComponent<TextMeshProUGUI>().SetText($"x{Data.amount} {Data.itemRef.itemName}");
@@ -155,8 +156,10 @@ public class ItemObject : NetworkBehaviour
         }
     }
 
+    // Cache Muzzle / Particle của model vũ khí
     private void Attack()
     {
+        if (item == null) return;
         muzzle = item.Find("Muzzle");
         particle = item.Find("Particle");
     }
@@ -270,47 +273,14 @@ public class ItemObject : NetworkBehaviour
 
                             for (int j = 0; j < enemyRangedAttack.Attack_Amount; j++)
                             {
-                                Vector3 pos = transform.position;
-                                if (head != null) pos = head.position;
-                                Vector3 direction = target.position - pos;
-                                float lookDir = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
-                                float look = lookDir + UnityEngine.Random.Range(-enemyRangedAttack.ranged_spread, enemyRangedAttack.ranged_spread);
-                                if (head != null)
-                                {
-                                    head.localRotation = UnityEngine.Quaternion.Euler(0, 0, lookDir);
-                                }
-                                if (muzzle != null) pos = muzzle.position;
-                                GameManager.SummonProjectile(transform.gameObject,
-                                    pos,
-                                    UnityEngine.Quaternion.Euler(0, 0, look),
-                                    new ProjectileData(
-                                        enemyRangedAttack.ranged_bulletSpeed,
-                                        enemyRangedAttack.Damage,
-                                        enemyRangedAttack.Attack_KB,
-                                        enemyRangedAttack.Attack_KBDuration,
-                                        enemyRangedAttack.ranged_bulletLifetime,
-                                        enemyRangedAttack.Attack_Effect,
-                                        enemyRangedAttack.ranged_projectileDat,
-                                        enemyRangedAttack.GetTargets()
-                                    ),
-                                    enemyRangedAttack.ranged_projectile
-                                );
+                                // Hướng bắn tính từ trục xoay của nòng; vị trí đạn do từng máy lấy từ Muzzle sau khi nòng đã xoay
+                                Vector3 origin = head != null ? head.position : transform.position;
+                                Vector3 direction = target.position - origin;
+                                float aim = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
+                                float look = aim + UnityEngine.Random.Range(-enemyRangedAttack.ranged_spread, enemyRangedAttack.ranged_spread);
 
-                                Attack();
-
-                                if (particle)
-                                {
-                                    ParticleSystem particleEmitter = particle.GetComponent<ParticleSystem>();
-                                    particleEmitter.Emit(enemyRangedAttack.emit);
-                                }
-
-                                if (muzzle)
-                                {
-                                    AudioSource audioSource = muzzle.GetComponent<AudioSource>();
-                                    if (audioSource != null) audioSource.Play();
-                                }
-
-                                Rpc_RangedAttack(i, look, transform.position);
+                                // RpcTargets.All chạy cả trên host: đạn, hiệu ứng, âm thanh chỉ sinh ra ở đây (một lần mỗi máy)
+                                Rpc_RangedAttack(i, aim, look);
 
                             }
 
@@ -338,13 +308,26 @@ public class ItemObject : NetworkBehaviour
         }
     }
 
-    [Rpc(RpcSources.All, RpcTargets.All)]
-    private void Rpc_RangedAttack(int i, float dir, UnityEngine.Vector3 pos)
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    private void Rpc_RangedAttack(int i, float aim, float look)
     {
         EnemyRangedAttack enemyRangedAttack = Data.itemRef.attack.rangedAttacks[i];
+
+        // 1) Xoay nòng về phía mục tiêu trước
+        if (head != null)
+        {
+            head.localRotation = UnityEngine.Quaternion.Euler(0, 0, aim);
+        }
+
+        // 2) Rồi mới lấy vị trí Muzzle (muzzle/particle được cache ở Spawned, không chờ phát bắn đầu tiên)
+        Attack();
+        Vector3 pos = transform.position;
+        if (head != null) pos = head.position;
+        if (muzzle != null) pos = muzzle.position;
+
         GameManager.SummonProjectile(transform.gameObject,
             pos,
-            UnityEngine.Quaternion.Euler(0, 0, dir),
+            UnityEngine.Quaternion.Euler(0, 0, look),
             new ProjectileData(
                 enemyRangedAttack.ranged_bulletSpeed,
                 enemyRangedAttack.Damage,
@@ -357,13 +340,6 @@ public class ItemObject : NetworkBehaviour
             ),
             enemyRangedAttack.ranged_projectile
         );
-
-        if (head != null)
-        {
-            head.localRotation = UnityEngine.Quaternion.Euler(0, 0, dir);
-        }
-
-        Attack();
 
         if (particle)
         {

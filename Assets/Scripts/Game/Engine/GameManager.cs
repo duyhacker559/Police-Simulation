@@ -90,10 +90,19 @@ public class GameManager : NetworkBehaviour
         NpcData dat = Game.GetNpcData(id);
         if (dat == null) return;
 
-        GameObject prefab = Resources.Load<GameObject>(dat.path);
+        GameObject prefab = !string.IsNullOrEmpty(dat.path)
+            ? Resources.Load<GameObject>(dat.path)
+            : dat.NpcModel;
+
         if (prefab == null)
         {
-            Debug.LogError($"[GameManager] Could not load NPC prefab at Resources path: {dat.path}");
+            Debug.LogError($"[GameManager] Could not load NPC prefab at path: {dat.path}");
+            return;
+        }
+
+        if (prefab.GetComponent<NetworkObject>() == null)
+        {
+            Debug.LogError($"[GameManager] NPC prefab '{prefab.name}' is missing a NetworkObject component!");
             return;
         }
 
