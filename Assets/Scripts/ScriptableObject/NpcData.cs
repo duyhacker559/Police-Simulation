@@ -5,6 +5,8 @@ using UnityEngine;
 /// Dữ liệu một loại NPC (giống PlayerClass + EnemyData). Đặt asset ở Resources/Add/Npc,
 /// prefab model ở Resources/Add/NpcModel (tên prefab = NpcModel.name).
 /// </summary>
+/// 
+
 [CreateAssetMenu(fileName = "NpcData", menuName = "Items/NpcData")]
 public class NpcData : ScriptableObject
 {
@@ -39,6 +41,10 @@ public class NpcData : ScriptableObject
     [Range(0f, 1f)] public float surrenderHealthRatio = 0.25f;
     [Tooltip("Tội phạm gan hơn mức này thì máu thấp vẫn không đầu hàng")]
     [Range(0f, 1f)] public float surrenderBraveryLimit = 0.7f;
+    [Tooltip("Mỗi 1.0 gan dạ bị vũ khí làm mất sẽ nâng ngưỡng máu đầu hàng thêm chừng này")]
+    [Range(0f, 1f)] public float moraleSurrenderBonus = 0.5f;
+    [Tooltip("Gan dạ tụt tới mức này thì tội phạm đầu hàng ngay dù máu còn nhiều")]
+    [Range(0f, 1f)] public float breakBravery = 0.1f;
     public float fleeDuration = 8f;
     public float fleeDistance = 12f;
     public float aggroLoseTime = 8f;

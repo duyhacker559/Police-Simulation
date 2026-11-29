@@ -84,6 +84,13 @@ public class PlayerInventory : NetworkBehaviour
         int index = Items.IndexOf(item);
         if (index < 0) return;
 
+        // Gỡ khỏi ô trang bị (UI) để không còn tham chiếu tới item đã bị xoá/drop
+        if (Object.HasInputAuthority && item.holder != null)
+        {
+            ItemHolder slot = item.holder.GetComponent<ItemHolder>();
+            if (slot != null) slot.Unequip(true);
+        }
+
         if (item.storage != null) item.storage.gameObject.SetActive(false);
         if (holdingItem == item) holdingItem = null;
 
@@ -100,7 +107,7 @@ public class PlayerInventory : NetworkBehaviour
     private void SyncItem(ItemInstance item)
     {
         Rpc_UpdateItem(item.itemID, (new ItemInstanceSender(item)).ToJson());
-        if (item.amount <= 0)
+        if (item.amount <= 0 && item.RemoveWhenEmpty)
         {
             RemoveItemLocal(item);
         }
@@ -145,10 +152,12 @@ public class PlayerInventory : NetworkBehaviour
 
     public void Holding(ItemInstance item)
     {
+        // Item đã bị drop/xoá khỏi inventory thì không được giữ lại trên tay (vũ khí ma)
+        if (item != null && !Items.Contains(item)) item = null;
+
         holdingItem = item;
         healthSystem.calculateArmor(Armor, holdingItem);
 
-        if (item != null && !Items.Contains(item)) return;
         int id = item != null ? item.itemID : -1;
 
         if (Object.HasStateAuthority) Rpc_Holding(id);
@@ -254,7 +263,7 @@ public class PlayerInventory : NetworkBehaviour
         item.amount = data.amount;
         if (data.attachments != null && data.attachments.Count > 0) item.attachments = data.attachments;
 
-        if (item.amount <= 0)
+        if (item.amount <= 0 && item.RemoveWhenEmpty)
         {
             RemoveItemLocal(item);
         }
@@ -277,9 +286,17 @@ public class PlayerInventory : NetworkBehaviour
     private void Rpc_DropItem(int id, int amount)
     {
         ItemInstance item = GetItemInstanceFromID(id);
-        if (item == null || amount <= 0) return;
+        if (item == null) return;
+        if (item.IsStackable && amount <= 0) return;
 
-        if (item.itemRef.isConsumable || item.itemRef._itemType == ItemType.QuestItem)
+        if (item.IsBroken)
+        {
+            // Vũ khí hỏng: drop thì biến mất, không spawn ra thế giới
+            Rpc_RemoveItem(id);
+            return;
+        }
+
+        if (item.IsStackable)
         {
             int DropAmount = (int)Mathf.Min(amount, item.amount);
             GameManager.Instance.SpawnItem(item.itemRef, DropAmount, transform.position, new Quaternion(0, 0, 0, 0));
@@ -299,13 +316,14 @@ public class PlayerInventory : NetworkBehaviour
     {
         if (item == null || !Items.Contains(item)) return;
 
-        if (item.itemRef.isConsumable || item.itemRef._itemType == ItemType.QuestItem)
+        if (item.IsStackable)
         {
             Rpc_DropItem(item.itemID, (int)Mathf.Min(amount, item.amount));
         }
         else
         {
-            Rpc_DropItem(item.itemID, item.amount);
+            // Không stack: luôn drop nguyên cái (amount của vũ khí là độ bền, có thể = 0 khi hỏng)
+            Rpc_DropItem(item.itemID, 1);
         }
     }
 
@@ -963,7 +981,12 @@ public class PlayerInventory : NetworkBehaviour
                         {
                             if (player.cash >= blackSmith.data.cost)
                             {
-                                if (blackSmith.data.addHP)
+                                if (blackSmith.data.canExchangeCashForRep)
+                                {
+                                    PlayerUI.Instance.audio_boost.Play();
+                                    Rpc_ExchangeCashForRep(blackSmithOwner);
+                                }
+                                else if (blackSmith.data.addHP)
                                 {
                                     PlayerUI.Instance.audio_boost.Play();
                                     Rpc_Upgrade(blackSmithOwner);
@@ -1061,7 +1084,8 @@ public class PlayerInventory : NetworkBehaviour
 
             if (blackSmith.data.canRepair && holdingItem.itemRef.canShoot)
             {
-                holdingItem.amount += (int)(holdingItem.itemRef.durability * blackSmith.data.repartAmount);
+                holdingItem.amount = Mathf.Min(holdingItem.itemRef.durability,
+                    holdingItem.amount + (int)(holdingItem.itemRef.durability * blackSmith.data.repartAmount));
             }
 
             player.cash -= blackSmith.data.cost;
@@ -1069,6 +1093,34 @@ public class PlayerInventory : NetworkBehaviour
 
             SyncItem(holdingItem);
         }
+    }
+
+    /// <summary>
+    /// BlackSmith có canExchangeCashForRep: trả data.cost tiền để đổi lấy uy tín
+    /// (lượng uy tín lấy từ ReputationConfig.donationReputationPerStep). Chạy trên host.
+    /// </summary>
+    [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
+    public void Rpc_ExchangeCashForRep(int shopID)
+    {
+        if (Game.g_blackSmiths == null || shopID < 0 || shopID >= Game.g_blackSmiths.transform.childCount) return;
+
+        BlackSmith blackSmith = Game.g_blackSmiths.transform.GetChild(shopID).GetComponent<BlackSmith>();
+        if (blackSmith == null || blackSmith.data == null || !blackSmith.data.canExchangeCashForRep) return;
+
+        int cost = blackSmith.data.cost;
+        if (player.cash < cost)
+        {
+            player.Rpc_Toast("Not enough cash.");
+            return;
+        }
+
+        int rep = ReputationSystem.Config.donationReputationPerStep;
+
+        player.cash -= cost;
+        Rpc_Cash(player.cash);
+
+        ReputationSystem.Add(rep, "Donation", player);
+        player.Rpc_Toast($"Thank you! +{rep} reputation.");
     }
 
     [Rpc(RpcSources.All, RpcTargets.StateAuthority)]

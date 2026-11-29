@@ -35,10 +35,17 @@ public static class ReputationSystem
         Changed?.Invoke(Value, 0, "reset");
     }
 
-    /// <summary>Host: cộng/trừ uy tín rồi đồng bộ cho mọi máy.</summary>
-    public static void Add(int delta, string reason = null)
+    /// <summary>
+    /// Host: cộng/trừ uy tín rồi đồng bộ cho mọi máy.
+    /// source (Player/HealthSystem/...) = người gây ra hành động: nếu là Player thì áp hệ số uy tín của class.
+    /// </summary>
+    public static void Add(int delta, string reason = null, Component source = null)
     {
         if (delta == 0 || !IsHost) return;
+
+        Player actor = source != null ? source.GetComponentInParent<Player>() : null;
+        if (actor != null) delta = actor.ScaleReputation(delta);
+        if (delta == 0) return;
 
         int next = Mathf.Clamp(Value + delta, Config.minReputation, Config.maxReputation);
         int applied = next - Value;

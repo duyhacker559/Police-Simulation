@@ -21,6 +21,7 @@ public class ItemEditor : Editor
     bool showMeleeStats = true;
     bool showShootingStats = true;
     bool showWearableStats = true;
+    bool showHeldBonuses = true;
 
     private Type[] availableScripts;
     private int selectedIndex = 0;
@@ -115,6 +116,26 @@ public class ItemEditor : Editor
 
                 EditorGUI.indentLevel--;
             }
+        }
+
+        // Held Bonuses: item cầm trên tay (vũ khí) có thể tăng giáp/tầm/tốc.
+        // (Item loại Armor đã có các ô này ở mục Wearable bên trên.)
+        if (item._itemType != ItemType.Armor)
+        {
+            showHeldBonuses = EditorGUILayout.Foldout(showHeldBonuses, "Held Bonuses (khi cầm trên tay)");
+            if (showHeldBonuses)
+            {
+                EditorGUI.indentLevel++;
+                item.armor = EditorGUILayout.FloatField("Armor", item.armor);
+                item.armor_regen = EditorGUILayout.FloatField("Armor Regen", item.armor_regen);
+                item.defense = EditorGUILayout.FloatField("Defense", item.defense);
+                EditorGUILayout.Space();
+                item.range = EditorGUILayout.FloatField("Range", item.range);
+                item.speed = EditorGUILayout.FloatField("Speed", item.speed);
+                EditorGUI.indentLevel--;
+            }
+
+            EditorGUILayout.LabelField("", GUI.skin.horizontalSlider);
         }
 
         // Stats Group

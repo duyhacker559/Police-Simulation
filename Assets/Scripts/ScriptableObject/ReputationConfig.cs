@@ -25,7 +25,7 @@ public class ReputationConfig : ScriptableObject
     public float witnessRadius = 8f;           // NPC khác nhìn thấy trong bán kính này
     public float policeSafeRadius = 10f;       // có người chơi (cảnh sát) trong bán kính này thì không bị trừ
 
-    [Header("Quyên góp (DonationPoint)")]
+    [Header("Đổi tiền lấy uy tín (BlackSmith.canExchangeCashForRep: tiền = BlackSmithData.cost)")]
     public int donationCashPerStep = 50;
     public int donationReputationPerStep = 5;
 }

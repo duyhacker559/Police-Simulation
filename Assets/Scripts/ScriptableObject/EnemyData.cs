@@ -118,6 +118,14 @@ public class EnemyData : ScriptableObject
     public int surrenderReputation = 100;
     [Tooltip("Uy tín nhận được khi bắt giữ enemy đã đầu hàng")]
     public int arrestReputation = 0;
+    [Tooltip("Độ gan dạ ban đầu (0..1). Vũ khí có moraleDamage sẽ làm tụt dần")]
+    [Range(0f, 1f)] public float bravery = 0.5f;
+    [Tooltip("Gan dạ tụt tới mức này thì đầu hàng ngay (cần canSurrender)")]
+    [Range(0f, 1f)] public float surrenderMorale = 0.15f;
+    [Tooltip("Ngưỡng % máu đầu hàng cơ bản — được nâng lên khi gan dạ đã bị giảm")]
+    [Range(0f, 1f)] public float surrenderHealthRatio = 0.2f;
+    [Tooltip("Mỗi 1.0 gan dạ đã mất nâng ngưỡng máu đầu hàng thêm chừng này")]
+    [Range(0f, 1f)] public float moraleSurrenderBonus = 0.5f;
     [Tooltip("Enemy này có thể nhắm Building khi không thấy người chơi")]
     public bool targetBuildings = false;
 

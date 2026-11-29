@@ -100,6 +100,20 @@ public class ItemInstance
     // Modify
     public List<string> attachments;
 
+    /// <summary>Stack được (consumable / quest item): amount = số lượng.</summary>
+    public bool IsStackable =>
+        itemRef != null && (itemRef.isConsumable || itemRef._itemType == ItemType.QuestItem);
+
+    /// <summary>
+    /// Với vũ khí không stack, amount = độ bền. Hết độ bền = hỏng (broken): vẫn nằm trong
+    /// inventory/tay cho tới khi sửa ở blacksmith; drop thì biến mất.
+    /// </summary>
+    public bool IsBroken =>
+        itemRef != null && itemRef.isWeapon && !IsStackable && amount <= 0;
+
+    /// <summary>amount &lt;= 0 thì xoá khỏi inventory (trừ vũ khí hỏng).</summary>
+    public bool RemoveWhenEmpty => !(itemRef != null && itemRef.isWeapon && !IsStackable);
+
     public ItemInstance(ItemInstance other)
     {
         this.itemID = other.itemID;

@@ -164,7 +164,8 @@ public class ItemObject : NetworkBehaviour
     private void Update()
     {
         if (Runner == null) return;
-        Timer += Time.fixedDeltaTime;
+        // Tính theo thời gian game (cùng đơn vị với DayDuration), không phụ thuộc FPS
+        Timer += Time.deltaTime * DayNightCycle2D.timeScale;
 
         for (int i = 0; i < meleeAttacks.Count; i++)
         {

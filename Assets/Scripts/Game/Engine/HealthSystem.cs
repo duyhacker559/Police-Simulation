@@ -9,6 +9,8 @@ public struct DamageInfo
     public TargetMask attackerFaction;
     public float amount;
     public Vector2 direction;
+    public float moraleDamage;           // độ gan dạ nạn nhân bị mất (đã nhân hệ số class người bắn)
+    public float aggro;                  // mức kích động/thu hút chú ý (đã nhân hệ số class người bắn)
 }
 
 [RequireComponent(typeof(SpriteRenderer))]
@@ -100,7 +102,7 @@ public class HealthSystem : NetworkBehaviour
     public event System.Action<HealthSystem, DamageInfo> Damaged;
     public HealthSystem LastAttacker { get; private set; }
 
-    private void NotifyDamaged(HealthSystem attacker, float amount, Vector2 direction)
+    private void NotifyDamaged(HealthSystem attacker, float amount, Vector2 direction, float moraleDamage, float aggro)
     {
         if (attacker != null) LastAttacker = attacker;
         Damaged?.Invoke(this, new DamageInfo
@@ -108,7 +110,9 @@ public class HealthSystem : NetworkBehaviour
             attacker = attacker,
             attackerFaction = attacker != null ? attacker.Faction : TargetMask.None,
             amount = amount,
-            direction = direction
+            direction = direction,
+            moraleDamage = moraleDamage,
+            aggro = aggro
         });
     }
 
@@ -257,14 +261,15 @@ public class HealthSystem : NetworkBehaviour
 
     // ── Public API (gọi từ server/host) ─────────────────────────────────────
 
-    public void TakeDamage(int damage, HealthSystem attacker = null, Vector2 direction = default)
+    public void TakeDamage(int damage, HealthSystem attacker = null, Vector2 direction = default,
+                           float moraleDamage = 0f, float aggro = 1f)
     {
         if (!Object.HasStateAuthority) return;
 
         float damageDeal = damage;
         if (damageDeal > 0) damageDeal = Mathf.Max(1, damage - _defense);
 
-        if (damage > 0 && CurrentHealth > 0f) NotifyDamaged(attacker, damageDeal, direction);
+        if (damage > 0 && CurrentHealth > 0f) NotifyDamaged(attacker, damageDeal, direction, moraleDamage, aggro);
 
         armorCD = -10f;
         if (CurrentArmor > 0 && damage > 0)
@@ -364,14 +369,28 @@ public class HealthSystem : NetworkBehaviour
 
     public void addEffect(DamageEffect effect)
     {
-        if (CurrentArmor == 0)
+        // Regen (HP < 0) và MP effect luôn được nhận bất kể armor
+        // DoT (HP > 0) bị armor chặn
+        bool isDamageDoT = false;
+        if (effect.effects != null)
         {
-            for (int i = 0; i < effects.Count; i++)
+            foreach (Modify mod in effect.effects)
             {
-                if (effects[i].lifeTime <= 0f) { effects[i] = new DamageEffect(effect); return; }
+                if (mod.modify_ID == "HP" && mod.modify_IntValue > 0)
+                {
+                    isDamageDoT = true;
+                    break;
+                }
             }
-            effects.Add(new DamageEffect(effect));
         }
+
+        if (isDamageDoT && CurrentArmor > 0) return;
+
+        for (int i = 0; i < effects.Count; i++)
+        {
+            if (effects[i].lifeTime <= 0f) { effects[i] = new DamageEffect(effect); return; }
+        }
+        effects.Add(new DamageEffect(effect));
     }
 
     // ── RPCs (visual only — không mang state) ───────────────────────────────

@@ -58,15 +58,84 @@ public class Enemy : NetworkBehaviour, IInteractable
     [Networked] public NetworkString<_32> EnemyID { get; set; }
 
     [Networked] public NetworkBool Surrendered { get; set; }
+    [Networked] public float Morale { get; set; }          // gan dạ hiện tại 0..1
+
+    private readonly System.Collections.Generic.Dictionary<HealthSystem, float> _provoke =
+        new System.Collections.Generic.Dictionary<HealthSystem, float>();
 
     public override void Spawned()
     {
         data = Game.GetEnemyData(EnemyID.ToString());
         if (data.isBoss) GameManager.bossCount++;
         InteractionSystem.Register(this);
+
+        if (Object.HasStateAuthority)
+        {
+            if (!HostMigrationManager.IsResuming) Morale = data.bravery;
+            HealthSystem hs = GetComponent<HealthSystem>();
+            if (hs != null) hs.Damaged += OnDamagedMorale;
+        }
     }
 
-    public override void Despawned(NetworkRunner runner, bool hasState) { InteractionSystem.Unregister(this); }
+    public override void Despawned(NetworkRunner runner, bool hasState)
+    {
+        InteractionSystem.Unregister(this);
+        HealthSystem hs = GetComponent<HealthSystem>();
+        if (hs != null) hs.Damaged -= OnDamagedMorale;
+    }
+
+    // ── Morale & aggro (đi theo đòn đánh: vũ khí × class người bắn) ─────────
+    private void OnDamagedMorale(HealthSystem victim, DamageInfo info)
+    {
+        if (info.attacker == null) return;
+
+        if (info.moraleDamage > 0f) Morale = Mathf.Clamp01(Morale - info.moraleDamage);
+
+        // Bị đánh → kích động người đó (nhân aggro của vũ khí × class), giảm dần theo thời gian
+        _provoke.TryGetValue(info.attacker, out float v);
+        _provoke[info.attacker] = v + info.aggro;
+    }
+
+    /// <summary>Trọng số khi enemy chọn mục tiêu: lớn = dễ bị nhắm hơn.</summary>
+    public float AggroWeight(Transform playerTransform)
+    {
+        float w = 1f;
+        Player p = playerTransform.GetComponent<Player>();
+        if (p != null && p.Class != null) w *= p.Class.aggroMultiplier;
+
+        HealthSystem hs = playerTransform.GetComponent<HealthSystem>();
+        if (hs != null && _provoke.TryGetValue(hs, out float prov)) w *= 1f + prov;
+
+        return Mathf.Max(0.1f, w);
+    }
+
+    public void AdminMoraleDamage(float v)
+    {
+        if (Object.HasStateAuthority) Morale = Mathf.Clamp01(Morale - v);
+    }
+
+    private void TickMorale()
+    {
+        // Kích động giảm dần
+        if (_provoke.Count > 0)
+        {
+            var keys = new System.Collections.Generic.List<HealthSystem>(_provoke.Keys);
+            foreach (var k in keys)
+            {
+                float v = _provoke[k] - Time.deltaTime * 0.2f;
+                if (k == null || v <= 0f) _provoke.Remove(k); else _provoke[k] = v;
+            }
+        }
+
+        // Mất gan → đầu hàng sớm hơn (chỉ với enemy cho phép đầu hàng)
+        if (!data.canSurrender || Surrendered || dying || health == null || health.CurrentHealth <= 0f) return;
+
+        float ratio = health.CurrentHealth / Mathf.Max(1f, health.MaxHealth);
+        float lost = Mathf.Clamp01(data.bravery - Morale);
+        float threshold = data.surrenderHealthRatio + lost * data.moraleSurrenderBonus;
+
+        if (Morale <= data.surrenderMorale || (lost > 0f && ratio <= threshold)) Surrender();
+    }
     private void OnDestroy() { InteractionSystem.Unregister(this); }
 
     // ── Đầu hàng / bắt giữ (Police Simulation) ──────────────────────────────
@@ -98,7 +167,7 @@ public class Enemy : NetworkBehaviour, IInteractable
     {
         if (!Object.HasStateAuthority || !Surrendered || dying) return;
 
-        if (data.arrestReputation != 0) ReputationSystem.Add(data.arrestReputation, "Arrested " + data.name);
+        if (data.arrestReputation != 0) ReputationSystem.Add(data.arrestReputation, "Arrested " + data.name, player);
         player.Rpc_Toast($"{data.name} arrested. +{data.arrestReputation} reputation.");
 
         if (data.isBoss) GameManager.bossCount--;
@@ -159,6 +228,7 @@ public class Enemy : NetworkBehaviour, IInteractable
         if (Runner == null) return;
         lifeTimer += Time.fixedDeltaTime;
         if (Surrendered) ApplySurrenderVisual();
+        if (Object.HasStateAuthority) TickMorale();
 
         if (!Object.HasStateAuthority)
         {
@@ -231,7 +301,7 @@ public class Enemy : NetworkBehaviour, IInteractable
                 }
                 if (data.isBoss) GameManager.bossCount--;
                 // Uy tín khi hạ gục enemy (không tính enemy đã đầu hàng)
-                if (!Surrendered && data.reputation != 0) ReputationSystem.Add(data.reputation, "Enemy down");
+                if (!Surrendered && data.reputation != 0) ReputationSystem.Add(data.reputation, "Enemy down", health.LastAttacker);
                 dying = true;
                 Rpc_Death(health.deathAnim);
                 ai_movement.Stunned(2);

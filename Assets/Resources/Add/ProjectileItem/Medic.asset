@@ -19,10 +19,14 @@ MonoBehaviour:
   areaAttack: 0
   hitbox: {fileID: 0}
   effects: []
+  areaAttackDat: {fileID: 0}
   emitEffect: 0
   animEffect: {fileID: 0}
   trap: 0
   canPierc: 0
   piercAmount: 0
-  overrideTarget: 1
+  overrideTarget: 0
+  targetMask: -1
   target: 0
+  overrideDeathAnim: 0
+  deathAnim: 

@@ -12,17 +12,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ca46334995a3b404283aa87710d221f7, type: 3}
   m_Name: John
   m_EditorClassIdentifier: 
-  ID: 
+  ID: 0
   displayName: Citizen
-  NpcModel: {fileID: 0}
+  NpcModel: {fileID: 5316107548548077316, guid: abbcc7264c216754380f1bdd02861655, type: 3}
   path: 
   health: 80
   armor: 0
   defense: 0
   speed: 2.5
   runSpeed: 5
-  weapon: {fileID: 0}
-  attackRange: 6
+  weapon: {fileID: 11400000, guid: 5b116e820fc78ff4dbbcc8605efe029f, type: 2}
+  attackRange: 10
   bravery: 0.35
   braveryBonusRange: 0.15
   criminalChance: 0.15
@@ -52,4 +52,15 @@ MonoBehaviour:
   arrestReputation: 15
   dangerReputation: 10
   dropLootOnDown: 1
-  Loot: []
+  Loot:
+  - item:
+      Items:
+      - itemID: 0
+        amount: 1
+        holder: {fileID: 0}
+        storage: {fileID: 0}
+        itemRef: {fileID: 11400000, guid: 3862a6be148332948ac0df68458a50b2, type: 2}
+        ammo: 0
+        reloading: 0
+        attachments: []
+    weight: 0

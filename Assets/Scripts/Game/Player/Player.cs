@@ -123,6 +123,7 @@ public class Player : NetworkBehaviour, IStunnable
     public TargetMask HostileTo => health != null ? health.HostileTo : TargetMask.Enemy;
 
     public PlayerClass _class;
+    public PlayerClass Class => _class;
 
     [Header("Cam offset")]
 
@@ -715,6 +716,25 @@ public class Player : NetworkBehaviour, IStunnable
         NetVelocity = d * kb;
         DashTimer = default;                       // knockback ngắt dash
         StunTimer = TickTimer.CreateFromSeconds(Runner, stun);
+    }
+
+    /// <summary>Admin/test (host): dịch chuyển người chơi.</summary>
+    public void AdminTeleport(Vector2 pos)
+    {
+        if (!Object.HasStateAuthority) return;
+        transform.position = new Vector3(pos.x, pos.y, transform.position.z);
+        if (rb != null) rb.position = pos;
+        NetVelocity = Vector2.zero;
+    }
+
+    /// <summary>Áp hệ số uy tín của class: cộng thì nhân gain, trừ thì nhân loss.</summary>
+    public int ScaleReputation(int delta)
+    {
+        if (_class == null || delta == 0) return delta;
+        float m = delta > 0 ? _class.reputationGainMultiplier : _class.reputationLossMultiplier;
+        int r = Mathf.RoundToInt(delta * m);
+        if (r == 0 && m > 0f) r = delta > 0 ? 1 : -1;   // không để mất hẳn tác động
+        return r;
     }
 
     // ── Tương tác (NPC, building, quyên góp...) ──────────────────────────────

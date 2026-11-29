@@ -1,16 +1,54 @@
-using NUnit.Framework;
+using System;
 using System.Collections.Generic;
-using System.Runtime.InteropServices.ComTypes;
+using System.Globalization;
 using TMPro;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
-using static UnityEngine.Rendering.DebugUI;
+
+/// <summary>Nguồn dữ liệu để đổ vào Dropdown của một hàng lệnh.</summary>
+public enum AdminOptionSource { None, NpcIds, BuildingNames, NpcStates, TeleportZones, Custom }
+
+/// <summary>
+/// Một hàng lệnh trong Admin UI. Hàng (Button / Dropdown / Input) dựng sẵn trong prefab rồi gán qua Inspector
+/// (Admin.commands); code không tự tạo UI.
+/// </summary>
+[Serializable]
+public class AdminCommandRow
+{
+    [Tooltip("Chỉ để dễ nhìn trong Inspector")]
+    public string name;
+    public AdminCmd command;
+
+    [Tooltip("Bắt buộc")]
+    public Button button;
+    [Tooltip("Nếu không trống thì ghi đè chữ trên nút")]
+    public string buttonLabel;
+
+    [Header("Tuỳ chọn")]
+    public TMP_Dropdown dropdown;
+    public AdminOptionSource options = AdminOptionSource.None;
+    [Tooltip("Dùng khi Options = Custom")]
+    public List<string> customOptions = new List<string>();
+
+    public TMP_InputField input;
+    [Tooltip("Giá trị mặc định điền vào ô nhập (nếu không trống)")]
+    public string defaultAmount;
+}
 
 public class Admin : MonoBehaviour
 {
+    // [0]=SpawnItem, [1]=SetHealth, [2]=SetMana, [3]=SpawnEnemy (mỗi hàng có Button, Dropdown/Amount)
     public List<Transform> buttons = new List<Transform>();
+
+    [Header("Other admin commands")]
+    [Tooltip("Mỗi hàng = 1 lệnh (AdminCmd). Dựng UI trong prefab rồi gán Button / Dropdown / Input vào đây.")]
+    [SerializeField] private List<AdminCommandRow> commands = new List<AdminCommandRow>();
+
+    private static readonly string[] NpcStates = { "Idle", "Fleeing", "Aggro", "Surrender", "Down" };
+    private static readonly string[] Zones = { "PoliceStation", "Infirmary" };
+
     private bool loaded = false;
+    private bool commandsBound = false;
 
     void OnEnable()
     {
@@ -45,6 +83,13 @@ public class Admin : MonoBehaviour
             catch { }
         }
 
+        if (!commandsBound)
+        {
+            try { BindCommands(); commandsBound = true; }
+            catch (Exception e) { Debug.LogError("[Admin] Command rows failed: " + e); }
+        }
+        RefreshCommandOptions();
+
         List<string> itemList = new List<string>();
         foreach (var obj in Game.items) itemList.Add(obj.name);
         TMP_Dropdown itemID = buttons[0].Find("Dropdown").GetComponent<TMP_Dropdown>();
@@ -60,4 +105,95 @@ public class Admin : MonoBehaviour
 
     void Start() { }
     void Update() { }
+
+    // ===================== Command rows =====================
+
+    /// <summary>Một lần: nhãn, giá trị mặc định, listener cho nút.</summary>
+    private void BindCommands()
+    {
+        foreach (AdminCommandRow row in commands)
+        {
+            if (row == null) continue;
+            if (row.button == null)
+            {
+                Debug.LogWarning($"[Admin] Row '{row.name}' ({row.command}) has no Button assigned.");
+                continue;
+            }
+
+            if (!string.IsNullOrEmpty(row.buttonLabel))
+            {
+                TMP_Text tmp = row.button.GetComponentInChildren<TMP_Text>(true);
+                if (tmp != null) tmp.text = row.buttonLabel;
+                else
+                {
+                    Text legacy = row.button.GetComponentInChildren<Text>(true);
+                    if (legacy != null) legacy.text = row.buttonLabel;
+                }
+            }
+
+            if (row.input != null && !string.IsNullOrEmpty(row.defaultAmount))
+                row.input.text = row.defaultAmount;
+
+            AdminCommandRow r = row;
+            row.button.onClick.AddListener(() => RunCommand(r));
+        }
+    }
+
+    /// <summary>Mỗi lần panel mở: nạp lại danh sách cho các Dropdown (dữ liệu có thể đổi).</summary>
+    private void RefreshCommandOptions()
+    {
+        foreach (AdminCommandRow row in commands)
+        {
+            if (row == null || row.dropdown == null || row.options == AdminOptionSource.None) continue;
+
+            row.dropdown.ClearOptions();
+            row.dropdown.AddOptions(GetOptions(row));
+            row.dropdown.value = 0;
+            row.dropdown.RefreshShownValue();
+        }
+    }
+
+    private static void RunCommand(AdminCommandRow row)
+    {
+        string arg = "";
+        if (row.dropdown != null && row.dropdown.options.Count > 0)
+            arg = row.dropdown.options[row.dropdown.value].text;
+
+        float value = 0f;
+        if (row.input != null &&
+            !float.TryParse(row.input.text.Replace(',', '.'), NumberStyles.Float, CultureInfo.InvariantCulture, out value))
+            value = 1f;
+
+        AdminCommands.Run(row.command, arg, value);
+    }
+
+    private static List<string> GetOptions(AdminCommandRow row)
+    {
+        switch (row.options)
+        {
+            case AdminOptionSource.NpcIds: return NpcIds();
+            case AdminOptionSource.BuildingNames: return BuildingNames();
+            case AdminOptionSource.NpcStates: return new List<string>(NpcStates);
+            case AdminOptionSource.TeleportZones: return new List<string>(Zones);
+            case AdminOptionSource.Custom: return new List<string>(row.customOptions);
+            default: return new List<string>();
+        }
+    }
+
+    private static List<string> NpcIds()
+    {
+        var l = new List<string>();
+        if (Game.npcs != null) foreach (var n in Game.npcs) l.Add(n.ID);
+        if (l.Count == 0) l.Add("(no NpcData)");
+        return l;
+    }
+
+    private static List<string> BuildingNames()
+    {
+        var l = new List<string>();
+        var sp = FindObjectOfType<BuildingSpawner>();
+        if (sp != null) foreach (var g in sp.buildingPrefabs) if (g != null) l.Add(g.name);
+        if (l.Count == 0) l.Add("(no prefab)");
+        return l;
+    }
 }

@@ -48,6 +48,13 @@ public class ProjectileItem : ScriptableObject
         targetMask != TargetMask.None ? targetMask : TargetMaskUtil.FromLegacy(target);
 
     [Space]
+    [Header("Aggro / Morale")]
+    [Tooltip("Nhân mức thu hút sự chú ý khi trúng đòn (nhân thêm aggroMultiplier của class người bắn)")]
+    public float aggro = 1f;
+    [Tooltip("Lượng độ gan dạ (0..1) mục tiêu bị mất mỗi lần trúng đòn. Gan dạ thấp → đầu hàng/bỏ chạy nhanh hơn")]
+    [Range(0f, 1f)] public float moraleDamage = 0f;
+
+    [Space]
     public bool overrideDeathAnim = false;
     public string deathAnim = "";
 }

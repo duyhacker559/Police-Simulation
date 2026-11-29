@@ -24,7 +24,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
     public float handRadius = 0.5f;
     public Vector2 carriedOffset = new Vector2(0.3f, 0.2f);
 
-    // ── State được replicate ────────────────────────────────────────────────
+    //  State được replicate 
     [Networked] public NetworkString<_32> NpcID { get; set; }
     [Networked] public NpcState State { get; set; }
     [Networked] public NetworkBool IsCriminal { get; set; }
@@ -35,18 +35,20 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
     [Networked] public Vector2 AimPos { get; set; }
     [Networked] public NetworkId CarrierId { get; set; }
 
-    // ── Host-only ───────────────────────────────────────────────────────────
+    //  Host-only 
     public List<string> evidenceIds = new List<string>();   // id vật chứng liên quan tới NPC này
     private HealthSystem aggroTarget;
     private Player talker;
     private Player carrierPlayer;
     private bool pendingReaction;
+    private float reactionAggro = 1f;
+    private float startBravery = -1f;
     private HealthSystem reactionAttacker;
     private Vector2 reactionFrom, threatPos, dest;
     private bool hasDest, lootDropped;
     private float stateTimer, stunTimer, attackTimer, reloadTimer, lostTimer, wanderWait, repathTimer, witnessTimer, vandalTimer;
 
-    // ── Components / visual ─────────────────────────────────────────────────
+    //  Components / visual
     private NavMeshAgent agent;
     private Rigidbody2D rb;
     private HealthSystem health;
@@ -55,7 +57,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
     private bool visualInit, weaponBuilt;
     private float legProgress, legLSwing, legRSwing;
 
-    // ────────────────────────────────────────────────────────────────────────
+    // 
     private void Awake()
     {
         rb = GetComponent<Rigidbody2D>();
@@ -147,7 +149,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
     public bool HasEvidence(string id) => !string.IsNullOrEmpty(id) && evidenceIds.Contains(id);
     public void AddGuilt(int v) { if (Object.HasStateAuthority) Guilt += v; }
 
-    // ═══════════════════ HOST: vòng lặp hành vi ═══════════════════
+    // HOST: vòng lặp hành vi
     public override void FixedUpdateNetwork()
     {
         if (!Object.HasStateAuthority || data == null) return;
@@ -175,7 +177,12 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
         if (IsCriminal && State != NpcState.Surrender && State != NpcState.Down)
         {
             float ratio = health.CurrentHealth / Mathf.Max(1f, health.MaxHealth);
-            if (ratio <= data.surrenderHealthRatio && Bravery < data.surrenderBraveryLimit)
+
+            // Càng mất gan (so với lúc đầu) thì càng đầu hàng sớm dù máu còn nhiều
+            float lost = startBravery >= 0f ? Mathf.Clamp01(startBravery - Bravery) : 0f;
+            float threshold = data.surrenderHealthRatio + lost * data.moraleSurrenderBonus;
+
+            if ((ratio <= threshold || Bravery <= data.breakBravery) && Bravery < data.surrenderBraveryLimit)
             {
                 SetState(NpcState.Surrender);
                 return;
@@ -201,7 +208,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
         }
     }
 
-    // ── Idle: đi dạo ────────────────────────────────────────────────────────
+    //  Idle: đi dạo 
     private void TickIdle(float dt)
     {
         if (WeaponDrawn && stateTimer > 2f) WeaponDrawn = false;
@@ -234,7 +241,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
         if (Vector2.Distance(rb.position, dest) <= 0.5f) hasDest = false;
     }
 
-    // ── Talking: đứng yên cho tới khi thẩm vấn xong ─────────────────────────
+    //  Talking: đứng yên cho tới khi thẩm vấn xong 
     private void TickTalking()
     {
         Stop();
@@ -247,7 +254,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
         AimPos = talker.transform.position;
     }
 
-    // ── Fleeing ─────────────────────────────────────────────────────────────
+    //  Fleeing 
     private void TickFleeing(float dt)
     {
         repathTimer -= dt;
@@ -267,7 +274,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
             SetState(NpcState.Idle);
     }
 
-    // ── Aggro: truy sát mục tiêu, mất dấu sau một lúc ───────────────────────
+    //  Aggro: truy sát mục tiêu, mất dấu sau một lúc 
     private void TickAggro(float dt)
     {
         if (aggroTarget == null || aggroTarget.CurrentHealth <= 0f) { SetState(NpcState.Idle); return; }
@@ -296,7 +303,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
         }
     }
 
-    // ── Down: nằm im, nhân chứng trừ uy tín ─────────────────────────────────
+    //  Down: nằm im, nhân chứng trừ uy tín 
     private void TickDown(float dt)
     {
         Stop();
@@ -336,7 +343,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
         return false;
     }
 
-    // ═══════════════════ Chuyển state ═══════════════════
+    // Chuyển state 
     private void SetState(NpcState s)
     {
         if (State == s) return;
@@ -369,9 +376,9 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
         // Dân thường bị đội hạ gục → mất uy tín. Tội phạm nguy hiểm bị hạ → được điểm.
         if (byPlayers)
         {
-            if (!IsCriminal) ReputationSystem.Add(-data.downPenalty, "Civilian down");
+            if (!IsCriminal) ReputationSystem.Add(-data.downPenalty, "Civilian down", by);
             else if (data.isDangerous && data.dangerReputation != 0)
-                ReputationSystem.Add(data.dangerReputation, "Dangerous criminal down");
+                ReputationSystem.Add(data.dangerReputation, "Dangerous criminal down", by);
         }
 
         // Loot giống enemy
@@ -399,16 +406,21 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
         return null;
     }
 
-    // ═══════════════════ Phản ứng khi bị đánh ═══════════════════
+    // Phản ứng khi bị đánh
     private void OnDamaged(HealthSystem victim, DamageInfo info)
     {
         if (State == NpcState.Down || State == NpcState.Surrender) return;
         if (info.attacker == null) return;
 
         if (!IsCriminal && info.attackerFaction.Overlaps(TargetMask.Player))
-            ReputationSystem.Add(-data.hitPenalty, "Hit a civilian");
+            ReputationSystem.Add(-data.hitPenalty, "Hit a civilian", info.attacker);
+
+        // Vũ khí làm giảm độ gan dạ → dễ đầu hàng/bỏ chạy hơn
+        if (startBravery < 0f) startBravery = Bravery;
+        if (info.moraleDamage > 0f) Bravery = Mathf.Clamp01(Bravery - info.moraleDamage);
 
         reactionAttacker = info.attacker;
+        reactionAggro = info.aggro;
         reactionFrom = info.attacker.transform.position;
         pendingReaction = true;
 
@@ -427,7 +439,9 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
 
         if (State == NpcState.Talking) EndTalking("");
 
-        bool fights = data.weapon != null && reactionAttacker != null && Random.value < Bravery;
+        // aggro của đòn đánh (vũ khí × class) nhân vào xác suất dám đánh trả
+        bool fights = data.weapon != null && reactionAttacker != null
+                      && Random.value < Mathf.Clamp01(Bravery * reactionAggro);
         if (fights) StartAggro(reactionAttacker);
         else Flee(reactionFrom);
     }
@@ -462,7 +476,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
         }
     }
 
-    // ═══════════════════ Vũ khí (main hand cố định) ═══════════════════
+    // (main hand cố định)
     private void Attack(Vector2 aim)
     {
         Item item = data.weapon;
@@ -527,7 +541,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
         Instantiate(data.weapon.model, handItem);
     }
 
-    // ═══════════════════ Di chuyển (NavMesh dò đường, rb di chuyển) ═══════════════════
+    // Di chuyển (NavMesh dò đường, rb di chuyển)
     private void Stop() { if (rb != null) rb.linearVelocity = Vector2.zero; }
 
     private void MoveToward(Vector2 target, float speed, float stopDistance)
@@ -574,7 +588,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
         stunTimer = Mathf.Max(stunTimer, duration);
     }
 
-    // ═══════════════════ Mang NPC (Surrender / Down) ═══════════════════
+    // Mang NPC (Surrender / Down)
     private void TickCarried()
     {
         if (carrierPlayer == null && Runner.TryFindObject(CarrierId, out NetworkObject no))
@@ -621,7 +635,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
         {
             if (IsCriminal)
             {
-                ReputationSystem.Add(data.arrestReputation, "Arrested " + DisplayName);
+                ReputationSystem.Add(data.arrestReputation, "Arrested " + DisplayName, by);
                 by.Rpc_Toast($"{DisplayName} arrested. +{data.arrestReputation} reputation.");
                 Runner.Despawn(Object);
             }
@@ -634,7 +648,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
         {
             if (State == NpcState.Down && !IsCriminal)
             {
-                ReputationSystem.Add(data.rescueReputation, "Rescued " + DisplayName);
+                ReputationSystem.Add(data.rescueReputation, "Rescued " + DisplayName, by);
                 health.SetHealth((int)(health.MaxHealth * 0.5f));
                 SetState(NpcState.Idle);
                 by.Rpc_Toast($"{DisplayName} is being treated. +{data.rescueReputation} reputation.");
@@ -652,7 +666,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
         }
     }
 
-    // ═══════════════════ Thẩm vấn ═══════════════════
+    // Thẩm vấn
     private string Pick(string[] lines, string fallback) =>
         lines != null && lines.Length > 0 ? lines[Random.Range(0, lines.Length)] : fallback;
 
@@ -702,7 +716,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
                 else
                 {
                     Say(p, Pick(data.refuseLines, "Leave me alone!"), true);
-                    ReputationSystem.Add(-ReputationSystem.Config.civilianThreatPenalty, "Threatened a civilian");
+                    ReputationSystem.Add(-ReputationSystem.Config.civilianThreatPenalty, "Threatened a civilian", p);
                     Flee(p.transform.position);
                 }
                 break;
@@ -735,7 +749,57 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
         }
     }
 
-    // ═══════════════════ IInteractable ═══════════════════
+    // Admin / test (host)
+    private void EnsureAlive()
+    {
+        if (health.CurrentHealth <= 0f) health.SetHealth((int)(health.MaxHealth * 0.5f));
+    }
+
+    public void AdminForceState(NpcState s, Player caller)
+    {
+        if (!Object.HasStateAuthority || data == null) return;
+        if (CarrierId.IsValid) Drop(null, false);
+
+        switch (s)
+        {
+            case NpcState.Idle:
+                EnsureAlive();
+                SetState(NpcState.Idle);
+                break;
+            case NpcState.Fleeing:
+                EnsureAlive();
+                threatPos = caller != null ? (Vector2)caller.transform.position : rb.position;
+                SetState(NpcState.Fleeing);
+                break;
+            case NpcState.Aggro:
+                EnsureAlive();
+                if (caller != null) StartAggro(caller.health);
+                break;
+            case NpcState.Surrender:
+                EnsureAlive();
+                SetState(NpcState.Surrender);
+                break;
+            case NpcState.Down:
+                health.SetHealth(0);   // vòng lặp host sẽ chuyển sang Down (loot, nhân chứng...)
+                break;
+        }
+    }
+
+    public void AdminSetBravery(float v)
+    {
+        if (!Object.HasStateAuthority) return;
+        Bravery = Mathf.Clamp01(v);
+        startBravery = Bravery;
+    }
+
+    public void AdminMoraleDamage(float v)
+    {
+        if (!Object.HasStateAuthority) return;
+        if (startBravery < 0f) startBravery = Bravery;
+        Bravery = Mathf.Clamp01(Bravery - v);
+    }
+
+    // IInteractable
     public NetworkId InteractId => Object.Id;
     public Transform InteractPoint => transform;
     public float InteractRange => interactRange;
@@ -786,7 +850,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
         }
     }
 
-    // ═══════════════════ Hiển thị (mọi máy) ═══════════════════
+    // Hiển thị (mọi máy)
     private bool Lying => State == NpcState.Surrender || State == NpcState.Down;
 
     private void LateUpdate()

@@ -69,7 +69,9 @@ public class EnemyAI : NetworkBehaviour, IStunnable
                 {
                     if (hit.collider == null || hunting)
                     {
-                        if (minDistance > distanceToPlayer) { minDistance = distanceToPlayer; detectedPlayer = player; }
+                        // Điểm = khoảng cách / trọng số aggro (class + bị kích động): Medic/Scout ít bị nhắm trước
+                        float score = distanceToPlayer / (enemy != null ? enemy.AggroWeight(player) : 1f);
+                        if (minDistance > score) { minDistance = score; detectedPlayer = player; }
                     }
                 }
             }

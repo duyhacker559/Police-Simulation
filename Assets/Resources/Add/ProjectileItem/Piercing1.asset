@@ -26,6 +26,7 @@ MonoBehaviour:
   canPierc: 1
   piercAmount: 3
   overrideTarget: 0
+  targetMask: -1
   target: 1
   overrideDeathAnim: 0
   deathAnim: 

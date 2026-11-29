@@ -23,6 +23,13 @@ public class DropOffZone : MonoBehaviour
         return Vector2.Distance(p, transform.position) <= radius;
     }
 
+    public static DropOffZone FindByType(ZoneType type)
+    {
+        for (int i = 0; i < All.Count; i++)
+            if (All[i] != null && All[i].zone == type) return All[i];
+        return null;
+    }
+
     public static DropOffZone Find(Vector2 p)
     {
         for (int i = 0; i < All.Count; i++)

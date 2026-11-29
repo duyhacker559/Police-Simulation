@@ -1,4 +1,4 @@
-using NUnit.Framework;
+﻿using NUnit.Framework;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -35,6 +35,18 @@ public class PlayerClass : ScriptableObject
 
     [Space]
     public float range = 5f;
+
+    [Space]
+
+    [Header("Police Simulation")]
+    [Tooltip("Mức thu hút sự chú ý của đòn đánh/đạn từ class này. <1: ít bị nhắm & ít kích động (Medic, Scout); >1: gây chú ý mạnh (Tank)")]
+    public float aggroMultiplier = 1f;
+    [Tooltip("Nhân với moraleDamage của vũ khí. >1: vũ khí làm kẻ địch mất gan nhanh hơn (Tank, Suppress)")]
+    public float moraleDamageMultiplier = 1f;
+    [Tooltip("Nhân với uy tín CỘNG thêm do hành động của người chơi này")]
+    public float reputationGainMultiplier = 1f;
+    [Tooltip("Nhân với uy tín bị TRỪ do hành động của người chơi này (đánh nhầm dân, đe doạ...)")]
+    public float reputationLossMultiplier = 1f;
 
     [Space]
 

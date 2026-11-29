@@ -142,7 +142,8 @@ public class Projectile : MonoBehaviour
             HitUtility.ApplyHit(health, itemData.damage, itemData.kb, itemData.stun,
                                 lookVT.normalized, itemData.effect, sp, itemData.attacker);
 
-            if (sp != null && sp.emitEffect)
+            if (sp != null && sp.emitEffect && GameManager.Instance != null
+                && GameManager.Instance.Runner != null && GameManager.Instance.Runner.IsServer)
             {
                 GameManager.Instance.SummonEffect(sp.animEffect.name, rb.position);
             }
@@ -162,7 +163,8 @@ public class Projectile : MonoBehaviour
         // Chạm tường xoá đạn
         if (other.CompareTag("Barrier"))
         {
-            if (sp != null && sp.emitEffect)
+            if (sp != null && sp.emitEffect && GameManager.Instance != null
+                && GameManager.Instance.Runner != null && GameManager.Instance.Runner.IsServer)
             {
                 GameManager.Instance.SummonEffect(sp.animEffect.name, rb.position);
             }

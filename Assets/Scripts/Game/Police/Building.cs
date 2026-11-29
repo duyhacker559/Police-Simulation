@@ -141,6 +141,16 @@ public class Building : NetworkBehaviour, IInteractable
         return $"[{InteractionSystem.KeyPrimary}] Upgrade {displayName} Lv{Level} → Lv{Level + 1}  (${UpgradeCost})";
     }
 
+    /// <summary>Admin/test: nâng cấp miễn phí.</summary>
+    public void AdminUpgrade()
+    {
+        if (!Object.HasStateAuthority || Collapsed || Level >= maxLevel) return;
+        Level++;
+        health.AddMaxHP(healthPerLevel);
+        health.Heal((int)healthPerLevel);
+        ApplyLevelStats();
+    }
+
     public void Interact(Player player, InteractAction action)
     {
         if (!Object.HasStateAuthority || Collapsed) return;

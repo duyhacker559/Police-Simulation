@@ -46,6 +46,26 @@ public class PlayerUI : NetworkBehaviour
     [SerializeField] Transform Notif_UI = null;
     [SerializeField] Transform Notif_Prefab = null;
 
+    [Header("Police UI")]
+    [Tooltip("Hiển thị Reputation + Daily income (góc màn hình)")]
+    [SerializeField] TMP_Text Reputation_Text = null;
+    [Tooltip("Gợi ý tương tác, ví dụ: [G] Interrogate ...")]
+    [SerializeField] TMP_Text InteractPrompt_Text = null;
+    [Tooltip("Panel thẩm vấn (bật/tắt theo trạng thái thẩm vấn)")]
+    [SerializeField] GameObject Interrogation_UI = null;
+    [SerializeField] TMP_Text Interrogation_Title = null;
+    [SerializeField] TMP_Text Interrogation_Log = null;
+    [Tooltip("Nút lựa chọn, theo thứ tự index gửi lên server (0..n-1)")]
+    [SerializeField] List<UnityEngine.UI.Button> Interrogation_Buttons = new List<UnityEngine.UI.Button>();
+    [Tooltip("Nhãn nút (tuỳ chọn). Để trống thì giữ nguyên chữ đã đặt trên nút trong prefab")]
+    [SerializeField] List<string> Interrogation_ButtonLabels = new List<string>
+    {
+        "Ask about the crime",
+        "Confront with evidence",
+        "Demand surrender",
+        "End conversation"
+    };
+
     [Header("Sounds")]
     [SerializeField] public AudioSource audio_purchase;
     [SerializeField] public AudioSource audio_sell;
@@ -126,6 +146,8 @@ public class PlayerUI : NetworkBehaviour
             Admin_Button.gameObject.SetActive(false);
         }
 
+        SetupPoliceUI();
+
         foreach (GameObject item in Weapon_Slot) Holder.Add(item.transform);
         foreach (GameObject item in Consumer_Slot) Holder.Add(item.transform);
         foreach (GameObject item in Armor_Slot) Holder.Add(item.transform);
@@ -143,6 +165,70 @@ public class PlayerUI : NetworkBehaviour
         // Nếu đã có sẵn (ví dụ set trong Inspector lúc test), init ngay.
         if (Current_Player != null)
             InitPlayer(Current_Player);
+    }
+
+    // ===================== Police UI =====================
+
+    private string _lastRep, _lastPrompt, _lastTitle, _lastLog;
+
+    private void SetupPoliceUI()
+    {
+        if (Interrogation_UI != null) Interrogation_UI.SetActive(false);
+        if (InteractPrompt_Text != null) InteractPrompt_Text.gameObject.SetActive(false);
+
+        for (int i = 0; i < Interrogation_Buttons.Count; i++)
+        {
+            var btn = Interrogation_Buttons[i];
+            if (btn == null) continue;
+
+            int choice = i;
+            btn.onClick.AddListener(() => InteractionHUD.Choose(choice));
+
+            if (i < Interrogation_ButtonLabels.Count && !string.IsNullOrEmpty(Interrogation_ButtonLabels[i]))
+            {
+                TMP_Text label = btn.GetComponentInChildren<TMP_Text>(true);
+                if (label != null) label.text = Interrogation_ButtonLabels[i];
+            }
+        }
+    }
+
+    /// <summary>Được InteractionHUD.Tick gọi mỗi frame; chỉ ghi lại UI khi giá trị đổi.</summary>
+    public void SetPoliceHUD(string reputation, string prompt, bool interrogationOpen, string title, string log)
+    {
+        if (Reputation_Text != null && reputation != _lastRep)
+        {
+            _lastRep = reputation;
+            Reputation_Text.text = reputation;
+        }
+
+        if (InteractPrompt_Text != null && prompt != _lastPrompt)
+        {
+            _lastPrompt = prompt;
+            bool show = !string.IsNullOrEmpty(prompt);
+            if (show) InteractPrompt_Text.text = prompt;
+            InteractPrompt_Text.gameObject.SetActive(show);
+        }
+
+        if (Interrogation_UI != null && Interrogation_UI.activeSelf != interrogationOpen)
+            Interrogation_UI.SetActive(interrogationOpen);
+
+        if (!interrogationOpen) return;
+
+        if (Interrogation_Title != null && title != _lastTitle)
+        {
+            _lastTitle = title;
+            Interrogation_Title.text = title;
+        }
+        if (Interrogation_Log != null && log != _lastLog)
+        {
+            _lastLog = log;
+            Interrogation_Log.text = log;
+        }
+    }
+
+    private void OnDestroy()
+    {
+        InteractionHUD.Close();
     }
 
     /// <summary>
@@ -165,6 +251,8 @@ public class PlayerUI : NetworkBehaviour
     {
         // Chờ đến khi InitPlayer() được gọi từ Player.Spawned()
         if (player == null || health == null) return;
+
+        InteractionHUD.Tick(this);
 
         if (HP_UI != null)
         {
@@ -498,7 +586,8 @@ public class PlayerUI : NetworkBehaviour
         {
             bool removed = false;
             Transform holder = SelectedItem.ItemData.holder;
-            if (SelectedItem.ItemData.amount - amount <= 0)
+            // Item không stack (vũ khí: amount = độ bền) luôn bị drop nguyên cái
+            if (!SelectedItem.ItemData.IsStackable || SelectedItem.ItemData.amount - amount <= 0)
             {
                 if (holder != null)
                 {
