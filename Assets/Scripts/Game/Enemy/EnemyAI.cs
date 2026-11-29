@@ -1,4 +1,4 @@
-﻿using Fusion;
+using Fusion;
 using System.Collections.Generic;
 using System.Numerics;
 using UnityEngine;
@@ -13,7 +13,7 @@ public class AttackData
     public AttackData(float timer, int ammo) { this.timer = -timer; this.ammo = ammo; }
 }
 
-public class EnemyAI : NetworkBehaviour
+public class EnemyAI : NetworkBehaviour, IStunnable
 {
     private UnityEngine.Vector3 targetPos;
     private Transform target;
@@ -77,6 +77,8 @@ public class EnemyAI : NetworkBehaviour
         return detectedPlayer;
     }
 
+    private TargetMask WithBuildings(TargetMask m) => data != null && data.targetBuildings ? m | TargetMask.Building : m;
+
     bool CheckIfNear(UnityEngine.Vector3 pos, float radius) => UnityEngine.Vector3.Distance(transform.position, pos) <= radius;
 
     public void Stunned(float duration) { if (duration > 0f) { stunTime = duration * (1 - data.stun_Resistance); agent.enabled = false; } }
@@ -86,7 +88,7 @@ public class EnemyAI : NetworkBehaviour
     {
         EnemyRangedAttack enemyRangedAttack = data.rangedAttacks[i];
         GameManager.SummonProjectile(transform.gameObject, pos, UnityEngine.Quaternion.Euler(0, 0, dir),
-            new ProjectileData(enemyRangedAttack.ranged_bulletSpeed, enemyRangedAttack.Damage, enemyRangedAttack.Attack_KB, enemyRangedAttack.Attack_KBDuration, enemyRangedAttack.ranged_bulletLifetime, enemyRangedAttack.Attack_Effect, enemyRangedAttack.ranged_projectileDat, Game.g_players.transform),
+            new ProjectileData(enemyRangedAttack.ranged_bulletSpeed, enemyRangedAttack.Damage, enemyRangedAttack.Attack_KB, enemyRangedAttack.Attack_KBDuration, enemyRangedAttack.ranged_bulletLifetime, enemyRangedAttack.Attack_Effect, enemyRangedAttack.ranged_projectileDat, WithBuildings(enemyRangedAttack.GetTargets())),
             enemyRangedAttack.ranged_projectile);
     }
 
@@ -101,6 +103,15 @@ public class EnemyAI : NetworkBehaviour
     {
         if (Runner == null) return;
         if (!Object.HasStateAuthority) return;
+
+        // Đã đầu hàng: nằm im, không di chuyển/tấn công
+        if (enemy != null && enemy.Surrendered)
+        {
+            if (agent.enabled) agent.enabled = false;
+            rb.linearVelocity = UnityEngine.Vector2.zero;
+            return;
+        }
+
         waitingThresdhold += Time.fixedDeltaTime;
         detectTimer += Time.fixedDeltaTime;
         attackTimer += Time.fixedDeltaTime;
@@ -127,6 +138,21 @@ public class EnemyAI : NetworkBehaviour
             if (detected != null && (CheckIfNear(detected.position, data.Detection_Range) || hunting)) { target = detected; targetPos = detected.position; chaseTimer = -data.Chasing_Time_Threshold; }
             else { if (chaseTimer >= 0f) target = null; }
             detectTimer = -data.Detection_Rate;
+
+            // Uy tín của đội vượt ngưỡng → tội phạm này đầu hàng ngay khi thấy người chơi
+            if (data.canSurrender && target != null && ReputationSystem.Value >= data.surrenderReputation
+                && CheckIfNear(target.position, data.Detection_Range))
+            {
+                enemy.Surrender();
+                return;
+            }
+
+            // Không thấy người chơi → nhắm building gần nhất (nếu được phép)
+            if (target == null && data.targetBuildings)
+            {
+                Building b = Building.FindNearestTarget(transform.position);
+                if (b != null) { target = b.transform; targetPos = b.transform.position; chaseTimer = -data.Chasing_Time_Threshold; }
+            }
 
             if (target != null)
             {
@@ -158,7 +184,7 @@ public class EnemyAI : NetworkBehaviour
                         waitingThresdhold = 0;
                         meleeAttacks[i].timer = -enemyMeleeAttack.Attack_Rate;
                         waitingTimer = -enemyMeleeAttack.waitTime;
-                        GameManager.SummonAttackArea(transform.position, UnityEngine.Quaternion.Euler(0, 0, enemy.lookDir), new AreaInstance(enemyMeleeAttack.Damage, enemyMeleeAttack.Attack_KB, enemyMeleeAttack.Attack_KBDuration, enemyMeleeAttack.Attack_Effect, enemyMeleeAttack.Attack_Hitbox, Game.g_players.transform, enemyMeleeAttack.areaAttackDat));
+                        GameManager.SummonAttackArea(transform.position, UnityEngine.Quaternion.Euler(0, 0, enemy.lookDir), new AreaInstance(enemyMeleeAttack.Damage, enemyMeleeAttack.Attack_KB, enemyMeleeAttack.Attack_KBDuration, enemyMeleeAttack.Attack_Effect, enemyMeleeAttack.Attack_Hitbox, WithBuildings(enemyMeleeAttack.GetTargets()), enemyMeleeAttack.areaAttackDat, transform));
                         agent.enabled = false;
                     }
                 }
@@ -178,7 +204,7 @@ public class EnemyAI : NetworkBehaviour
                         {
                             float look = enemy.lookDir + UnityEngine.Random.Range(-enemyRangedAttack.ranged_spread, enemyRangedAttack.ranged_spread);
                             GameManager.SummonProjectile(transform.gameObject, transform.position, UnityEngine.Quaternion.Euler(0, 0, look),
-                                new ProjectileData(enemyRangedAttack.ranged_bulletSpeed, enemyRangedAttack.Damage, enemyRangedAttack.Attack_KB, enemyRangedAttack.Attack_KBDuration, enemyRangedAttack.ranged_bulletLifetime, enemyRangedAttack.Attack_Effect, enemyRangedAttack.ranged_projectileDat, Game.g_players.transform),
+                                new ProjectileData(enemyRangedAttack.ranged_bulletSpeed, enemyRangedAttack.Damage, enemyRangedAttack.Attack_KB, enemyRangedAttack.Attack_KBDuration, enemyRangedAttack.ranged_bulletLifetime, enemyRangedAttack.Attack_Effect, enemyRangedAttack.ranged_projectileDat, WithBuildings(enemyRangedAttack.GetTargets())),
                                 enemyRangedAttack.ranged_projectile);
                             Rpc_RangedAttack(i, look, transform.position);
                         }

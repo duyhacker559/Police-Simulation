@@ -206,6 +206,9 @@ public class DayNightCycle2D : NetworkBehaviour
             timeOfDay  = 0f;
             _timeOfDay = 0f;
             currentDay++;
+
+            // Daily income theo uy tín (host)
+            if (Runner.IsServer) ReputationSystem.PayDailyIncome(currentDay);
         }
 
         hour   = Mathf.FloorToInt(timeOfDay);

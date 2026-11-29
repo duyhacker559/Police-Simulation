@@ -21,7 +21,9 @@ MonoBehaviour:
   inputKey: 101
   model: {fileID: 7712177893306523388, guid: 9b05f05c7acfaab4b980039e03ea386d, type: 3}
   weight: 3
+  canSell: 0
   value: 0
+  amountThreshold: 1
   lifeTime: 2
   haveLifeTime: 1
   attack: {fileID: 0}

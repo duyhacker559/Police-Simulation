@@ -28,6 +28,9 @@ public class EnemyMeleeAttack
     [SerializeField] public float Detect_Rate = 0.1f;
     public int clipSize = 1;
     [SerializeField] public Target group;
+    [Tooltip("Nhóm bị nhắm (chọn nhiều được). None = dùng 'group' cũ")]
+    public TargetMask targets = TargetMask.None;
+    public TargetMask GetTargets() => targets != TargetMask.None ? targets : TargetMaskUtil.FromLegacy(group);
 }
 
 [System.Serializable]
@@ -48,6 +51,9 @@ public class EnemyRangedAttack
     [SerializeField] public GameObject Attack_Hitbox;
     [SerializeField] public float Detect_Rate = 0.1f;
     [SerializeField] public Target group;
+    [Tooltip("Nhóm bị nhắm (chọn nhiều được). None = dùng 'group' cũ")]
+    public TargetMask targets = TargetMask.None;
+    public TargetMask GetTargets() => targets != TargetMask.None ? targets : TargetMaskUtil.FromLegacy(group);
 
     public float ranged_spread = 0f;
     public float ranged_bulletSpeed = 5f;
@@ -103,6 +109,17 @@ public class EnemyData : ScriptableObject
     public GameObject explode_Hitbox;
     public AreaAttackItem explode_HitboxData;
     public List<DamageEffect> explode_Effect = new List<DamageEffect>();
+
+    [Header("Police Simulation")]
+    [Tooltip("Uy tín cộng cho đội khi enemy này bị hạ gục")]
+    public int reputation = 0;
+    [Tooltip("Có thể đầu hàng ngay khi uy tín của đội >= surrenderReputation")]
+    public bool canSurrender = false;
+    public int surrenderReputation = 100;
+    [Tooltip("Uy tín nhận được khi bắt giữ enemy đã đầu hàng")]
+    public int arrestReputation = 0;
+    [Tooltip("Enemy này có thể nhắm Building khi không thấy người chơi")]
+    public bool targetBuildings = false;
 
     public bool cloacked = false;
     public float unCloakRange = 1f;

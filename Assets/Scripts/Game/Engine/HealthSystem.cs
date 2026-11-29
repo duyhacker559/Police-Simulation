@@ -2,12 +2,27 @@
 using System.Collections.Generic;
 using Fusion;
 
+/// <summary>Thông tin một lần bị đánh — đi kèm theo projectile/hitbox từ người tấn công.</summary>
+public struct DamageInfo
+{
+    public HealthSystem attacker;        // có thể null (DoT, môi trường)
+    public TargetMask attackerFaction;
+    public float amount;
+    public Vector2 direction;
+}
+
 [RequireComponent(typeof(SpriteRenderer))]
 public class HealthSystem : NetworkBehaviour
 {
     [Header("Health Settings")]
     [SerializeField] private float _maxHealthDefault = 100;
     [SerializeField] private bool _destroyOnDeath = true;
+
+    [Header("Faction (Police Simulation)")]
+    [Tooltip("Thực thể này thuộc nhóm nào. None = tự suy ra: nằm dưới Players → Player, dưới Enemies → Enemy, còn lại → Object")]
+    [SerializeField] private TargetMask _faction = TargetMask.None;
+    [Tooltip("Mặc định thực thể này tấn công nhóm nào khi vũ khí/đòn đánh không tự chỉ định. None = Player→Enemy, Enemy→Player, còn lại → tất cả trừ phe mình")]
+    [SerializeField] private TargetMask _hostileTo = TargetMask.None;
 
     [Header("Armor Settings")]
     [SerializeField] private float _maxArmorDefault = 0f;
@@ -52,7 +67,86 @@ public class HealthSystem : NetworkBehaviour
 
     private List<DamageEffect> effects = new List<DamageEffect>();
 
+    // ── Faction / targeting ──────────────────────────────────────────────────
+
+    /// <summary>Mọi HealthSystem đang sống — để AI/vũ khí tìm mục tiêu theo TargetMask.</summary>
+    public static readonly List<HealthSystem> All = new List<HealthSystem>();
+
+    public TargetMask Faction
+    {
+        get
+        {
+            if (_faction != TargetMask.None) return _faction;
+            if (Game.g_players != null && transform.IsChildOf(Game.g_players.transform)) return TargetMask.Player;
+            if (Game.g_enemies != null && transform.IsChildOf(Game.g_enemies.transform)) return TargetMask.Enemy;
+            return TargetMask.Object;
+        }
+    }
+
+    public TargetMask HostileTo
+    {
+        get
+        {
+            if (_hostileTo != TargetMask.None) return _hostileTo;
+            TargetMask f = Faction;
+            // Police Simulation: người chơi có thể đánh trúng cả NPC (đánh nhầm dân thường → trừ uy tín)
+            if (f == TargetMask.Player) return TargetMask.Enemy | TargetMask.Civilian | TargetMask.Suspect;
+            if (f == TargetMask.Enemy)  return TargetMask.Player | TargetMask.Civilian | TargetMask.Building;
+            return TargetMask.All & ~f;
+        }
+    }
+
+    // ── Sự kiện bị đánh (chỉ chạy trên state authority/host) ────────────────
+    public event System.Action<HealthSystem, DamageInfo> Damaged;
+    public HealthSystem LastAttacker { get; private set; }
+
+    private void NotifyDamaged(HealthSystem attacker, float amount, Vector2 direction)
+    {
+        if (attacker != null) LastAttacker = attacker;
+        Damaged?.Invoke(this, new DamageInfo
+        {
+            attacker = attacker,
+            attackerFaction = attacker != null ? attacker.Faction : TargetMask.None,
+            amount = amount,
+            direction = direction
+        });
+    }
+
+    public void SetFaction(TargetMask faction) { _faction = faction; }
+    public void SetHostileTo(TargetMask mask)  { _hostileTo = mask; }
+
+    public bool IsTargetedBy(TargetMask mask) => (mask & Faction) != 0;
+
+    /// <summary>Tìm HealthSystem gần nhất thuộc nhóm `mask`, còn sống, không bị tường chắn.</summary>
+    public static HealthSystem FindNearest(Vector2 from, TargetMask mask, float maxDistance,
+                                           LayerMask obstacleMask, Transform ignore = null)
+    {
+        HealthSystem best = null;
+        float bestDist = maxDistance;
+
+        for (int i = 0; i < All.Count; i++)
+        {
+            HealthSystem h = All[i];
+            if (h == null || h.CurrentHealth <= 0f || !h.IsTargetedBy(mask)) continue;
+            if (ignore != null && h.transform.IsChildOf(ignore)) continue;
+
+            Vector2 p = h.transform.position;
+            float d = Vector2.Distance(from, p);
+            if (d >= bestDist) continue;
+
+            if (obstacleMask.value != 0 && Physics2D.Linecast(from, p, obstacleMask).collider != null) continue;
+
+            best = h;
+            bestDist = d;
+        }
+        return best;
+    }
+
     // ── Unity lifecycle ──────────────────────────────────────────────────────
+
+    private void OnDestroy() { All.Remove(this); }
+
+    public override void Despawned(NetworkRunner runner, bool hasState) { All.Remove(this); }
 
     private void Awake()
     {
@@ -71,6 +165,8 @@ public class HealthSystem : NetworkBehaviour
 
     public override void Spawned()
     {
+        if (!All.Contains(this)) All.Add(this);
+
         // Khởi tạo networked values trên server; clients nhận qua replication.
         // Bỏ qua khi resume sau host migration (máu đã được copy từ snapshot).
         if (Object.HasStateAuthority && !HostMigrationManager.IsResuming)
@@ -161,12 +257,14 @@ public class HealthSystem : NetworkBehaviour
 
     // ── Public API (gọi từ server/host) ─────────────────────────────────────
 
-    public void TakeDamage(int damage)
+    public void TakeDamage(int damage, HealthSystem attacker = null, Vector2 direction = default)
     {
         if (!Object.HasStateAuthority) return;
 
         float damageDeal = damage;
         if (damageDeal > 0) damageDeal = Mathf.Max(1, damage - _defense);
+
+        if (damage > 0 && CurrentHealth > 0f) NotifyDamaged(attacker, damageDeal, direction);
 
         armorCD = -10f;
         if (CurrentArmor > 0 && damage > 0)

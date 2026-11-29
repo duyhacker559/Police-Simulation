@@ -8,6 +8,7 @@ TagManager:
   - Item
   - Barrier
   - Minimap
+  - Bullet
   layers:
   - Default
   - TransparentFX
@@ -24,11 +25,11 @@ TagManager:
   - Menu
   - Attack
   - MiniMap
-  - 
-  - 
-  - 
-  - 
-  - 
+  - Ground
+  - Interior
+  - Character
+  - Roof
+  - Darkness
   - 
   - 
   - 
@@ -42,8 +43,23 @@ TagManager:
   - 
   - 
   m_SortingLayers:
+  - name: Ground
+    uniqueID: 2483372393
+    locked: 0
+  - name: Interior
+    uniqueID: 632901351
+    locked: 0
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: Character
+    uniqueID: 4025603579
+    locked: 0
+  - name: Roof
+    uniqueID: 3155813401
+    locked: 0
+  - name: Darkness
+    uniqueID: 3716752695
     locked: 0
   m_RenderingLayers:
   - Default

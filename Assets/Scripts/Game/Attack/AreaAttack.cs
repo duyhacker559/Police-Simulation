@@ -1,10 +1,5 @@
-﻿using NUnit.Framework.Interfaces;
-using System.Collections.Generic;
-using System.Diagnostics;
-using System.Linq;
-using Unity.VisualScripting;
+﻿using System.Collections.Generic;
 using UnityEngine;
-using Debug = UnityEngine.Debug;
 
 [System.Serializable]
 public class AreaInstance
@@ -14,19 +9,39 @@ public class AreaInstance
     public float kb;
     public float stun;
     public GameObject collider;
-    public Transform group;
     public List<DamageEffect> effects;
     public AreaAttackItem special;
 
-    public AreaInstance(float damage, float kb, float stun, List<DamageEffect> effects, GameObject collider, Transform group, AreaAttackItem special)
+    // Mục tiêu: có thể nhiều loại cùng lúc. owner = người đánh (không tự trúng mình).
+    public TargetMask targets = TargetMask.Enemy;
+    public Transform owner;
+
+    // Mang theo HealthSystem của người đánh (bất kỳ entity nào)
+    public HealthSystem attacker;
+    public bool lockTargets = false;
+
+    // Giữ lại để code cũ còn tham chiếu
+    public Transform group;
+
+    public AreaInstance(float damage, float kb, float stun, List<DamageEffect> effects, GameObject collider,
+                        TargetMask targets, AreaAttackItem special, Transform owner = null)
     {
         this.damage = damage;
         this.kb = kb;
         this.stun = stun;
-        this.group = group;
         this.collider = collider;
         this.effects = effects;
         this.special = special;
+        this.targets = targets;
+        this.owner = owner;
+    }
+
+    // Constructor cũ (group Players/Enemies) → tự đổi sang mask
+    public AreaInstance(float damage, float kb, float stun, List<DamageEffect> effects, GameObject collider,
+                        Transform group, AreaAttackItem special)
+        : this(damage, kb, stun, effects, collider, TargetMaskUtil.FromGroup(group), special, null)
+    {
+        this.group = group;
     }
 }
 
@@ -37,77 +52,42 @@ public class AreaAttack : MonoBehaviour
 
     private Collider2D attackCollider;
     private HashSet<HealthSystem> piercedTargets = new HashSet<HealthSystem>();
-    private LayerMask enemyLayer;
+
+    private static readonly Collider2D[] _results = new Collider2D[64];
 
     public void Initiate(AreaInstance areaInstance)
     {
         data = areaInstance;
+
+        // Asset hitbox có thể tự chỉ định nhóm bị nhắm, ghi đè nhóm do người đánh truyền vào
+        if (!data.lockTargets && data.special != null && data.special.overrideTarget)
+            data.targets = data.special.GetTargetMask();
+
+        if (data.attacker == null && data.owner != null)
+            data.attacker = data.owner.GetComponentInParent<HealthSystem>();
+
         hitbox = Instantiate(data.collider, transform);
-
         attackCollider = hitbox.GetComponent<PolygonCollider2D>();
-
-        enemyLayer = (1 << data.group.gameObject.layer);
-    }
-
-    public void Knockback(Rigidbody2D rb, float kb)
-    {
-        if (rb == null) return;
-        Vector2 direction = (rb.position - new Vector2(transform.position.x, transform.position.y)).normalized;
-        rb.linearVelocity = Vector2.zero;
-
-        rb.AddForce(direction * kb, ForceMode2D.Impulse);
     }
 
     public void Attack()
     {
+        // Không lọc theo layer nữa: mọi collider chạm hitbox đều được xét, rồi lọc theo
+        // HealthSystem + nhóm (TargetMask) → đánh được mọi thứ có health system.
         ContactFilter2D filter = new ContactFilter2D();
-        filter.SetLayerMask(enemyLayer);
+        filter.NoFilter();
         filter.useTriggers = true;
 
-        Collider2D[] results = new Collider2D[10];
-        int hitCount = attackCollider.Overlap(filter, results);
+        int hitCount = attackCollider.Overlap(filter, _results);
 
         for (int i = 0; i < hitCount; i++)
         {
-            if (results[i].transform.IsChildOf(data.group))
-            {
-                HealthSystem health = results[i].GetComponent<HealthSystem>();
+            HealthSystem health = HitUtility.ResolveTarget(_results[i], data.targets, data.owner);
+            if (health == null) continue;
+            if (health.CurrentHealth <= 0f || !piercedTargets.Add(health)) continue;
 
-                if (health != null)
-                {
-                    if (health.CurrentHealth > 0 && !piercedTargets.Contains(health))
-                    {
-                        piercedTargets.Add(health);
-
-                        health.TakeDamage((int)data.damage);
-
-                        if (health.CurrentHealth <= 0f && data.special.overrideDeathAnim)
-                        {
-                            health.deathAnim = data.special.deathAnim;
-                        }
-
-                        try
-                        {
-                            EnemyAI enemyAI = results[i].GetComponent<EnemyAI>();
-                            if (enemyAI != null)
-                            {
-                                enemyAI.Stunned(data.stun);
-                            }
-                        }
-                        catch
-                        {
-
-                        }
-
-                        Knockback(results[i].GetComponent<Rigidbody2D>(), data.kb);
-
-                        foreach (DamageEffect effect in data.effects.ToList<DamageEffect>())
-                        {
-                            health.addEffect(effect);
-                        }
-                    }
-                }
-            }
+            Vector2 dir = ((Vector2)health.transform.position - (Vector2)transform.position).normalized;
+            HitUtility.ApplyHit(health, data.damage, data.kb, data.stun, dir, data.effects, data.special, data.attacker);
         }
 
         Destroy(gameObject);

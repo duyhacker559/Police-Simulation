@@ -1,4 +1,4 @@
-﻿using Fusion;
+using Fusion;
 using Spine;
 using System;
 using System.Collections.Generic;
@@ -8,7 +8,7 @@ using UnityEngine;
 using static UnityEngine.EventSystems.EventTrigger;
 using Random = UnityEngine.Random;
 
-public class Enemy : NetworkBehaviour
+public class Enemy : NetworkBehaviour, IInteractable
 {
     public bool canAnimate = true;
     public bool canMove = true;
@@ -57,10 +57,52 @@ public class Enemy : NetworkBehaviour
     [SerializeField] private Transform render;
     [Networked] public NetworkString<_32> EnemyID { get; set; }
 
+    [Networked] public NetworkBool Surrendered { get; set; }
+
     public override void Spawned()
     {
         data = Game.GetEnemyData(EnemyID.ToString());
         if (data.isBoss) GameManager.bossCount++;
+        InteractionSystem.Register(this);
+    }
+
+    public override void Despawned(NetworkRunner runner, bool hasState) { InteractionSystem.Unregister(this); }
+    private void OnDestroy() { InteractionSystem.Unregister(this); }
+
+    // ── Đầu hàng / bắt giữ (Police Simulation) ──────────────────────────────
+    public void Surrender()
+    {
+        if (!Object.HasStateAuthority || Surrendered || dying) return;
+        Surrendered = true;
+        if (rb != null) rb.linearVelocity = Vector2.zero;
+        GameManager.Instance?.NotifyAll($"{data.name} surrenders!");
+    }
+
+    private void ApplySurrenderVisual()
+    {
+        if (model != null) model.localRotation = Quaternion.Euler(0f, 0f, 90f);
+        if (main_hand != null && main_hand.activeSelf) main_hand.SetActive(false);
+    }
+
+    public NetworkId InteractId => Object.Id;
+    public Transform InteractPoint => transform;
+    public float InteractRange => 2f;
+
+    public bool CanInteract(Player player, InteractAction action) =>
+        action == InteractAction.Primary && Surrendered && health != null && health.CurrentHealth > 0f;
+
+    public string GetPrompt(Player player) =>
+        Surrendered ? $"{data.name} surrenders — [{InteractionSystem.KeyPrimary}] Arrest" : null;
+
+    public void Interact(Player player, InteractAction action)
+    {
+        if (!Object.HasStateAuthority || !Surrendered || dying) return;
+
+        if (data.arrestReputation != 0) ReputationSystem.Add(data.arrestReputation, "Arrested " + data.name);
+        player.Rpc_Toast($"{data.name} arrested. +{data.arrestReputation} reputation.");
+
+        if (data.isBoss) GameManager.bossCount--;
+        Runner.Despawn(Object);
     }
 
     void Awake()
@@ -116,6 +158,7 @@ public class Enemy : NetworkBehaviour
     {
         if (Runner == null) return;
         lifeTimer += Time.fixedDeltaTime;
+        if (Surrendered) ApplySurrenderVisual();
 
         if (!Object.HasStateAuthority)
         {
@@ -124,7 +167,7 @@ public class Enemy : NetworkBehaviour
             ai_movement.MoveDirection = new Vector3(moveDirection.x, moveDirection.y, 0);
         }
 
-        if (canAnimate)
+        if (canAnimate && !Surrendered)
         {
             lastPos = Vector3.Lerp(lastPos, new Vector3(transform.position.x, transform.position.y, 0), Time.fixedDeltaTime * 10f);
             Boolean lastMovingState = isMoving;
@@ -183,10 +226,12 @@ public class Enemy : NetworkBehaviour
                 }
                 if (data.canExplode)
                 {
-                    GameManager.SummonAttackArea(transform.position, UnityEngine.Quaternion.Euler(0, 0, lookDir), new AreaInstance(data.explode_Damage, data.explode_KnockBack, data.explode_KnockBackDuration, data.explode_Effect, data.explode_Hitbox, Game.g_players.transform, data.explode_HitboxData));
+                    GameManager.SummonAttackArea(transform.position, UnityEngine.Quaternion.Euler(0, 0, lookDir), new AreaInstance(data.explode_Damage, data.explode_KnockBack, data.explode_KnockBackDuration, data.explode_Effect, data.explode_Hitbox, health.HostileTo, data.explode_HitboxData, transform));
                     if (data.explode_Emit != null) GameManager.Instance.SummonEffect(data.explode_Emit.name, rb.position);
                 }
                 if (data.isBoss) GameManager.bossCount--;
+                // Uy tín khi hạ gục enemy (không tính enemy đã đầu hàng)
+                if (!Surrendered && data.reputation != 0) ReputationSystem.Add(data.reputation, "Enemy down");
                 dying = true;
                 Rpc_Death(health.deathAnim);
                 ai_movement.Stunned(2);

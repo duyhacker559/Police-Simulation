@@ -1,6 +1,5 @@
 ﻿using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.Animations;
 
 [System.Serializable]
 public class ProjectileData
@@ -11,11 +10,23 @@ public class ProjectileData
     public float lifeTime = 2f;
     public float kb = 0f;
     public float stun = 0f;
-    public Transform group;
     public List<DamageEffect> effect;
     public ProjectileItem special;
 
-    public ProjectileData(float speed, float damage, float kb, float stun, float lifeTime, List<DamageEffect> effect, ProjectileItem special, Transform group)
+    // Mục tiêu: có thể nhiều loại cùng lúc. owner = người bắn (không tự trúng mình).
+    public TargetMask targets = TargetMask.Enemy;
+    public Transform owner;
+
+    // Mang theo HealthSystem của người bắn (bất kỳ entity nào) để nạn nhân biết ai đánh mình
+    public HealthSystem attacker;
+    // true = nhóm bị nhắm do người bắn ép (vd NPC đánh trả), asset đạn không được ghi đè
+    public bool lockTargets = false;
+
+    // Giữ lại để code/asset cũ còn tham chiếu
+    public Transform group;
+
+    public ProjectileData(float speed, float damage, float kb, float stun, float lifeTime,
+        List<DamageEffect> effect, ProjectileItem special, TargetMask targets, Transform owner = null)
     {
         this.speed = speed;
         this.damage = damage;
@@ -24,6 +35,15 @@ public class ProjectileData
         this.lifeTime = lifeTime;
         this.effect = effect;
         this.special = special;
+        this.targets = targets;
+        this.owner = owner;
+    }
+
+    // Constructor cũ (group Players/Enemies) → tự đổi sang mask
+    public ProjectileData(float speed, float damage, float kb, float stun, float lifeTime,
+        List<DamageEffect> effect, ProjectileItem special, Transform group)
+        : this(speed, damage, kb, stun, lifeTime, effect, special, TargetMaskUtil.FromGroup(group), null)
+    {
         this.group = group;
     }
 
@@ -37,6 +57,10 @@ public class ProjectileData
         this.effect = item.effect;
         this.special = item.special;
         this.group = item.group;
+        this.targets = item.targets;
+        this.owner = item.owner;
+        this.attacker = item.attacker;
+        this.lockTargets = item.lockTargets;
     }
 }
 
@@ -52,6 +76,14 @@ public class Projectile : MonoBehaviour
     public void Initialize(ProjectileData data)
     {
         itemData = data;
+
+        // Asset đạn có thể tự chỉ định nhóm bị nhắm, ghi đè nhóm do người bắn truyền vào
+        ProjectileItem sp = itemData.special;
+        if (!itemData.lockTargets && sp != null && sp.overrideTarget)
+            itemData.targets = sp.GetTargetMask();
+
+        if (itemData.attacker == null && itemData.owner != null)
+            itemData.attacker = itemData.owner.GetComponentInParent<HealthSystem>();
     }
 
     void Start()
@@ -60,25 +92,6 @@ public class Projectile : MonoBehaviour
         rb = GetComponent<Rigidbody2D>();
         rb.linearVelocity = transform.right * itemData.speed; // bắn theo hướng mặt phải
         Destroy(gameObject, itemData.lifeTime);
-
-        if (itemData.special.overrideTarget)
-        {
-            if (itemData.special.target == Target.Player)
-            {
-                itemData.group = Game.g_players.transform;
-            } else
-            {
-                itemData.group = Game.g_enemies.transform;
-            }
-        }
-    }
-
-    public void Knockback(Rigidbody2D rb, float kb)
-    {
-        if (rb == null) return;
-        Vector2 direction = lookVT.normalized;
-        rb.linearVelocity = Vector2.zero;
-        rb.AddForce(direction * kb, ForceMode2D.Impulse);
     }
 
     private void OnDestroy()
@@ -90,20 +103,22 @@ public class Projectile : MonoBehaviour
     {
         try
         {
-            if (itemData.special.areaAttack)
+            ProjectileItem sp = itemData.special;
+            if (sp != null && sp.areaAttack)
             {
                 GameManager.SummonAttackArea(
-                 transform.position,
-                 Quaternion.Euler(0, 0, 0),
-                 new AreaInstance(
-                     itemData.special.damage,
-                     itemData.special.knockBack,
-                     itemData.special.knockBackDuration,
-                     itemData.special.effects,
-                     itemData.special.hitbox,
-                     Game.g_enemies.transform,
-                     itemData.special.areaAttackDat
-                     )
+                    transform.position,
+                    Quaternion.Euler(0, 0, 0),
+                    new AreaInstance(
+                        sp.damage,
+                        sp.knockBack,
+                        sp.knockBackDuration,
+                        sp.effects,
+                        sp.hitbox,
+                        itemData.targets,
+                        sp.areaAttackDat,
+                        itemData.owner
+                    ) { attacker = itemData.attacker, lockTargets = true }
                 );
             }
         }
@@ -115,74 +130,41 @@ public class Projectile : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
-        // Gây sát thương nếu cần
-        if (other.CompareTag(itemData.group.gameObject.tag))
+        ProjectileItem sp = itemData.special;
+
+        // Trúng bất cứ thứ gì có HealthSystem thuộc nhóm bị nhắm
+        HealthSystem health = HitUtility.ResolveTarget(other, itemData.targets, itemData.owner);
+
+        if (health != null && health.CurrentHealth > 0f && !piercedTargets.Contains(health))
         {
-            HealthSystem health = other.GetComponent<HealthSystem>();
+            piercedTargets.Add(health);
 
-            if (health != null)
+            HitUtility.ApplyHit(health, itemData.damage, itemData.kb, itemData.stun,
+                                lookVT.normalized, itemData.effect, sp, itemData.attacker);
+
+            if (sp != null && sp.emitEffect)
             {
+                GameManager.Instance.SummonEffect(sp.animEffect.name, rb.position);
+            }
 
-                if (health.CurrentHealth > 0f && !piercedTargets.Contains(health))
-                {
-                    piercedTargets.Add(health);
+            if (sp != null && sp.applyAll)
+            {
+                AreaAttack();
+            }
 
-                    health.TakeDamage((int)itemData.damage);
-
-                    if (health.CurrentHealth <= 0f && itemData.special.overrideDeathAnim)
-                    {
-                        health.deathAnim = itemData.special.deathAnim;
-                    }
-
-                    try
-                    {
-                        EnemyAI enemyAI = other.GetComponent<EnemyAI>();
-                        if (enemyAI != null)
-                        {
-                            enemyAI.Stunned(itemData.stun);
-                        }
-                    }
-                    catch { }
-
-                    Knockback(other.GetComponent<Rigidbody2D>(), itemData.kb);
-
-                    foreach (DamageEffect effect in itemData.effect)
-                    {
-                        health.addEffect(effect);
-                    }
-
-                    if (itemData.special.emitEffect)
-                    {
-                        GameManager.Instance.SummonEffect(itemData.special.animEffect.name, rb.position);
-                    }
-    
-                    if (itemData.special.applyAll)
-                    {
-                        AreaAttack();
-                    }
-
-                    if (!itemData.special.canPierc)
-                    {
-                        Destroy(gameObject);
-                        return;
-                    }
-
-                    if (piercedTargets.Count >= itemData.special.piercAmount)
-                    {
-                        Destroy(gameObject);
-                        return;
-                    }
-                }
+            if (sp == null || !sp.canPierc || piercedTargets.Count >= sp.piercAmount)
+            {
+                Destroy(gameObject);
+                return;
             }
         }
 
         // Chạm tường xoá đạn
         if (other.CompareTag("Barrier"))
         {
-
-            if (itemData.special.emitEffect)
+            if (sp != null && sp.emitEffect)
             {
-                GameManager.Instance.SummonEffect(itemData.special.animEffect.name, rb.position);
+                GameManager.Instance.SummonEffect(sp.animEffect.name, rb.position);
             }
 
             Destroy(gameObject);

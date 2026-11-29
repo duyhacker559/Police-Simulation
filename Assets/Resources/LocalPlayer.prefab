@@ -26,7 +26,7 @@ Transform:
   m_GameObject: {fileID: 360046861047205639}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0.204, z: 0}
+  m_LocalPosition: {x: 0, y: -0.07, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
@@ -117,7 +117,7 @@ Transform:
   m_GameObject: {fileID: 591851854246115094}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -0.0451, y: -0.0714, z: 0}
+  m_LocalPosition: {x: -0.0451, y: -0.07, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -488,7 +488,7 @@ Transform:
   m_GameObject: {fileID: 3713953233989929535}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0.025, y: -0.046, z: 0}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1106,6 +1106,9 @@ MonoBehaviour:
   MaxMana: 100
   cash: 0
   fallen: 0
+  _IsCarrying:
+    RawValue: 0
+  carrySpeedMultiplier: 0.6
   _audioSource: {fileID: 0}
   range: 7
   minVision: -1
@@ -1195,6 +1198,8 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _maxHealthDefault: 100
   _destroyOnDeath: 1
+  _faction: 0
+  _hostileTo: 0
   _maxArmorDefault: 0
   _damageColor: {r: 1, g: 0, b: 0, a: 1}
   _healColor: {r: 0, g: 1, b: 0, a: 1}
@@ -1811,7 +1816,7 @@ Transform:
   m_GameObject: {fileID: 6337164848693875691}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0.010681487}
+  m_LocalPosition: {x: 0, y: -0.07, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -2236,7 +2241,7 @@ Transform:
   m_GameObject: {fileID: 8153809525988888422}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0.0381, y: -0.0732, z: 0}
+  m_LocalPosition: {x: 0.0381, y: -0.07, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []

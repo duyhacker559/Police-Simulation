@@ -32,6 +32,81 @@ public class GameManager : NetworkBehaviour
     {
         if (gameOverUI != null)
             gameOverUI.SetActive(false);
+
+        // Ván mới: reset uy tín/building. Sau host migration thì giữ nguyên giá trị đã đồng bộ.
+        if (!HostMigrationManager.IsResuming)
+        {
+            ReputationSystem.Reset();
+            Building.ResetStatics();
+            _gameOver = false;
+        }
+    }
+
+    // -------------------------------------------------------------------------
+    // Police Simulation: uy tín, thông báo, game over, spawn NPC
+    // -------------------------------------------------------------------------
+
+    private bool _gameOver;
+
+    public void BroadcastReputation(int value, int delta, string reason)
+    {
+        if (Runner != null && Runner.IsServer) Rpc_SyncReputation(value, delta, reason);
+    }
+
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    private void Rpc_SyncReputation(int value, int delta, string reason)
+    {
+        if (Runner != null && Runner.IsServer) return;   // host đã tự cập nhật trong ReputationSystem.Add
+        ReputationSystem.ApplyFromHost(value, delta, reason);
+    }
+
+    public void NotifyAll(string text)
+    {
+        if (Runner != null && Runner.IsServer) Rpc_Notify(text);
+    }
+
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    private void Rpc_Notify(string text) { InteractionHUD.ShowToast(text); }
+
+    public void TriggerGameOver()
+    {
+        if (Runner == null || !Runner.IsServer || _gameOver) return;
+        _gameOver = true;
+        Rpc_GameOver();
+    }
+
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    private void Rpc_GameOver() { ShowGameOver(); }
+
+    public static void SpawnNpc(string id, Vector3 pos, bool? criminal = null, List<string> evidenceIds = null)
+    {
+        if (Instance != null) Instance.SpawnNpcInternal(id, pos, criminal, evidenceIds);
+    }
+
+    private void SpawnNpcInternal(string id, Vector3 pos, bool? criminal, List<string> evidenceIds)
+    {
+        if (Runner == null || !Runner.IsServer) return;
+
+        NpcData dat = Game.GetNpcData(id);
+        if (dat == null) return;
+
+        GameObject prefab = Resources.Load<GameObject>(dat.path);
+        if (prefab == null)
+        {
+            Debug.LogError($"[GameManager] Could not load NPC prefab at Resources path: {dat.path}");
+            return;
+        }
+
+        Runner.Spawn(
+            prefab,
+            pos,
+            Quaternion.identity,
+            inputAuthority: null,
+            (runner, networkObject) =>
+            {
+                Npc npc = networkObject.GetComponent<Npc>();
+                if (npc != null) npc.InitOnSpawn(id, criminal, evidenceIds);
+            });
     }
 
     // -------------------------------------------------------------------------
@@ -111,8 +186,9 @@ public class GameManager : NetworkBehaviour
     // Local-only visuals (no network instantiation needed)
     // -------------------------------------------------------------------------
 
-    public static void SummonAttackArea(Vector3 pos, Quaternion dir, AreaInstance data)
+    public static void SummonAttackArea(Vector3 pos, Quaternion dir, AreaInstance data, Transform owner = null)
     {
+        if (owner != null && data.owner == null) data.owner = owner;
         GameObject area = Instantiate(Game.AreaAtkSample, pos, dir, Game.g_projectiles.transform);
         AreaAttack areaAttack = area.GetComponent<AreaAttack>();
         areaAttack.Initiate(data);
@@ -127,6 +203,9 @@ public class GameManager : NetworkBehaviour
         ProjectileData data,
         GameObject model)
     {
+        // Người bắn không tự trúng đạn của mình
+        if (data.owner == null && player != null) data.owner = player.transform;
+
         GameObject bullet = Instantiate(model, pos, dir, Game.g_projectiles.transform);
         Projectile bullet_Projectile = bullet.GetComponent<Projectile>();
         bullet_Projectile.Initialize(data);

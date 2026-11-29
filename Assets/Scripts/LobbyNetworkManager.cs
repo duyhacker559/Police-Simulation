@@ -31,10 +31,9 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
 
     [SerializeField] private NetworkObject _playerRegistryPrefab;
 
-    [SerializeField] private Animator loadingScreen;
-
     [Header("Solo Class Select Containter")]
     [SerializeField] public Transform soloClassContainer;
+    [SerializeField] public Button _startSoloBtn;
 
     private readonly List<RoomEntryUI> _roomList = new List<RoomEntryUI>();
     private readonly List<RoomEntryUI> _playerList = new List<RoomEntryUI>();
@@ -60,6 +59,7 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
         Debug.Log("[Lobby] Initialize()");
         if (_leaveRoomBtn != null) _leaveRoomBtn.interactable = false;
         if (_startGameBtn != null) _startGameBtn.interactable = false;
+        if (_startSoloBtn != null) _startSoloBtn.interactable = false;
         ShowWindow(true);
     }
 
@@ -234,6 +234,7 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
         // Chỉ reset trạng thái UI.
         _inRoom = false;
         _isSoloPanel = false;
+        if (_startSoloBtn != null) _startSoloBtn.interactable = false;
 
         if (statusText != null) statusText.text = "Lobby";
         if (_currentLocationText != null) _currentLocationText.text = "Rooms";
@@ -402,8 +403,6 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
         _isTransitioning = true;
         CloseSoloPanel();
 
-        loadingScreen.SetBool("Loading", true);
-
         try
         {
             _pendingNickName = ResolveNickName("Player " + UnityEngine.Random.Range(0, 5000));
@@ -437,13 +436,10 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
                 _isTransitioning = false;
                 await Connect();
             }
-
-            loadingScreen.SetBool("Loading", false);
         }
         finally
         {
             _isTransitioning = false;
-            loadingScreen.SetBool("Loading", false);
         }
     }
 
@@ -465,6 +461,8 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
 
         PlayerEntryUI entryUI = CreatePlayerEntry(soloClassContainer, ResolveNickName("Player"));
         if (entryUI != null) entryUI.SetOfflineInfo();
+
+        if (_startSoloBtn != null) _startSoloBtn.interactable = true;
     }
 
     private void CloseSoloPanel()
@@ -473,6 +471,7 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
 
         _isSoloPanel = false;
         ClearPlayerList();
+        if (_startSoloBtn != null) _startSoloBtn.interactable = false;
     }
 
     // Gắn vào nút "Start" của solo panel
@@ -482,6 +481,7 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
         if (!_isSoloPanel || _isStartingSolo) return;
 
         _isStartingSolo = true;
+        if (_startSoloBtn != null) _startSoloBtn.interactable = false;
 
         // Có thể lobby đang kết nối dở: chờ xong rồi mới chuyển
         while (_isTransitioning)
@@ -576,7 +576,6 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
         }
 
         _isTransitioning = true;
-        loadingScreen.SetBool("Loading", true);
         CloseSoloPanel();
         try
         {
@@ -617,13 +616,10 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
                 _isTransitioning = false;
                 await Connect();
             }
-
-            loadingScreen.SetBool("Loading", false);
         }
         finally
         {
             _isTransitioning = false;
-            loadingScreen.SetBool("Loading", false);
         }
     }
 
@@ -650,6 +646,7 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
 
             UpdatePlayerList(); // xóa entry (cả room lẫn solo)
             _isSoloPanel = false;
+            if (_startSoloBtn != null) _startSoloBtn.interactable = false;
             if (_leaveRoomBtn != null) _leaveRoomBtn.interactable = false;
             if (_startGameBtn != null) _startGameBtn.interactable = false;
             ShowWindow(true);

@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a4d15be90e4f8c1488dc2646cee44dad, type: 3}
-  m_Name: Default
+  m_Name: Patrol
   m_EditorClassIdentifier: 
   id: 0
   class_Name: Survival

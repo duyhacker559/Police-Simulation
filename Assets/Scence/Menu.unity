@@ -5609,8 +5609,8 @@ MonoBehaviour:
   _leaveRoomBtn: {fileID: 1831591321}
   _startGameBtn: {fileID: 656220806}
   _playerRegistryPrefab: {fileID: 5485497532658585618, guid: 10acfcfa30c60b24b94894c3dbef892b, type: 3}
-  loadingScreen: {fileID: 1257035805}
   soloClassContainer: {fileID: 277745118}
+  _startSoloBtn: {fileID: 0}
 --- !u!1001 &1185598475
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -5619,6 +5619,14 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 943670339922795663, guid: e71e16cdac2df8540a2a17b6e8c0a93f, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1727587836684257082, guid: e71e16cdac2df8540a2a17b6e8c0a93f, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 3292693348971312969, guid: e71e16cdac2df8540a2a17b6e8c0a93f, type: 3}
       propertyPath: m_Name
       value: OptionsController
@@ -5663,9 +5671,13 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
-    - target: {fileID: 9134571085101627157, guid: e71e16cdac2df8540a2a17b6e8c0a93f, type: 3}
-      propertyPath: m_Camera
-      value: 
+    - target: {fileID: 6316073614248811932, guid: e71e16cdac2df8540a2a17b6e8c0a93f, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9146572495473840091, guid: e71e16cdac2df8540a2a17b6e8c0a93f, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

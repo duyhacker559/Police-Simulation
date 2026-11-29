@@ -341,7 +341,7 @@ public class PlayerInventory : NetworkBehaviour
                         item.itemRef.bulletLifetime,
                         item.itemRef.effects,
                         item.itemRef.projectileDat,
-                        Game.g_enemies.transform
+                        player.HostileTo
                     ),
                     item.itemRef.projectile
                 );
@@ -1198,7 +1198,7 @@ public class PlayerInventory : NetworkBehaviour
                         holdingItem.itemRef.bulletLifetime,
                         holdingItem.itemRef.effects,
                         holdingItem.itemRef.projectileDat,
-                        Game.g_enemies.transform
+                        player.HostileTo
                     ),
                     holdingItem.itemRef.projectile
                 );
@@ -1244,8 +1244,9 @@ public class PlayerInventory : NetworkBehaviour
                      holdingItem.itemRef.knockBack_Duration,
                      holdingItem.itemRef.effects,
                      holdingItem.itemRef.hitbox,
-                     Game.g_enemies.transform,
-                     holdingItem.itemRef.hitboxData
+                     player.HostileTo,
+                     holdingItem.itemRef.hitboxData,
+                     transform
                      )
                 );
         }

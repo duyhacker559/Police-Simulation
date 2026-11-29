@@ -8,13 +8,17 @@ using TMPro;
 using Unity.Mathematics;
 using System.Linq;
 
-public class Player : NetworkBehaviour
+public class Player : NetworkBehaviour, IStunnable
 {
     // Basic stats
     public float _currentMana = 100f;
     public float MaxMana = 100f;
     public int cash = 0;
     public bool fallen = false;
+
+    [Header("Police Simulation")]
+    [Networked] public NetworkBool IsCarrying { get; set; }
+    public float carrySpeedMultiplier = 0.6f;
     public float CurrentMana => _currentMana;
 
     [SerializeField] private AudioSource _audioSource;
@@ -114,6 +118,9 @@ public class Player : NetworkBehaviour
     private UnityEngine.UI.Slider healthBar;
 
     public HealthSystem health;
+
+    /// <summary>Nhóm mà đòn đánh của người chơi nhắm tới mặc định (cấu hình ở HealthSystem).</summary>
+    public TargetMask HostileTo => health != null ? health.HostileTo : TargetMask.Enemy;
 
     public PlayerClass _class;
 
@@ -369,6 +376,8 @@ public class Player : NetworkBehaviour
         if (health == null || healthBar == null || rb == null) return;
         if (!Object.HasInputAuthority || fallen) return;
 
+        InteractionSystem.Tick(this);
+
         // Zoom theo việc đang di chuyển hay không
         bool moving = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical")).sqrMagnitude > 0.01f
                       && !PlayerUI.isChatting;
@@ -528,6 +537,8 @@ public class Player : NetworkBehaviour
             maxSpeed  = _class.maxSpeed;
         }
 
+        if (IsCarrying) maxSpeed *= carrySpeedMultiplier;   // mang NPC thì chậm lại
+
         float dt = Runner.DeltaTime;
 
         if (fallen)
@@ -552,7 +563,7 @@ public class Player : NetworkBehaviour
         bool dashing  = DashTimer.IsRunning && !DashTimer.Expired(Runner);
 
         // ── Dash ────────────────────────────────────────────────────────────
-        if (wantDash && !dashing && !stunned
+        if (wantDash && !IsCarrying && !dashing && !stunned
             && DashCooldownTimer.ExpiredOrNotRunning(Runner)
             && _currentMana >= dashManaConsume)
         {
@@ -705,6 +716,55 @@ public class Player : NetworkBehaviour
         DashTimer = default;                       // knockback ngắt dash
         StunTimer = TickTimer.CreateFromSeconds(Runner, stun);
     }
+
+    // ── Tương tác (NPC, building, quyên góp...) ──────────────────────────────
+    public void RequestInteract(NetworkId id, InteractAction action)
+    {
+        if (Object.HasStateAuthority) HandleInteract(id, (int)action);
+        else Rpc_Interact(id, (int)action);
+    }
+
+    [Rpc(RpcSources.InputAuthority, RpcTargets.StateAuthority)]
+    private void Rpc_Interact(NetworkId id, int action) { HandleInteract(id, action); }
+
+    private void HandleInteract(NetworkId id, int action)
+    {
+        if (fallen || !Runner.TryFindObject(id, out NetworkObject no)) return;
+
+        IInteractable it = no.GetComponentInChildren<IInteractable>();
+        if (it == null) return;
+
+        InteractAction act = (InteractAction)action;
+        if (Vector2.Distance(transform.position, it.InteractPoint.position) > it.InteractRange + 1.5f) return;
+        if (!it.CanInteract(this, act)) return;
+
+        it.Interact(this, act);
+    }
+
+    public void RequestInterrogationChoice(NetworkId npcId, int choice)
+    {
+        if (Object.HasStateAuthority) HandleInterrogationChoice(npcId, choice);
+        else Rpc_InterrogationChoice(npcId, choice);
+    }
+
+    [Rpc(RpcSources.InputAuthority, RpcTargets.StateAuthority)]
+    private void Rpc_InterrogationChoice(NetworkId npcId, int choice) { HandleInterrogationChoice(npcId, choice); }
+
+    private void HandleInterrogationChoice(NetworkId npcId, int choice)
+    {
+        if (!Runner.TryFindObject(npcId, out NetworkObject no)) return;
+        Npc npc = no.GetComponent<Npc>();
+        if (npc != null) npc.HandleInterrogationChoice(this, choice);
+    }
+
+    [Rpc(RpcSources.StateAuthority, RpcTargets.InputAuthority)]
+    public void Rpc_OpenInterrogation(NetworkId npcId, string npcName) { InteractionHUD.OpenInterrogation(npcId, npcName); }
+
+    [Rpc(RpcSources.StateAuthority, RpcTargets.InputAuthority)]
+    public void Rpc_InterrogationMessage(string text, bool end) { InteractionHUD.InterrogationMessage(text, end); }
+
+    [Rpc(RpcSources.StateAuthority, RpcTargets.InputAuthority)]
+    public void Rpc_Toast(string text) { InteractionHUD.ShowToast(text); }
 
     public void UpdateCash(int amount)
     {

@@ -1,4 +1,4 @@
-﻿using TMPro;
+using TMPro;
 using UnityEngine;
 using Fusion;
 using System.Collections.Generic;
@@ -125,40 +125,11 @@ public class ItemObject : NetworkBehaviour
         Debug.Log(log.ToString());
     }
 
-    private Transform FindPlayer(Target targetGroup)
+    // Tìm mục tiêu gần nhất thuộc nhóm `targets` (nhiều loại cùng lúc), không bị tường chắn
+    private Transform FindPlayer(TargetMask targets)
     {
-        Transform detectedPlayer = null;
-        Transform group = Game.g_enemies.transform;
-        if (targetGroup == Target.Player)
-        {
-            group = Game.g_players.transform;
-        }
-        float minDistance = Mathf.Infinity;
-        foreach (Transform player in group)
-        {
-            UnityEngine.Vector2 dirToPlayer = (player.position - transform.position).normalized;
-            float distanceToPlayer = UnityEngine.Vector2.Distance(transform.position, player.position);
-
-            RaycastHit2D hit = Physics2D.Raycast(transform.position, dirToPlayer, distanceToPlayer, obstacleMask);
-
-            HealthSystem health = player.GetComponent<HealthSystem>();
-
-            if (health != null)
-            {
-                if (health.CurrentHealth > 0)
-                {
-                    if (hit.collider == null)
-                    {
-                        if (minDistance > distanceToPlayer)
-                        {
-                            minDistance = distanceToPlayer;
-                            detectedPlayer = player;
-                        }
-                    }
-                }
-            }
-        }
-        return detectedPlayer;
+        HealthSystem h = HealthSystem.FindNearest(transform.position, targets, Mathf.Infinity, obstacleMask, transform);
+        return h != null ? h.transform : null;
     }
 
 
@@ -221,7 +192,7 @@ public class ItemObject : NetworkBehaviour
                     EnemyMeleeAttack enemyMeleeAttack = Data.itemRef.attack.meleeAttacks[i];
                     if (meleeAttacks[i].timer >= 0)
                     {
-                        Transform detected = FindPlayer(enemyMeleeAttack.group);
+                        Transform detected = FindPlayer(enemyMeleeAttack.GetTargets());
                         if (detected != null && (CheckIfNear(detected.position, enemyMeleeAttack.Range)))
                         {
                             target = detected;
@@ -241,7 +212,7 @@ public class ItemObject : NetworkBehaviour
                             GameManager.SummonAttackArea(
                                 transform.position,
                                 UnityEngine.Quaternion.Euler(0, 0, lookDir),
-                                new AreaInstance(enemyMeleeAttack.Damage, enemyMeleeAttack.Attack_KB, enemyMeleeAttack.Attack_KBDuration, enemyMeleeAttack.Attack_Effect, enemyMeleeAttack.Attack_Hitbox, Game.g_enemies.transform, enemyMeleeAttack.areaAttackDat)
+                                new AreaInstance(enemyMeleeAttack.Damage, enemyMeleeAttack.Attack_KB, enemyMeleeAttack.Attack_KBDuration, enemyMeleeAttack.Attack_Effect, enemyMeleeAttack.Attack_Hitbox, enemyMeleeAttack.GetTargets(), enemyMeleeAttack.areaAttackDat, transform)
                                 );
 
                             if (head != null)
@@ -281,7 +252,7 @@ public class ItemObject : NetworkBehaviour
                     EnemyRangedAttack enemyRangedAttack = Data.itemRef.attack.rangedAttacks[i];
                     if (rangedAttacks[i].timer >= 0)
                     {
-                        Transform detected = FindPlayer(enemyRangedAttack.group);
+                        Transform detected = FindPlayer(enemyRangedAttack.GetTargets());
                         if (detected != null && (CheckIfNear(detected.position, enemyRangedAttack.Range)))
                         {
                             target = detected;
@@ -319,7 +290,7 @@ public class ItemObject : NetworkBehaviour
                                         enemyRangedAttack.ranged_bulletLifetime,
                                         enemyRangedAttack.Attack_Effect,
                                         enemyRangedAttack.ranged_projectileDat,
-                                        Game.g_enemies.transform
+                                        enemyRangedAttack.GetTargets()
                                     ),
                                     enemyRangedAttack.ranged_projectile
                                 );
@@ -381,7 +352,7 @@ public class ItemObject : NetworkBehaviour
                 enemyRangedAttack.ranged_bulletLifetime,
                 enemyRangedAttack.Attack_Effect,
                 enemyRangedAttack.ranged_projectileDat,
-                Game.g_players.transform
+                enemyRangedAttack.GetTargets()
             ),
             enemyRangedAttack.ranged_projectile
         );
