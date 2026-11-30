@@ -786,6 +786,60 @@ public class Player : NetworkBehaviour, IStunnable
     [Rpc(RpcSources.StateAuthority, RpcTargets.InputAuthority)]
     public void Rpc_Toast(string text) { InteractionHUD.ShowToast(text); }
 
+    // ── LLM Interrogation RPCs ──────────────────────────────────────────────
+    public void RequestLlmInterrogationTurn(NetworkId npcId, int commandType, string inputText, string targetId, string turnId)
+    {
+        if (Object.HasStateAuthority) HandleLlmInterrogationTurn(npcId, commandType, inputText, targetId, turnId);
+        else Rpc_LlmInterrogationTurn(npcId, commandType, inputText, targetId, turnId);
+    }
+
+    [Rpc(RpcSources.InputAuthority, RpcTargets.StateAuthority)]
+    private void Rpc_LlmInterrogationTurn(NetworkId npcId, int commandType, string inputText, string targetId, string turnId)
+    {
+        HandleLlmInterrogationTurn(npcId, commandType, inputText, targetId, turnId);
+    }
+
+    private void HandleLlmInterrogationTurn(NetworkId npcId, int commandType, string inputText, string targetId, string turnId)
+    {
+        if (!Runner.TryFindObject(npcId, out NetworkObject no)) return;
+        var adapter = no.GetComponent<PoliceSimulation.Interrogation.Integration.NpcInterrogationAdapter>();
+        if (adapter != null) adapter.HandleClientTurnRequest(this, commandType, inputText, targetId, turnId);
+    }
+
+    public void RequestEndLlmInterrogation(NetworkId npcId)
+    {
+        if (Object.HasStateAuthority) HandleEndLlmInterrogation(npcId);
+        else Rpc_EndLlmInterrogation(npcId);
+    }
+
+    [Rpc(RpcSources.InputAuthority, RpcTargets.StateAuthority)]
+    private void Rpc_EndLlmInterrogation(NetworkId npcId) { HandleEndLlmInterrogation(npcId); }
+
+    private void HandleEndLlmInterrogation(NetworkId npcId)
+    {
+        if (!Runner.TryFindObject(npcId, out NetworkObject no)) return;
+        var npc = no.GetComponent<Npc>();
+        if (npc != null) npc.EndLlmInterrogation();
+    }
+
+    [Rpc(RpcSources.StateAuthority, RpcTargets.InputAuthority)]
+    public void Rpc_OpenLlmInterrogation(NetworkId npcId, string npcName, string npcPersistentId)
+    {
+        PoliceSimulation.Interrogation.Presentation.InterrogationView.Open(npcId, npcName, npcPersistentId);
+    }
+
+    [Rpc(RpcSources.StateAuthority, RpcTargets.InputAuthority)]
+    public void Rpc_CloseLlmInterrogation(string reason)
+    {
+        PoliceSimulation.Interrogation.Presentation.InterrogationView.Close(reason);
+    }
+
+    [Rpc(RpcSources.StateAuthority, RpcTargets.InputAuthority)]
+    public void Rpc_LlmInterrogationResult(string turnId, string dialogue, bool isError, string errorMessage, bool endConversation)
+    {
+        PoliceSimulation.Interrogation.Presentation.InterrogationView.ReceiveResult(turnId, dialogue, isError, errorMessage, endConversation);
+    }
+
     public void UpdateCash(int amount)
     {
         cash = amount;

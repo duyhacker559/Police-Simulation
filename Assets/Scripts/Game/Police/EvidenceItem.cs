@@ -37,6 +37,12 @@ public class EvidenceItem : NetworkBehaviour, IInteractable
     {
         if (!Object.HasStateAuthority) return;
 
+        if (!PoliceSimulation.Interrogation.Integration.EvidenceCollectionAdapter.TryRecordCollectedEvidence(Id, player, out string err))
+        {
+            player.Rpc_Toast($"Could not record {displayName}: {err}");
+            return;
+        }
+
         int linked = 0;
         foreach (Npc npc in Npc.All.ToArray())
         {

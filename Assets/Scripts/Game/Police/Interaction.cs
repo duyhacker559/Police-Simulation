@@ -52,7 +52,7 @@ public static class InteractionSystem
         Current = best;
         CurrentPrompt = best != null ? best.GetPrompt(player) : null;
 
-        if (best == null || InteractionHUD.InterrogationOpen || PlayerUI.isChatting) return;
+        if (best == null || InteractionHUD.InterrogationOpen || PoliceSimulation.Interrogation.Presentation.InterrogationView.IsOpen || PlayerUI.isChatting) return;
 
         if (Input.GetKeyDown(KeyPrimary) && best.CanInteract(player, InteractAction.Primary))
             player.RequestInteract(best.InteractId, InteractAction.Primary);

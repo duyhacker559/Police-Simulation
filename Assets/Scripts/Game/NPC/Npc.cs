@@ -750,6 +750,21 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
 
     private void StartTalking(Player p)
     {
+        if (TryGetComponent<PoliceSimulation.Interrogation.Integration.NpcInterrogationAdapter>(out var adapter) &&
+            adapter.ShouldUseLlm())
+        {
+            talker = p;
+            SetState(NpcState.Talking);
+            talker = p;
+            if (!adapter.TryBeginSession(p, out string busyReason))
+            {
+                talker = null;
+                SetState(NpcState.Idle);
+                if (!string.IsNullOrEmpty(busyReason)) p.Rpc_Toast(busyReason);
+            }
+            return;
+        }
+
         talker = p;
         SetState(NpcState.Talking);
         talker = p; // SetState từ state cũ không đụng talker mới
@@ -760,13 +775,29 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
     {
         Player p = talker;
         talker = null;
-        if (p != null) Say(p, finalText, true);
+        if (TryGetComponent<PoliceSimulation.Interrogation.Integration.NpcInterrogationAdapter>(out var adapter) &&
+            adapter.ShouldUseLlm())
+        {
+            adapter.EndSessionFromLifecycle(finalText);
+        }
+        else if (p != null)
+        {
+            Say(p, finalText, true);
+        }
         if (State == NpcState.Talking) SetState(NpcState.Idle);
+    }
+
+    public void EndLlmInterrogation()
+    {
+        if (Object.HasStateAuthority && State == NpcState.Talking)
+            EndTalking(string.Empty);
     }
 
     public void HandleInterrogationChoice(Player p, int choice)
     {
         if (State != NpcState.Talking || p != talker) return;
+        if (TryGetComponent<PoliceSimulation.Interrogation.Integration.NpcInterrogationAdapter>(out var adapter) &&
+            adapter.ShouldUseLlm()) return;
 
         switch (choice)
         {

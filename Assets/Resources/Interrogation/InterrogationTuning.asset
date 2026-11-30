@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6aff94f93dd86054da8cee632c336686, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  data:
+    empathyFear: -3
+    empathyTrust: 6
+    empathyAnger: -3
+    reassureFear: -5
+    reassureTrust: 4
+    reassureAnger: -2
+    threatenFear: 10
+    threatenTrust: -8
+    threatenAnger: 10
+    accuseNoProofFear: 2
+    accuseNoProofTrust: -4
+    accuseNoProofAnger: 6
+    presentRelevantEvidenceFear: 6
+    presentRelevantEvidenceTrust: 0
+    presentRelevantEvidenceAnger: 2
+    validOfferFear: -2
+    validOfferTrust: 2
+    validOfferAnger: 0
+    toughnessPressureFactor: 0.007
+    socialRepeatMultipliers:
+    - 1
+    - 0.25
+    - 0
+    repeatedThreatMaxAngerPerTurn: 4
+    maxInputChars: 800
+    maxRecentTranscriptTurns: 8
+    loadedContextLength: 8192
+    reservedOutputTokens: 384
+    safetyMarginTokens: 512

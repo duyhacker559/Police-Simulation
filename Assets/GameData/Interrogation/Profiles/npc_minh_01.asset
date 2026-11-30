@@ -1,0 +1,44 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b410666fddb9cc4081d40bc0b71f825, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  data:
+    npcDefinitionId: npc_minh_01
+    displayName: Minh
+    pronounSelf: "t\xF4i"
+    pronounOther: anh
+    initialToughness: 65
+    initialFear: 25
+    initialTrust: 45
+    initialAnger: 10
+    traits: 0000000003000000
+    internalMotivation: "B\u1EA3o v\u1EC7 an to\xE0n cho gia \u0111\xECnh kh\u1ECFi
+      b\u1ECB tr\u1EA3 th\xF9."
+    publicRoleDescription: "Nh\xE2n vi\xEAn tr\u1EF1c ca \u0111\xEAm t\u1EA1i nh\xE0
+      kho."
+    speechStyleDescription: "N\xF3i ng\u1EAFn g\u1ECDn, d\xE8 d\u1EB7t, c\u1EA3nh
+      gi\xE1c."
+    knownFactIds:
+    - F001
+    - F002
+    - F003
+    - F004
+    - F006
+    - F007
+    knownClaimIds:
+    - C003_COVER
+    - C003_HINT
+    - C003_TRUE
+    availableDealIds:
+    - D_PROTECT_FAMILY
+    defaultCasePolicy: 0

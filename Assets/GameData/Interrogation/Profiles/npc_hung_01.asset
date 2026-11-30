@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 7b410666fddb9cc4081d40bc0b71f825, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  data:
+    npcDefinitionId: npc_hung_01
+    displayName: "H\xF9ng"
+    pronounSelf: "t\xF4i"
+    pronounOther: anh
+    initialToughness: 80
+    initialFear: 15
+    initialTrust: 20
+    initialAnger: 15
+    traits: 01000000
+    internalMotivation: "Gi\u1EA5u vi\u1EC7c r\u1EDDi v\u1ECB tr\xED g\xE1c \u0111\xEAm
+      x\u1EA3y ra s\u1EF1 c\u1ED1."
+    publicRoleDescription: "B\u1EA3o v\u1EC7 c\u1ED5ng nh\xE0 kho."
+    speechStyleDescription: "C\u1EE9ng \u0111\u1EA7u, hay ph\u1EA3n \u1EE9ng g\u1EAFt
+      khi b\u1ECB d\u1ED3n \xE9p."
+    knownFactIds:
+    - F001
+    - F004
+    - F005
+    - F007
+    - F008
+    - F009
+    knownClaimIds:
+    - C008_COVER
+    - C008_TRUE
+    - C005_TRUE
+    availableDealIds: []
+    defaultCasePolicy: 0
