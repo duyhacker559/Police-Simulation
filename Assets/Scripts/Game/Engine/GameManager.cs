@@ -38,6 +38,7 @@ public class GameManager : NetworkBehaviour
         {
             ReputationSystem.Reset();
             Building.ResetStatics();
+            GameInterrogation.InterrogationController.Instance?.ResetMatch();
             _gameOver = false;
         }
     }

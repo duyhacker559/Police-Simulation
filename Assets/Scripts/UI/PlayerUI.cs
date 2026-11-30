@@ -68,6 +68,12 @@ public class PlayerUI : NetworkBehaviour
         "Demand surrender",
         "End conversation"
     };
+    [Header("LLM Interrogation UI (Optional)")]
+    [SerializeField] TMP_Text Interrogation_StatusText = null;
+    [SerializeField] TMP_Text Interrogation_StatementsText = null;
+    [SerializeField] TMP_Text Interrogation_DebugText = null;
+    [SerializeField] UnityEngine.UI.Button Interrogation_CloseButton = null;
+    [SerializeField] List<UnityEngine.UI.Button> Interrogation_EvidenceButtons = new List<UnityEngine.UI.Button>();
 
     [Header("Sounds")]
     [SerializeField] public AudioSource audio_purchase;
@@ -122,6 +128,11 @@ public class PlayerUI : NetworkBehaviour
 
     public void PrintNotif(string text)
     {
+        if (Notif_Prefab == null || Notif_UI == null)
+        {
+            Debug.Log("[Toast] " + text);
+            return;
+        }
         GameObject newNotif = Instantiate(Notif_Prefab.gameObject);
         newNotif.transform.SetParent(Notif_UI, false);
 
@@ -144,7 +155,7 @@ public class PlayerUI : NetworkBehaviour
 
     void Start()
     {
-        if (!Application.isEditor)
+        if (!Application.isEditor && Admin_Button != null)
         {
             Admin_Button.gameObject.SetActive(false);
         }
@@ -157,12 +168,14 @@ public class PlayerUI : NetworkBehaviour
 
         UI = transform;
 
-        Loadout_UI   = transform.parent.Find("Loadout").gameObject;
-        ItemStats_UI = transform.parent.Find("ItemStats").gameObject;
-        Admin_UI     = transform.parent.Find("AdminPanel").Find("UI").gameObject;
-        Fallen_UI    = transform.parent.Find("FallenScreen");
-        Shop_UI      = transform.parent.Find("ShopUI");
-        wp_loadout   = Loadout_UI.transform.Find("Weapon").Find("Icon").gameObject;
+        Loadout_UI   = transform.parent != null && transform.parent.Find("Loadout") != null ? transform.parent.Find("Loadout").gameObject : null;
+        ItemStats_UI = transform.parent != null && transform.parent.Find("ItemStats") != null ? transform.parent.Find("ItemStats").gameObject : null;
+        Admin_UI     = transform.parent != null && transform.parent.Find("AdminPanel") != null && transform.parent.Find("AdminPanel").Find("UI") != null
+            ? transform.parent.Find("AdminPanel").Find("UI").gameObject : null;
+        Fallen_UI    = transform.parent != null ? transform.parent.Find("FallenScreen") : null;
+        Shop_UI      = transform.parent != null ? transform.parent.Find("ShopUI") : null;
+        wp_loadout   = Loadout_UI != null && Loadout_UI.transform.Find("Weapon") != null && Loadout_UI.transform.Find("Weapon").Find("Icon") != null
+            ? Loadout_UI.transform.Find("Weapon").Find("Icon").gameObject : null;
 
         // Current_Player được gán bởi Player.Spawned() sau khi Fusion spawn xong.
         // Nếu đã có sẵn (ví dụ set trong Inspector lúc test), init ngay.
@@ -179,15 +192,22 @@ public class PlayerUI : NetworkBehaviour
         if (Interrogation_UI != null) Interrogation_UI.SetActive(false);
         if (InteractPrompt_Text != null) InteractPrompt_Text.gameObject.SetActive(false);
 
+        if (Interrogation_Log != null)
+            Interrogation_Log.richText = false;
+
         if (Interrogation_Input != null)
         {
             Interrogation_Input.characterLimit = Npc.MaxChatLength;
+            Interrogation_Input.richText = false;
+            if (Interrogation_Input.textComponent != null)
+                Interrogation_Input.textComponent.richText = false;
             // Đang gõ thì không kích hoạt phím điều khiển game
             Interrogation_Input.onSelect.AddListener(_ => ToggleIsChatting(true));
             Interrogation_Input.onDeselect.AddListener(_ => ToggleIsChatting(false));
             Interrogation_Input.onSubmit.AddListener(_ => SendInterrogationChat());
         }
         if (Interrogation_SendButton != null) Interrogation_SendButton.onClick.AddListener(SendInterrogationChat);
+        if (Interrogation_CloseButton != null) Interrogation_CloseButton.onClick.AddListener(() => InteractionHUD.Close());
 
         for (int i = 0; i < Interrogation_Buttons.Count; i++)
         {
@@ -203,12 +223,34 @@ public class PlayerUI : NetworkBehaviour
                 if (label != null) label.text = Interrogation_ButtonLabels[i];
             }
         }
+
+        for (int i = 0; i < Interrogation_EvidenceButtons.Count; i++)
+        {
+            var btn = Interrogation_EvidenceButtons[i];
+            if (btn == null) continue;
+            int idx = i;
+            btn.onClick.AddListener(() => PresentEvidenceByIndex(idx));
+            btn.gameObject.SetActive(false);
+        }
+    }
+
+    private void PresentEvidenceByIndex(int index)
+    {
+        if (index < 0 || index >= InteractionHUD.AvailableEvidence.Count) return;
+        string evId = InteractionHUD.AvailableEvidence[index].id;
+        string custom = Interrogation_Input != null ? Interrogation_Input.text : "";
+        if (InteractionHUD.PresentEvidence(evId, custom) && Interrogation_Input != null)
+        {
+            Interrogation_Input.SetTextWithoutNotify("");
+            Interrogation_Input.ActivateInputField();
+        }
     }
 
     /// <summary>Gửi nội dung ô chat tới NPC đang thẩm vấn.</summary>
     public void SendInterrogationChat()
     {
         if (Interrogation_Input == null) return;
+        if (InteractionHUD.IsLlmMode && InteractionHUD.IsLlmBusy) return;
 
         string text = Interrogation_Input.text;
         if (string.IsNullOrWhiteSpace(text)) return;
@@ -258,6 +300,57 @@ public class PlayerUI : NetworkBehaviour
         {
             _lastLog = log;
             Interrogation_Log.text = log;
+        }
+
+        bool llm = InteractionHUD.IsLlmMode;
+        bool busy = llm && InteractionHUD.IsLlmBusy;
+
+        if (Interrogation_SendButton != null)
+            Interrogation_SendButton.interactable = !busy;
+
+        for (int i = 0; i < Interrogation_Buttons.Count; i++)
+        {
+            var btn = Interrogation_Buttons[i];
+            if (btn == null) continue;
+            bool showBtn = !llm || i >= 3; // Ẩn choice cũ (0..2) ở phiên LLM, giữ nút Kết thúc (3+)
+            if (btn.gameObject.activeSelf != showBtn) btn.gameObject.SetActive(showBtn);
+        }
+
+        if (Interrogation_StatusText != null)
+        {
+            string status = llm ? InteractionHUD.LlmStatus : "";
+            if (Interrogation_StatusText.text != status) Interrogation_StatusText.text = status;
+        }
+
+        if (Interrogation_StatementsText != null)
+        {
+            string stmts = llm ? (string.IsNullOrEmpty(InteractionHUD.StatementLogText) ? "(Chưa có lời khai nào được ghi nhận)" : InteractionHUD.StatementLogText) : "";
+            if (Interrogation_StatementsText.text != stmts) Interrogation_StatementsText.text = stmts;
+        }
+
+        if (Interrogation_DebugText != null)
+        {
+            bool showDbg = llm && Debug.isDebugBuild;
+            if (Interrogation_DebugText.gameObject.activeSelf != showDbg)
+                Interrogation_DebugText.gameObject.SetActive(showDbg);
+            if (showDbg && Interrogation_DebugText.text != InteractionHUD.DebugSummary)
+                Interrogation_DebugText.text = InteractionHUD.DebugSummary;
+        }
+
+        for (int i = 0; i < Interrogation_EvidenceButtons.Count; i++)
+        {
+            var btn = Interrogation_EvidenceButtons[i];
+            if (btn == null) continue;
+            bool showEv = llm && i < InteractionHUD.AvailableEvidence.Count;
+            if (btn.gameObject.activeSelf != showEv) btn.gameObject.SetActive(showEv);
+            if (showEv)
+            {
+                btn.interactable = !busy;
+                var ev = InteractionHUD.AvailableEvidence[i];
+                TMP_Text label = btn.GetComponentInChildren<TMP_Text>(true);
+                string txt = $"Trình [{ev.id}]: {ev.displayName}";
+                if (label != null && label.text != txt) label.text = txt;
+            }
         }
     }
 

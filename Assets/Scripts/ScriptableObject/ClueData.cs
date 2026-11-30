@@ -103,6 +103,8 @@ public class ClueData : ScriptableObject
             _cache = new Dictionary<string, ClueData>();
             foreach (ClueData c in Resources.LoadAll<ClueData>("Add/Clue"))
                 _cache[c.name] = c;
+            foreach (ClueData c in Resources.LoadAll<ClueData>("Add/ClueData"))
+                _cache[c.name] = c;
         }
         _cache.TryGetValue(id, out ClueData found);
         return found;

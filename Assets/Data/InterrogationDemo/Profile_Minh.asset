@@ -1,0 +1,58 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 460a3f7d4aa76e344934608513f9f181, type: 3}
+  m_Name: Profile_Minh
+  m_EditorClassIdentifier: 
+  npcKey: minh
+  displayName: Minh
+  personality: 0
+  speechStyle: "X\u01B0ng 't\xF4i', g\u1ECDi \u0111i\u1EC1u tra vi\xEAn l\xE0 'anh'.
+    N\xF3i ng\u1EAFn, d\xE8 d\u1EB7t, hay lo l\u1EAFng cho gia \u0111\xECnh."
+  initialTrust: 40
+  initialFear: 20
+  weakness:
+    hasWeakness: 1
+    weaknessSummary: "R\u1EA5t lo cho s\u1EF1 an to\xE0n c\u1EE7a gia \u0111\xECnh;
+      ch\u1EC9 ch\u1EA5p nh\u1EADn h\u1EE3p t\xE1c s\xE2u h\u01A1n khi ng\u01B0\u1EDDi
+      ch\u01A1i cam k\u1EBFt c\u1EE5 th\u1EC3 s\u1EBD b\u1EA3o v\u1EC7 ho\u1EB7c
+      \u0111\u1EA3m b\u1EA3o an to\xE0n cho gia \u0111\xECnh Minh."
+    minTrustToSatisfy: 40
+    trustDelta: 20
+    fearDelta: -10
+  statements:
+  - id: M01
+    topicId: background
+    text: "T\xF4i l\xE0m ca \u0111\xEAm \u1EDF kho."
+    kind: 0
+    unlockRule: 0
+    replacesStatementId: 
+  - id: M02
+    topicId: camera
+    text: "Camera t\u1EF1 h\u1ECFng, t\xF4i kh\xF4ng can thi\u1EC7p."
+    kind: 3
+    unlockRule: 0
+    replacesStatementId: 
+  - id: M03
+    topicId: camera
+    text: "T\xF4i \u0111\xE3 t\u1EAFt camera, nh\u01B0ng ch\u01B0a th\u1EC3 n\xF3i
+      ai y\xEAu c\u1EA7u."
+    kind: 1
+    unlockRule: 1
+    replacesStatementId: M02
+  - id: M04
+    topicId: camera
+    text: "Lan \u0111\xE3 y\xEAu c\u1EA7u t\xF4i t\u1EAFt camera."
+    kind: 2
+    unlockRule: 2
+    replacesStatementId: M02
+  publicFacts:
+  - "Minh l\xE0 nh\xE2n vi\xEAn tr\u1EF1c ca \u0111\xEAm t\u1EA1i kho h\xE0ng."

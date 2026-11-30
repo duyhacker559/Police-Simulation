@@ -13,9 +13,14 @@ public class ClueObject : NetworkBehaviour
     public float interactRange = 2f;
     public KeyCode inputKey = KeyCode.G;
 
+    [Header("Optional Scene / Demo Evidence Setup")]
+    [SerializeField] private string sceneClueId;
+    [SerializeField] private string demoEvidenceId;
+
     [Networked] private NetworkString<_32> ClueId { get; set; }
     [Networked] private NetworkId OwnerNpc { get; set; }
     [Networked] private Vector3 SpawnPosition { get; set; }
+    [Networked] private NetworkBool HasSpawnPosition { get; set; }
 
     private ClueData data;
     private bool modelBuilt;
@@ -26,16 +31,26 @@ public class ClueObject : NetworkBehaviour
         ClueId = clueId;
         OwnerNpc = owner;
         SpawnPosition = position;
+        HasSpawnPosition = true;
+    }
+
+    public void SetDemoEvidence(string evidenceId)
+    {
+        demoEvidenceId = evidenceId;
     }
 
     public override void Spawned()
     {
         // Vị trí truyền vào Runner.Spawn chỉ áp dụng trên host → mọi máy tự đặt lại từ dữ liệu networked (như ItemObject)
-        transform.position = SpawnPosition;
+        if (HasSpawnPosition) transform.position = SpawnPosition;
         if (Game.g_clues != null) transform.SetParent(Game.g_clues.transform);
 
-        data = ClueData.Find(ClueId.ToString());
-        if (data == null) Debug.LogError("[ClueObject] Unknown clue: " + ClueId + " (asset phải nằm trong Resources/Add/Clue)");
+        if (Object.HasStateAuthority && string.IsNullOrEmpty(ClueId.ToString()) && !string.IsNullOrEmpty(sceneClueId))
+            ClueId = sceneClueId;
+
+        string id = !string.IsNullOrEmpty(ClueId.ToString()) ? ClueId.ToString() : sceneClueId;
+        data = ClueData.Find(id);
+        if (data == null) Debug.LogError("[ClueObject] Unknown clue: " + id + " (asset phải nằm trong Resources/Add/Clue hoặc Add/ClueData)");
 
         BuildModel();
 
@@ -85,6 +100,19 @@ public class ClueObject : NetworkBehaviour
     {
         if (!Object.HasStateAuthority || player == null) return;
         if (Vector2.Distance(player.transform.position, transform.position) > interactRange + 1.5f) return;
+
+        if (!string.IsNullOrEmpty(demoEvidenceId))
+        {
+            if (GameInterrogation.InterrogationController.Instance == null ||
+                !GameInterrogation.InterrogationController.Instance.CollectDemoEvidence(demoEvidenceId))
+            {
+                player.Rpc_Toast("Không thể ghi nhận bằng chứng lúc này.");
+                return;
+            }
+            player.Rpc_Toast($"Đã thu thập bằng chứng [{demoEvidenceId}]: {Label}");
+            Runner.Despawn(Object);
+            return;
+        }
 
         Npc owner = null;
         if (OwnerNpc.IsValid && Runner.TryFindObject(OwnerNpc, out NetworkObject no)) owner = no.GetComponent<Npc>();
