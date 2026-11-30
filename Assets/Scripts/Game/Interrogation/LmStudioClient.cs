@@ -95,6 +95,7 @@ namespace GameInterrogation
         };
 
         private readonly LmStudioSettings _settings;
+        private string _resolvedModelId;
 
         public Func<NpcInterrogationProfile, InterrogationState, string, CancellationToken, Task<AnalyzerCallOutcome>> AnalyzeOverride;
         public Func<NpcInterrogationProfile, InterrogationState, ReplyPlan, string, CancellationToken, Task<GeneratorCallOutcome>> GenerateOverride;
@@ -102,6 +103,18 @@ namespace GameInterrogation
         public LmStudioClient(LmStudioSettings settings)
         {
             _settings = settings ?? new LmStudioSettings();
+        }
+
+        [Serializable]
+        private class ModelsEnvelope
+        {
+            public ModelItemDto[] data;
+        }
+
+        [Serializable]
+        private class ModelItemDto
+        {
+            public string id;
         }
 
         [Serializable]
@@ -158,8 +171,10 @@ namespace GameInterrogation
             string schemaJson =
                 "{\"type\":\"json_schema\",\"json_schema\":{\"name\":\"analyzer_output\",\"strict\":true,\"schema\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"intent\":{\"type\":\"string\",\"enum\":[\"ask\",\"empathy\",\"threaten\",\"mention_evidence\",\"address_weakness\",\"unknown\"]},\"topicId\":{\"type\":\"string\",\"enum\":[\"camera\",\"truck\",\"family\",\"background\",\"other\",\"none\"]},\"needsClarification\":{\"type\":\"boolean\"}},\"required\":[\"intent\",\"topicId\",\"needsClarification\"]}}}";
 
+            string modelId = await ResolveModelIdAsync(ct);
+
             string body = BuildChatRequestJson(
-                _settings.modelId,
+                modelId,
                 messages,
                 _settings.analyzerTemperature,
                 _settings.analyzerMaxTokens,
@@ -252,8 +267,10 @@ namespace GameInterrogation
             string schemaJson =
                 "{\"type\":\"json_schema\",\"json_schema\":{\"name\":\"generator_output\",\"strict\":true,\"schema\":{\"type\":\"object\",\"additionalProperties\":false,\"properties\":{\"dialogue\":{\"type\":\"string\"}},\"required\":[\"dialogue\"]}}}";
 
+            string modelId = await ResolveModelIdAsync(ct);
+
             string body = BuildChatRequestJson(
-                _settings.modelId,
+                modelId,
                 messages,
                 _settings.generatorTemperature,
                 _settings.generatorMaxTokens,
@@ -401,9 +418,78 @@ namespace GameInterrogation
             public bool isConnectionError;
         }
 
+        private string GetV1BaseUrl()
+        {
+            string rawBase = (_settings.baseUrl ?? "http://localhost:1234/v1").Trim().TrimEnd('/');
+            if (rawBase.EndsWith("/chat/completions", StringComparison.OrdinalIgnoreCase))
+                rawBase = rawBase.Substring(0, rawBase.Length - "/chat/completions".Length).TrimEnd('/');
+            if (!rawBase.EndsWith("/v1", StringComparison.OrdinalIgnoreCase))
+                rawBase += "/v1";
+            return rawBase;
+        }
+
+        private async Task<string> ResolveModelIdAsync(CancellationToken externalCt)
+        {
+            string configured = _settings.modelId != null ? _settings.modelId.Trim() : "";
+            if (!string.IsNullOrEmpty(configured) && !string.Equals(configured, "local-model", StringComparison.OrdinalIgnoreCase))
+                return configured;
+
+            if (!string.IsNullOrEmpty(_resolvedModelId))
+                return _resolvedModelId;
+
+            string modelsUrl = GetV1BaseUrl() + "/models";
+            using (var timeoutCts = new CancellationTokenSource(TimeSpan.FromSeconds(5)))
+            using (var linkedCts = CancellationTokenSource.CreateLinkedTokenSource(externalCt, timeoutCts.Token))
+            {
+                try
+                {
+                    using (var req = new HttpRequestMessage(HttpMethod.Get, modelsUrl))
+                    {
+                        string apiKey = GetLocalApiKey();
+                        if (!string.IsNullOrEmpty(apiKey))
+                            req.Headers.Authorization = new AuthenticationHeaderValue("Bearer", apiKey);
+
+                        using (var resp = await SharedHttp.SendAsync(req, linkedCts.Token))
+                        {
+                            if (resp.IsSuccessStatusCode)
+                            {
+                                string json = await resp.Content.ReadAsStringAsync();
+                                var env = JsonUtility.FromJson<ModelsEnvelope>(json);
+                                if (env != null && env.data != null)
+                                {
+                                    for (int i = 0; i < env.data.Length; i++)
+                                    {
+                                        string id = env.data[i] != null ? env.data[i].id : null;
+                                        if (string.IsNullOrEmpty(id)) continue;
+                                        if (id.IndexOf("embed", StringComparison.OrdinalIgnoreCase) >= 0) continue;
+                                        _resolvedModelId = id;
+                                        return _resolvedModelId;
+                                    }
+                                    if (env.data.Length > 0 && env.data[0] != null && !string.IsNullOrEmpty(env.data[0].id))
+                                    {
+                                        _resolvedModelId = env.data[0].id;
+                                        return _resolvedModelId;
+                                    }
+                                }
+                            }
+                        }
+                    }
+                }
+                catch (OperationCanceledException)
+                {
+                    if (externalCt.IsCancellationRequested) throw;
+                }
+                catch
+                {
+                }
+            }
+
+            return string.IsNullOrEmpty(configured) ? "local-model" : configured;
+        }
+
         private async Task<HttpCallResult> PostChatAsync(string jsonBody, CancellationToken externalCt)
         {
-            string endpoint = (_settings.baseUrl ?? "http://localhost:1234/v1").TrimEnd('/') + "/chat/completions";
+            string endpoint = GetV1BaseUrl() + "/chat/completions";
             int timeoutSec = Mathf.Max(3, _settings.timeoutSeconds);
 
             using (var timeoutCts = new CancellationTokenSource(TimeSpan.FromSeconds(timeoutSec)))
@@ -481,7 +567,17 @@ namespace GameInterrogation
             var env = JsonUtility.FromJson<ChatCompletionEnvelope>(rawBody);
             if (env == null || env.choices == null || env.choices.Length == 0 || env.choices[0].message == null)
                 return null;
-            return env.choices[0].message.content != null ? env.choices[0].message.content.Trim() : null;
+            string content = env.choices[0].message.content != null ? env.choices[0].message.content.Trim() : null;
+            if (string.IsNullOrEmpty(content)) return content;
+
+            if (content.StartsWith("```"))
+            {
+                int firstNl = content.IndexOf('\n');
+                if (firstNl >= 0) content = content.Substring(firstNl + 1);
+                if (content.EndsWith("```")) content = content.Substring(0, content.Length - 3);
+                content = content.Trim();
+            }
+            return content;
         }
 
         private static string BuildChatRequestJson(

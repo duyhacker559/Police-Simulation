@@ -373,6 +373,7 @@ namespace GameInterrogation
 
                 if (!analyzeOutcome.ok)
                 {
+                    Debug.LogWarning($"[Interrogation] Analyzer error: {analyzeOutcome.error} (ms={analyzeMs})");
                     string errMsg = analyzeOutcome.isConnectionError
                         ? "[Lỗi kỹ thuật] Không kết nối được LM Studio hoặc model chưa sẵn sàng. Bạn có thể đóng cửa sổ và kiểm tra lại LM Studio."
                         : "Không phân tích được câu hỏi. Vui lòng thử diễn đạt lại và gửi lại.";

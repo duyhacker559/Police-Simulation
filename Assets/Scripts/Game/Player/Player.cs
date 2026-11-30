@@ -802,6 +802,7 @@ public class Player : NetworkBehaviour, IStunnable
 
     public void RequestPresentEvidence(NetworkId npcId, string evidenceId, string text)
     {
+        if (Object == null || !Object.IsValid) return;
         if (Object.HasStateAuthority) HandlePresentEvidence(npcId, evidenceId, text);
         else Rpc_PresentEvidence(npcId, evidenceId, text);
     }
@@ -819,6 +820,7 @@ public class Player : NetworkBehaviour, IStunnable
 
     public void RequestCloseInterrogation(NetworkId npcId)
     {
+        if (Object == null || !Object.IsValid) return;
         if (Object.HasStateAuthority) HandleCloseInterrogation(npcId);
         else Rpc_CloseInterrogation(npcId);
     }
