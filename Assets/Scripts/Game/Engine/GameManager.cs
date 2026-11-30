@@ -78,17 +78,18 @@ public class GameManager : NetworkBehaviour
     [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
     private void Rpc_GameOver() { ShowGameOver(); }
 
-    public static void SpawnNpc(string id, Vector3 pos, bool? criminal = null, List<string> evidenceIds = null)
+    /// <summary>Trả về true nếu Runner.Spawn thực sự tạo được NPC.</summary>
+    public static bool SpawnNpc(string id, Vector3 pos, bool? criminal = null, List<string> evidenceIds = null)
     {
-        if (Instance != null) Instance.SpawnNpcInternal(id, pos, criminal, evidenceIds);
+        return Instance != null && Instance.SpawnNpcInternal(id, pos, criminal, evidenceIds);
     }
 
-    private void SpawnNpcInternal(string id, Vector3 pos, bool? criminal, List<string> evidenceIds)
+    private bool SpawnNpcInternal(string id, Vector3 pos, bool? criminal, List<string> evidenceIds)
     {
-        if (Runner == null || !Runner.IsServer) return;
+        if (Runner == null || !Runner.IsServer) { Debug.LogWarning("[GameManager] SpawnNpc: chỉ host mới spawn được."); return false; }
 
         NpcData dat = Game.GetNpcData(id);
-        if (dat == null) return;
+        if (dat == null) { Debug.LogError($"[GameManager] SpawnNpc: không có NpcData '{id}' (asset phải nằm trong Resources/Add/Npc)."); return false; }
 
         GameObject prefab = !string.IsNullOrEmpty(dat.path)
             ? Resources.Load<GameObject>(dat.path)
@@ -97,16 +98,16 @@ public class GameManager : NetworkBehaviour
         if (prefab == null)
         {
             Debug.LogError($"[GameManager] Could not load NPC prefab at path: {dat.path}");
-            return;
+            return false;
         }
 
         if (prefab.GetComponent<NetworkObject>() == null)
         {
             Debug.LogError($"[GameManager] NPC prefab '{prefab.name}' is missing a NetworkObject component!");
-            return;
+            return false;
         }
 
-        Runner.Spawn(
+        NetworkObject spawnedNpc = Runner.Spawn(
             prefab,
             pos,
             Quaternion.identity,
@@ -116,6 +117,9 @@ public class GameManager : NetworkBehaviour
                 Npc npc = networkObject.GetComponent<Npc>();
                 if (npc != null) npc.InitOnSpawn(id, criminal, evidenceIds);
             });
+
+        if (spawnedNpc == null) Debug.LogError($"[GameManager] Runner.Spawn trả về null cho NPC '{id}' (prefab đã có trong Network Prefab Table chưa?).");
+        return spawnedNpc != null;
     }
 
     // -------------------------------------------------------------------------
@@ -250,17 +254,29 @@ public class GameManager : NetworkBehaviour
 
     private void SpawnEnemyInternal(string id, Vector3 pos)
     {
-        if (!Runner.IsServer) return;
+        if (Runner == null || !Runner.IsServer)
+        {
+            Debug.LogWarning("[GameManager] SpawnEnemy bị bỏ qua: chỉ host mới spawn được enemy.");
+            return;
+        }
 
         EnemyData dat = Game.GetEnemyData(id);
-        if (dat == null) return;
-
-        Debug.Log(dat.path);
+        if (dat == null)
+        {
+            Debug.LogError($"[GameManager] SpawnEnemy: không có EnemyData '{id}' (asset phải nằm trong Resources/Add/Enemy).");
+            return;
+        }
 
         GameObject prefab = Resources.Load<GameObject>(dat.path);
         if (prefab == null)
         {
             Debug.LogError($"[GameManager] Could not load enemy prefab at Resources path: {dat.path}");
+            return;
+        }
+
+        if (prefab.GetComponent<NetworkObject>() == null)
+        {
+            Debug.LogError($"[GameManager] Enemy prefab '{prefab.name}' thiếu NetworkObject (hoặc chưa có trong Network Prefab Table).");
             return;
         }
 
@@ -284,32 +300,42 @@ public class GameManager : NetworkBehaviour
     {
         if (dat == null) return;
 
-        Debug.Log(dat.ID);
-
-        if (!Runner.IsServer) return;
+        if (Runner == null || !Runner.IsServer) return;
 
         const float checkDistance = 6f;
         const float spawnOffset = 0.5f;
-        LayerMask obstacleMask = 1 << LayerMask.NameToLayer("Barrier");
+
+        int barrierLayer = LayerMask.NameToLayer("Barrier");
+        if (barrierLayer < 0) Debug.LogWarning("[GameManager] Không có layer 'Barrier' — bỏ qua kiểm tra vật cản.");
+        LayerMask obstacleMask = barrierLayer >= 0 ? (1 << barrierLayer) : 0;
 
         for (int angle = 0; angle < 360; angle += 10)
         {
             float rad = angle * Mathf.Deg2Rad;
             Vector2 dir = new Vector2(Mathf.Cos(rad), Mathf.Sin(rad));
-            RaycastHit2D hit = Physics2D.Raycast(pos, dir, checkDistance, obstacleMask);
 
-            if (hit.collider == null)
+            bool blocked = barrierLayer >= 0 && Physics2D.Raycast(pos, dir, checkDistance, obstacleMask).collider != null;
+            if (blocked) continue;
+
+            Vector3 pointToCheck = pos + (Vector3)(dir * (checkDistance - spawnOffset));
+            pointToCheck.z = 0f;
+
+            if (NavMesh.SamplePosition(pointToCheck, out NavMeshHit navHit, 2f, NavMesh.AllAreas))
             {
-                Vector3 pointToCheck = pos + (Vector3)(dir * (checkDistance - spawnOffset));
-                pointToCheck.z = 0f;
-
-                if (NavMesh.SamplePosition(pointToCheck, out NavMeshHit navHit, 1f, NavMesh.AllAreas))
-                {
-                    SpawnEnemyInternal(dat.ID, navHit.position);
-                    return;
-                }
+                SpawnEnemyInternal(dat.ID, navHit.position);
+                return;
             }
         }
+
+        // Không có hướng nào thông thoáng (đứng trong nhà / sát tường): spawn ở điểm NavMesh gần người chơi nhất
+        if (NavMesh.SamplePosition(pos, out NavMeshHit near, 8f, NavMesh.AllAreas))
+        {
+            Debug.LogWarning("[GameManager] TrySpawnEnemy: mọi hướng đều bị chặn, spawn ở điểm NavMesh gần nhất.");
+            SpawnEnemyInternal(dat.ID, near.position);
+            return;
+        }
+
+        Debug.LogError("[GameManager] TrySpawnEnemy: không tìm được điểm NavMesh nào quanh " + pos + " (đã bake NavMesh chưa?).");
     }
 
     // -------------------------------------------------------------------------

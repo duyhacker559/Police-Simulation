@@ -96,10 +96,23 @@ public static class AdminCommands
             case AdminCmd.SpawnNpc:
             case AdminCmd.SpawnCriminalNpc:
                 if (Game.GetNpcData(arg) == null) return "No NpcData selected";
+            {
+                int ok = 0;
                 for (int i = 0; i < count; i++)
-                    GameManager.SpawnNpc(arg, me + UnityEngine.Random.insideUnitCircle * 3f + Vector2.up,
-                                         cmd == AdminCmd.SpawnCriminalNpc ? true : (bool?)false, null);
-                return $"Spawned {count}x {arg}{(cmd == AdminCmd.SpawnCriminalNpc ? " (criminal)" : "")}";
+                {
+                    Vector3 p = me + UnityEngine.Random.insideUnitCircle * 3f + Vector2.up;
+
+                    // NavMeshAgent của NPC cần đứng trên NavMesh, nếu không NPC không di chuyển / không hoạt động
+                    if (UnityEngine.AI.NavMesh.SamplePosition(p, out UnityEngine.AI.NavMeshHit nh, 4f, UnityEngine.AI.NavMesh.AllAreas))
+                        p = new Vector3(nh.position.x, nh.position.y, 0f);
+                    else
+                        Debug.LogWarning("[Admin] Không có NavMesh gần " + p + " — NPC có thể không hoạt động.");
+
+                    if (GameManager.SpawnNpc(arg, p, cmd == AdminCmd.SpawnCriminalNpc ? true : (bool?)false, null)) ok++;
+                }
+                if (ok == 0) return $"Spawn FAILED for {arg} — xem Console";
+                return $"Spawned {ok}/{count}x {arg}{(cmd == AdminCmd.SpawnCriminalNpc ? " (criminal)" : "")}";
+            }
 
             case AdminCmd.ClearNpcs:
                 int n = 0;

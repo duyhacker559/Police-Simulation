@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: StrangeCrate
   m_EditorClassIdentifier: 
   clues:
-  - clue: {fileID: 0}
+  - clue: {fileID: 11400000, guid: 09c1c36c2e3094e42905ae5b2e4fa6c7, type: 2}
     amount: 0
   detectionPoints: 1
   stubbornness: 0.5

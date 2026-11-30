@@ -34,6 +34,31 @@ public class Game : MonoBehaviour
 
     public static GameObject localPlayer;
 
+    /// <summary>
+    /// Tìm object nhóm theo tên, không phân biệt hoa/thường và KỂ CẢ object đang inactive
+    /// (GameObject.Find bỏ qua inactive và phân biệt hoa/thường, nên "NPCs" ≠ "Npcs").
+    /// </summary>
+    private static GameObject FindGroup(params string[] names)
+    {
+        foreach (Transform t in UnityEngine.Object.FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            if (!t.gameObject.scene.IsValid()) continue;
+            foreach (string n in names)
+                if (string.Equals(t.name, n, System.StringComparison.OrdinalIgnoreCase)) return t.gameObject;
+        }
+        return null;
+    }
+
+    /// <summary>Folder chứa NPC. Tìm lại / tạo lại nếu tham chiếu cũ đã bị huỷ (đổi scene, host migration...).</summary>
+    public static Transform NpcGroup
+    {
+        get
+        {
+            if (g_npcs == null) g_npcs = FindGroup("Npcs", "NPCs", "Npc", "NPC") ?? new GameObject("Npcs");
+            return g_npcs.transform;
+        }
+    }
+
     private void Awake()
     {
         if (Instance == null)
@@ -41,6 +66,7 @@ public class Game : MonoBehaviour
             Instance = this;
 
             g_enemies = GameObject.Find("Enemies");
+            if (g_enemies == null) g_enemies = new GameObject("Enemies");   // thiếu thì Enemy.Start() sẽ NRE ở SetParent
             g_items = GameObject.Find("Items");
             g_clues = GameObject.Find("Clues");
             if (g_clues == null) g_clues = new GameObject("Clues");
@@ -48,8 +74,12 @@ public class Game : MonoBehaviour
             g_projectiles = GameObject.Find("Projectiles");
             g_shops = GameObject.Find("Shops");
             g_blackSmiths = GameObject.Find("BlackSmiths");
-            g_npcs = GameObject.Find("Npcs");
-            if (g_npcs == null) g_npcs = new GameObject("Npcs");
+            g_npcs = FindGroup("Npcs", "NPCs", "Npc", "NPC");
+            if (g_npcs == null)
+            {
+                Debug.LogWarning("[Game] Không tìm thấy folder 'Npcs' trong scene — tự tạo mới ở root.");
+                g_npcs = new GameObject("Npcs");
+            }
 
             ItemObjectSample = Resources.Load<GameObject>("Add/ItemObject");
             AreaAtkSample = Resources.Load<GameObject>("Add/AreaAttack");
