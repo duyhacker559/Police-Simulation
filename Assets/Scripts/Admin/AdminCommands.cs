@@ -119,7 +119,7 @@ public static class AdminCommands
             {
                 Npc npc = Nearest(Npc.All, me);
                 if (npc == null) return "No NPC nearby";
-                npc.IsCriminal = value > 0f;
+                npc.AdminSetCriminal(value > 0f);
                 return $"{npc.DisplayName} criminal = {npc.IsCriminal}";
             }
             case AdminCmd.NpcAddGuilt:

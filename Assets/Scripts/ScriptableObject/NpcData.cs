@@ -7,6 +7,15 @@ using UnityEngine;
 /// </summary>
 /// 
 
+[System.Serializable]
+public class NpcChatPreset
+{
+    [Tooltip("Từ / cụm từ trong câu của người chơi (không phân biệt hoa thường, dấu)")]
+    public string[] keywords;
+    [Tooltip("NPC trả lời ngẫu nhiên một câu. Dùng {name} cho tên NPC")]
+    public string[] replies;
+}
+
 [CreateAssetMenu(fileName = "NpcData", menuName = "Items/NpcData")]
 public class NpcData : ScriptableObject
 {
@@ -15,6 +24,13 @@ public class NpcData : ScriptableObject
     public string displayName = "Citizen";
     public GameObject NpcModel;
     [HideInInspector] public string path = "";
+
+    [Header("Appearance (giống PlayerClass: để trống = giữ sprite của prefab)")]
+    public Sprite headSprite;
+    public Sprite hairSprite;
+    public Sprite bodySprite;
+    public Sprite legSprite;        // dùng cho cả chân trái và phải
+    public Sprite handSprite;
 
     [Header("Stats")]
     public float health = 80f;
@@ -31,7 +47,6 @@ public class NpcData : ScriptableObject
     [Range(0f, 1f)] public float bravery = 0.35f;
     [Tooltip("Mỗi NPC được cộng/trừ ngẫu nhiên trong khoảng này khi spawn")]
     [Range(0f, 0.5f)] public float braveryBonusRange = 0.15f;
-    [Range(0f, 1f)] public float criminalChance = 0.15f;
     public bool isDangerous = false;     // tội phạm đặc biệt nguy hiểm
     public bool targetBuildings = false; // tội phạm có thể đi phá building
 
@@ -52,7 +67,6 @@ public class NpcData : ScriptableObject
 
     [Header("Interrogation")]
     [Range(0f, 1f)] public float revealChance = 0.25f;
-    public int guiltThreshold = 100;
     [Tooltip("Khi lộ tội: xác suất (nhân với bravery) quay sang đánh trả")]
     [Range(0f, 1f)] public float aggroOnConfess = 0.6f;
     [Tooltip("Khi lộ tội mà không đánh trả: xác suất bỏ chạy (còn lại đầu hàng)")]
@@ -60,6 +74,14 @@ public class NpcData : ScriptableObject
     public string[] denyLines = { "I haven't done anything wrong." };
     public string[] confessLines = { "...Alright. I did it." };
     public string[] refuseLines = { "Leave me alone!" };
+
+    [Header("Chat thường (offline, chưa có AI) — dùng cho cả NPC vô tội")]
+    [Tooltip("Câu NPC nói khi bắt đầu trò chuyện. Dùng {name} cho tên NPC")]
+    public string[] greetLines = { "Hello, officer. Can I help you?" };
+    [Tooltip("Gặp từ khoá nào thì trả lời theo preset đó (kiểm tra theo thứ tự)")]
+    public List<NpcChatPreset> chatPresets = new List<NpcChatPreset>();
+    [Tooltip("Không khớp preset nào")]
+    public string[] smallTalkLines = { "Hmm, I see.", "Interesting. Anything else?", "I'm just minding my own business." };
 
     [Header("Reputation")]
     public int hitPenalty = 1;           // dân thường bị đánh trúng

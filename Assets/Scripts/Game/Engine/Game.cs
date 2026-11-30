@@ -10,6 +10,7 @@ public class Game : MonoBehaviour
 
     public static GameObject g_enemies;
     public static GameObject g_items;
+    public static GameObject g_clues;     // cha của các ClueObject (tự tạo nếu scene chưa có)
     public static GameObject g_players;
     public static GameObject g_projectiles;
     public static GameObject g_shops;
@@ -41,6 +42,8 @@ public class Game : MonoBehaviour
 
             g_enemies = GameObject.Find("Enemies");
             g_items = GameObject.Find("Items");
+            g_clues = GameObject.Find("Clues");
+            if (g_clues == null) g_clues = new GameObject("Clues");
             g_players = GameObject.Find("Players");
             g_projectiles = GameObject.Find("Projectiles");
             g_shops = GameObject.Find("Shops");

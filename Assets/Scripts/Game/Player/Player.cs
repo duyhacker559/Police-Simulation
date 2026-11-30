@@ -777,6 +777,23 @@ public class Player : NetworkBehaviour, IStunnable
         if (npc != null) npc.HandleInterrogationChoice(this, choice);
     }
 
+    // Chat thẩm vấn (offline: NPC lọc theo từ khoá đầu mối; sau này có thể thay bằng AI)
+    public void RequestInterrogationChat(NetworkId npcId, string text)
+    {
+        if (Object.HasStateAuthority) HandleInterrogationChat(npcId, text);
+        else Rpc_InterrogationChat(npcId, text);
+    }
+
+    [Rpc(RpcSources.InputAuthority, RpcTargets.StateAuthority)]
+    private void Rpc_InterrogationChat(NetworkId npcId, string text) { HandleInterrogationChat(npcId, text); }
+
+    private void HandleInterrogationChat(NetworkId npcId, string text)
+    {
+        if (!Runner.TryFindObject(npcId, out NetworkObject no)) return;
+        Npc npc = no.GetComponent<Npc>();
+        if (npc != null) npc.HandleInterrogationChat(this, text);
+    }
+
     [Rpc(RpcSources.StateAuthority, RpcTargets.InputAuthority)]
     public void Rpc_OpenInterrogation(NetworkId npcId, string npcName) { InteractionHUD.OpenInterrogation(npcId, npcName); }
 

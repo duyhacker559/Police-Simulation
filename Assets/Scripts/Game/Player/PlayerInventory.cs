@@ -19,6 +19,11 @@ public class PlayerInventory : NetworkBehaviour
 
     private Transform nearestItem = null;
     private Transform nearestFallen = null;
+    private ClueObject nearestClue = null;               // đầu mối gần nhất (nhặt như item)
+    private Npc nearestNpc = null;                       // NPC gần nhất có thể chat / nhấc / thả
+    private Npc.PromptKind npcKind = Npc.PromptKind.None;
+    private float npcPower = 0f;                         // tiến độ giữ phím
+    private bool npcWaitRelease = false;                 // chặn lặp khi vẫn đang giữ phím sau khi thực thi
     private Transform nearestShop = null;
     private Transform nearestBlackSmith = null;
 
@@ -575,6 +580,97 @@ public class PlayerInventory : NetworkBehaviour
         return nearest;
     }
 
+    // ===================== NPC interaction (chat / carry / drop) =====================
+    // Giống revive fallen player: canvas gợi ý nằm trên đầu NPC (onTopDisplay), giữ phím để thực thi.
+
+    private ClueObject FindNearClue()
+    {
+        if (Game.g_clues == null) return null;
+        ClueObject nearest = null;
+        float best = float.MaxValue;
+        foreach (Transform t in Game.g_clues.transform)
+        {
+            ClueObject c = t.GetComponent<ClueObject>();
+            if (c == null || c.Object == null || !c.Object.IsValid) continue;
+            float d = Vector2.Distance(transform.position, t.position);
+            if (d > c.interactRange || d >= best) continue;
+            nearest = c;
+            best = d;
+        }
+        return nearest;
+    }
+
+    [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
+    private void Rpc_CollectClue(NetworkId id)
+    {
+        if (player.fallen || !Runner.TryFindObject(id, out NetworkObject no)) return;
+        ClueObject clue = no.GetComponent<ClueObject>();
+        if (clue != null) clue.Collect(player);
+    }
+
+    private Npc FindNearNpc()
+    {
+        Npc nearest = null;
+        float best = float.MaxValue;
+        foreach (Npc n in Npc.All)
+        {
+            if (n == null || n.Object == null || !n.Object.IsValid) continue;
+            float d = Vector2.Distance(transform.position, n.InteractPoint.position);
+            if (d > n.InteractRange || d >= best) continue;
+            if (n.GetPromptKind(player) == Npc.PromptKind.None) continue;
+            nearest = n;
+            best = d;
+        }
+        return nearest;
+    }
+
+    private void ClearNpcPrompt()
+    {
+        if (nearestNpc != null) nearestNpc.HideAllPrompts();
+        nearestNpc = null;
+        npcKind = Npc.PromptKind.None;
+        npcPower = 0f;
+    }
+
+    private void UpdateNpcInteraction()
+    {
+        if (player.fallen) { ClearNpcPrompt(); return; }
+
+        if (nearestNpc == null || nearestNpc.Object == null || !nearestNpc.Object.IsValid) { nearestNpc = null; npcKind = Npc.PromptKind.None; npcPower = 0f; return; }
+
+        Npc.PromptKind kind = nearestNpc.GetPromptKind(player);
+        if (kind != npcKind)
+        {
+            npcKind = kind;
+            npcPower = 0f;
+            nearestNpc.ShowPrompt(kind);
+        }
+        if (kind == Npc.PromptKind.None) return;
+
+        KeyCode key = nearestNpc.KeyFor(kind);
+        float hold = nearestNpc.HoldTimeFor(kind);
+        bool blocked = PlayerUI.isChatting || InteractionHUD.InterrogationOpen;
+
+        if (!Input.GetKey(key)) npcWaitRelease = false;
+
+        if (!blocked && !npcWaitRelease && (hold <= 0f ? Input.GetKeyDown(key) : Input.GetKey(key)))
+        {
+            npcPower += Time.deltaTime;
+            if (hold <= 0f || npcPower >= hold)
+            {
+                player.RequestInteract(nearestNpc.InteractId, nearestNpc.ActionFor(kind));
+                npcPower = 0f;
+                npcWaitRelease = true;
+            }
+        }
+        else
+        {
+            npcPower = 0f;
+        }
+
+        nearestNpc.SetPromptFill(kind, hold > 0f ? npcPower / hold : 0f);
+    }
+
     private Transform FindFallenAlly()
     {
         Transform nearest = null;
@@ -842,6 +938,9 @@ public class PlayerInventory : NetworkBehaviour
 
                 nearestItem = FindNearItem();
 
+                if (nearestClue != null) nearestClue.ShowPrompt(false);
+                nearestClue = FindNearClue();
+
                 if (nearestFallen != null)
                 {
                     Player fallenPlayer = nearestFallen.GetComponent<Player>();
@@ -850,6 +949,13 @@ public class PlayerInventory : NetworkBehaviour
                 }
 
                 nearestFallen = FindFallenAlly();
+
+                Npc newNpc = FindNearNpc();
+                if (newNpc != nearestNpc)
+                {
+                    ClearNpcPrompt();
+                    nearestNpc = newNpc;
+                }
 
                 if (nearestShop != null)
                 {
@@ -888,6 +994,20 @@ public class PlayerInventory : NetworkBehaviour
                     nearestItem = null;
                 }
             }
+
+            if (nearestClue != null && (nearestClue.Object == null || !nearestClue.Object.IsValid)) nearestClue = null;
+            if (nearestClue != null && !player.fallen)
+            {
+                nearestClue.ShowPrompt(true);
+                if (!PlayerUI.isChatting && !InteractionHUD.InterrogationOpen && Input.GetKeyDown(nearestClue.inputKey))
+                {
+                    PlayerUI.Instance.audio_grab.Play();
+                    Rpc_CollectClue(nearestClue.Object.Id);
+                    nearestClue = null;
+                }
+            }
+
+            UpdateNpcInteraction();
 
             if (nearestFallen != null)
             {

@@ -20,20 +20,6 @@ public class WeightedItem<T>
 }
 
 [System.Serializable]
-public class EnemyPackage
-{
-    [SerializeField] public EnemyGroup Item;
-    [SerializeField] public int amount;
-}
-
-[System.Serializable]
-public class ItemPackage
-{
-    [SerializeField] public ItemGroup Item;
-    [SerializeField] public int amount;
-}
-
-[System.Serializable]
 public class DaySpawn
 {
     [SerializeField] public Gen[] Data;
@@ -51,8 +37,9 @@ public class Gen
 {
     public string tag = "";
     public float time = 0f;
-    [SerializeField] public EnemyPackage[] enemyPackages;
-    [SerializeField] public ItemPackage[] itemPackages;
+    [SerializeField] public EnemyPackage enemyPackage;            // 1 gói = 1 danh sách (group + amount)
+    [SerializeField] public ItemPackage itemPackage;
+    [SerializeField] public CriminalPackageList criminalPackage;  // host chọn NPC vô tội để gán tội + rải đầu mối
     public int zoneGroup;
 }
 
@@ -142,12 +129,14 @@ public class DayNightCycle2D : NetworkBehaviour
             {
                 _timeOfDay = genAction.time;
 
-                foreach (EnemyPackage enemyPackage in genAction.enemyPackages)
+                if (genAction.enemyPackage != null)
+                foreach (EnemyPackage.Entry enemyPackage in genAction.enemyPackage.entries)
                 {
+                    if (enemyPackage == null || enemyPackage.group == null) continue;
                     for (int i = 0; i < enemyPackage.amount * multiplier; i++)
                     {
                         int randomPlace      = UnityEngine.Random.Range(0, zoneGroups[genAction.zoneGroup].EnemyZone.Count);
-                        EnemyData randomEnemy = GetRandomWeightedItem<EnemyData>(enemyPackage.Item.groups);
+                        EnemyData randomEnemy = GetRandomWeightedItem<EnemyData>(enemyPackage.group.groups);
                         if ((randomEnemy.isBoss && GameManager.bossCount < 1) || !randomEnemy.isBoss)
                         {
                             GameManager.SpawnEnemy(
@@ -161,12 +150,26 @@ public class DayNightCycle2D : NetworkBehaviour
                     }
                 }
 
-                foreach (ItemPackage itemPackage in genAction.itemPackages)
+                // Criminal package: cùng mốc giờ với spawn enemy / item
+                if (genAction.criminalPackage != null)
                 {
+                    foreach (CriminalPackageList.Entry slot in genAction.criminalPackage.entries)
+                    {
+                        if (slot == null || slot.package == null) continue;
+
+                        if (CriminalSystem.Instance != null) CriminalSystem.Instance.Assign(slot.package, slot.amount);
+                        else Debug.LogWarning("[DayNightCycle2D] Có criminalPackage nhưng scene thiếu CriminalSystem.");
+                    }
+                }
+
+                if (genAction.itemPackage != null)
+                foreach (ItemPackage.Entry itemPackage in genAction.itemPackage.entries)
+                {
+                    if (itemPackage == null || itemPackage.group == null) continue;
                     for (int i = 0; i < itemPackage.amount; i++)
                     {
                         int randomPlace         = UnityEngine.Random.Range(0, zoneGroups[genAction.zoneGroup].ItemZone.Count);
-                        ItemInstance randomItem  = GetRandomWeightedItem<ItemInstance>(itemPackage.Item.Items);
+                        ItemInstance randomItem  = GetRandomWeightedItem<ItemInstance>(itemPackage.group.Items);
                         GameManager.SpawnItem(
                             randomItem,
                             GetRandomPositionInBarrier(

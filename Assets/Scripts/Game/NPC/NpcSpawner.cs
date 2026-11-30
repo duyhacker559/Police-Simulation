@@ -4,7 +4,9 @@ using UnityEngine.AI;
 
 /// <summary>
 /// Đặt trong scene Game: host giữ số lượng NPC trên map ở mức targetCount.
-/// zones: các BoxCollider2D vùng spawn. evidencePool: id vật chứng gán cho NPC tội phạm.
+/// zones: các BoxCollider2D vùng spawn. Mỗi NPC thuộc về một zone (đi lại quanh zone đó) và có tên
+/// 2 chữ duy nhất (nameList). NPC spawn ra luôn vô tội; CriminalSystem mới là nơi gán tội phạm.
+/// clueNodes: các điểm có thể đặt đầu mối (ClueObject) gần zone của NPC phạm tội.
 /// </summary>
 public class NpcSpawner : MonoBehaviour
 {
@@ -21,6 +23,9 @@ public class NpcSpawner : MonoBehaviour
     /// <summary>Tag của các object node trong scene (NpcSpawnerEditor tìm theo tag này).</summary>
     public const string NodeTag = "Node";
 
+    /// <summary>Tag của các node spawn đầu mối.</summary>
+    public const string ClueNodeTag = "ClueNode";
+
     public List<Entry> population = new List<Entry>();
     public List<BoxCollider2D> zones = new List<BoxCollider2D>();
     [Header("Nodes (điểm đi dạo / chạy trốn của NPC)")]
@@ -29,11 +34,22 @@ public class NpcSpawner : MonoBehaviour
     public int targetCount = 10;
     public float interval = 3f;
 
-    [Header("Vật chứng gán cho NPC tội phạm (tuỳ chọn)")]
-    public List<string> evidencePool = new List<string>();
-    [Range(0, 3)] public int evidencePerCriminal = 1;
+    [Header("Danh tính NPC")]
+    [Tooltip("Danh sách Họ/Tên dùng để đặt tên 2 chữ duy nhất cho mỗi NPC")]
+    public NpcNameList nameList;
+
+    [Header("Zone")]
+    [Tooltip("NPC chỉ đi dạo ở các node cách zone của nó không quá khoảng này")]
+    public float zoneWanderMargin = 8f;
+
+    [Header("Clue nodes (điểm spawn đầu mối)")]
+    [Tooltip("Các Transform đặt đầu mối. Dùng Editor: Find Nodes (Tag = ClueNode)")]
+    public List<Transform> clueNodes = new List<Transform>();
+    [Tooltip("Đầu mối ưu tiên đặt ở node cách zone của NPC không quá khoảng này")]
+    public float clueRadius = 15f;
 
     private float _timer;
+    private int _pendingZone = -1;
 
     private void Awake() { Instance = this; }
     private void OnDestroy() { if (Instance == this) Instance = null; }
@@ -62,16 +78,23 @@ public class NpcSpawner : MonoBehaviour
     /// Đi dạo: chọn ngẫu nhiên một node nằm trong `radius`; nếu không có node nào trong bán kính
     /// thì chọn node gần nhất. `exclude` = node vừa đi để không lặp lại. Trả null nếu không có node phù hợp.
     /// </summary>
-    public Transform PickWanderNode(Vector2 from, float radius, Transform exclude = null)
+    public Transform PickWanderNode(Vector2 from, float radius, Transform exclude = null, int zone = -1)
     {
         _tmpNodes.Clear();
         Transform nearest = null;
         float nearestDist = float.MaxValue;
 
+        // NPC thuộc một zone chỉ đi dạo ở các node gần zone đó (nếu có node như vậy)
+        bool useZone = false;
+        if (zone >= 0)
+            for (int i = 0; i < nodes.Count; i++)
+                if (nodes[i] != null && IsNearZone(nodes[i].position, zone, zoneWanderMargin)) { useZone = true; break; }
+
         for (int i = 0; i < nodes.Count; i++)
         {
             Transform n = nodes[i];
             if (n == null || n == exclude) continue;
+            if (useZone && !IsNearZone(n.position, zone, zoneWanderMargin)) continue;
 
             float d = Vector2.Distance(from, n.position);
             if (d < MinNodeDistance) continue;
@@ -119,11 +142,103 @@ public class NpcSpawner : MonoBehaviour
         return _tmpScored[Random.Range(0, top)].Key;
     }
 
+    // ───────────────────────────── Zone / danh tính ─────────────────────────────
+
+    /// <summary>Zone chứa điểm `p`, không có thì zone gần nhất; -1 nếu chưa có zone.</summary>
+    public int ZoneIndexAt(Vector2 p)
+    {
+        int best = -1;
+        float bestSqr = float.MaxValue;
+        for (int i = 0; i < zones.Count; i++)
+        {
+            if (zones[i] == null) continue;
+            if (zones[i].OverlapPoint(p)) return i;
+
+            float d = SqrDistanceToZone(i, p);
+            if (d < bestSqr) { bestSqr = d; best = i; }
+        }
+        return best;
+    }
+
+    private float SqrDistanceToZone(int zone, Vector2 p)
+    {
+        Bounds b = zones[zone].bounds;
+        return b.SqrDistance(new Vector3(p.x, p.y, b.center.z));
+    }
+
+    /// <summary>Điểm `p` có nằm trong zone hoặc cách zone không quá `margin` không.</summary>
+    public bool IsNearZone(Vector2 p, int zone, float margin)
+    {
+        if (zone < 0 || zone >= zones.Count || zones[zone] == null) return true;
+        return SqrDistanceToZone(zone, p) <= margin * margin;
+    }
+
+    /// <summary>Một điểm ngẫu nhiên bên trong zone (dùng khi đi dạo mà chưa có node).</summary>
+    public bool TryGetZonePoint(int zone, out Vector2 point)
+    {
+        point = default;
+        if (zone < 0 || zone >= zones.Count || zones[zone] == null) return false;
+        point = DayNightCycle2D.GetRandomPositionInBarrier(zones[zone], new Vector2(0.2f, 0.2f));
+        return true;
+    }
+
+    /// <summary>
+    /// Npc.InitOnSpawn gọi: gán zone (zone vừa được chọn lúc spawn, hoặc zone chứa vị trí NPC)
+    /// và tên 2 chữ duy nhất.
+    /// </summary>
+    public void AssignIdentity(Npc npc)
+    {
+        int zone = _pendingZone;
+        _pendingZone = -1;
+        if (zone < 0) zone = ZoneIndexAt(npc.transform.position);
+        npc.ZoneIndex = zone;
+
+        if (nameList != null)
+        {
+            var used = new HashSet<string>();
+            foreach (Npc other in Npc.All)
+                if (other != null && other != npc) used.Add(other.NpcName.ToString());
+            npc.NpcName = nameList.GenerateUnique(used);
+        }
+    }
+
+    /// <summary>
+    /// Chọn node đặt đầu mối cho NPC thuộc `zone`: ưu tiên node chưa dùng trong `clueRadius` quanh zone,
+    /// không có thì node chưa dùng gần zone nhất, hết node chưa dùng thì node gần nhất bất kỳ.
+    /// </summary>
+    public Transform PickClueNode(int zone, List<Transform> used)
+    {
+        var near = new List<Transform>();
+        Transform nearestFree = null, nearestAny = null;
+        float freeDist = float.MaxValue, anyDist = float.MaxValue;
+
+        foreach (Transform n in clueNodes)
+        {
+            if (n == null) continue;
+
+            float d = (zone >= 0 && zone < zones.Count && zones[zone] != null)
+                ? SqrDistanceToZone(zone, n.position) : 0f;
+            bool isUsed = used != null && used.Contains(n);
+
+            if (d < anyDist) { anyDist = d; nearestAny = n; }
+            if (isUsed) continue;
+            if (d < freeDist) { freeDist = d; nearestFree = n; }
+            if (d <= clueRadius * clueRadius) near.Add(n);
+        }
+
+        if (near.Count > 0) return near[Random.Range(0, near.Count)];
+        return nearestFree != null ? nearestFree : nearestAny;
+    }
+
     private void OnDrawGizmosSelected()
     {
         Gizmos.color = Color.cyan;
         foreach (Transform n in nodes)
             if (n != null) Gizmos.DrawWireSphere(n.position, 0.4f);
+
+        Gizmos.color = Color.yellow;
+        foreach (Transform n in clueNodes)
+            if (n != null) Gizmos.DrawWireCube(n.position, Vector3.one * 0.6f);
     }
 
     private void Update()
@@ -141,20 +256,17 @@ public class NpcSpawner : MonoBehaviour
         Entry e = PickEntry();
         if (e == null || e.data == null) return;
 
-        BoxCollider2D zone = zones[Random.Range(0, zones.Count)];
+        int zoneIndex = Random.Range(0, zones.Count);
+        BoxCollider2D zone = zones[zoneIndex];
+        if (zone == null) return;
         Vector2 p = DayNightCycle2D.GetRandomPositionInBarrier(zone, new Vector2(0.2f, 0.2f));
         if (NavMesh.SamplePosition(new Vector3(p.x, p.y, 0f), out NavMeshHit hit, 3f, NavMesh.AllAreas))
             p = hit.position;
 
-        List<string> evidence = null;
-        if (evidencePool.Count > 0 && evidencePerCriminal > 0)
-        {
-            evidence = new List<string>();
-            for (int i = 0; i < evidencePerCriminal; i++)
-                evidence.Add(evidencePool[Random.Range(0, evidencePool.Count)]);
-        }
-
-        GameManager.SpawnNpc(e.data.ID, p, null, evidence);
+        // NPC spawn ra luôn vô tội; zone được truyền qua _pendingZone (SpawnNpc chạy đồng bộ)
+        _pendingZone = zoneIndex;
+        GameManager.SpawnNpc(e.data.ID, p, null, null);
+        _pendingZone = -1;
     }
 
     private Entry PickEntry()
