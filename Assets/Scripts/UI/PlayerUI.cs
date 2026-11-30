@@ -55,6 +55,9 @@ public class PlayerUI : NetworkBehaviour
     [SerializeField] GameObject Interrogation_UI = null;
     [SerializeField] TMP_Text Interrogation_Title = null;
     [SerializeField] TMP_Text Interrogation_Log = null;
+    [Tooltip("Ô nhập chat với NPC (cần ít nhất 2 từ). Có thể để trống nếu chưa dùng chat")]
+    [SerializeField] TMPro.TMP_InputField Interrogation_Input = null;
+    [SerializeField] UnityEngine.UI.Button Interrogation_SendButton = null;
     [Tooltip("Nút lựa chọn, theo thứ tự index gửi lên server (0..n-1)")]
     [SerializeField] List<UnityEngine.UI.Button> Interrogation_Buttons = new List<UnityEngine.UI.Button>();
     [Tooltip("Nhãn nút (tuỳ chọn). Để trống thì giữ nguyên chữ đã đặt trên nút trong prefab")]
@@ -176,6 +179,16 @@ public class PlayerUI : NetworkBehaviour
         if (Interrogation_UI != null) Interrogation_UI.SetActive(false);
         if (InteractPrompt_Text != null) InteractPrompt_Text.gameObject.SetActive(false);
 
+        if (Interrogation_Input != null)
+        {
+            Interrogation_Input.characterLimit = Npc.MaxChatLength;
+            // Đang gõ thì không kích hoạt phím điều khiển game
+            Interrogation_Input.onSelect.AddListener(_ => ToggleIsChatting(true));
+            Interrogation_Input.onDeselect.AddListener(_ => ToggleIsChatting(false));
+            Interrogation_Input.onSubmit.AddListener(_ => SendInterrogationChat());
+        }
+        if (Interrogation_SendButton != null) Interrogation_SendButton.onClick.AddListener(SendInterrogationChat);
+
         for (int i = 0; i < Interrogation_Buttons.Count; i++)
         {
             var btn = Interrogation_Buttons[i];
@@ -189,6 +202,21 @@ public class PlayerUI : NetworkBehaviour
                 TMP_Text label = btn.GetComponentInChildren<TMP_Text>(true);
                 if (label != null) label.text = Interrogation_ButtonLabels[i];
             }
+        }
+    }
+
+    /// <summary>Gửi nội dung ô chat tới NPC đang thẩm vấn.</summary>
+    public void SendInterrogationChat()
+    {
+        if (Interrogation_Input == null) return;
+
+        string text = Interrogation_Input.text;
+        if (string.IsNullOrWhiteSpace(text)) return;
+
+        if (InteractionHUD.SendChat(text))
+        {
+            Interrogation_Input.SetTextWithoutNotify("");
+            Interrogation_Input.ActivateInputField();   // gõ tiếp được ngay
         }
     }
 
@@ -210,7 +238,14 @@ public class PlayerUI : NetworkBehaviour
         }
 
         if (Interrogation_UI != null && Interrogation_UI.activeSelf != interrogationOpen)
+        {
             Interrogation_UI.SetActive(interrogationOpen);
+            if (!interrogationOpen && Interrogation_Input != null)
+            {
+                Interrogation_Input.SetTextWithoutNotify("");
+                ToggleIsChatting(false);
+            }
+        }
 
         if (!interrogationOpen) return;
 

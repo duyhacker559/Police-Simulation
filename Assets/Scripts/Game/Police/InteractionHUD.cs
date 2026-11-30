@@ -55,6 +55,26 @@ public static class InteractionHUD
         if (me != null) me.RequestInterrogationChoice(_npcId, choice);
     }
 
+    /// <summary>Gửi một câu chat tới NPC đang thẩm vấn. Câu phải có ít nhất 2 từ.</summary>
+    public static bool SendChat(string text)
+    {
+        if (!InterrogationOpen || Game.localPlayer == null) return false;
+
+        text = (text ?? "").Trim();
+        if (text.Length > Npc.MaxChatLength) text = text.Substring(0, Npc.MaxChatLength);
+
+        if (ClueData.WordCount(ClueData.Fold(text)) < 2)
+        {
+            ShowToast("Say at least two words.");
+            return false;
+        }
+
+        _log.Add("You: " + text);
+        Player me = Game.localPlayer.GetComponent<Player>();
+        if (me != null) me.RequestInterrogationChat(_npcId, text);
+        return true;
+    }
+
     /// <summary>Gọi mỗi frame từ PlayerUI.Update: cập nhật toàn bộ HUD police.</summary>
     public static void Tick(PlayerUI ui)
     {

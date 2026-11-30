@@ -73,6 +73,26 @@ public class Projectile : MonoBehaviour
     private HashSet<HealthSystem> piercedTargets = new HashSet<HealthSystem>();
     [SerializeField] public ProjectileData itemData;
 
+    // Barrier: nhận cả Tag "Barrier" lẫn Layer "Barrier" (tường chỉ cần một trong hai)
+    private static int _barrierLayer = -2;
+    private static int BarrierLayer
+    {
+        get
+        {
+            if (_barrierLayer == -2) _barrierLayer = LayerMask.NameToLayer("Barrier");
+            return _barrierLayer;
+        }
+    }
+    private static int BarrierMask => BarrierLayer >= 0 ? 1 << BarrierLayer : 0;
+
+    private static bool IsBarrier(Collider2D c)
+    {
+        return c != null && (c.CompareTag("Barrier") || (BarrierLayer >= 0 && c.gameObject.layer == BarrierLayer));
+    }
+
+    private Vector2 lastPos;
+    private bool dead;
+
     public void Initialize(ProjectileData data)
     {
         itemData = data;
@@ -91,7 +111,55 @@ public class Projectile : MonoBehaviour
         lookVT = transform.right;
         rb = GetComponent<Rigidbody2D>();
         rb.linearVelocity = transform.right * itemData.speed; // bắn theo hướng mặt phải
+        lastPos = rb.position;
         Destroy(gameObject, itemData.lifeTime);
+    }
+
+    // Đạn nhanh có thể "xuyên" tường mỏng giữa hai bước vật lý: quét đoạn đường vừa đi để bắt barrier
+    void FixedUpdate()
+    {
+        if (dead || rb == null) return;
+
+        Vector2 now = rb.position;
+        int mask = BarrierMask;
+        if (mask != 0 && (now - lastPos).sqrMagnitude > 0.000001f)
+        {
+            RaycastHit2D hit = Physics2D.Linecast(lastPos, now, mask);
+            if (hit.collider != null)
+            {
+                HitBarrier(hit.point);
+                return;
+            }
+        }
+        lastPos = now;
+    }
+
+    // Đạn có collider không-trigger thì nhận va chạm ở đây
+    void OnCollisionEnter2D(Collision2D collision)
+    {
+        if (dead || !IsBarrier(collision.collider)) return;
+
+        Vector2 point = collision.contactCount > 0 ? collision.GetContact(0).point : rb.position;
+        HitBarrier(point);
+    }
+
+    private void HitBarrier(Vector2 point)
+    {
+        if (dead) return;
+        dead = true;
+
+        // Hiệu ứng / nổ diện rộng xảy ra đúng chỗ chạm tường
+        transform.position = new Vector3(point.x, point.y, transform.position.z);
+        if (rb != null) rb.linearVelocity = Vector2.zero;
+
+        ProjectileItem sp = itemData.special;
+        if (sp != null && sp.emitEffect && sp.animEffect != null && GameManager.Instance != null
+            && GameManager.Instance.Runner != null && GameManager.Instance.Runner.IsServer)
+        {
+            GameManager.Instance.SummonEffect(sp.animEffect.name, point);
+        }
+
+        Destroy(gameObject);
     }
 
     private void OnDestroy()
@@ -130,6 +198,8 @@ public class Projectile : MonoBehaviour
 
     void OnTriggerEnter2D(Collider2D other)
     {
+        if (dead) return;
+
         ProjectileItem sp = itemData.special;
 
         // Trúng bất cứ thứ gì có HealthSystem thuộc nhóm bị nhắm
@@ -160,16 +230,10 @@ public class Projectile : MonoBehaviour
             }
         }
 
-        // Chạm tường xoá đạn
-        if (other.CompareTag("Barrier"))
+        // Chạm tường (Tag hoặc Layer "Barrier") xoá đạn
+        if (IsBarrier(other))
         {
-            if (sp != null && sp.emitEffect && GameManager.Instance != null
-                && GameManager.Instance.Runner != null && GameManager.Instance.Runner.IsServer)
-            {
-                GameManager.Instance.SummonEffect(sp.animEffect.name, rb.position);
-            }
-
-            Destroy(gameObject);
+            HitBarrier(rb != null ? rb.position : (Vector2)transform.position);
         }
     }
 }

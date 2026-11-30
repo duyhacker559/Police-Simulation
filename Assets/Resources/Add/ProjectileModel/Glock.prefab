@@ -227,6 +227,11 @@ MonoBehaviour:
     stun: 0
     effect: []
     special: {fileID: 0}
+    targets: 0
+    owner: {fileID: 0}
+    attacker: {fileID: 0}
+    lockTargets: 0
+    group: {fileID: 0}
 --- !u!61 &4130212068194336338
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -240,7 +245,7 @@ BoxCollider2D:
   m_Material: {fileID: 0}
   m_IncludeLayers:
     serializedVersion: 2
-    m_Bits: 0
+    m_Bits: 128
   m_ExcludeLayers:
     serializedVersion: 2
     m_Bits: 0
