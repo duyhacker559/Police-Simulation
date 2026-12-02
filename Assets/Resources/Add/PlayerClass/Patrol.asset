@@ -16,9 +16,9 @@ MonoBehaviour:
   class_Name: Patrol
   des: 
   icon: {fileID: 2087011921, guid: 46c7b7bf97e88b849ad519b4b13f40c0, type: 3}
-  cash: 50
-  health: 150
-  mana: 100
+  cash: 100
+  health: 200
+  mana: 150
   defense: 0
   armor: 50
   regenArmor: 0
@@ -29,11 +29,11 @@ MonoBehaviour:
   sprintSpeedMultiplier: 2
   sprintManaPerSecond: 10
   sprintMinMana: 10
-  manaRegenPerSecond: 5
+  manaRegenPerSecond: 10
   manaRegenDelay: 1
   aggroMultiplier: 1
   moraleDamageMultiplier: 1
-  reputationGainMultiplier: 1
+  reputationGainMultiplier: 5
   reputationLossMultiplier: 1
   animatorController: {fileID: 9100000, guid: 2082c1450a2225a4b94c4b423f17e320, type: 2}
   Hair: {fileID: -1951633848, guid: 46c7b7bf97e88b849ad519b4b13f40c0, type: 3}

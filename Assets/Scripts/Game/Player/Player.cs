@@ -309,9 +309,17 @@ public class Player : NetworkBehaviour, IStunnable
 
     // Được gọi khi ClassIndex/PlayerNick thay đổi SAU khi Spawned() đã chạy
     // (do Rpc_MyInfo từ client gửi lên host) — áp dụng lại visual của class
-    public void ApplyClass()
+    public void ApplyClass() { ApplyClass(ClassIndex); }
+
+    /// <summary>
+    /// Áp class theo index truyền vào (không đọc [Networked] ClassIndex vì có thể chưa replicate kịp).
+    /// Áp đủ stats: HP / giáp / def (host ghi HP, client nhận qua replication), mana, tốc độ, cash.
+    /// Loadout KHÔNG đổi ở đây (item của class cũ đã nằm trong inventory).
+    /// </summary>
+    public void ApplyClass(int index)
     {
-        _class = Game.player_Class[ClassIndex];
+        if (Game.player_Class == null || index < 0 || index >= Game.player_Class.Length) return;
+        _class = Game.player_Class[index];
 
         // Visual model theo class (skin do Animator đảm nhiệm)
         ApplyClassVisual();
@@ -321,11 +329,20 @@ public class Player : NetworkBehaviour, IStunnable
         maxSpeed = _class.maxSpeed;
         range = _class.range;
         MaxMana = _class.mana;
-        _currentMana = MaxMana;
+        _currentMana = MaxMana;           // chỉ ghi trên host (setter)
+
+        if (health != null)
+        {
+            health.SetBaseDefense((int)_class.defense);
+            health.SetBaseArmor(_class.armor);
+            health.SetMaxHealth((int)_class.health);   // chỉ có tác dụng trên state authority
+            health.SetHealth((int)_class.health);
+            if (inventory != null) health.calculateArmor(inventory.Armor, inventory.holdingItem);
+        }
 
         cash = _class.cash;
 
-        Debug.Log($"[Player] ApplyClass: {_class.name} (index {ClassIndex})");
+        Debug.Log($"[Player] ApplyClass: {_class.name} (index {index})");
     }
 
     // Client → Host: client tự báo nick + class đã chọn
@@ -355,11 +372,14 @@ public class Player : NetworkBehaviour, IStunnable
         LobbyNetworkManager.PlayerNickNames[Object.InputAuthority] = nick;
         LobbyNetworkManager.PlayerAvatars[Object.InputAuthority] = classIndex;
 
-        // Áp dụng lại visual nếu class khác với class đã load ban đầu
-        if (ClassIndex != classIndex || _class == null)
+        // Áp lại class nếu khác class đang dùng. So theo _class (không so với ClassIndex): trên host
+        // Rpc_MyInfo đã ghi ClassIndex trước đó nên so ClassIndex sẽ không bao giờ áp lại; trên client
+        // ClassIndex có thể chưa replicate kịp. ClassIndex là [Networked] nên chỉ host được ghi.
+        if (Game.player_Class != null && classIndex >= 0 && classIndex < Game.player_Class.Length
+            && (_class == null || _class != Game.player_Class[classIndex]))
         {
-            ClassIndex = classIndex;
-            if (animator != null) ApplyClass();
+            if (Object.HasStateAuthority) ClassIndex = classIndex;
+            if (animator != null) ApplyClass(classIndex);
         }
 
         Debug.Log($"[Player] Applied info: {nick} class={classIndex}");

@@ -1,0 +1,59 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a4d15be90e4f8c1488dc2646cee44dad, type: 3}
+  m_Name: Enforcer
+  m_EditorClassIdentifier: 
+  id: 3
+  class_Name: Enforcer
+  des: 
+  icon: {fileID: 5399073397602018733, guid: 96d3081644d867f4ba15628c7e75a0ef, type: 3}
+  cash: 100
+  health: 250
+  mana: 100
+  defense: 10
+  armor: 50
+  regenArmor: 1
+  speed: 1.5
+  maxSpeed: 2
+  feetStep: 2
+  range: 2
+  sprintSpeedMultiplier: 2
+  sprintManaPerSecond: 10
+  sprintMinMana: 10
+  manaRegenPerSecond: 5
+  manaRegenDelay: 1
+  aggroMultiplier: 2
+  moraleDamageMultiplier: 5
+  reputationGainMultiplier: 1
+  reputationLossMultiplier: 5
+  animatorController: {fileID: 9100000, guid: 2082c1450a2225a4b94c4b423f17e320, type: 2}
+  Hair: {fileID: 0}
+  Body: {fileID: -2745276847316635595, guid: 96d3081644d867f4ba15628c7e75a0ef, type: 3}
+  Leg: {fileID: 18751455831686160, guid: 96d3081644d867f4ba15628c7e75a0ef, type: 3}
+  Hand: {fileID: -1838573944192621503, guid: 96d3081644d867f4ba15628c7e75a0ef, type: 3}
+  loadout:
+  - itemID: 0
+    amount: 120
+    holder: {fileID: 0}
+    storage: {fileID: 0}
+    itemRef: {fileID: 11400000, guid: 943a409d7ce49d348ab3699395aeedb8, type: 2}
+    ammo: 6
+    reloading: 0
+    attachments: []
+  - itemID: 0
+    amount: 1
+    holder: {fileID: 0}
+    storage: {fileID: 0}
+    itemRef: {fileID: 11400000, guid: 74d85178d8d748c46abdb7d0cbccd3c5, type: 2}
+    ammo: 5
+    reloading: 0
+    attachments: []

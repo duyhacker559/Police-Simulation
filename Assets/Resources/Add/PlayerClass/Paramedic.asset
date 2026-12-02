@@ -16,9 +16,9 @@ MonoBehaviour:
   class_Name: Paramedic
   des: 
   icon: {fileID: -4820246924992232941, guid: 0212ab323e548c54da3b5bad8e786546, type: 3}
-  cash: 25
-  health: 75
-  mana: 125
+  cash: 100
+  health: 150
+  mana: 150
   defense: -5
   armor: 50
   regenArmor: 0
@@ -29,11 +29,11 @@ MonoBehaviour:
   sprintSpeedMultiplier: 2
   sprintManaPerSecond: 10
   sprintMinMana: 10
-  manaRegenPerSecond: 5
+  manaRegenPerSecond: 10
   manaRegenDelay: 1
-  aggroMultiplier: 1
+  aggroMultiplier: 2
   moraleDamageMultiplier: 1
-  reputationGainMultiplier: 1
+  reputationGainMultiplier: 2
   reputationLossMultiplier: 1
   animatorController: {fileID: 9100000, guid: 2082c1450a2225a4b94c4b423f17e320, type: 2}
   Hair: {fileID: 6575509262081672300, guid: 0212ab323e548c54da3b5bad8e786546, type: 3}
