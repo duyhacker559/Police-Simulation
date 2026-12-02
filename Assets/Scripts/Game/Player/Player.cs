@@ -596,7 +596,7 @@ public class Player : NetworkBehaviour, IStunnable
             1f - Mathf.Exp(-rotationSpeed * 1.1f * dt)
         );
 
-        hand_recoil.localPosition = new Vector2((1f + recoilOffset) * Hand_Radius, 0f);
+        hand_recoil.localPosition = new Vector2((1f + recoilOffset), 0f);
         hand_rotation.rotation = handPre_Rotation;
     }
 
