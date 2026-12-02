@@ -183,49 +183,57 @@ public class Item : ScriptableObject
     public bool isWeapon = false;
     public bool canAttack = false;
 
-        // Animation
+    // Animation
 
-        public float swing = 0f;
-        public float recoil = 0f;
-        public float swingOffset = 0f;
+    public float handOffset_X = 0f;
+    public float handOffset_Y = 0f;
 
-        // Stats
+    public float swing = 0f;
+    public float recoil = 0f;
+    public float swingOffset = 0f;
 
-        public float damage = 0f;
-        public float cooldown = 0f;
-        public float knockBack = 0f;
-        public float knockBack_Duration = 1f;
-        public float userKnockBack = 0f;
-        public float userKnockBack_Duration = 1f;
-        public int durability = 100;
-        public WeaponType weaponType;
+    // Stats
 
-        public List<DamageEffect> effects = new List<DamageEffect>(); 
+    public float damage = 0f;
+    public float cooldown = 0f;
+    public float knockBack = 0f;
+    public float knockBack_Duration = 1f;
+    [Tooltip("Thời gian choáng (giây) lên mục tiêu trúng đòn. Dùng giá trị lớn hơn giữa Stun và Knock Back Duration.")]
+    public float stun = 0f;
+    [Tooltip("Độ gan dạ (0..1) mục tiêu mất mỗi lần trúng đòn, cộng thêm moraleDamage của ProjectileItem (nếu có).")]
+    [Range(0f, 1f)] public float moraleDamage = 0f;
+    public float EffectiveStun => Mathf.Max(knockBack_Duration, stun);
+    public float userKnockBack = 0f;
+    public float userKnockBack_Duration = 1f;
+    public int durability = 100;
+    public WeaponType weaponType;
 
-        // Melee
-        public bool canMelee = false;
-        public GameObject hitbox;
-        public AreaAttackItem hitboxData;
-        public float mele_manaConsume = 0f;
-        // Shooting
+    public List<DamageEffect> effects = new List<DamageEffect>(); 
 
-        public bool canShoot = false;
-        public int fireAmount = 1;
-        public int maxAmmo = 1;
-        public float spread = 0f;
-        public float bulletSpeed = 5f;
-        public float bulletLifetime = 5f;
-        public float shooting_manaConsume = 0f;
-        public float reload_manaConsume = 0f;
+    // Melee
+    public bool canMelee = false;
+    public GameObject hitbox;
+    public AreaAttackItem hitboxData;
+    public float mele_manaConsume = 0f;
+    // Shooting
 
-        public int clipSize = 0;
-        public float reload = 0f;
-        public int emit = 0;
+    public bool canShoot = false;
+    public int fireAmount = 1;
+    public int maxAmmo = 1;
+    public float spread = 0f;
+    public float bulletSpeed = 5f;
+    public float bulletLifetime = 5f;
+    public float shooting_manaConsume = 0f;
+    public float reload_manaConsume = 0f;
 
-        public GameObject projectile;
-        public ProjectileItem projectileDat;
-        public string projectilePath = "";
+    public int clipSize = 0;
+    public float reload = 0f;
+    public int emit = 0;
 
-        // Other
-        public List<MonoBehaviour> options;
+    public GameObject projectile;
+    public ProjectileItem projectileDat;
+    public string projectilePath = "";
+
+    // Other
+    public List<MonoBehaviour> options;
 }

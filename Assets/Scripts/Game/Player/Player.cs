@@ -38,8 +38,6 @@ public class Player : NetworkBehaviour, IStunnable
     public float carrySpeedMultiplier = 0.6f;
     public float CurrentMana => _currentMana;
 
-    [SerializeField] private AudioSource _audioSource;
-
     // Vision Stats
     public float range = 5f;
     private float vision = 5f;
@@ -59,10 +57,17 @@ public class Player : NetworkBehaviour, IStunnable
     public Vector2 minBounds = new Vector2(-999999, 999999);
     public Vector2 maxBounds = new Vector2(-999999, 999999);
 
-    public float dashSpeed = 10f;
+    [Tooltip("Quãng đường dash (đơn vị world). Tốc độ dash được tính = distance / duration.")]
+    public float dashDistance = 2f;
+    [Tooltip("Thời gian dash (giây).")]
     public float dashDuration = 0.2f;
+    [Tooltip("Thời gian chờ giữa 2 lần dash (giây).")]
     public float dashCooldown = 1f;
+    [Tooltip("Mana tiêu mỗi lần dash. Không đủ mana thì không dash được.")]
     public float dashManaConsume = 5f;
+
+    /// <summary>Tốc độ dash suy ra từ dashDistance / dashDuration (chỉ đọc).</summary>
+    public float dashSpeed => Mathf.Max(0f, dashDistance) / Mathf.Max(dashDuration, 0.01f);
 
     // ── Trạng thái di chuyển được replicate (resim-safe) ────────────────────
     // Mọi thứ ảnh hưởng tới vị trí đều nằm trong [Networked] để khi client
@@ -457,7 +462,7 @@ public class Player : NetworkBehaviour, IStunnable
 
     private void Awake()
     {
-        _audioSource = transform.GetComponent<AudioSource>();
+
     }
 
     // Start() is intentionally empty — setup is done in Spawned() → InitPlayer()
@@ -547,19 +552,12 @@ public class Player : NetworkBehaviour, IStunnable
         {
             //model.localRotation = Quaternion.Euler(0f, 0f, 90f);
             SetAnimatorState(false, 0f, 1f, true, false, false, false);
-            if (Object.HasInputAuthority && _audioSource != null && _audioSource.isPlaying) _audioSource.Stop();
             return;
         }
         //model.localRotation = Quaternion.identity;
 
         isMoving = _visualVelocity.magnitude > 0.2f;
         float forward = _visualVelocity.x < 0 ? -1f : 1f;
-
-        if (Object.HasInputAuthority && _audioSource != null)
-        {
-            if (isMoving && !_audioSource.isPlaying) _audioSource.Play();
-            else if (!isMoving && _audioSource.isPlaying) _audioSource.Stop();
-        }
 
         // Chân / thân do Animator điều khiển: +1 = đi về phía chuột, -1 = đi lùi
         SetAnimatorState(isMoving, _visualVelocity.magnitude, (forward * inverse) * (moveSpeed / Mathf.Max(_class.feetStep, 0.01f)), false,
@@ -596,7 +594,16 @@ public class Player : NetworkBehaviour, IStunnable
             1f - Mathf.Exp(-rotationSpeed * 1.1f * dt)
         );
 
-        hand_recoil.localPosition = new Vector2(recoilOffset, 0f);
+        float offset_X = 0f;
+        float offset_Y = 0f;
+
+        if (inventory.holdingItem != null)
+        {
+            offset_X = inventory.holdingItem.itemRef.handOffset_X;
+            offset_Y = inventory.holdingItem.itemRef.handOffset_Y;
+        }
+
+        hand_recoil.localPosition = new Vector2(recoilOffset + offset_X, offset_Y);
         hand_rotation.rotation = handPre_Rotation;
     }
 

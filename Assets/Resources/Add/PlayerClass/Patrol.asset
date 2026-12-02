@@ -24,6 +24,7 @@ MonoBehaviour:
   regenArmor: 0
   speed: 2
   maxSpeed: 2
+  feetStep: 2
   range: 2
   sprintSpeedMultiplier: 2
   sprintManaPerSecond: 10
@@ -48,19 +49,11 @@ MonoBehaviour:
     ammo: 0
     reloading: 0
     attachments: []
-  - itemID: 1
-    amount: 10
+  - itemID: 0
+    amount: 1
     holder: {fileID: 0}
     storage: {fileID: 0}
-    itemRef: {fileID: 11400000, guid: 2393bdcf2cd69744d81ba71a7bc443cc, type: 2}
-    ammo: 0
-    reloading: 0
-    attachments: []
-  - itemID: 1
-    amount: 5
-    holder: {fileID: 0}
-    storage: {fileID: 0}
-    itemRef: {fileID: 11400000, guid: 25da450f07b793d4fb126e86103ef727, type: 2}
+    itemRef: {fileID: 11400000, guid: 7423d72d341cbd14a85e7be1b80484d1, type: 2}
     ammo: 0
     reloading: 0
     attachments: []

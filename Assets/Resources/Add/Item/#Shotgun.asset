@@ -50,6 +50,8 @@ MonoBehaviour:
   consumeEffect: []
   isWeapon: 1
   canAttack: 1
+  handOffset_X: 0
+  handOffset_Y: 0
   swing: 0
   recoil: -1
   swingOffset: 0
@@ -57,6 +59,8 @@ MonoBehaviour:
   cooldown: 0.2
   knockBack: 1
   knockBack_Duration: 1
+  stun: 0
+  moraleDamage: 0
   userKnockBack: 0
   userKnockBack_Duration: 1
   durability: 180

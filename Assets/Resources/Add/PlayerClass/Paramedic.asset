@@ -24,8 +24,9 @@ MonoBehaviour:
   regenArmor: 0
   speed: 2
   maxSpeed: 2
+  feetStep: 2
   range: 3
-  sprintSpeedMultiplier: 1.5
+  sprintSpeedMultiplier: 2
   sprintManaPerSecond: 10
   sprintMinMana: 10
   manaRegenPerSecond: 5

@@ -74,7 +74,7 @@ public class PlayerEditor : Editor
         {
             EditorGUI.indentLevel++;
 
-            player.dashSpeed = EditorGUILayout.FloatField("Dash Speed", player.dashSpeed);
+            player.dashDistance = EditorGUILayout.FloatField("Dash Distance", player.dashDistance);
             player.dashDuration = EditorGUILayout.FloatField("Dash Duration", player.dashDuration);
             player.dashCooldown = EditorGUILayout.FloatField("Dash Cooldown", player.dashCooldown);
             player.dashManaConsume = EditorGUILayout.FloatField("Dash Consume", player.dashManaConsume);

@@ -41,6 +41,21 @@ public class CanvasGroupControl : MonoBehaviour
         }
     }
 
+    bool isToggling = false;
+    public void Toggle()
+    {
+        if (isToggling) return;
+        isToggling=true;
+        if (gameObject.activeSelf)
+        {
+            Close();
+        } else
+        {
+            gameObject.SetActive(true);
+        }
+        isToggling = false;
+    }
+
     bool isClosing = false;
     public async void Close()
     {

@@ -340,7 +340,7 @@ public class PlayerUI : NetworkBehaviour
                 if (usingWP.amount <= 0)
                 {
                     icon.transform.GetComponent<UnityEngine.UI.Image>().sprite = usingWP.itemRef.icon;
-                    amount.transform.GetComponent<TextMeshProUGUI>().SetText("Broken");
+                    amount.transform.GetComponent<TextMeshProUGUI>().SetText("No Ammo");
                     amount.SetActive(true);
                 }
                 else

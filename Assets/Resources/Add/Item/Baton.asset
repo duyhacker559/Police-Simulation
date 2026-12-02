@@ -10,26 +10,26 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: d95becf514a8fab4eba9261a56046be2, type: 3}
-  m_Name: '#AK'
+  m_Name: Baton
   m_EditorClassIdentifier: 
-  itemName: AK-Rifle
+  itemName: Baton
   itemType: Weapon
   _itemType: 0
-  icon: {fileID: 21300000, guid: 85ca495b7e54a2b4caa9aaedff05e85f, type: 3}
-  itemID: AK
-  itemDescription: An AK-Rifle with good range and damage.
+  icon: {fileID: 21300000, guid: 10fa917def5c2594bb7e3bfe6fca33c3, type: 3}
+  itemID: Baton
+  itemDescription: Medium+ damage with wide AOE range
   inputKey: 101
-  model: {fileID: 6430733109803348369, guid: 6ffcabb08b99904419f4ba3610239a5e, type: 3}
+  model: {fileID: 6994442434215011227, guid: 3c23f5698c2256b4287291053a9233d0, type: 3}
   model_R: {fileID: 0}
   model_L: {fileID: 0}
-  holdAnimation: {fileID: 0}
+  holdAnimation: {fileID: 7400000, guid: a5fc19e14885e75419b815a0fa78bc54, type: 2}
   attackAnimation: {fileID: 0}
   reloadAnimation: {fileID: 0}
   equipAnimation: {fileID: 0}
-  weight: 0
+  weight: 1
   canSell: 1
-  value: 8
-  amountThreshold: 30
+  value: 15
+  amountThreshold: 1
   lifeTime: 2
   haveLifeTime: 1
   attack: {fileID: 0}
@@ -42,7 +42,7 @@ MonoBehaviour:
   armor: 0
   armor_regen: 0
   defense: 0
-  range: 1
+  range: 0
   speed: 0
   useOnDelete: 0
   isConsumable: 0
@@ -50,35 +50,36 @@ MonoBehaviour:
   consumeEffect: []
   isWeapon: 1
   canAttack: 1
-  swing: 0
-  recoil: -0.2
-  swingOffset: 0
+  handOffset_X: 0
+  handOffset_Y: 0
+  swing: -180
+  recoil: 0
+  swingOffset: 15
   damage: 25
-  cooldown: 0.2
-  knockBack: 0
-  knockBack_Duration: 0
+  cooldown: 0.6
+  knockBack: 1
+  knockBack_Duration: 1
   userKnockBack: 0
   userKnockBack_Duration: 1
-  durability: 300
-  weaponType: 1
+  durability: 100
+  weaponType: 0
   effects: []
-  canMelee: 0
-  hitbox: {fileID: 0}
-  hitboxData: {fileID: 0}
+  canMelee: 1
+  hitbox: {fileID: 1609670737341773925, guid: 172eaaca6aa6cbb4db63c7ae4998de6c, type: 3}
+  hitboxData: {fileID: 11400000, guid: aaa66347ffd8b0c46acadaba1f5725e3, type: 2}
   mele_manaConsume: 0
-  canShoot: 1
+  canShoot: 0
   fireAmount: 1
   maxAmmo: 1
-  spread: 0.2
-  bulletSpeed: 30
+  spread: 0
+  bulletSpeed: 5
   bulletLifetime: 5
   shooting_manaConsume: 0
-  reload_manaConsume: 20
-  clipSize: 30
-  reload: 2.5
-  emit: 5
-  projectile: {fileID: 7422263984037488310, guid: 0834809b8e8142f4f88bd62ad1d9c3ed, type: 3}
-  projectileDat: {fileID: 11400000, guid: 87545670275b8ec41bb75297050f9054, type: 2}
+  reload_manaConsume: 0
+  clipSize: 0
+  reload: 0
+  emit: 0
+  projectile: {fileID: 0}
+  projectileDat: {fileID: 0}
   projectilePath: 
-  options:
-  - {fileID: 0}
+  options: []

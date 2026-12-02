@@ -1,434 +1,612 @@
-using Codice.Client.BaseCommands.BranchExplorer;
-using NUnit.Framework.Interfaces;
 using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Reflection;
 using UnityEditor;
+using UnityEditorInternal;
 using UnityEngine;
 
+/// <summary>
+/// Inspector cho Item. Dùng SerializedObject/SerializedProperty nên có Undo/Redo, prefab override
+/// và tự đánh dấu dirty (không cần SetDirty). Trạng thái đóng/mở các mục được nhớ trong phiên làm việc.
+/// </summary>
 [CustomEditor(typeof(Item))]
 public class ItemEditor : Editor
 {
-    bool showBasicInfo = true;
-    bool showStats = true;
-    bool showEffect = true;
-    bool showAttack = true;
+    private const string StatePrefix = "ItemEditor.";
 
-    bool showAttackStats = true;
-    bool showAttackEffects = true;
-    bool showAttackAnimStats = true;
-    bool showMeleeStats = true;
-    bool showShootingStats = true;
-    bool showWearableStats = true;
-    bool showHeldBonuses = true;
+    // ReorderableList của các danh sách Modify (consumeEffect + effects[i].effects), key theo propertyPath
+    private readonly Dictionary<string, ReorderableList> _modifyLists = new Dictionary<string, ReorderableList>();
 
-    private Type[] availableScripts;
-    private int selectedIndex = 0;
-    private string[] scriptNames;
+    // Kiểm tra trùng Item ID với các Item khác trong project (Game tìm item theo itemID)
+    private string _idCheckedFor;
+    private readonly List<string> _duplicateIdAssets = new List<string>();
 
-    void OnEnable()
+    private SerializedProperty P(string name)
     {
-        availableScripts = AppDomain.CurrentDomain.GetAssemblies()
-            .SelectMany(asm => asm.GetTypes())
-            .Where(t => t.IsClass && !t.IsAbstract && t.IsSubclassOf(typeof(MonoScript)))
-            .ToArray();
+        return serializedObject.FindProperty(name);
+    }
 
-        scriptNames = availableScripts.Select(t => t.Name).ToArray();
+    private void OnEnable()
+    {
+        _modifyLists.Clear();
+        _idCheckedFor = null;
     }
 
     public override void OnInspectorGUI()
     {
-        Item item = (Item)target;
+        serializedObject.Update();
 
-        // Basic Info
-        showBasicInfo = EditorGUILayout.Foldout(showBasicInfo, "Basic Info");
-        if (showBasicInfo)
+        RefreshDuplicateIdsIfNeeded();
+
+        DrawTopBar();
+        DrawWarnings();
+
+        DrawBasicInfo();
+        DrawVisuals();
+
+        if ((ItemType)P("_itemType").enumValueIndex == ItemType.Armor)
+            DrawArmor();
+        else
+            DrawHeldBonuses();
+
+        DrawStats();
+        DrawConsumable();
+        DrawAttack();
+
+        serializedObject.ApplyModifiedProperties();
+    }
+
+    // ------------------------------------------------------------------ helpers
+
+    private void F(string propertyName, string label = null, string tooltip = null)
+    {
+        SerializedProperty p = P(propertyName);
+        if (p == null)
         {
-            EditorGUI.indentLevel++;
-            item.itemName = EditorGUILayout.TextField("Item Name", item.itemName);
-            item.itemID = EditorGUILayout.TextField("Item ID", item.itemID);
-            item._itemType = (ItemType)EditorGUILayout.EnumPopup("Item Type", item._itemType);
-            item.itemType = item._itemType.ToString();
-            //item.itemType = EditorGUILayout.TextField("<Item Type>", item.itemType);
+            EditorGUILayout.HelpBox("Không tìm thấy field '" + propertyName + "' trong Item.", MessageType.Error);
+            return;
+        }
+
+        if (label == null) EditorGUILayout.PropertyField(p, true);
+        else EditorGUILayout.PropertyField(p, new GUIContent(label, tooltip), true);
+    }
+
+    private static void Section(string key, string title, Action body, bool defaultOpen = true)
+    {
+        using (new EditorGUILayout.VerticalScope(EditorStyles.helpBox))
+        {
+            if (Foldout(key, title, defaultOpen))
+            {
+                EditorGUI.indentLevel++;
+                body();
+                EditorGUI.indentLevel--;
+            }
+        }
+    }
+
+    private static void SubSection(string key, string title, Action body, bool defaultOpen = true)
+    {
+        if (!Foldout(key, title, defaultOpen)) return;
+        EditorGUI.indentLevel++;
+        body();
+        EditorGUI.indentLevel--;
+    }
+
+    private static bool Foldout(string key, string title, bool defaultOpen)
+    {
+        string stateKey = StatePrefix + key;
+        bool open = SessionState.GetBool(stateKey, defaultOpen);
+        bool now = EditorGUILayout.Foldout(open, title, true);
+        if (now != open) SessionState.SetBool(stateKey, now);
+        return now;
+    }
+
+    // ------------------------------------------------------------------ top bar + warnings
+
+    private void DrawTopBar()
+    {
+        using (new EditorGUILayout.HorizontalScope(EditorStyles.helpBox))
+        {
+            Rect iconRect = GUILayoutUtility.GetRect(48f, 48f, GUILayout.Width(48f), GUILayout.Height(48f));
+            Sprite sprite = P("icon").objectReferenceValue as Sprite;
+            if (sprite != null && sprite.texture != null)
+            {
+                Texture2D tex = sprite.texture;
+                Rect tr = sprite.textureRect;
+                GUI.DrawTextureWithTexCoords(iconRect, tex,
+                    new Rect(tr.x / tex.width, tr.y / tex.height, tr.width / tex.width, tr.height / tex.height));
+            }
+            else
+            {
+                EditorGUI.DrawRect(iconRect, new Color(0f, 0f, 0f, 0.15f));
+            }
+
+            using (new EditorGUILayout.VerticalScope())
+            {
+                string itemName = P("itemName").stringValue;
+                EditorGUILayout.LabelField(string.IsNullOrEmpty(itemName) ? "(chưa đặt tên)" : itemName, EditorStyles.boldLabel);
+
+                string typeName = P("_itemType").enumDisplayNames[P("_itemType").enumValueIndex];
+                string id = P("itemID").stringValue;
+                EditorGUILayout.LabelField(typeName + "  •  ID: " + (string.IsNullOrEmpty(id) ? "-" : id), EditorStyles.miniLabel);
+            }
+        }
+    }
+
+    private void RefreshDuplicateIdsIfNeeded()
+    {
+        string current = P("itemID").stringValue;
+        if (current == _idCheckedFor || EditorGUIUtility.editingTextField) return;
+
+        _idCheckedFor = current;
+        _duplicateIdAssets.Clear();
+        if (string.IsNullOrEmpty(current)) return;
+
+        foreach (string guid in AssetDatabase.FindAssets("t:Item"))
+        {
+            Item other = AssetDatabase.LoadAssetAtPath<Item>(AssetDatabase.GUIDToAssetPath(guid));
+            if (other != null && other != target && other.itemID == current)
+                _duplicateIdAssets.Add(other.name);
+        }
+    }
+
+    private void DrawWarnings()
+    {
+        ItemType type = (ItemType)P("_itemType").enumValueIndex;
+        bool isWeapon = P("isWeapon").boolValue;
+
+        if (string.IsNullOrWhiteSpace(P("itemName").stringValue))
+            Warn("Item Name đang trống.");
+
+        if (string.IsNullOrWhiteSpace(P("itemID").stringValue))
+            Warn("Item ID đang trống — game tìm item theo ID nên item này sẽ không được tìm thấy.");
+        else if (_duplicateIdAssets.Count > 0)
+            Warn("Item ID bị trùng với: " + string.Join(", ", _duplicateIdAssets) + ".");
+
+        if (P("icon").objectReferenceValue == null)
+            Warn("Chưa có Icon.");
+
+        if (P("model").objectReferenceValue == null && P("model_R").objectReferenceValue == null)
+            Warn("Chưa có Model — item rơi ngoài thế giới / cầm trên tay sẽ không hiển thị.");
+
+        if (type == ItemType.Weapon && !isWeapon)
+        {
+            if (WarnWithFix("Item Type là Weapon nhưng ô 'Weapon' chưa bật.", "Bật Weapon"))
+                P("isWeapon").boolValue = true;
+        }
+        else if (type != ItemType.Weapon && isWeapon)
+        {
+            if (WarnWithFix("Ô 'Weapon' đang bật nhưng Item Type không phải Weapon.", "Tắt Weapon"))
+                P("isWeapon").boolValue = false;
+        }
+
+        if (isWeapon && P("isConsumable").boolValue)
+            Warn("Item vừa là Weapon vừa là Consumable — nó sẽ được xử lý như vật phẩm cộng dồn (stack), độ bền không còn là độ bền.");
+
+        if (type == ItemType.Armor)
+        {
+            bool hasVisual = P("armor_modelType").enumValueIndex == (int)ArmorModelType.Texture
+                ? P("armor_Sprite").objectReferenceValue != null
+                : P("armor_Model").objectReferenceValue != null;
+            if (!hasVisual) Warn("Armor chưa có Sprite / Model hiển thị khi mặc.");
+        }
+
+        if (P("isConsumable").boolValue && P("consumeEffect").arraySize == 0)
+            Warn("Consumable chưa có Effect nào.");
+
+        if (P("canAttack").boolValue)
+        {
+            if (P("canShoot").boolValue)
+            {
+                if (P("projectile").objectReferenceValue == null) Warn("Can Shoot bật nhưng chưa có Projectile.");
+                if (P("clipSize").intValue <= 0) Warn("Can Shoot bật nhưng Clip Size <= 0 — vũ khí sẽ không bắn được.");
+                if (P("durability").intValue <= 0) Warn("Durability <= 0 — vũ khí sinh ra đã hết đạn / hỏng.");
+            }
+
+            if (P("canMelee").boolValue && P("hitbox").objectReferenceValue == null)
+                Warn("Can Melee bật nhưng chưa có Hitbox.");
+        }
+    }
+
+    private static void Warn(string message)
+    {
+        EditorGUILayout.HelpBox(message, MessageType.Warning);
+    }
+
+    private static bool WarnWithFix(string message, string buttonLabel)
+    {
+        bool clicked = false;
+        using (new EditorGUILayout.HorizontalScope())
+        {
+            EditorGUILayout.HelpBox(message, MessageType.Warning);
+            if (GUILayout.Button(buttonLabel, GUILayout.Width(90f), GUILayout.Height(38f)))
+                clicked = true;
+        }
+        return clicked;
+    }
+
+    // ------------------------------------------------------------------ sections
+
+    private void DrawBasicInfo()
+    {
+        Section("basic", "Basic Info", () =>
+        {
+            F("itemName", "Item Name");
+            F("itemID", "Item ID", "Dùng để tìm item (Game.GetItemDataFromName). Phải duy nhất.");
+
+            SerializedProperty typeProp = P("_itemType");
+            EditorGUILayout.PropertyField(typeProp, new GUIContent("Item Type"));
+            // Giữ chuỗi itemType đồng bộ với enum như bản editor cũ
+            P("itemType").stringValue = typeProp.enumNames[typeProp.enumValueIndex];
+
             EditorGUILayout.Space();
-            item.itemDescription = EditorGUILayout.TextField("Item Description", item.itemDescription);
-            item.isWeapon = EditorGUILayout.Toggle("Weapon", item.isWeapon);
+            SerializedProperty desc = P("itemDescription");
+            EditorGUILayout.LabelField("Item Description");
+            desc.stringValue = EditorGUILayout.TextArea(desc.stringValue, GUILayout.MinHeight(40f));
+
             EditorGUILayout.Space();
-            item.icon = (Sprite)EditorGUILayout.ObjectField("Icon", item.icon, typeof(Sprite), false);
+            F("isWeapon", "Weapon", "Item là vũ khí: không stack, amount = độ bền.");
+            F("inputKey", "Pick Up Key");
+        });
+    }
+
+    private void DrawVisuals()
+    {
+        Section("visuals", "Visuals", () =>
+        {
+            F("icon", "Icon");
             EditorGUILayout.Space();
-            item.model = (GameObject)EditorGUILayout.ObjectField("Model", item.model, typeof(GameObject), false);
-            item.model_R = (GameObject)EditorGUILayout.ObjectField("Held Model R (ItemR)", item.model_R, typeof(GameObject), false);
-            item.model_L = (GameObject)EditorGUILayout.ObjectField("Held Model L (ItemL)", item.model_L, typeof(GameObject), false);
+
+            F("model", "Model", "Model rơi ngoài thế giới (và model tay phải nếu Held Model R trống).");
+            F("model_R", "Held Model R (ItemR)", "Trống = dùng Model.");
+            F("model_L", "Held Model L (ItemL)", "Trống = tay trái không hiển thị gì.");
+
+            EditorGUILayout.Space();
+            EditorGUILayout.LabelField("Hand Offset (khi cầm trên tay)", EditorStyles.boldLabel);
+            F("handOffset_X", "Offset X");
+            F("handOffset_Y", "Offset Y");
 
             EditorGUILayout.Space();
             EditorGUILayout.LabelField("Hand Animations", EditorStyles.boldLabel);
-            item.holdAnimation   = (AnimationClip)EditorGUILayout.ObjectField("Holding (loop)", item.holdAnimation, typeof(AnimationClip), false);
-            item.attackAnimation = (AnimationClip)EditorGUILayout.ObjectField("Attack (trigger)", item.attackAnimation, typeof(AnimationClip), false);
-            item.reloadAnimation = (AnimationClip)EditorGUILayout.ObjectField("Reload (trigger)", item.reloadAnimation, typeof(AnimationClip), false);
-            item.equipAnimation  = (AnimationClip)EditorGUILayout.ObjectField("Equip (trigger)", item.equipAnimation, typeof(AnimationClip), false);
-            EditorGUILayout.Space();
+            F("holdAnimation", "Holding (loop)");
+            F("attackAnimation", "Attack (trigger)");
+            F("reloadAnimation", "Reload (trigger)");
+            F("equipAnimation", "Equip (trigger)");
+        });
+    }
 
-            EditorGUILayout.Space();
-            item.inputKey = (KeyCode)EditorGUILayout.EnumPopup("Pick Up Key", item.inputKey);
-            EditorGUI.indentLevel--;
-        }
-
-        EditorGUILayout.LabelField("", GUI.skin.horizontalSlider);
-
-        // Stats Group
-        if (item._itemType == ItemType.Armor)
+    private void DrawArmor()
+    {
+        Section("armor", "Wearable Stats", () =>
         {
-            showWearableStats = EditorGUILayout.Foldout(showWearableStats, "Wearable Stats");
-            if (showWearableStats)
+            SerializedProperty modelType = P("armor_modelType");
+            EditorGUILayout.PropertyField(modelType, new GUIContent("Model Type"));
+            if (modelType.enumValueIndex == (int)ArmorModelType.Texture)
+                F("armor_Sprite", "Sprite");
+            else
+                F("armor_Model", "Model");
+
+            EditorGUILayout.Space();
+
+            SerializedProperty armorType = P("armorType");
+            EditorGUILayout.PropertyField(armorType, new GUIContent("Slot"));
+            // Head = 0, Body = 1, Pant = 2 (trùng thứ tự enum ArmorType)
+            P("wearSlot").intValue = armorType.enumValueIndex;
+            if (armorType.enumValueIndex == (int)ArmorType.Head)
+                F("hide_Hair", "Hide Hair");
+
+            EditorGUILayout.Space();
+            F("armor", "Armor");
+            F("armor_regen", "Regen");
+            F("defense", "Defense");
+
+            EditorGUILayout.Space();
+            F("range", "Range");
+            F("speed", "Speed");
+        });
+    }
+
+    private void DrawHeldBonuses()
+    {
+        // Item cầm trên tay (vũ khí) có thể tăng giáp / tầm / tốc.
+        Section("heldBonuses", "Held Bonuses (khi cầm trên tay)", () =>
+        {
+            F("armor", "Armor");
+            F("armor_regen", "Armor Regen");
+            F("defense", "Defense");
+            EditorGUILayout.Space();
+            F("range", "Range");
+            F("speed", "Speed");
+        });
+    }
+
+    private void DrawStats()
+    {
+        Section("stats", "Stats", () =>
+        {
+            F("canSell", "Can Sell");
+            using (new EditorGUI.DisabledScope(!P("canSell").boolValue))
+                F("value", "Value");
+            F("amountThreshold", "Amount Threshold");
+            EditorGUILayout.Space();
+
+            F("weight", "Weight");
+            EditorGUILayout.Space();
+
+            F("haveLifeTime", "Have Life Time");
+            using (new EditorGUI.DisabledScope(!P("haveLifeTime").boolValue))
+                F("lifeTime", "Life Time (giây)");
+            EditorGUILayout.Space();
+
+            F("attack", "Item Sentient");
+        });
+    }
+
+    private void DrawConsumable()
+    {
+        Section("consumable", "Consumable Effect", () =>
+        {
+            F("isConsumable", "Is Consumable", "Bật = stack được, amount = số lượng.");
+            if (!P("isConsumable").boolValue) return;
+
+            F("useOnDelete", "Use On Delete");
+            F("effectDescription", "Effect Description");
+            EditorGUILayout.Space();
+
+            DrawModifyList(P("consumeEffect"), "Effects");
+        });
+    }
+
+    // ------------------------------------------------------------------ attack
+
+    private void DrawAttack()
+    {
+        Section("attack", "Attack", () =>
+        {
+            F("canAttack", "Can Attack");
+            if (!P("canAttack").boolValue) return;
+
+            SubSection("attackBasic", "Basic", () =>
             {
-                EditorGUI.indentLevel++;
-                item.armor_modelType = (ArmorModelType)EditorGUILayout.EnumPopup("Model Type", item.armor_modelType);
-                if (item.armor_modelType == ArmorModelType.Texture) {
-                    item.armor_Sprite = (Sprite)EditorGUILayout.ObjectField("Sprite", item.armor_Sprite, typeof(Sprite), false);
-                } else
-                {
-                    item.armor_Model = (GameObject)EditorGUILayout.ObjectField("Model", item.armor_Model, typeof(GameObject), false);
-                }
+                F("damage", "Damage");
+                F("cooldown", "Cooldown");
                 EditorGUILayout.Space();
 
-                item.armorType = (ArmorType)EditorGUILayout.EnumPopup("Slot", item.armorType);
-                switch (item.armorType)
-                {
-                    case ArmorType.Body:
-                        item.wearSlot = 1;
-                        break;
-                    case ArmorType.Pant:
-                        item.wearSlot = 2;
-                        break;
-                    default:
-                        item.wearSlot = 0;
-                        item.armorType = ArmorType.Head;
-                        break;
-                }
-                if (item.wearSlot == 0)
-                {
-                    item.hide_Hair = EditorGUILayout.Toggle("Hide Hair", item.hide_Hair);
-                } 
+                F("knockBack", "Knock Back");
+                F("knockBack_Duration", "Knock Back Duration");
+                F("stun", "Stun (giây)", "Choáng mục tiêu. Dùng giá trị lớn hơn giữa Stun và Knock Back Duration.");
+                F("moraleDamage", "Morale Damage", "Độ gan dạ mục tiêu mất mỗi lần trúng (0..1). Cộng với moraleDamage của Projectile/Hitbox Data nếu có.");
+                F("userKnockBack", "User Knock Back", "Lực đẩy ngược lên chính người dùng khi tấn công.");
+                F("userKnockBack_Duration", "User Knock Back Duration");
                 EditorGUILayout.Space();
 
-                item.armor = EditorGUILayout.FloatField("Armor", item.armor);
-                item.armor_regen = EditorGUILayout.FloatField("Regen", item.armor_regen);
+                F("durability", "Durability (Amount)", "Với vũ khí: amount ban đầu — giảm 1 mỗi lần bắn, đạn nạp tối đa = min(Clip Size, amount).");
+                F("weaponType", "Weapon Type");
+            });
 
-                EditorGUILayout.Space();
+            SubSection("attackEffects", "Damage Effects", DrawDamageEffects);
 
-                item.defense = EditorGUILayout.FloatField("Defense", item.defense);
-
-                EditorGUILayout.Space();
-
-                item.range = EditorGUILayout.FloatField("Range", item.range);
-                item.speed = EditorGUILayout.FloatField("Speed", item.speed);
-
-                EditorGUI.indentLevel--;
-            }
-        }
-
-        // Held Bonuses: item cầm trên tay (vũ khí) có thể tăng giáp/tầm/tốc.
-        // (Item loại Armor đã có các ô này ở mục Wearable bên trên.)
-        if (item._itemType != ItemType.Armor)
-        {
-            showHeldBonuses = EditorGUILayout.Foldout(showHeldBonuses, "Held Bonuses (khi cầm trên tay)");
-            if (showHeldBonuses)
+            SubSection("attackAnim", "Animation", () =>
             {
-                EditorGUI.indentLevel++;
-                item.armor = EditorGUILayout.FloatField("Armor", item.armor);
-                item.armor_regen = EditorGUILayout.FloatField("Armor Regen", item.armor_regen);
-                item.defense = EditorGUILayout.FloatField("Defense", item.defense);
+                F("swing", "Swing Angle");
+                F("swingOffset", "Swing Angle Offset");
                 EditorGUILayout.Space();
-                item.range = EditorGUILayout.FloatField("Range", item.range);
-                item.speed = EditorGUILayout.FloatField("Speed", item.speed);
-                EditorGUI.indentLevel--;
-            }
+                F("recoil", "Recoil");
+            });
 
-            EditorGUILayout.LabelField("", GUI.skin.horizontalSlider);
-        }
-
-        // Stats Group
-        showStats = EditorGUILayout.Foldout(showStats, "Stats");
-        if (showStats)
-        {
-            EditorGUI.indentLevel++;
-            item.canSell = EditorGUILayout.Toggle("Can Sell", item.canSell);
-            EditorGUILayout.Space();
-            item.value = EditorGUILayout.IntField("Value", item.value);
-            item.amountThreshold = EditorGUILayout.IntField("Amount Threshold", item.amountThreshold);
-            EditorGUILayout.Space();
-            item.weight = EditorGUILayout.FloatField("Weight", item.weight);
-            EditorGUILayout.Space();
-            item.lifeTime = EditorGUILayout.FloatField("Life Time", item.lifeTime);
-            item.haveLifeTime = EditorGUILayout.Toggle("Have Life Time", item.haveLifeTime);
-            EditorGUILayout.Space();
-            item.attack = (ItemAttack)EditorGUILayout.ObjectField("Item Sentient", item.attack, typeof(ItemAttack), false);
-            EditorGUI.indentLevel--;
-        }
-
-        EditorGUILayout.LabelField("", GUI.skin.horizontalSlider);
-
-        // Effect Group
-        showEffect = EditorGUILayout.Foldout(showEffect, "Effect");
-        if (showEffect)
-        {
-            EditorGUI.indentLevel++;
-            item.isConsumable = EditorGUILayout.Toggle("Is Consumable", item.isConsumable);
-            if (item.isConsumable )
+            SubSection("melee", "Melee", () =>
             {
-                item.useOnDelete = EditorGUILayout.Toggle("UseOnDelete", item.useOnDelete);
-                EditorGUILayout.Space();
-                
-                item.effectDescription = EditorGUILayout.TextField("Effect Description", item.effectDescription);
-                EditorGUILayout.Space();
+                F("canMelee", "Can Melee");
+                if (!P("canMelee").boolValue) return;
 
-                EditorGUILayout.LabelField("Effect", EditorStyles.boldLabel);
+                F("hitbox", "Hitbox");
+                F("hitboxData", "Data");
+                F("mele_manaConsume", "Mana Cost");
+            });
 
+            SubSection("shooting", "Shooting", () =>
+            {
+                F("canShoot", "Can Shoot");
+                if (!P("canShoot").boolValue) return;
+
+                F("bulletSpeed", "Bullet Speed");
+                F("bulletLifetime", "Bullet Lifetime");
                 EditorGUILayout.Space();
-                EditorGUILayout.LabelField("", GUI.skin.horizontalSlider);
+                F("spread", "Bullet Spread");
+                F("shooting_manaConsume", "Mana Cost / Shot");
                 EditorGUILayout.Space();
+                F("reload", "Reload Time");
+                F("reload_manaConsume", "Mana Cost / Reload");
+                EditorGUILayout.Space();
+                F("clipSize", "Clip Size");
+                F("fireAmount", "Bullets Per Shot");
+                F("maxAmmo", "Max Ammo");
+                F("emit", "Emit");
+                EditorGUILayout.Space();
+                F("projectile", "Projectile");
+                F("projectileDat", "Projectile Data");
+                F("projectilePath", "Projectile Path");
+            });
+        });
+    }
 
-                EditorGUI.indentLevel++;
+    private void DrawDamageEffects()
+    {
+        SerializedProperty list = P("effects");
 
-                for (int i = 0; i < item.consumeEffect.Count; i++)
+        int removeIndex = -1;
+        int moveFrom = -1;
+        int moveTo = -1;
+
+        for (int i = 0; i < list.arraySize; i++)
+        {
+            SerializedProperty effect = list.GetArrayElementAtIndex(i);
+            SerializedProperty show = effect.FindPropertyRelative("_show");
+            string effectId = effect.FindPropertyRelative("id").stringValue;
+            string title = "Effect " + i + (string.IsNullOrEmpty(effectId) ? string.Empty : "  –  " + effectId);
+
+            using (new EditorGUILayout.VerticalScope(EditorStyles.helpBox))
+            {
+                using (new EditorGUILayout.HorizontalScope())
                 {
-                    item.consumeEffect[i].modify_ID = EditorGUILayout.TextField("Key", item.consumeEffect[i].modify_ID);
-                    item.consumeEffect[i].modify_Type = (ValueType)EditorGUILayout.EnumPopup("Type", item.consumeEffect[i].modify_Type);
-                    switch (item.consumeEffect[i].modify_Type)
+                    show.boolValue = EditorGUILayout.Foldout(show.boolValue, title, true);
+
+                    using (new EditorGUI.DisabledScope(i == 0))
                     {
-                        case ValueType.Int:
-                            item.consumeEffect[i].modify_IntValue = EditorGUILayout.IntField("Value", item.consumeEffect[i].modify_IntValue);
-                            break;
-                        case ValueType.Float:
-                            item.consumeEffect[i].modify_FloatValue = EditorGUILayout.FloatField("Value", item.consumeEffect[i].modify_FloatValue);
-                            break;
-                        case ValueType.Bool:
-                            item.consumeEffect[i].modify_BoolValue = EditorGUILayout.Toggle("Value", item.consumeEffect[i].modify_BoolValue);
-                            break;
-                        default:
-                            item.consumeEffect[i].modify_StringValue = EditorGUILayout.TextField("Value", item.consumeEffect[i].modify_StringValue);
-                            break;
-                    }
-                    item.consumeEffect[i].modify_Des = EditorGUILayout.TextField("Des", item.consumeEffect[i].modify_Des);
-
-                    EditorGUILayout.Space();
-                    EditorGUILayout.LabelField("", GUI.skin.horizontalSlider);
-                    EditorGUILayout.Space();
-                }
-
-                EditorGUI.indentLevel--;
-
-                EditorGUILayout.BeginHorizontal();
-
-                if (GUILayout.Button("Add Effect"))
-                {
-                    item.consumeEffect.Add(new Modify());
-                }
-
-                if (GUILayout.Button("Remove Last"))
-                {
-                    if (item.consumeEffect.Count > 0)
-                        item.consumeEffect.RemoveAt(item.consumeEffect.Count - 1);
-                }
-
-                EditorGUILayout.EndHorizontal();
-
-                EditorGUILayout.Space();
-
-            }
-            EditorGUI.indentLevel--;
-        }
-
-        EditorGUILayout.LabelField("", GUI.skin.horizontalSlider);
-
-        // Melee Attack Group
-        showAttack = EditorGUILayout.Foldout(showAttack, "Attack");
-        if (showAttack)
-        {
-            EditorGUI.indentLevel++;
-            item.canAttack = EditorGUILayout.Toggle("Can Attack", item.canAttack);
-            if (item.canAttack)
-            {
-
-                showAttackStats = EditorGUILayout.Foldout(showAttackStats, "Basic");
-
-                if (showAttackStats)
-                {
-                    EditorGUI.indentLevel++;
-                    item.damage = EditorGUILayout.FloatField("Damage", item.damage);
-                    item.cooldown = EditorGUILayout.FloatField("Cooldown", item.cooldown);
-                    EditorGUILayout.Space();
-
-                    item.knockBack = EditorGUILayout.FloatField("Knock Back", item.knockBack);
-                    item.knockBack_Duration = EditorGUILayout.FloatField("Knock Back Duration", item.knockBack_Duration);
-
-                    item.durability = EditorGUILayout.IntField("Durability", item.durability);
-                    EditorGUILayout.Space();
-                    item.weaponType = (WeaponType)EditorGUILayout.EnumPopup("Weapon Type", item.weaponType);
-                    EditorGUI.indentLevel--;
-                }
-
-                showAttackEffects = EditorGUILayout.Foldout(showAttackEffects, "Damage Effect");
-
-                if (showAttackEffects)
-                {
-                    EditorGUI.indentLevel++;
-
-
-                    for (int j=0; j<item.effects.Count; j++)
-                    {
-                        EditorGUI.indentLevel++;
-
-                        EditorGUILayout.LabelField("", GUI.skin.horizontalSlider);
-
-                        DamageEffect effect = item.effects[j];
-                        effect._show = EditorGUILayout.Foldout(effect._show, "Effect"+item.effects.IndexOf(effect));
-
-                        if (effect._show)
+                        if (GUILayout.Button("▲", EditorStyles.miniButtonLeft, GUILayout.Width(24f)))
                         {
-                            EditorGUI.indentLevel++;
-
-                            EditorGUILayout.LabelField("", GUI.skin.horizontalSlider);
-
-                            for (int i = 0; i < effect.effects.Count; i++)
-                            {
-                                effect.effects[i].modify_ID = EditorGUILayout.TextField("Key", effect.effects[i].modify_ID);
-                                effect.effects[i].modify_Type = (ValueType)EditorGUILayout.EnumPopup("Type", effect.effects[i].modify_Type);
-                                switch (effect.effects[i].modify_Type)
-                                {
-                                    case ValueType.Int:
-                                        effect.effects[i].modify_IntValue = EditorGUILayout.IntField("Value", effect.effects[i].modify_IntValue);
-                                        break;
-                                    case ValueType.Float:
-                                        effect.effects[i].modify_FloatValue = EditorGUILayout.FloatField("Value", effect.effects[i].modify_FloatValue);
-                                        break;
-                                    case ValueType.Bool:
-                                        effect.effects[i].modify_BoolValue = EditorGUILayout.Toggle("Value", effect.effects[i].modify_BoolValue);
-                                        break;
-                                    default:
-                                        effect.effects[i].modify_StringValue = EditorGUILayout.TextField("Value", effect.effects[i].modify_StringValue);
-                                        break;
-                                }
-                                effect.effects[i].modify_Des = EditorGUILayout.TextField("Des", effect.effects[i].modify_Des);
-
-                                EditorGUILayout.Space();
-                                EditorGUILayout.LabelField("", GUI.skin.horizontalSlider);
-                                EditorGUILayout.Space();
-                            }
-
-                            EditorGUILayout.BeginHorizontal();
-
-                            if (GUILayout.Button("Add Effect"))
-                            {
-                                effect.effects.Add(new Modify());
-                            }
-
-                            if (GUILayout.Button("Remove Last"))
-                            {
-                                if (effect.effects.Count > 0)
-                                    effect.effects.RemoveAt(effect.effects.Count - 1);
-                            }
-
-                            EditorGUILayout.EndHorizontal();
-
-                            EditorGUI.indentLevel--;
+                            moveFrom = i;
+                            moveTo = i - 1;
                         }
-
-                        effect.tick = EditorGUILayout.FloatField("Tick", effect.tick);
-                        effect.lifeTime = EditorGUILayout.FloatField("Time", effect.lifeTime);
-
-                        effect.canStack = EditorGUILayout.Toggle("Can Stack", effect.canStack);
-                        effect.canOveride = EditorGUILayout.Toggle("Can Overide", effect.canOveride);
-
-                        EditorGUI.indentLevel--;
                     }
 
-                    EditorGUILayout.LabelField("", GUI.skin.horizontalSlider);
-
-                    EditorGUILayout.BeginHorizontal();
-
-                    if (GUILayout.Button("Add Effect", new GUILayoutOption[] {
-                        GUILayout.Height(30),
-                    }))
+                    using (new EditorGUI.DisabledScope(i == list.arraySize - 1))
                     {
-                        item.effects.Add(new DamageEffect(0,1,new List<Modify>()));
+                        if (GUILayout.Button("▼", EditorStyles.miniButtonMid, GUILayout.Width(24f)))
+                        {
+                            moveFrom = i;
+                            moveTo = i + 1;
+                        }
                     }
 
-                    if (GUILayout.Button("Remove Last", new GUILayoutOption[] {
-                        GUILayout.Width(100),
-                        GUILayout.Height(30),
-                    }))
-                    {
-                        if (item.effects.Count > 0)
-                            item.effects.RemoveAt(item.effects.Count - 1);
-                    }
-
-                    EditorGUILayout.EndHorizontal();
-                    EditorGUI.indentLevel--;
+                    if (GUILayout.Button("✕", EditorStyles.miniButtonRight, GUILayout.Width(24f)))
+                        removeIndex = i;
                 }
 
-                showAttackAnimStats = EditorGUILayout.Foldout(showAttackAnimStats, "Animation");
-
-                if (showAttackAnimStats)
+                if (show.boolValue)
                 {
                     EditorGUI.indentLevel++;
-                    item.swing = EditorGUILayout.FloatField("Swing Angle", item.swing);
-                    item.swingOffset = EditorGUILayout.FloatField("Swing Angel Offset", item.swingOffset);
+                    EditorGUILayout.PropertyField(effect.FindPropertyRelative("id"), new GUIContent("ID"));
+                    EditorGUILayout.PropertyField(effect.FindPropertyRelative("power"), new GUIContent("Power"));
+                    EditorGUILayout.PropertyField(effect.FindPropertyRelative("tick"), new GUIContent("Tick (giây)"));
+                    EditorGUILayout.PropertyField(effect.FindPropertyRelative("lifeTime"), new GUIContent("Time (giây)"));
+                    EditorGUILayout.PropertyField(effect.FindPropertyRelative("canStack"), new GUIContent("Can Stack"));
+                    EditorGUILayout.PropertyField(effect.FindPropertyRelative("canOveride"), new GUIContent("Can Overide"));
                     EditorGUILayout.Space();
-                    item.recoil = EditorGUILayout.FloatField("Recoil", item.recoil);
-                    EditorGUI.indentLevel--;
-                }
-
-                showMeleeStats = EditorGUILayout.Foldout(showMeleeStats, "Melee");
-
-                if (showMeleeStats)
-                {
-                    EditorGUI.indentLevel++;
-                    item.canMelee = EditorGUILayout.Toggle("Can Melee", item.canMelee);
-                    if (item.canMelee)
-                    {
-                        item.hitbox = (GameObject)EditorGUILayout.ObjectField("Hitbox", item.hitbox, typeof(GameObject), false);
-                        item.hitboxData = (AreaAttackItem)EditorGUILayout.ObjectField("Data", item.hitboxData, typeof(AreaAttackItem), false);
-                        item.mele_manaConsume = EditorGUILayout.FloatField("Mana Cost", item.mele_manaConsume);
-                    }
-                    EditorGUI.indentLevel--;
-                }
-
-                showShootingStats = EditorGUILayout.Foldout(showShootingStats, "Shooting");
-
-                if (showShootingStats)
-                {
-                    EditorGUI.indentLevel++;
-                    item.canShoot = EditorGUILayout.Toggle("Can Shoot", item.canShoot);
-                    if (item.canShoot)
-                    {
-                        item.bulletSpeed = EditorGUILayout.FloatField("Bullet Speed", item.bulletSpeed);
-                        item.bulletLifetime = EditorGUILayout.FloatField("Bullet Lifetime", item.bulletLifetime);
-                        EditorGUILayout.Space();
-                        item.spread = EditorGUILayout.FloatField("Bullet Spread", item.spread);
-                        item.shooting_manaConsume = EditorGUILayout.FloatField("Mana Cost", item.shooting_manaConsume);
-                        EditorGUILayout.Space();
-                        item.reload = EditorGUILayout.FloatField("Reload Time", item.reload);
-                        item.reload_manaConsume = EditorGUILayout.FloatField("Mana Cost", item.reload_manaConsume);
-                        EditorGUILayout.Space();
-                        item.clipSize = EditorGUILayout.IntField("Clip Size", item.clipSize);
-                        item.fireAmount = EditorGUILayout.IntField("Amount", item.fireAmount);
-                        item.emit = EditorGUILayout.IntField("Emit", item.emit);
-                        EditorGUILayout.Space();
-                        item.projectile = (GameObject)EditorGUILayout.ObjectField("Projectile", item.projectile, typeof(GameObject), false);
-                        EditorGUILayout.Space();
-                        item.projectileDat = (ProjectileItem)EditorGUILayout.ObjectField("Projectile Data", item.projectileDat, typeof(ProjectileItem), false);
-                    }
+                    DrawModifyList(effect.FindPropertyRelative("effects"), "Modifiers");
                     EditorGUI.indentLevel--;
                 }
             }
-            EditorGUI.indentLevel--;
         }
 
-        if (GUI.changed)
+        // Thay đổi cấu trúc mảng sau khi vẽ xong để không làm lệch layout
+        if (removeIndex >= 0)
+            list.DeleteArrayElementAtIndex(removeIndex);
+        else if (moveFrom >= 0)
+            list.MoveArrayElement(moveFrom, moveTo);
+
+        if (GUILayout.Button("+ Add Damage Effect", GUILayout.Height(26f)))
         {
-            EditorUtility.SetDirty(item);
+            int index = list.arraySize;
+            list.arraySize++;
+            SerializedProperty added = list.GetArrayElementAtIndex(index);
+            added.FindPropertyRelative("_show").boolValue = true;
+            added.FindPropertyRelative("timer").floatValue = 0f;
+            added.FindPropertyRelative("tick").floatValue = 1f;
+            added.FindPropertyRelative("lifeTime").floatValue = 0f;
+            added.FindPropertyRelative("id").stringValue = string.Empty;
+            added.FindPropertyRelative("power").intValue = 1;
+            added.FindPropertyRelative("canStack").boolValue = false;
+            added.FindPropertyRelative("canOveride").boolValue = false;
+            added.FindPropertyRelative("effects").ClearArray();
         }
+    }
+
+    // ------------------------------------------------------------------ Modify list
+
+    private void DrawModifyList(SerializedProperty array, string title)
+    {
+        ReorderableList list = GetModifyList(array, title);
+
+        // ReorderableList không tự theo indentLevel → bù bằng khoảng trống bên trái
+        float indent = EditorGUI.indentLevel * 15f;
+        int oldIndent = EditorGUI.indentLevel;
+        EditorGUI.indentLevel = 0;
+        using (new EditorGUILayout.HorizontalScope())
+        {
+            GUILayout.Space(indent + 4f);
+            using (new EditorGUILayout.VerticalScope())
+            {
+                list.DoLayoutList();
+            }
+        }
+        EditorGUI.indentLevel = oldIndent;
+    }
+
+    private ReorderableList GetModifyList(SerializedProperty array, string title)
+    {
+        string key = array.serializedObject.targetObject.GetInstanceID() + ":" + array.propertyPath;
+
+        if (_modifyLists.TryGetValue(key, out ReorderableList cached) && cached != null)
+        {
+            cached.serializedProperty = array;
+            return cached;
+        }
+
+        ReorderableList list = null;
+        list = new ReorderableList(array.serializedObject, array, true, true, true, true);
+
+        list.drawHeaderCallback = rect => EditorGUI.LabelField(rect, title);
+
+        list.elementHeightCallback = index =>
+            EditorGUIUtility.singleLineHeight * 2f + EditorGUIUtility.standardVerticalSpacing + 8f;
+
+        list.drawElementCallback = (rect, index, isActive, isFocused) =>
+        {
+            SerializedProperty element = list.serializedProperty.GetArrayElementAtIndex(index);
+            DrawModifyElement(rect, element);
+        };
+
+        list.onAddCallback = l =>
+        {
+            int index = l.serializedProperty.arraySize;
+            l.serializedProperty.arraySize++;
+            l.index = index;
+
+            SerializedProperty added = l.serializedProperty.GetArrayElementAtIndex(index);
+            added.FindPropertyRelative("_show").boolValue = false;
+            added.FindPropertyRelative("modify_ID").stringValue = string.Empty;
+            added.FindPropertyRelative("modify_Type").enumValueIndex = (int)ValueType.Int;
+            added.FindPropertyRelative("modify_Des").stringValue = string.Empty;
+            added.FindPropertyRelative("modify_IntValue").intValue = 0;
+            added.FindPropertyRelative("modify_FloatValue").floatValue = 0f;
+            added.FindPropertyRelative("modify_BoolValue").boolValue = false;
+            added.FindPropertyRelative("modify_StringValue").stringValue = string.Empty;
+        };
+
+        _modifyLists[key] = list;
+        return list;
+    }
+
+    private static void DrawModifyElement(Rect rect, SerializedProperty modify)
+    {
+        float line = EditorGUIUtility.singleLineHeight;
+        float spacing = EditorGUIUtility.standardVerticalSpacing;
+        rect.y += 4f;
+
+        float half = rect.width * 0.5f;
+        Rect keyRect = new Rect(rect.x, rect.y, half - 4f, line);
+        Rect typeRect = new Rect(rect.x + half, rect.y, half, line);
+        Rect valueRect = new Rect(rect.x, rect.y + line + spacing, half - 4f, line);
+        Rect desRect = new Rect(rect.x + half, rect.y + line + spacing, half, line);
+
+        SerializedProperty type = modify.FindPropertyRelative("modify_Type");
+        string valueField;
+        switch ((ValueType)type.enumValueIndex)
+        {
+            case ValueType.Int: valueField = "modify_IntValue"; break;
+            case ValueType.Float: valueField = "modify_FloatValue"; break;
+            case ValueType.Bool: valueField = "modify_BoolValue"; break;
+            default: valueField = "modify_StringValue"; break;
+        }
+
+        float oldLabelWidth = EditorGUIUtility.labelWidth;
+        EditorGUIUtility.labelWidth = 42f;
+
+        EditorGUI.PropertyField(keyRect, modify.FindPropertyRelative("modify_ID"), new GUIContent("Key"));
+        EditorGUI.PropertyField(typeRect, type, new GUIContent("Type"));
+        EditorGUI.PropertyField(valueRect, modify.FindPropertyRelative(valueField), new GUIContent("Value"));
+        EditorGUI.PropertyField(desRect, modify.FindPropertyRelative("modify_Des"), new GUIContent("Des"));
+
+        EditorGUIUtility.labelWidth = oldLabelWidth;
     }
 }

@@ -296,13 +296,6 @@ public class PlayerInventory : NetworkBehaviour
         if (item == null) return;
         if (item.IsStackable && amount <= 0) return;
 
-        if (item.IsBroken)
-        {
-            // Vũ khí hỏng: drop thì biến mất, không spawn ra thế giới
-            Rpc_RemoveItem(id);
-            return;
-        }
-
         if (item.IsStackable)
         {
             int DropAmount = (int)Mathf.Min(amount, item.amount);
@@ -362,12 +355,12 @@ public class PlayerInventory : NetworkBehaviour
                         item.itemRef.bulletSpeed,
                         item.itemRef.damage,
                         item.itemRef.knockBack,
-                        item.itemRef.knockBack_Duration,
+                        item.itemRef.EffectiveStun,
                         item.itemRef.bulletLifetime,
                         item.itemRef.effects,
                         item.itemRef.projectileDat,
                         player.HostileTo
-                    ),
+                    ) { moraleDamage = item.itemRef.moraleDamage },
                     item.itemRef.projectile
                 );
             }
@@ -1359,12 +1352,12 @@ public class PlayerInventory : NetworkBehaviour
                         holdingItem.itemRef.bulletSpeed,
                         damageDealt,
                         holdingItem.itemRef.knockBack,
-                        holdingItem.itemRef.knockBack_Duration,
+                        holdingItem.itemRef.EffectiveStun,
                         holdingItem.itemRef.bulletLifetime,
                         holdingItem.itemRef.effects,
                         holdingItem.itemRef.projectileDat,
                         player.HostileTo
-                    ),
+                    ) { moraleDamage = holdingItem.itemRef.moraleDamage },
                     holdingItem.itemRef.projectile
                 );
             }
@@ -1406,20 +1399,20 @@ public class PlayerInventory : NetworkBehaviour
                  new AreaInstance(
                      GetWeaponDamage(),
                      holdingItem.itemRef.knockBack,
-                     holdingItem.itemRef.knockBack_Duration,
+                     holdingItem.itemRef.EffectiveStun,
                      holdingItem.itemRef.effects,
                      holdingItem.itemRef.hitbox,
                      player.HostileTo,
                      holdingItem.itemRef.hitboxData,
                      transform
-                     )
+                     ) { moraleDamage = holdingItem.itemRef.moraleDamage }
                 );
         }
 
         if (usingShop != null)
         {
             float dis = (usingShop.transform.position - transform.position).sqrMagnitude;
-            if (dis > 4*pickUpRange)
+            if (dis > 4 * pickUpRange)
             {
                 usingShop = null;
                 PlayerUI.Instance.CloseShop();
@@ -1518,7 +1511,7 @@ public class PlayerInventory : NetworkBehaviour
 
         player.ConsumeMana(holdingItem.itemRef.reload_manaConsume);
         holdingItem.reloading = false;
-        holdingItem.ammo = holdingItem.itemRef.clipSize;
+        holdingItem.ammo = (int)Mathf.Min(holdingItem.itemRef.clipSize, holdingItem.amount);
     }
 
     public void CheckReload()
