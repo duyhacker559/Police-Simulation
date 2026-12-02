@@ -670,7 +670,7 @@ public class PlayerUI : NetworkBehaviour
                 item.name = trade.item.itemID;
 
                 ItemInstanceButton itemButton = item.GetComponent<ItemInstanceButton>();
-                itemButton.Init(null, trade.item, trade.cost);
+                itemButton.Init(new ItemInstance(trade.item), trade.item, trade.cost);
 
                 item.gameObject.SetActive(true);
             }

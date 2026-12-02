@@ -15,11 +15,17 @@ MonoBehaviour:
   itemName: Remington 700
   itemType: Weapon
   _itemType: 0
-  icon: {fileID: -7055517234868636928, guid: de3662766cfad4e4786b2f02a590f545, type: 3}
+  icon: {fileID: 21300000, guid: 8fba10e3545d74b469a5db445ba73137, type: 3}
   itemID: Remington 700
   itemDescription: This weapon provide extra range and powerful shot
   inputKey: 101
   model: {fileID: 6430733109803348369, guid: ba645adf5a7bd0c42b22f9b06505465a, type: 3}
+  model_R: {fileID: 0}
+  model_L: {fileID: 0}
+  holdAnimation: {fileID: 0}
+  attackAnimation: {fileID: 0}
+  reloadAnimation: {fileID: 0}
+  equipAnimation: {fileID: 0}
   weight: 3
   canSell: 1
   value: 8

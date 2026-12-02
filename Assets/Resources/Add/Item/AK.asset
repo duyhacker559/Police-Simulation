@@ -15,11 +15,17 @@ MonoBehaviour:
   itemName: AK-Rifle
   itemType: Weapon
   _itemType: 0
-  icon: {fileID: 1585974835397443309, guid: 052c33c8b90327941b09e72c52fff60f, type: 3}
+  icon: {fileID: 21300000, guid: 85ca495b7e54a2b4caa9aaedff05e85f, type: 3}
   itemID: AK
   itemDescription: An AK-Rifle with good range and damage.
   inputKey: 101
   model: {fileID: 6430733109803348369, guid: 6ffcabb08b99904419f4ba3610239a5e, type: 3}
+  model_R: {fileID: 0}
+  model_L: {fileID: 0}
+  holdAnimation: {fileID: 0}
+  attackAnimation: {fileID: 0}
+  reloadAnimation: {fileID: 0}
+  equipAnimation: {fileID: 0}
   weight: 0
   canSell: 1
   value: 8

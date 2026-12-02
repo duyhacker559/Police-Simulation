@@ -15,11 +15,17 @@ MonoBehaviour:
   itemName: Flame Thrower
   itemType: Weapon
   _itemType: 0
-  icon: {fileID: -8932092875127675973, guid: 05f5edd1c74da694b9669ffb78acf224, type: 3}
+  icon: {fileID: 21300000, guid: d438a5db501e6d045b8c8852da3fb28c, type: 3}
   itemID: FlameThrower
   itemDescription: Very good crowd control and apply burn.
   inputKey: 101
   model: {fileID: 6430733109803348369, guid: a33581cc4cf2e744daa25493ef893616, type: 3}
+  model_R: {fileID: 0}
+  model_L: {fileID: 0}
+  holdAnimation: {fileID: 0}
+  attackAnimation: {fileID: 0}
+  reloadAnimation: {fileID: 0}
+  equipAnimation: {fileID: 0}
   weight: 3
   canSell: 1
   value: 25

@@ -15,11 +15,17 @@ MonoBehaviour:
   itemName: Mp5
   itemType: Weapon
   _itemType: 0
-  icon: {fileID: -5567177974214347873, guid: 31847be8b47e1f04696f7ab5670dc2e6, type: 3}
+  icon: {fileID: 21300000, guid: 2dcc6c9ba1de9b94a8ee671b8442595d, type: 3}
   itemID: Mp5
   itemDescription: Slightly better than uzi
   inputKey: 101
   model: {fileID: 6430733109803348369, guid: 3791eb7f61458f841a0b33f6e33c5632, type: 3}
+  model_R: {fileID: 0}
+  model_L: {fileID: 0}
+  holdAnimation: {fileID: 0}
+  attackAnimation: {fileID: 0}
+  reloadAnimation: {fileID: 0}
+  equipAnimation: {fileID: 0}
   weight: 3
   canSell: 1
   value: 6

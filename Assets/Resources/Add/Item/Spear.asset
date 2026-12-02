@@ -15,11 +15,17 @@ MonoBehaviour:
   itemName: Spear
   itemType: Weapon
   _itemType: 0
-  icon: {fileID: 5018245360316724722, guid: 40b29370f1546ce488bf3e169370ed12, type: 3}
+  icon: {fileID: 21300000, guid: 9cf0be061202e264f9a199744df54f1b, type: 3}
   itemID: Spear
   itemDescription: Long range knock back
   inputKey: 101
   model: {fileID: 6994442434215011227, guid: 75db031eede527f4f8cb24242286343b, type: 3}
+  model_R: {fileID: 0}
+  model_L: {fileID: 0}
+  holdAnimation: {fileID: 0}
+  attackAnimation: {fileID: 0}
+  reloadAnimation: {fileID: 0}
+  equipAnimation: {fileID: 0}
   weight: 1
   canSell: 1
   value: 5

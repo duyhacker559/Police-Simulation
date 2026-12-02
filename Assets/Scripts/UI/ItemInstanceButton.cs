@@ -117,6 +117,7 @@ public class ItemInstanceButton : MonoBehaviour, IBeginDragHandler, IDragHandler
     {
         if (!ShopButton)
         {
+            Select();
             GameObject icon = itemIcon.gameObject;
 
             dragger = Instantiate(icon, UI.transform);

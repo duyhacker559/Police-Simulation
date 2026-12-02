@@ -440,7 +440,7 @@ public class Player : NetworkBehaviour, IStunnable
             UI.Find("Loadout").GetComponent<LoadOut>().gameObject.SetActive(true);
 
             UICam.Find("MinimapCam").GetComponent<FollowObject>().TargetObject = gameObject;
-            UICam.Find("PlayerTrackerCam").GetComponent<FollowObject>().TargetObject = gameObject;
+            UICam.Find("PlayerTrackerCam").GetComponent<FollowObject>().TargetObject = model.gameObject;
 
             Game.localPlayer = transform.gameObject;
         }
@@ -562,7 +562,7 @@ public class Player : NetworkBehaviour, IStunnable
         }
 
         // Chân / thân do Animator điều khiển: +1 = đi về phía chuột, -1 = đi lùi
-        SetAnimatorState(isMoving, _visualVelocity.magnitude, forward * inverse, false,
+        SetAnimatorState(isMoving, _visualVelocity.magnitude, (forward * inverse) * (moveSpeed / Mathf.Max(_class.feetStep, 0.01f)), false,
                          isMoving && IsSprinting, IsStunnedNow, IsTalking);
 
         // Flip model và tay theo hướng chuột
@@ -596,7 +596,7 @@ public class Player : NetworkBehaviour, IStunnable
             1f - Mathf.Exp(-rotationSpeed * 1.1f * dt)
         );
 
-        hand_recoil.localPosition = new Vector2((1f + recoilOffset), 0f);
+        hand_recoil.localPosition = new Vector2(recoilOffset, 0f);
         hand_rotation.rotation = handPre_Rotation;
     }
 

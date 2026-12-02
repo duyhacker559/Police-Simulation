@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using System.IO;
 using UnityEditor;
 using UnityEngine;
@@ -38,6 +39,32 @@ public class ItemIconGeneratorWindow : EditorWindow
 
     [SerializeField] private PrefabSourceMode prefabSourceMode = PrefabSourceMode.Auto;
     [SerializeField] private bool skipItemsWithIcon = false;
+    [SerializeField] private int typeFilterIndex = 0;   // 0 = All, i > 0 = ItemType thứ (i-1)
+
+    private static readonly ItemType[] ItemTypeValues = (ItemType[])Enum.GetValues(typeof(ItemType));
+    private static string[] typeFilterLabels;
+
+    private static string[] TypeFilterLabels
+    {
+        get
+        {
+            if (typeFilterLabels == null)
+            {
+                typeFilterLabels = new string[ItemTypeValues.Length + 1];
+                typeFilterLabels[0] = "All";
+                for (int i = 0; i < ItemTypeValues.Length; i++)
+                    typeFilterLabels[i + 1] = ItemTypeValues[i].ToString();
+            }
+            return typeFilterLabels;
+        }
+    }
+
+    private bool MatchesTypeFilter(Item item)
+    {
+        if (typeFilterIndex <= 0 || typeFilterIndex > ItemTypeValues.Length)
+            return true;
+        return item._itemType == ItemTypeValues[typeFilterIndex - 1];
+    }
 
     private Texture2D previewTexture;
     private string previewMessage = "Select an Item to preview its model.";
@@ -58,7 +85,7 @@ public class ItemIconGeneratorWindow : EditorWindow
     private static void OpenWindow()
     {
         ItemIconGeneratorWindow window = GetWindow<ItemIconGeneratorWindow>("Item Icon Generator");
-        window.minSize = new Vector2(360f, 600f);
+        window.minSize = new Vector2(360f, 620f);
         window.Show();
     }
 
@@ -117,8 +144,14 @@ public class ItemIconGeneratorWindow : EditorWindow
         prefabSourceMode = (PrefabSourceMode)EditorGUILayout.EnumPopup("Prefab Source", prefabSourceMode);
         bool settingsChanged = EditorGUI.EndChangeCheck();
 
+        EditorGUILayout.Space(4f);
+        EditorGUILayout.LabelField("Batch theo Item Type", EditorStyles.boldLabel);
+        typeFilterIndex = Mathf.Clamp(typeFilterIndex, 0, TypeFilterLabels.Length - 1);
+        typeFilterIndex = EditorGUILayout.Popup(
+            new GUIContent("Item Type", "Chọn loại Item để tạo hoặc cập nhật hàng loạt (All = mọi loại)"),
+            typeFilterIndex, TypeFilterLabels);
         skipItemsWithIcon = EditorGUILayout.Toggle(
-            new GUIContent("Skip Items With Icon", "Generate All bỏ qua item đã có icon"), skipItemsWithIcon);
+            new GUIContent("Skip Items With Icon", "Bỏ qua item đã có icon"), skipItemsWithIcon);
 
         if (settingsChanged || NeedsPreviewRefresh())
             RefreshPreview();
@@ -134,8 +167,13 @@ public class ItemIconGeneratorWindow : EditorWindow
                 GenerateIcon(selectedItem, true);
         }
 
-        if (GUILayout.Button("Generate All Item Icons", GUILayout.Height(32f)))
+        string currentTypeLabel = TypeFilterLabels[Mathf.Clamp(typeFilterIndex, 0, TypeFilterLabels.Length - 1)];
+
+        if (GUILayout.Button($"Generate Icons — {currentTypeLabel}", GUILayout.Height(32f)))
             GenerateAllIcons();
+
+        if (GUILayout.Button($"Assign / Sync Existing Icons — {currentTypeLabel}", GUILayout.Height(28f)))
+            SyncExistingIconsByType();
 
         EditorGUILayout.Space();
         EditorGUILayout.LabelField("Auto Source Priority", EditorStyles.miniBoldLabel);
@@ -280,32 +318,118 @@ public class ItemIconGeneratorWindow : EditorWindow
     }
 
     // ─────────────────────────────────────────────────────────────────────────
-    // Generate
+    // Generate & Sync Batch by ItemType
     // ─────────────────────────────────────────────────────────────────────────
+    private List<Item> CollectItemsByFilter()
+    {
+        string[] guids = AssetDatabase.FindAssets("t:Item");
+        List<Item> items = new List<Item>();
+        foreach (string guid in guids)
+        {
+            Item item = AssetDatabase.LoadAssetAtPath<Item>(AssetDatabase.GUIDToAssetPath(guid));
+            if (item != null && MatchesTypeFilter(item))
+                items.Add(item);
+        }
+        return items;
+    }
+
+    private string GetIconAssetPath(Item item)
+    {
+        string baseName = string.IsNullOrWhiteSpace(item.itemName) ? item.name : item.itemName;
+        string assetName = SanitizeFileName(baseName);
+        if (!string.IsNullOrWhiteSpace(item.itemID))
+            assetName += "_" + SanitizeFileName(item.itemID);
+
+        return $"{outputFolder}/{assetName}.png";
+    }
+
+    private void SyncExistingIconsByType()
+    {
+        string typeLabel = TypeFilterLabels[Mathf.Clamp(typeFilterIndex, 0, TypeFilterLabels.Length - 1)];
+        List<Item> items = CollectItemsByFilter();
+
+        if (items.Count == 0)
+        {
+            EditorUtility.DisplayDialog("Sync Icons", $"No items of type '{typeLabel}' found.", "OK");
+            return;
+        }
+
+        int assignedCount = 0;
+        int missingPngCount = 0;
+
+        try
+        {
+            for (int i = 0; i < items.Count; i++)
+            {
+                Item item = items[i];
+                if (skipItemsWithIcon && item.icon != null)
+                    continue;
+
+                string path = GetIconAssetPath(item);
+                Sprite sprite = AssetDatabase.LoadAssetAtPath<Sprite>(path);
+                if (sprite == null)
+                {
+                    missingPngCount++;
+                    continue;
+                }
+
+                if (item.icon != sprite)
+                {
+                    Undo.RecordObject(item, "Sync Item Icon");
+                    item.icon = sprite;
+                    EditorUtility.SetDirty(item);
+                    assignedCount++;
+                }
+            }
+        }
+        finally
+        {
+            AssetDatabase.SaveAssets();
+        }
+
+        EditorUtility.DisplayDialog(
+            "Sync Icons Complete",
+            $"Type: {typeLabel}\nUpdated Item.icon: {assignedCount}\nPNG not found yet: {missingPngCount}",
+            "OK");
+    }
+
     private void GenerateAllIcons()
     {
         if (!EnsureOutputFolder())
             return;
 
-        string[] guids = AssetDatabase.FindAssets("t:Item");
+        string typeLabel = TypeFilterLabels[Mathf.Clamp(typeFilterIndex, 0, TypeFilterLabels.Length - 1)];
+        List<Item> items = CollectItemsByFilter();
+
+        if (items.Count == 0)
+        {
+            EditorUtility.DisplayDialog("Generate Icons", $"No items of type '{typeLabel}' found.", "OK");
+            return;
+        }
+
+        string overwriteNote = skipItemsWithIcon
+            ? "Items that already have an icon will be skipped."
+            : "Existing icons will be replaced.";
+        if (!EditorUtility.DisplayDialog(
+                "Generate Icons",
+                $"Generate icons for {items.Count} item(s) of type '{typeLabel}'?\n{overwriteNote}",
+                "Generate", "Cancel"))
+            return;
+
         int generatedCount = 0;
         int skippedCount = 0;
         int failedCount = 0;
 
         try
         {
-            for (int i = 0; i < guids.Length; i++)
+            for (int i = 0; i < items.Count; i++)
             {
-                string path = AssetDatabase.GUIDToAssetPath(guids[i]);
-                Item item = AssetDatabase.LoadAssetAtPath<Item>(path);
-
-                if (item == null)
-                    continue;
+                Item item = items[i];
 
                 bool cancel = EditorUtility.DisplayCancelableProgressBar(
-                    "Generating Item Icons",
+                    $"Generating Item Icons ({typeLabel})",
                     GetItemLabel(item),
-                    guids.Length == 0 ? 1f : (float)i / guids.Length);
+                    (float)i / items.Count);
 
                 if (cancel)
                     break;
@@ -329,10 +453,10 @@ public class ItemIconGeneratorWindow : EditorWindow
             AssetDatabase.Refresh();
         }
 
-        Debug.Log($"Item Icon Generator: generated {generatedCount}, skipped {skippedCount}, failed {failedCount}.");
+        Debug.Log($"Item Icon Generator ({typeLabel}): generated {generatedCount}, skipped {skippedCount}, failed {failedCount}.");
         EditorUtility.DisplayDialog(
             "Item Icon Generation Complete",
-            $"Generated: {generatedCount}\nSkipped (no prefab / already has icon): {skippedCount}\nFailed: {failedCount}\nOutput: {outputFolder}",
+            $"Type: {typeLabel}\nGenerated: {generatedCount}\nSkipped (no prefab / already has icon): {skippedCount}\nFailed: {failedCount}\nOutput: {outputFolder}",
             "OK");
     }
 
@@ -383,12 +507,7 @@ public class ItemIconGeneratorWindow : EditorWindow
             return false;
         }
 
-        string baseName = string.IsNullOrWhiteSpace(item.itemName) ? item.name : item.itemName;
-        string assetName = SanitizeFileName(baseName);
-        if (!string.IsNullOrWhiteSpace(item.itemID))
-            assetName += "_" + SanitizeFileName(item.itemID);
-
-        string assetPath = $"{outputFolder}/{assetName}.png";
+        string assetPath = GetIconAssetPath(item);
         string absolutePath = Path.Combine(
             Application.dataPath,
             assetPath.Substring("Assets/".Length));
@@ -447,12 +566,11 @@ public class ItemIconGeneratorWindow : EditorWindow
         switch (prefabSourceMode)
         {
             case PrefabSourceMode.HeldModelRight: return item.HeldModelR;
-            case PrefabSourceMode.HeldModelLeft:  return item.model_L;
-            case PrefabSourceMode.WorldModel:     return item.model;
-            case PrefabSourceMode.ArmorModel:     return item.armor_Model;
+            case PrefabSourceMode.HeldModelLeft: return item.model_L;
+            case PrefabSourceMode.WorldModel: return item.model;
+            case PrefabSourceMode.ArmorModel: return item.armor_Model;
 
             default:
-                // Giáp: ưu tiên model giáp nếu có
                 if (item._itemType == ItemType.Armor && item.armor_Model != null)
                     return item.armor_Model;
                 if (item.HeldModelR != null)
@@ -492,7 +610,7 @@ public class ItemIconGeneratorWindow : EditorWindow
     }
 
     // ─────────────────────────────────────────────────────────────────────────
-    // Render
+    // Render (hỗ trợ nền trong suốt thật sự qua RenderTexture RGBA32)
     // ─────────────────────────────────────────────────────────────────────────
     private Texture2D RenderPrefabToTexture(GameObject prefab, int requestedSize)
     {
@@ -501,23 +619,27 @@ public class ItemIconGeneratorWindow : EditorWindow
 
         int safeSize = Mathf.Clamp(requestedSize, 32, 4096);
         PreviewRenderUtility preview = null;
+        RenderTexture renderTarget = null;
         Texture2D texture = null;
+        RenderTexture previousActive = RenderTexture.active;
 
         try
         {
             preview = new PreviewRenderUtility();
+            Color clearColor = transparentBackground
+                ? new Color(0f, 0f, 0f, 0f)
+                : new Color(backgroundColor.r, backgroundColor.g, backgroundColor.b, 1f);
+
             preview.camera.cameraType = CameraType.Preview;
             preview.camera.enabled = false;
             preview.camera.clearFlags = CameraClearFlags.SolidColor;
-            preview.camera.backgroundColor = transparentBackground
-                ? new Color(0f, 0f, 0f, 0f)
-                : new Color(backgroundColor.r, backgroundColor.g, backgroundColor.b, 1f);
+            preview.camera.backgroundColor = clearColor;
             preview.camera.orthographic = true;
             preview.camera.aspect = 1f;
             preview.camera.nearClipPlane = 0.01f;
             preview.camera.farClipPlane = 10000f;
             preview.camera.allowHDR = false;
-            preview.camera.allowMSAA = true;
+            preview.camera.allowMSAA = false;
             preview.camera.useOcclusionCulling = false;
             preview.camera.cullingMask = ~0;
             preview.ambientColor = new Color(0.55f, 0.55f, 0.55f, 1f);
@@ -538,20 +660,16 @@ public class ItemIconGeneratorWindow : EditorWindow
                 preview.lights[1].shadows = LightShadows.None;
             }
 
-            // Bản sao tạm của prefab; PreviewRenderUtility chuyển nó vào preview scene riêng.
             GameObject instance = UnityEngine.Object.Instantiate(prefab);
             if (instance == null)
                 throw new InvalidOperationException("Unity could not instantiate this prefab for preview rendering.");
 
             instance.name = prefab.name + "__PreviewInstance__";
             instance.hideFlags = HideFlags.HideAndDontSave;
-
-            // Xoay thêm cho preview — không đụng tới prefab gốc.
             instance.transform.rotation = Quaternion.Euler(modelRotation) * instance.transform.rotation;
 
             preview.AddSingleGO(instance);
 
-            // Tắt mọi thứ có thể chạy logic / animation trong lúc render.
             foreach (MonoBehaviour script in instance.GetComponentsInChildren<MonoBehaviour>(true))
                 if (script != null) script.enabled = false;
 
@@ -598,16 +716,20 @@ public class ItemIconGeneratorWindow : EditorWindow
             float distance = Mathf.Max(bounds.extents.magnitude * 2f + 1f, 2f);
             preview.camera.transform.position = bounds.center - cameraRotation * Vector3.forward * distance;
 
-            Rect previewRect = new Rect(0f, 0f, safeSize, safeSize);
-            preview.BeginStaticPreview(previewRect);
-            preview.Render(true, false);
-            texture = preview.EndStaticPreview();
+            renderTarget = new RenderTexture(safeSize, safeSize, 24, RenderTextureFormat.ARGB32);
+            renderTarget.Create();
 
-            if (texture == null)
-                throw new InvalidOperationException(
-                    "PreviewRenderUtility did not return an image. Check the Unity Console for render pipeline errors.");
+            preview.camera.targetTexture = renderTarget;
+            RenderTexture.active = renderTarget;
+            GL.Clear(true, true, clearColor);
+            preview.camera.Render();
 
-            // Với nền trong suốt: ảnh hoàn toàn trong suốt nghĩa là không render được gì.
+            texture = new Texture2D(safeSize, safeSize, TextureFormat.RGBA32, false);
+            texture.ReadPixels(new Rect(0f, 0f, safeSize, safeSize), 0, 0, false);
+            texture.Apply(false, false);
+
+            preview.camera.targetTexture = null;
+
             if (transparentBackground)
             {
                 Color32[] pixels = texture.GetPixels32();
@@ -637,6 +759,14 @@ public class ItemIconGeneratorWindow : EditorWindow
         }
         finally
         {
+            RenderTexture.active = previousActive;
+            if (preview != null && preview.camera != null)
+                preview.camera.targetTexture = null;
+            if (renderTarget != null)
+            {
+                renderTarget.Release();
+                UnityEngine.Object.DestroyImmediate(renderTarget);
+            }
             if (preview != null)
                 preview.Cleanup();
         }

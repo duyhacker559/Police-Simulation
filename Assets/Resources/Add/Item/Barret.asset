@@ -15,11 +15,17 @@ MonoBehaviour:
   itemName: Barret
   itemType: Weapon
   _itemType: 0
-  icon: {fileID: -6818309248744315, guid: 270e1140e48e1fc428f8674e22d3164a, type: 3}
+  icon: {fileID: 21300000, guid: 3142a10e4b009ee449340b16dd103b2b, type: 3}
   itemID: Barret
   itemDescription: One of the lategame weapon. Deal high damage with pierc.
   inputKey: 101
   model: {fileID: 6430733109803348369, guid: 118aaaeeda1f7854380c558162c3b0b4, type: 3}
+  model_R: {fileID: 0}
+  model_L: {fileID: 0}
+  holdAnimation: {fileID: 0}
+  attackAnimation: {fileID: 0}
+  reloadAnimation: {fileID: 0}
+  equipAnimation: {fileID: 0}
   weight: 3
   canSell: 1
   value: 20

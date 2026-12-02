@@ -10,6 +10,7 @@ public class SelectedUI : MonoBehaviour
     [SerializeField] GameObject UI_Des;
     [SerializeField] GameObject UI_Icon;
     [SerializeField] TMP_Text UI_EquipText;
+    [SerializeField] TMP_Text UI_PlayerCash;
     [SerializeField] GameObject UI_Button;
 
     [SerializeField] bool shopUI = false;
@@ -55,7 +56,7 @@ public class SelectedUI : MonoBehaviour
 
                 if (playerUI != null)
                 {
-                    UI_EquipText.SetText("$" + playerUI.player.cash);
+                    UI_PlayerCash.SetText("$" + playerUI.player.cash);
                 }
             }
         } else

@@ -30,8 +30,9 @@ public class PlayerClass : ScriptableObject
 
     [Space]
 
-    public float speed = 5f;
-    public float maxSpeed = 5f;
+    public float speed = 2f;
+    public float maxSpeed = 3f;
+    public float feetStep = 2f;
 
     [Space]
     public float range = 5f;
