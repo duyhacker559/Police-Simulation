@@ -577,7 +577,7 @@ public class Player : NetworkBehaviour, IStunnable
         model.localScale = scale;
         hand.localScale = localScale;
 
-        recoilOffset = Mathf.SmoothDamp(recoilOffset, 0f, ref recoilVelocity, recoilRecoverySpeed * 0.02f, Mathf.Infinity, dt);
+        recoilOffset = Mathf.Lerp(recoilOffset, 0f, 1f - Mathf.Exp(-recoilRecoverySpeed * dt));
         currentSwing = Mathf.MoveTowards(currentSwing, targetSwing, swingSpeed * dt);
         if (currentSwing == targetSwing) targetSwing = 0f;
 

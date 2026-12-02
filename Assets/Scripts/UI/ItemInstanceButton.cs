@@ -91,9 +91,18 @@ public class ItemInstanceButton : MonoBehaviour, IBeginDragHandler, IDragHandler
         itemIcon.sprite = itemReference.icon;
     }
 
-    public void Initialize(int cost)
+    public void Init(ItemInstance item, Item itemData, int cost)
     {
-        itemReference = item.itemRef;
+        if (item != null)
+        {
+            this.item = item;
+            itemReference = item.itemRef;
+        }
+
+        if (itemData != null)
+        {
+            this.itemReference = itemData;
+        }
 
         if (ShopButton)
         {

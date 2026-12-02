@@ -15,11 +15,17 @@ MonoBehaviour:
   itemName: Shotgun
   itemType: Weapon
   _itemType: 0
-  icon: {fileID: -2408530018317867212, guid: cad1f0e53515ac64b8c0c6c3b491e435, type: 3}
+  icon: {fileID: 21300000, guid: ae222e2798be79e419a3bd7af769ec01, type: 3}
   itemID: '#Shotgun'
   itemDescription: Admin Shotgun
   inputKey: 101
   model: {fileID: 7712177893306523388, guid: 9b05f05c7acfaab4b980039e03ea386d, type: 3}
+  model_R: {fileID: 0}
+  model_L: {fileID: 0}
+  holdAnimation: {fileID: 0}
+  attackAnimation: {fileID: 0}
+  reloadAnimation: {fileID: 0}
+  equipAnimation: {fileID: 0}
   weight: 3
   canSell: 0
   value: 0

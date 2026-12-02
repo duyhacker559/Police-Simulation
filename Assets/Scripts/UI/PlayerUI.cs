@@ -670,11 +670,7 @@ public class PlayerUI : NetworkBehaviour
                 item.name = trade.item.itemID;
 
                 ItemInstanceButton itemButton = item.GetComponent<ItemInstanceButton>();
-                itemButton.cost = trade.cost;
-                itemButton.item = new ItemInstance(trade.item);
-                itemButton.itemReference = trade.item;
-
-                itemButton.Initialize(trade.cost);
+                itemButton.Init(null, trade.item, trade.cost);
 
                 item.gameObject.SetActive(true);
             }
@@ -728,6 +724,18 @@ public class PlayerUI : NetworkBehaviour
         if (Iventory_UI.activeSelf)
         {
             Admin_UI.SetActive(false);
+        }
+
+        foreach (ItemInstanceButton itemButton in Storage.transform.GetComponentsInChildren<ItemInstanceButton>(true))
+        {
+            if (itemButton == null) continue;
+            try
+            {
+                itemButton.UpdateUI();
+            }
+            catch
+            {
+            }
         }
     }
 
@@ -842,8 +850,7 @@ public class PlayerUI : NetworkBehaviour
                 }
 
                 ItemInstanceButton itemButton = item.storage.GetComponent<ItemInstanceButton>();
-                itemButton.item = item;
-                itemButton.itemReference = item.itemRef;
+                itemButton.Init(item, item.itemRef, 0);
 
                 item.storage.gameObject.SetActive(true);
             }
@@ -868,8 +875,7 @@ public class PlayerUI : NetworkBehaviour
             item.storage.gameObject.transform.SetAsLastSibling();
 
             ItemInstanceButton itemButton = item.storage.GetComponent<ItemInstanceButton>();
-            itemButton.item = item;
-            itemButton.itemReference = item.itemRef;
+            itemButton.Init(item, item.itemRef, 0);
 
             item.storage.gameObject.SetActive(true);
         }
