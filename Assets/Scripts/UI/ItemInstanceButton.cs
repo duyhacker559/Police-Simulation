@@ -36,69 +36,71 @@ public class ItemInstanceButton : MonoBehaviour, IBeginDragHandler, IDragHandler
 
     [SerializeReference] public Item itemReference;
 
+    [SerializeField] Image itemIcon;
+    [SerializeField] TMPro.TextMeshProUGUI itemPriceText;
+    [SerializeField] TMPro.TextMeshProUGUI itemAmmoText;
+    [SerializeField] TMPro.TextMeshProUGUI itemTotalAmmoText;
+    [SerializeField] TMPro.TextMeshProUGUI itemTypeText;
+
+    [SerializeReference] GameObject itemIsUsing;
+
     GameObject dragger;
 
     // Update is called once per frame
     public void UpdateUI()
     {
-        try
+        if (ShopButton)
         {
-            // Display Ammo
-            GameObject ammoDisplay = transform.Find("Ammo").gameObject;
+
             if (itemReference.canShoot && !itemReference.isConsumable)
             {
-                ammoDisplay.transform.GetComponent<TextMeshProUGUI>().SetText("Ammo:" + item.ammo + "/" + itemReference.clipSize);
-                ammoDisplay.SetActive(true);
+                itemTotalAmmoText.SetText($"x{itemReference.durability}");
             }
-            else ammoDisplay.SetActive(false);
-
-            // Display Name
-            GameObject itemNameDisplay = transform.Find("Name").gameObject;
-            itemNameDisplay.transform.GetComponent<TextMeshProUGUI>().SetText(itemReference.itemName);
-
-            if (!ShopButton)
-            {
-                // Display Amount
-
-                GameObject amountDisplay = transform.Find("Amount").gameObject;
-                if (item.amount > 1)
-                {
-                    amountDisplay.transform.GetComponent<TextMeshProUGUI>().SetText("x" + item.amount.ToString());
-                    amountDisplay.SetActive(true);
-                }
-                else amountDisplay.SetActive(false);
-
-                // Display Equiped
-                GameObject equipedDisplay = transform.Find("IsUsing").gameObject;
-                if (item.holder != null) equipedDisplay.SetActive(true);
-                else equipedDisplay.SetActive(false);
-            } else
-            {
-                GameObject equipedDisplay = transform.Find("Cost").gameObject;
-                equipedDisplay.transform.GetComponent<TextMeshProUGUI>().SetText("$" + cost.ToString());
-            }
-
-            // Display Type
-            GameObject typeDisplay = transform.Find("Type").gameObject;
-            typeDisplay.transform.GetComponent<TextMeshProUGUI>().SetText(itemReference.itemType);
-
-            // Display Icon
-            GameObject iconDisplay = transform.Find("Icon").transform.Find("Item").gameObject;
-            iconDisplay.transform.GetComponent<Image>().sprite = itemReference.icon;
-
-        } catch
-        {
-
         }
+        else
+        {
+            if (item != null && itemReference.canSell)
+            {
+                int earn = (int)(itemReference.value * (item.amount / itemReference.amountThreshold));
+                itemPriceText.SetText($"${earn}");
+            }
+
+            if (item.amount > 1)
+            {
+                itemTotalAmmoText.SetText("x" + item.amount.ToString());
+                itemTotalAmmoText.gameObject.SetActive(true);
+            }
+            else
+            {
+                itemTotalAmmoText.SetText("");
+            }
+
+            if (item.holder != null) itemIsUsing.SetActive(true);
+            else itemIsUsing.SetActive(false);
+
+            if (itemReference.canShoot && !itemReference.isConsumable)
+            {
+                itemAmmoText.SetText("Ammo:" + item.ammo + "/" + itemReference.clipSize);
+                itemAmmoText.gameObject.SetActive(true);
+            }
+        }
+        // Display Type
+        itemTypeText.SetText(itemReference.itemType);
+
+        // Display Icon
+        itemIcon.sprite = itemReference.icon;
     }
 
-    void OnEnable()
+    public void Initialize(int cost)
     {
-        UpdateUI();
-    }
+        itemReference = item.itemRef;
 
-    void Start()
-    {
+        if (ShopButton)
+        {
+            // Sell price display
+            itemPriceText.SetText($"${cost}");
+        }
+
         UpdateUI();
     }
 
@@ -106,7 +108,7 @@ public class ItemInstanceButton : MonoBehaviour, IBeginDragHandler, IDragHandler
     {
         if (!ShopButton)
         {
-            GameObject icon = transform.Find("Icon").transform.Find("Item").gameObject;
+            GameObject icon = itemIcon.gameObject;
 
             dragger = Instantiate(icon, UI.transform);
 

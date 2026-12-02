@@ -22,18 +22,23 @@ MonoBehaviour:
   defense: -5
   armor: 50
   regenArmor: 0
-  speed: 8
-  maxSpeed: 8
-  range: 5
+  speed: 2
+  maxSpeed: 2
+  range: 3
+  sprintSpeedMultiplier: 1.5
+  sprintManaPerSecond: 10
+  sprintMinMana: 10
+  manaRegenPerSecond: 5
+  manaRegenDelay: 1
   aggroMultiplier: 1
   moraleDamageMultiplier: 1
   reputationGainMultiplier: 1
   reputationLossMultiplier: 1
-  Head: {fileID: -7421367678608772744, guid: 94474d060edf822489bb0da68c804899, type: 3}
-  Hair: {fileID: -2699652695517634220, guid: 6f7cc21881447994fa28699df497cdc2, type: 3}
-  Body: {fileID: 6564581022646513582, guid: edff7a976e8e3034ab85786f8fbed853, type: 3}
-  Leg: {fileID: -1562670360304386222, guid: d96a791973c39a743b56afcba037fe85, type: 3}
-  Hand: {fileID: 774444593842522385, guid: 13868d464d84c2c459b11c24590fc0c2, type: 3}
+  animatorController: {fileID: 9100000, guid: 2082c1450a2225a4b94c4b423f17e320, type: 2}
+  Hair: {fileID: 6575509262081672300, guid: 0212ab323e548c54da3b5bad8e786546, type: 3}
+  Body: {fileID: -5039393149891858667, guid: 0212ab323e548c54da3b5bad8e786546, type: 3}
+  Leg: {fileID: -3864643395115464911, guid: 0212ab323e548c54da3b5bad8e786546, type: 3}
+  Hand: {fileID: 894923626773796398, guid: 0212ab323e548c54da3b5bad8e786546, type: 3}
   loadout:
   - itemID: 0
     amount: 1

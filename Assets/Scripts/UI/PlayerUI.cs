@@ -1,5 +1,6 @@
 using Fusion;
 using System.Collections.Generic;
+using System.Threading.Tasks;
 using TMPro;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -17,13 +18,18 @@ public class PlayerUI : NetworkBehaviour
 
     [Header("UI Bar")]
 
-    [SerializeField] GameObject HP_UI = null;
-    [SerializeField] GameObject MP_UI = null;
-    [SerializeField] GameObject AP_UI = null;
+    [SerializeField] RectTransform HP_Scale;
+    [SerializeField] TMP_Text HP_Txt;
+
+    [SerializeField] RectTransform MP_Scale;
+    [SerializeField] TMP_Text MP_Txt;
+
+    [SerializeField] RectTransform AP_Scale;
+    [SerializeField] TMP_Text AP_Txt;
 
     [Header("UI Display")]
 
-    [SerializeField] GameObject Cash_UI = null;
+    [SerializeField] TMP_Text Cash_Txt = null;
     [SerializeField] GameObject Selected_UI = null;
 
     [Header("UI Inventory")]
@@ -40,7 +46,18 @@ public class PlayerUI : NetworkBehaviour
     [SerializeField] GameObject ChatText = null;
     [SerializeField] GameObject Chats = null;
     [SerializeField] GameObject Notification = null;
-    [SerializeField] GameObject ChatTextSample = null;
+    [SerializeField] GameObject ChatText_Other = null;
+    [SerializeField] GameObject ChatText_Me = null;
+    [SerializeField] GameObject ChatText_Notif = null;
+
+    [Header("Animator UI")]
+    [SerializeField] Animator Animator_Shop = null;
+    [SerializeField] Animator Animator_Sell = null;
+    [SerializeField] Animator Animator_Inventory = null;
+    [SerializeField] Animator Animator_Chat = null;
+    [SerializeField] Animator Animator_Pause = null;
+    [SerializeField] Animator Animator_Win = null;
+    [SerializeField] Animator Animator_Lose = null;
 
     [Header("UI Notif")]
     [SerializeField] Transform Notif_UI = null;
@@ -80,11 +97,18 @@ public class PlayerUI : NetworkBehaviour
     [SerializeField] public AudioSource audio_unequip;
     [SerializeField] public AudioSource audio_drop;
 
+    [Header("Held Item UI")]
+    [SerializeField] GameObject ItemStats_UI;
+    [SerializeField] UnityEngine.UI.Image heldItem_Image;
+    [SerializeField] TextMeshProUGUI heldItem_Name;
+    [SerializeField] RectTransform heldItem_AmmoScale;
+    [SerializeField] TextMeshProUGUI heldItem_AmmoReserve;
+
     [Header("Other UI")]
 
     [SerializeField] GameObject Loadout_UI = null;
     [SerializeField] public GameObject Iventory_UI = null;
-    [SerializeField] GameObject ItemStats_UI = null;
+    
     [SerializeField] GameObject Admin_UI = null;
     [SerializeField] Transform Fallen_UI = null;
     [SerializeField] Transform Win_UI = null;
@@ -158,7 +182,6 @@ public class PlayerUI : NetworkBehaviour
         UI = transform;
 
         Loadout_UI   = transform.parent.Find("Loadout").gameObject;
-        ItemStats_UI = transform.parent.Find("ItemStats").gameObject;
         Admin_UI     = transform.parent.Find("AdminPanel").Find("UI").gameObject;
         Fallen_UI    = transform.parent.Find("FallenScreen");
         Shop_UI      = transform.parent.Find("ShopUI");
@@ -289,51 +312,23 @@ public class PlayerUI : NetworkBehaviour
 
         InteractionHUD.Tick(this);
 
-        if (HP_UI != null)
+        float scale = Mathf.Clamp01((float)health.CurrentHealth / (float)health.MaxHealth);
+        HP_Scale.localScale = new Vector3(1f - scale, 1, 1);
+        HP_Txt.text = $"{health.CurrentHealth}";
+
+        scale = Mathf.Clamp01((float)player.CurrentMana / (float)player.MaxMana);
+        MP_Scale.localScale = new Vector3(1f - scale, 1, 1);
+        MP_Txt.text = $"{Mathf.FloorToInt(player.CurrentMana)}";
+
+        scale = 0f;
+        if (health.MaxArmor > 0)
         {
-            Transform bar = HP_UI.transform.Find("Hider");
-            RectTransform hider = bar.GetComponent<RectTransform>();
-            float scale = Mathf.Clamp01((float)health.CurrentHealth / (float)health.MaxHealth);
-            hider.localScale = new Vector3(1f - scale, 1, 1);
-
-            Transform display = HP_UI.transform.Find("Text");
-            TMP_Text text = display.GetComponent<TMP_Text>();
-            text.text = $"{health.CurrentHealth}/{health.MaxHealth}";
+            scale = Mathf.Clamp01((float)health.CurrentArmor / (float)health.MaxArmor);
         }
+        AP_Scale.localScale = new Vector3(1f - scale, 1, 1);
+        AP_Txt.text = $"{health.CurrentArmor}";
 
-        if (AP_UI != null)
-        {
-            Transform bar = AP_UI.transform.Find("Hider");
-            RectTransform hider = bar.GetComponent<RectTransform>();
-            float scale = 0f;
-            if (health.MaxArmor > 0)
-            {
-                scale = Mathf.Clamp01((float)health.CurrentArmor / (float)health.MaxArmor);
-            }
-            hider.localScale = new Vector3(1f - scale, 1, 1);
-
-            Transform display = AP_UI.transform.Find("Text");
-            TMP_Text text = display.GetComponent<TMP_Text>();
-            text.text = $"{health.CurrentArmor}/{health.MaxArmor}";
-        }
-
-        if (MP_UI != null)
-        {
-            Transform bar = MP_UI.transform.Find("Hider");
-            RectTransform hider = bar.GetComponent<RectTransform>();
-            float scale = Mathf.Clamp01((float)player.CurrentMana / (float)player.MaxMana);
-            hider.localScale = new Vector3(1f - scale, 1, 1);
-
-            Transform display = MP_UI.transform.Find("Text");
-            TMP_Text text = display.GetComponent<TMP_Text>();
-            text.text = $"{player.CurrentMana}/{player.MaxMana}";
-        }
-
-        if (Cash_UI != null)
-        {
-            TMP_Text text = Cash_UI.GetComponent<TMP_Text>();
-            text.text = "$" + player.cash;
-        }
+        Cash_Txt.text = "$" + player.cash;
 
         if (usingWP != null && usingWP.itemRef)
         {
@@ -366,25 +361,22 @@ public class PlayerUI : NetworkBehaviour
             {
             }
 
-            UnityEngine.UI.Image Icon = ItemStats_UI.transform.Find("Icon").Find("Image").GetComponent<UnityEngine.UI.Image>();
-            Icon.sprite = usingWP.itemRef.icon;
+            heldItem_Image.sprite = usingWP.itemRef.icon;
+            heldItem_Name.SetText(usingWP.itemRef.itemName);
 
-            TextMeshProUGUI itemName = ItemStats_UI.transform.Find("Name").Find("Text").GetComponent<TextMeshProUGUI>();
-            itemName.SetText(usingWP.itemRef.itemName);
-
-            RectTransform scale = ItemStats_UI.transform.Find("Amount").Find("Scale").GetComponent<RectTransform>();
+            RectTransform ammoScale = ItemStats_UI.transform.Find("Amount").Find("Scale").GetComponent<RectTransform>();
 
             TextMeshProUGUI reserve = ItemStats_UI.transform.Find("Amount").Find("Text").GetComponent<TextMeshProUGUI>();
 
             if (usingWP.itemRef.canShoot && !usingWP.itemRef.isConsumable)
             {
-                reserve.SetText($"{usingWP.ammo}/{usingWP.itemRef.clipSize}");
-                scale.localScale = new Vector3(Mathf.Lerp(scale.localScale.x, (float)usingWP.ammo / (float)usingWP.itemRef.clipSize, Time.deltaTime * 10), 1f, 1f);
+                heldItem_AmmoReserve.SetText($"{usingWP.ammo}/{usingWP.itemRef.clipSize}");
+                heldItem_AmmoScale.localScale = new Vector3(Mathf.Lerp(heldItem_AmmoScale.localScale.x, (float)usingWP.ammo / (float)usingWP.itemRef.clipSize, Time.deltaTime * 10), 1f, 1f);
             }
             else
             {
-                scale.localScale = new Vector3(1f, 1f, 1f);
-                reserve.SetText("N/A");
+                heldItem_AmmoScale.localScale = new Vector3(1f, 1f, 1f);
+                heldItem_AmmoReserve.SetText("N/A");
             }
 
             ItemStats_UI.SetActive(true);
@@ -557,18 +549,24 @@ public class PlayerUI : NetworkBehaviour
     {
         if (chat != "")
         {
-            GameObject newChat = Instantiate(ChatTextSample, Chats.transform);
+            GameObject newChat = null;
+            if (playerName == LobbyNetworkManager.LocalPlayerNickName)
+            {
+                newChat = Instantiate(ChatText_Other, Chats.transform);
+            }
+            else if (playerName == "")
+            {
+                newChat = Instantiate(ChatText_Notif, Chats.transform);
+            } else
+            {
+                newChat = Instantiate(ChatText_Me, Chats.transform);
+            }
 
             TextMeshProUGUI textMeshProUGUI = newChat.GetComponent<TextMeshProUGUI>();
 
             textMeshProUGUI.SetText(playerName + ": " + chat);
             newChat.transform.SetAsLastSibling();
             newChat.SetActive(true);
-
-            if (playerName == LobbyNetworkManager.LocalPlayerNickName)
-            {
-                textMeshProUGUI.color = Color.yellow;
-            }
 
             if (!Chat_UI.activeSelf)
             {
@@ -676,6 +674,8 @@ public class PlayerUI : NetworkBehaviour
                 itemButton.item = new ItemInstance(trade.item);
                 itemButton.itemReference = trade.item;
 
+                itemButton.Initialize(trade.cost);
+
                 item.gameObject.SetActive(true);
             }
         }
@@ -696,9 +696,8 @@ public class PlayerUI : NetworkBehaviour
         if (Shop_UI.gameObject.activeSelf)
         {
             inShop = false;
-
-            Shop_UI.gameObject.SetActive(false);
             SelectedShopItem.ItemData = null;
+            Shop_UI.gameObject.GetComponent<CanvasGroupControl>().Close();
         }
     }
 

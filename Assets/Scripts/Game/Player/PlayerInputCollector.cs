@@ -35,6 +35,7 @@ public class PlayerInputCollector : MonoBehaviour, INetworkRunnerCallbacks
         {
             data.Movement   = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
             data.Dash       = Input.GetKey(KeyCode.Q);
+            data.Sprint     = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
             data.Fire       = Input.GetMouseButton(0);
             data.Reload     = Input.GetKeyDown(KeyCode.R);
             data.SwitchWP   = Input.GetKeyDown(KeyCode.F);

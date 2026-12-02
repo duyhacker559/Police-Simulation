@@ -157,6 +157,9 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
 
     public override void Spawned()
     {
+        // Gắn vào folder ngay lúc spawn (như ItemObject / ClueObject), không đợi Start()
+        transform.SetParent(Game.NpcGroup);
+
         data = Game.GetNpcData(NpcID.ToString());
         if (data == null) { Debug.LogError("[Npc] Unknown NpcID: " + NpcID); return; }
 
@@ -182,7 +185,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
 
     private void Start()
     {
-        if (Game.g_npcs != null) transform.SetParent(Game.g_npcs.transform);
+        if (transform.parent != Game.NpcGroup) transform.SetParent(Game.NpcGroup);
         if (data == null) return;
 
         agent.speed = data.speed;

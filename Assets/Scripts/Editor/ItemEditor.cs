@@ -58,6 +58,16 @@ public class ItemEditor : Editor
             item.icon = (Sprite)EditorGUILayout.ObjectField("Icon", item.icon, typeof(Sprite), false);
             EditorGUILayout.Space();
             item.model = (GameObject)EditorGUILayout.ObjectField("Model", item.model, typeof(GameObject), false);
+            item.model_R = (GameObject)EditorGUILayout.ObjectField("Held Model R (ItemR)", item.model_R, typeof(GameObject), false);
+            item.model_L = (GameObject)EditorGUILayout.ObjectField("Held Model L (ItemL)", item.model_L, typeof(GameObject), false);
+
+            EditorGUILayout.Space();
+            EditorGUILayout.LabelField("Hand Animations", EditorStyles.boldLabel);
+            item.holdAnimation   = (AnimationClip)EditorGUILayout.ObjectField("Holding (loop)", item.holdAnimation, typeof(AnimationClip), false);
+            item.attackAnimation = (AnimationClip)EditorGUILayout.ObjectField("Attack (trigger)", item.attackAnimation, typeof(AnimationClip), false);
+            item.reloadAnimation = (AnimationClip)EditorGUILayout.ObjectField("Reload (trigger)", item.reloadAnimation, typeof(AnimationClip), false);
+            item.equipAnimation  = (AnimationClip)EditorGUILayout.ObjectField("Equip (trigger)", item.equipAnimation, typeof(AnimationClip), false);
+            EditorGUILayout.Space();
 
             EditorGUILayout.Space();
             item.inputKey = (KeyCode)EditorGUILayout.EnumPopup("Pick Up Key", item.inputKey);

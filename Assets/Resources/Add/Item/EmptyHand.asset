@@ -1,0 +1,83 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d95becf514a8fab4eba9261a56046be2, type: 3}
+  m_Name: EmptyHand
+  m_EditorClassIdentifier: 
+  itemName: Empty Hand
+  itemType: Weapon
+  _itemType: 0
+  icon: {fileID: -8529268355625852236, guid: 3d68e33a4ea039b46b4ff02be3d732a3, type: 3}
+  itemID: Hand
+  itemDescription: Your Hand
+  inputKey: 101
+  model: {fileID: 7085547375228859915, guid: b076b839ae16fb04d86c1a82bc18168f, type: 3}
+  model_R: {fileID: 0}
+  model_L: {fileID: 0}
+  holdAnimation: {fileID: 7400000, guid: 4ffc8eae3d4aa73489b8f6f6fc86024c, type: 2}
+  attackAnimation: {fileID: 7400000, guid: 64ee87e7df2eee6459164490bac75aaf, type: 2}
+  reloadAnimation: {fileID: 7400000, guid: bda215d050ec8c24ca30c2d667794458, type: 2}
+  equipAnimation: {fileID: 7400000, guid: 9619b83355454cb458be32cc1bc4a677, type: 2}
+  weight: 1
+  canSell: 0
+  value: 15
+  amountThreshold: 1
+  lifeTime: 2
+  haveLifeTime: 1
+  attack: {fileID: 0}
+  armor_modelType: 0
+  armor_Model: {fileID: 0}
+  armor_Sprite: {fileID: 0}
+  hide_Hair: 0
+  armorType: 0
+  wearSlot: 0
+  armor: 0
+  armor_regen: 0
+  defense: 0
+  range: 0
+  speed: 0
+  useOnDelete: 0
+  isConsumable: 0
+  effectDescription: 
+  consumeEffect: []
+  isWeapon: 1
+  canAttack: 1
+  swing: 0
+  recoil: 1
+  swingOffset: 0
+  damage: 10
+  cooldown: 0.6
+  knockBack: 1
+  knockBack_Duration: 1
+  userKnockBack: 0
+  userKnockBack_Duration: 1
+  durability: 100
+  weaponType: 0
+  effects: []
+  canMelee: 1
+  hitbox: {fileID: 1609670737341773925, guid: 172eaaca6aa6cbb4db63c7ae4998de6c, type: 3}
+  hitboxData: {fileID: 11400000, guid: aaa66347ffd8b0c46acadaba1f5725e3, type: 2}
+  mele_manaConsume: 0
+  canShoot: 0
+  fireAmount: 1
+  maxAmmo: 1
+  spread: 0
+  bulletSpeed: 5
+  bulletLifetime: 5
+  shooting_manaConsume: 0
+  reload_manaConsume: 0
+  clipSize: 0
+  reload: 0
+  emit: 0
+  projectile: {fileID: 0}
+  projectileDat: {fileID: 0}
+  projectilePath: 
+  options: []

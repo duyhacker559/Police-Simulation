@@ -121,6 +121,24 @@ public class Item : ScriptableObject
 
     public GameObject model;
 
+    // Held models (rig Animator của player): hiển thị ở ItemR / ItemL khi cầm trên tay.
+    // model_R trống → tay phải dùng `model`; model_L trống → tay trái không hiển thị gì.
+    public GameObject model_R;
+    public GameObject model_L;
+    public GameObject HeldModelR => model_R != null ? model_R : model;
+
+    // Hand animations (chạy trên Animator của tay trong Player — không cần AnimatorController).
+    // Player đọc các clip này từ Held Item Data (item đang cầm, hoặc Empty Hand nếu không cầm gì).
+    [Header("Hand Animations")]
+    [Tooltip("Loop liên tục khi item này đang được cầm trên tay")]
+    public AnimationClip holdAnimation;
+    [Tooltip("Phát 1 lần khi tấn công / bắn (trigger)")]
+    public AnimationClip attackAnimation;
+    [Tooltip("Phát 1 lần khi nạp đạn (trigger)")]
+    public AnimationClip reloadAnimation;
+    [Tooltip("Phát 1 lần khi vừa đổi sang item này (trigger)")]
+    public AnimationClip equipAnimation;
+
     // Storage Stats
 
     public float weight = 0f;

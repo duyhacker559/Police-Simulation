@@ -94,7 +94,7 @@ public static class InteractionHUD
         }
 
         ui.SetPoliceHUD(
-            $"Reputation: {ReputationSystem.Value}\nDaily income: ${ReputationSystem.DailyIncome}",
+            $"Reputation: {ReputationSystem.Value}",
             InterrogationOpen ? null : InteractionSystem.CurrentPrompt,
             InterrogationOpen, title, log);
     }

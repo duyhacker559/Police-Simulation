@@ -98,6 +98,9 @@ public class HealthSystem : NetworkBehaviour
         }
     }
 
+    /// <summary>Chạy trên MỌI máy khi thực thể bị trúng đòn (cùng lúc với hiệu ứng nháy đỏ) — dùng cho animation "Hit".</summary>
+    public event System.Action HitVisual;
+
     // ── Sự kiện bị đánh (chỉ chạy trên state authority/host) ────────────────
     public event System.Action<HealthSystem, DamageInfo> Damaged;
     public HealthSystem LastAttacker { get; private set; }
@@ -426,6 +429,7 @@ public class HealthSystem : NetworkBehaviour
     public void Rpc_FlashEffect()
     {
         ApplyFlash(_damageColor, playHurtSound: true);
+        HitVisual?.Invoke();
     }
 
     [Rpc(RpcSources.StateAuthority, RpcTargets.All)]

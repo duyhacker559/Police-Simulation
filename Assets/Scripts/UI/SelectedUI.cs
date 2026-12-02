@@ -9,7 +9,7 @@ public class SelectedUI : MonoBehaviour
     [SerializeField] GameObject UI_Name;
     [SerializeField] GameObject UI_Des;
     [SerializeField] GameObject UI_Icon;
-    [SerializeField] GameObject UI_Equip;
+    [SerializeField] TMP_Text UI_EquipText;
     [SerializeField] GameObject UI_Button;
 
     [SerializeField] bool shopUI = false;
@@ -55,8 +55,7 @@ public class SelectedUI : MonoBehaviour
 
                 if (playerUI != null)
                 {
-                    TextMeshProUGUI cash = UI_Equip.GetComponent<TextMeshProUGUI>();
-                    cash.SetText("$" + playerUI.player.cash);
+                    UI_EquipText.SetText("$" + playerUI.player.cash);
                 }
             }
         } else
@@ -76,18 +75,17 @@ public class SelectedUI : MonoBehaviour
                 if (SelectedItem.ItemData.holder != null) equiped = true;
                 else equiped = false;
 
-                TextMeshProUGUI equip = UI_Equip.GetComponent<TextMeshProUGUI>();
                 if (equiped && SelectedItem.action == "Unequip")
                 {
                     UI_Button.SetActive(true);
-                    equip.SetText("Unequip");
+                    UI_EquipText.SetText("Unequip");
                 }
                 else
                 {
                     if (SelectedItem.ItemData.itemRef.isConsumable)
                     {
                         UI_Button.SetActive(true);
-                        equip.SetText("Use");
+                        UI_EquipText.SetText("Use");
                     }
                     else
                     {

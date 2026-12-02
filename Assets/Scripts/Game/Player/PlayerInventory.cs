@@ -43,6 +43,8 @@ public class PlayerInventory : NetworkBehaviour
     private HealthSystem healthSystem;
     private Player player;
 
+    private GameObject usingShop;
+
     // Attack
 
     private int _itemIndex = 0;
@@ -756,22 +758,13 @@ public class PlayerInventory : NetworkBehaviour
         {
             currentWeaponModel = model;
 
-            if (holdingItem != null && holdingItem.itemRef != null)
-            {
+            // Player vẽ item vào ItemR/ItemL; không cầm gì (null) → Player tự dùng emptyHand
+            Item held = (holdingItem != null && holdingItem.itemRef != null) ? holdingItem.itemRef : null;
+            player.SetHeldItem(held);
 
-                foreach (Transform item in player.HandItem.transform)
-                {
-                    Destroy(item.gameObject);
-                }
-
-                GameObject wp_model = Instantiate(holdingItem.itemRef.model, player.HandItem.transform);
-                wp_model.name = "Model";
-
-                wp_model.GetComponent<SpriteRenderer>().sortingOrder = player.HandItem.parent.GetComponent<SpriteRenderer>().sortingOrder - 1;
-
-                weaponMuzzle = wp_model.transform.Find("Muzzle");
-                particleEmitter = wp_model.transform.Find("Particle");
-            }
+            Transform main = player.HeldModelR;
+            weaponMuzzle = main != null ? main.Find("Muzzle") : null;
+            particleEmitter = main != null ? main.Find("Particle") : null;
         }
     }
 
@@ -836,11 +829,11 @@ public class PlayerInventory : NetworkBehaviour
                         GetWearModel(Armor[slot], player.model_Hat, null);
                         break;
                     case 1:
-                        GetWearModel(Armor[slot], player.model_Body, player._class.Body);
+                        GetWearModel(Armor[slot], player.model_Body, null);   // overlay Armor: tháo ra thì để trống, skin Body do Animator vẽ
                         break;
                     case 2:
-                        GetWearModel(Armor[slot], player.model_Pant_L, player._class.Leg);
-                        GetWearModel(Armor[slot], player.model_Pant_R, player._class.Leg);
+                        GetWearModel(Armor[slot], player.model_Pant_L, null);
+                        GetWearModel(Armor[slot], player.model_Pant_R, null);
                         break;
                     default:
                         break;
@@ -855,11 +848,11 @@ public class PlayerInventory : NetworkBehaviour
                         GetWearModel(null, player.model_Hat, null);
                         break;
                     case 1:
-                        GetWearModel(null, player.model_Body, player._class.Body);
+                        GetWearModel(null, player.model_Body, null);
                         break;
                     case 2:
-                        GetWearModel(null, player.model_Pant_L, player._class.Leg);
-                        GetWearModel(null, player.model_Pant_R, player._class.Leg);
+                        GetWearModel(null, player.model_Pant_L, null);
+                        GetWearModel(null, player.model_Pant_R, null);
                         break;
                     default:
                         break;
@@ -1061,6 +1054,7 @@ public class PlayerInventory : NetworkBehaviour
                         {
                             if (!playerUI.Iventory_UI.activeSelf)
                             {
+                                usingShop = nearestShop.gameObject;
                                 playerUI.OpenSell();
                             }
                         }
@@ -1068,6 +1062,7 @@ public class PlayerInventory : NetworkBehaviour
                         {
                             if (!playerUI.Shop_UI.gameObject.activeSelf)
                             {
+                                usingShop = nearestShop.gameObject;
                                 playerUI.OpenShop(shopOwner);
                             }
                         }
@@ -1145,7 +1140,6 @@ public class PlayerInventory : NetworkBehaviour
         {
             player.swingOffset = holdingItem.itemRef.swingOffset;
             GetWeaponModel(holdingItem.itemRef.itemID);
-            player.HandItem.gameObject.SetActive(true);
             if (holdingItem.itemRef.canShoot && holdingItem.reloading && reloadCheckTimer >= 0)
             {
                 if (Object.HasInputAuthority)
@@ -1158,8 +1152,7 @@ public class PlayerInventory : NetworkBehaviour
         else
         {
             player.swingOffset = 0f;
-            GetWeaponModel("");
-            player.HandItem.gameObject.SetActive(false);
+            GetWeaponModel("");   // tay không: hiển thị emptyHand
         }
 
         for (int i = 0; i < 3; i++)
@@ -1423,6 +1416,16 @@ public class PlayerInventory : NetworkBehaviour
                 );
         }
 
+        if (usingShop != null)
+        {
+            float dis = (usingShop.transform.position - transform.position).sqrMagnitude;
+            if (dis > 4*pickUpRange)
+            {
+                usingShop = null;
+                PlayerUI.Instance.CloseShop();
+            }
+        }
+
         // Gán lại (không cộng dồn) vì atkCooldown giảm xuống âm khi không tấn công
         atkCooldown = nextCooldown + holdingItem.itemRef.cooldown;
 
@@ -1499,6 +1502,7 @@ public class PlayerInventory : NetworkBehaviour
         holdingItem.ammo = 0;
         atkCooldown = holdingItem.itemRef.reload;
         holdingItem.reloading = true;
+        player.PlayHandReload();
     }
 
     [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
