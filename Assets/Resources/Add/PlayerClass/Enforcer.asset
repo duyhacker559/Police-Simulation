@@ -21,6 +21,7 @@ MonoBehaviour:
   mana: 100
   defense: 10
   armor: 50
+  armorStart: 50
   regenArmor: 1
   speed: 1.5
   maxSpeed: 3
