@@ -136,8 +136,9 @@ public class ItemInstance
     {
         this.itemID = id;
         this.amount = other.amount;
-        this.holder = other.holder;
-        this.storage = other.storage;
+        // holder/storage là ô UI riêng của từng máy: item mới vào inventory chưa nằm trong ô trang bị / nút nào
+        this.holder = null;
+        this.storage = null;
         this.itemRef = other.itemRef;
         this.ammo = other.ammo;
         this.reloading = other.reloading;

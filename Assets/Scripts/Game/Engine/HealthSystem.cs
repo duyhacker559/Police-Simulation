@@ -189,6 +189,8 @@ public class HealthSystem : NetworkBehaviour
     {
         if (Runner == null) return;
 
+        TickEffectParticles();
+
         // Flash effect timer
         if (isDamaged)
         {
@@ -389,11 +391,76 @@ public class HealthSystem : NetworkBehaviour
 
         if (isDamageDoT && CurrentArmor > 0) return;
 
+        EffectIconRegistry.Register(effect);
+
+        // Báo cho người chơi sở hữu thực thể này để hiện icon trên HUD
+        if (Object != null && Object.HasStateAuthority && effect.lifeTime > 0f)
+            Rpc_EffectApplied(effect.id ?? "", effect.displayName ?? "", effect.particleId ?? "", effect.lifeTime);
+
         for (int i = 0; i < effects.Count; i++)
         {
             if (effects[i].lifeTime <= 0f) { effects[i] = new DamageEffect(effect); return; }
         }
         effects.Add(new DamageEffect(effect));
+    }
+
+    /// <summary>Host → All: mọi máy hiện particle; chỉ máy có input authority (người chơi local) hiện icon lên HUD.</summary>
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    private void Rpc_EffectApplied(NetworkString<_32> id, NetworkString<_16> label, NetworkString<_32> particleId, float duration)
+    {
+        PlayEffectParticle(particleId.ToString(), duration);
+
+        if (!Object.HasInputAuthority || EffectBarUI.Instance == null) return;
+        string effectId = id.ToString();
+        EffectBarUI.Instance.Show(effectId, EffectIconRegistry.GetIcon(effectId), label.ToString(), duration);
+    }
+
+    // ── Particle của effect (chạy trên mọi máy) ─────────────────────────────
+    private class ActiveParticle { public GameObject go; public float endTime; }
+    private readonly Dictionary<string, ActiveParticle> activeParticles = new Dictionary<string, ActiveParticle>();
+    private readonly List<string> finishedParticles = new List<string>();
+
+    private void PlayEffectParticle(string particleId, float duration)
+    {
+        EffectTableItem item = EffectTable.Get(particleId);
+        if (item == null || item.prefab == null) return;
+
+        float end = Time.time + duration;
+
+        // Đã có particle cùng ID: chỉ kéo dài thời gian
+        if (activeParticles.TryGetValue(particleId, out ActiveParticle cur) && cur.go != null)
+        {
+            cur.endTime = Mathf.Max(cur.endTime, end);
+            return;
+        }
+
+        Transform parent = model != null ? model : transform;
+        GameObject go = Instantiate(item.prefab, parent);
+        go.transform.localPosition = item.offset;
+        go.transform.localRotation = Quaternion.identity;
+        go.transform.localScale = Vector3.one * item.scale;
+        activeParticles[particleId] = new ActiveParticle { go = go, endTime = end };
+    }
+
+    private void TickEffectParticles()
+    {
+        if (activeParticles.Count == 0) return;
+
+        finishedParticles.Clear();
+        foreach (var kv in activeParticles)
+            if (kv.Value.go == null || Time.time >= kv.Value.endTime) finishedParticles.Add(kv.Key);
+
+        foreach (string key in finishedParticles)
+        {
+            GameObject go = activeParticles[key].go;
+            activeParticles.Remove(key);
+            if (go == null) continue;
+
+            // Ngừng phát nhưng để hạt còn lại tan hết rồi mới huỷ
+            foreach (ParticleSystem ps in go.GetComponentsInChildren<ParticleSystem>())
+                ps.Stop(true, ParticleSystemStopBehavior.StopEmitting);
+            Destroy(go, 3f);
+        }
     }
 
     // ── RPCs (visual only — không mang state) ───────────────────────────────

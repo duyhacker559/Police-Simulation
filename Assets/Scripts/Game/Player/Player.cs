@@ -471,7 +471,7 @@ public class Player : NetworkBehaviour, IStunnable
 
             UI.Find("Loadout").GetComponent<LoadOut>().gameObject.SetActive(true);
 
-            UICam.Find("MinimapCam").GetComponent<FollowObject>().TargetObject = gameObject;
+            UICam.Find("MinimapCam").GetComponent<FollowObject>().TargetObject = gameObject.transform.Find("Render").Find("Model").gameObject;
             UICam.Find("PlayerTrackerCam").GetComponent<FollowObject>().TargetObject = model.gameObject;
 
             Game.localPlayer = transform.gameObject;

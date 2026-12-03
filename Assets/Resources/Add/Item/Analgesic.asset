@@ -20,6 +20,12 @@ MonoBehaviour:
   itemDescription: A pill that regen HP
   inputKey: 101
   model: {fileID: 1281956672415766616, guid: 2ceecf31d2b730047a0a2660c731e3db, type: 3}
+  model_R: {fileID: 0}
+  model_L: {fileID: 0}
+  holdAnimation: {fileID: 0}
+  attackAnimation: {fileID: 0}
+  reloadAnimation: {fileID: 0}
+  equipAnimation: {fileID: 0}
   weight: 0
   canSell: 1
   value: 5
@@ -52,6 +58,8 @@ MonoBehaviour:
     modify_StringValue: 
   isWeapon: 0
   canAttack: 1
+  handOffset_X: 0
+  handOffset_Y: 0
   swing: 40
   recoil: 0
   swingOffset: 0
@@ -59,6 +67,8 @@ MonoBehaviour:
   cooldown: 1
   knockBack: 0
   knockBack_Duration: 1
+  stun: 0
+  moraleDamage: 0
   userKnockBack: 0
   userKnockBack_Duration: 1
   durability: 100
@@ -66,18 +76,21 @@ MonoBehaviour:
   effects:
   - _show: 1
     timer: 0
-    tick: 4
+    tick: 2
     lifeTime: 20
-    id: 
+    id: Regen
     power: 1
     canStack: 0
     canOveride: 0
+    icon: {fileID: -2139105969, guid: 6eeb7c19d9d4ebd42a9f67167bafb4ae, type: 3}
+    displayName: I
+    particleId: HealRegen
     effects:
     - _show: 0
       modify_ID: HP
       modify_Type: 0
       modify_Des: 
-      modify_IntValue: -10
+      modify_IntValue: -5
       modify_FloatValue: 0
       modify_BoolValue: 0
       modify_StringValue: 

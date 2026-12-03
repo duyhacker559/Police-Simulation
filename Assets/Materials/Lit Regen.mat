@@ -20,7 +20,7 @@ Material:
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_Name: Lit Cash
+  m_Name: Lit Regen
   m_Shader: {fileID: -6465566751694194690, guid: fb210e4084e95aa4b91f75ac836835eb, type: 3}
   m_Parent: {fileID: 0}
   m_ModifiedSerializedProperties: 0
@@ -41,7 +41,7 @@ Material:
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MainTex:
-        m_Texture: {fileID: 2800000, guid: 718074e4e56a5404e824bf8e6571ea7d, type: 3}
+        m_Texture: {fileID: -8328923581568760697, guid: 7224c890a593f7c4f93f91b156ba33ec, type: 3}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     - _MaskTex:

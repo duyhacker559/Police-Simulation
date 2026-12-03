@@ -95,9 +95,7 @@ public class GameManager : NetworkBehaviour
         if (dat == null) { Debug.LogError($"[GameManager] SpawnNpc: không có NpcData '{id}' (asset phải nằm trong Resources/Add/Npc)."); return false; }
 
         // NpcData.NpcModel (nếu có) = prefab riêng; trống = prefab chung, skin đổi theo NpcData
-        GameObject prefab = dat.NpcModel != null
-            ? (!string.IsNullOrEmpty(dat.path) ? Resources.Load<GameObject>(dat.path) : dat.NpcModel)
-            : npcPrefab;
+        GameObject prefab = dat.NpcModel;
 
         if (prefab == null)
         {

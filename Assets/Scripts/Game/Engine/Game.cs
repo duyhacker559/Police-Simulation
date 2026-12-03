@@ -97,12 +97,6 @@ public class Game : MonoBehaviour
                 obj.path = "Add/EnemyModel/" + obj.EnemyModel.name;
             }
 
-            foreach (var obj in Game.npcs)
-            {
-                obj.ID = obj.name;
-                if (obj.NpcModel != null) obj.path = "Add/NpcModel/" + obj.NpcModel.name;
-            }
-
             foreach (var obj in Game.effects)
             {
                 Debug.Log(obj.name);
@@ -150,10 +144,16 @@ public class Game : MonoBehaviour
 
     public static NpcData GetNpcData(string npcID)
     {
-        if (npcs == null) return null;
-        foreach (var obj in npcs)
-            if (npcID == obj.ID) return obj;
-        return null;
+        NpcData npcData = null;
+        foreach (var obj in Game.npcs)
+        {
+            if (npcID == obj.ID)
+            {
+                npcData = obj;
+                break;
+            }
+        }
+        return npcData;
     }
 
     public static Item GetItemDataFromName(string name)

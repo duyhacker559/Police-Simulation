@@ -31,10 +31,10 @@ public class ItemInstanceButton : MonoBehaviour, IBeginDragHandler, IDragHandler
 
     [Header("Basic Info")]
 
-    [SerializeReference] public ItemInstance item;
+    [SerializeReference] public ItemInstance item = null;
     [SerializeReference] public string itemType;
 
-    [SerializeReference] public Item itemReference;
+    [SerializeReference] public Item itemReference = null;
 
     [SerializeField] Image itemIcon;
     [SerializeField] TMPro.TextMeshProUGUI itemPriceText;
@@ -59,36 +59,43 @@ public class ItemInstanceButton : MonoBehaviour, IBeginDragHandler, IDragHandler
         }
         else
         {
-            if (item != null && itemReference.canSell)
+            if (item != null)
             {
-                int earn = (int)(itemReference.value * (item.amount / itemReference.amountThreshold));
-                itemPriceText.SetText($"${earn}");
-            }
+                if (itemReference.canSell)
+                {
+                    int earn = (int)(itemReference.value * (item.amount / itemReference.amountThreshold));
+                    itemPriceText.SetText($"${earn}");
+                }
 
-            if (item.amount > 1)
-            {
-                itemTotalAmmoText.SetText("x" + item.amount.ToString());
-                itemTotalAmmoText.gameObject.SetActive(true);
-            }
-            else
-            {
-                itemTotalAmmoText.SetText("");
-            }
+                if (item.amount > 1)
+                {
+                    itemTotalAmmoText.SetText("x" + item.amount.ToString());
+                    itemTotalAmmoText.gameObject.SetActive(true);
+                }
+                else
+                {
+                    itemTotalAmmoText.SetText("");
+                }
 
-            if (item.holder != null) itemIsUsing.SetActive(true);
-            else itemIsUsing.SetActive(false);
+                if (item.holder != null) itemIsUsing.SetActive(true);
+                else itemIsUsing.SetActive(false);
 
-            if (itemReference.canShoot && !itemReference.isConsumable)
-            {
-                itemAmmoText.SetText("Ammo:" + item.ammo + "/" + itemReference.clipSize);
-                itemAmmoText.gameObject.SetActive(true);
+                if (itemReference.canShoot && !itemReference.isConsumable)
+                {
+                    itemAmmoText.SetText("Ammo:" + item.ammo + "/" + itemReference.clipSize);
+                    itemAmmoText.gameObject.SetActive(true);
+                }
             }
         }
-        // Display Type
-        itemTypeText.SetText(itemReference.itemType);
+        
+        if (itemReference != null)
+        {
+            // Display Type
+            itemTypeText.SetText(itemReference.itemType);
 
-        // Display Icon
-        itemIcon.sprite = itemReference.icon;
+            // Display Icon
+            itemIcon.sprite = itemReference.icon;
+        }
     }
 
     public void Init(ItemInstance item, Item itemData, int cost)

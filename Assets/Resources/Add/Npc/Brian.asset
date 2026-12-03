@@ -10,22 +10,28 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ca46334995a3b404283aa87710d221f7, type: 3}
-  m_Name: John
+  m_Name: Brian
   m_EditorClassIdentifier: 
-  ID: John
-  displayName: John
+  ID: Brian
+  displayName: Brian
   NpcModel: {fileID: 5316107548548077316, guid: abbcc7264c216754380f1bdd02861655, type: 3}
-  path: Add/NpcModel/Citizen1
+  path: Add/NpcModel/NPC
+  headSprite: {fileID: 0}
+  hairSprite: {fileID: 3932098128798365901, guid: 2240d63f91a983440ab2e4436bcc11df, type: 3}
+  bodySprite: {fileID: 2016881267772781168, guid: 2240d63f91a983440ab2e4436bcc11df, type: 3}
+  legSprite: {fileID: 5785132416051569076, guid: 2240d63f91a983440ab2e4436bcc11df, type: 3}
+  handSprite: {fileID: -2801219269605778750, guid: 2240d63f91a983440ab2e4436bcc11df, type: 3}
+  animatorController: {fileID: 9100000, guid: 2082c1450a2225a4b94c4b423f17e320, type: 2}
+  feetStep: 2
   health: 80
   armor: 0
   defense: 0
   speed: 2.5
   runSpeed: 5
-  weapon: {fileID: 11400000, guid: 5b116e820fc78ff4dbbcc8605efe029f, type: 2}
-  attackRange: 10
+  weapon: {fileID: 11400000, guid: a1656f578e98ffa419fc1931e880b4c1, type: 2}
+  attackRange: 2
   bravery: 0.35
   braveryBonusRange: 0.15
-  criminalChance: 0.15
   isDangerous: 0
   targetBuildings: 0
   wanderRadius: 10
@@ -39,7 +45,6 @@ MonoBehaviour:
   aggroLoseTime: 8
   loseSightRange: 15
   revealChance: 0.25
-  guiltThreshold: 100
   aggroOnConfess: 0.6
   fleeChanceOnConfess: 0.4
   denyLines:
@@ -48,6 +53,13 @@ MonoBehaviour:
   - ...Alright. I did it.
   refuseLines:
   - Leave me alone!
+  greetLines:
+  - Hello, officer. Can I help you?
+  chatPresets: []
+  smallTalkLines:
+  - Hmm, I see.
+  - Interesting. Anything else?
+  - I'm just minding my own business.
   hitPenalty: 1
   downPenalty: 10
   rescueReputation: 8

@@ -17,6 +17,14 @@ public class DamageEffect
     public bool canStack = false;
     public bool canOveride = false;
 
+    [Header("Hiển thị trên màn hình")]
+    [Tooltip("Icon hiện trên HUD khi effect đang chạy. Cần ID duy nhất để các máy client tìm lại đúng icon")]
+    public Sprite icon;
+    [Tooltip("Chữ hiện cạnh icon (ví dụ tier: I, II, III). Mặc định \"0\". Để trống = không hiện chữ")]
+    public string displayName = "0";
+    [Tooltip("ID dòng trong EffectTable (Resources/Add/EffectTable) để hiện particle trên thực thể bị effect. Để trống = không có particle")]
+    public string particleId = "";
+
     public List<Modify> effects = new List<Modify>();
 
     public DamageEffect(float lifeTime, float tick, List<Modify> effects)
@@ -43,6 +51,13 @@ public class DamageEffect
     {
         this.lifeTime = effect.lifeTime;
         this.tick = effect.tick;
+        this.id = effect.id;
+        this.power = effect.power;
+        this.canStack = effect.canStack;
+        this.canOveride = effect.canOveride;
+        this.icon = effect.icon;
+        this.displayName = effect.displayName;
+        this.particleId = effect.particleId;
         this.effects = new List<Modify>();
         timer = 0f;
         foreach (Modify item in effect.effects)

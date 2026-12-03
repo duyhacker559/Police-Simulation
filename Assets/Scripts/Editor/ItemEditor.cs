@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections.Generic;
 using UnityEditor;
 using UnityEditorInternal;
@@ -476,6 +476,9 @@ public class ItemEditor : Editor
                 {
                     EditorGUI.indentLevel++;
                     EditorGUILayout.PropertyField(effect.FindPropertyRelative("id"), new GUIContent("ID"));
+                    EditorGUILayout.PropertyField(effect.FindPropertyRelative("icon"), new GUIContent("Icon (HUD)"));
+                    EditorGUILayout.PropertyField(effect.FindPropertyRelative("displayName"), new GUIContent("Name / Tier (HUD)"));
+                    EditorGUILayout.PropertyField(effect.FindPropertyRelative("particleId"), new GUIContent("Particle ID"));
                     EditorGUILayout.PropertyField(effect.FindPropertyRelative("power"), new GUIContent("Power"));
                     EditorGUILayout.PropertyField(effect.FindPropertyRelative("tick"), new GUIContent("Tick (giây)"));
                     EditorGUILayout.PropertyField(effect.FindPropertyRelative("lifeTime"), new GUIContent("Time (giây)"));

@@ -78,7 +78,8 @@ public class PlayerUI : NetworkBehaviour
     [Tooltip("Nút lựa chọn, theo thứ tự index gửi lên server (0..n-1)")]
     [SerializeField] List<UnityEngine.UI.Button> Interrogation_Buttons = new List<UnityEngine.UI.Button>();
     [Tooltip("Nhãn nút (tuỳ chọn). Để trống thì giữ nguyên chữ đã đặt trên nút trong prefab")]
-    [SerializeField] List<string> Interrogation_ButtonLabels = new List<string>
+    [SerializeField]
+    List<string> Interrogation_ButtonLabels = new List<string>
     {
         "Ask about the crime",
         "Confront with evidence",
@@ -108,7 +109,7 @@ public class PlayerUI : NetworkBehaviour
 
     [SerializeField] GameObject Loadout_UI = null;
     [SerializeField] public GameObject Iventory_UI = null;
-    
+
     [SerializeField] GameObject Admin_UI = null;
     [SerializeField] Transform Fallen_UI = null;
     [SerializeField] Transform Win_UI = null;
@@ -181,11 +182,11 @@ public class PlayerUI : NetworkBehaviour
 
         UI = transform;
 
-        Loadout_UI   = transform.parent.Find("Loadout").gameObject;
-        Admin_UI     = transform.parent.Find("AdminPanel").Find("UI").gameObject;
-        Fallen_UI    = transform.parent.Find("FallenScreen");
-        Shop_UI      = transform.parent.Find("ShopUI");
-        wp_loadout   = Loadout_UI.transform.Find("Weapon").Find("Icon").gameObject;
+        Loadout_UI = transform.parent.Find("Loadout").gameObject;
+        Admin_UI = transform.parent.Find("AdminPanel").Find("UI").gameObject;
+        Fallen_UI = transform.parent.Find("FallenScreen");
+        Shop_UI = transform.parent.Find("ShopUI");
+        wp_loadout = Loadout_UI.transform.Find("Weapon").Find("Icon").gameObject;
 
         // Current_Player được gán bởi Player.Spawned() sau khi Fusion spawn xong.
         // Nếu đã có sẵn (ví dụ set trong Inspector lúc test), init ngay.
@@ -297,12 +298,11 @@ public class PlayerUI : NetworkBehaviour
         Current_Player = playerGO;
         Game.localPlayer = playerGO;
 
-        health    = Current_Player.GetComponent<HealthSystem>();
-        player    = Current_Player.GetComponent<Player>();
+        health = Current_Player.GetComponent<HealthSystem>();
+        player = Current_Player.GetComponent<Player>();
         Inventory = Current_Player.GetComponent<PlayerInventory>();
 
-        LoadInventory();
-        UpdateLoadOut();
+        RebuildInventory();   // dựng ngay (đã có Inventory); RebuildInventory tự gọi UpdateLoadOut
     }
 
     void Update()
@@ -433,7 +433,7 @@ public class PlayerUI : NetworkBehaviour
 
         if (usingWP != null && usingWP.itemRef)
         {
-            if (Input.GetMouseButton(0) && !Iventory_UI.activeSelf && !Admin_UI.activeSelf && !Shop_UI.gameObject.activeSelf && !Pause_UI.gameObject.activeSelf)
+            if (Input.GetMouseButton(0) && !AttackBlocker.IsAttackBlocked() && !Iventory_UI.activeSelf && !Admin_UI.activeSelf && !Shop_UI.gameObject.activeSelf && !Pause_UI.gameObject.activeSelf)
             {
                 if (atkCooldown <= 0f)
                 {
@@ -557,7 +557,8 @@ public class PlayerUI : NetworkBehaviour
             else if (playerName == "")
             {
                 newChat = Instantiate(ChatText_Notif, Chats.transform);
-            } else
+            }
+            else
             {
                 newChat = Instantiate(ChatText_Me, Chats.transform);
             }
@@ -763,9 +764,10 @@ public class PlayerUI : NetworkBehaviour
         }
     }
 
+    /// <summary>Yêu cầu cập nhật inventory: chỉ đánh dấu, dựng lại 1 lần ở cuối frame (LateUpdate).</summary>
     public void UpdateInventory()
     {
-        LoadInventory();
+        _inventoryDirty = true;
     }
 
     public void SellItem(ItemInstance item)
@@ -819,66 +821,126 @@ public class PlayerUI : NetworkBehaviour
         }
     }
 
-    void LoadInventory()
+    // ===================== Inventory view (dựng lại theo dirty-flag, map theo ItemInstance) =====================
+    // Trước đây: mỗi nơi (nhặt, drop, sync ammo, bán, mặc đồ...) gọi LoadInventory() ngay lập tức, có khi nhiều lần trong 1 frame,
+    // và nút được ghép theo VỊ TRÍ (Storage.GetChild(index) <-> Items[index]) nên rất dễ lệch / dùng nhầm nút sắp bị Destroy.
+    // Bây giờ: mọi yêu cầu chỉ đánh dấu dirty; cuối frame (LateUpdate) dựng lại đúng 1 lần, mỗi ItemInstance có đúng 1 nút (Dictionary).
+    private bool _inventoryDirty;
+    private readonly Dictionary<ItemInstance, ItemInstanceButton> _inventoryButtons = new Dictionary<ItemInstance, ItemInstanceButton>();
+    private readonly List<ItemInstance> _visibleItems = new List<ItemInstance>();
+    private readonly HashSet<ItemInstance> _visibleSet = new HashSet<ItemInstance>();
+    private readonly List<ItemInstance> _staleItems = new List<ItemInstance>();
+    private readonly HashSet<ItemInstanceButton> _trackedButtons = new HashSet<ItemInstanceButton>();
+    private readonly Queue<ItemInstanceButton> _freeButtons = new Queue<ItemInstanceButton>();
+
+    void LateUpdate()
     {
+        if (_inventoryDirty) RebuildInventory();
+    }
+
+    /// <summary>Item nào được hiển thị trong inventory.</summary>
+    private static bool ShouldShowInInventory(ItemInstance item)
+    {
+        if (item == null || item.itemRef == null) return false;
+        // Vũ khí hỏng (độ bền = 0) vẫn nằm trong inventory/tay cho tới khi sửa, và item đang trang bị luôn phải thấy được
+        // (trước đây chỉ lọc amount > 0 nên vũ khí hết độ bền đang cầm bị ẩn khỏi inventory)
+        return item.amount > 0 || item.IsBroken || item.holder != null;
+    }
+
+    private void ReleaseInventoryButton(ItemInstance item)
+    {
+        if (item != null && _inventoryButtons.TryGetValue(item, out ItemInstanceButton btn))
+        {
+            _inventoryButtons.Remove(item);
+            if (btn != null)
+            {
+                btn.gameObject.SetActive(false);
+                Destroy(btn.gameObject);
+            }
+        }
+        if (item != null) item.storage = null;
+    }
+
+    private ItemInstanceButton CreateInventoryButton()
+    {
+        Transform t = Instantiate(Button.transform, Storage.transform, false);
+        return t.GetComponent<ItemInstanceButton>();
+    }
+
+    void RebuildInventory()
+    {
+        _inventoryDirty = false;
+
         // Chưa InitPlayer() xong thì Storage/Inventory chưa có
         if (Storage == null || Inventory == null) return;
 
-        foreach (Transform item in Storage.transform)
-        {
-            item.gameObject.SetActive(false);
-        }
+        List<ItemInstance> items = Inventory.Items;
 
-        for (int index = 0; index < Inventory.Items.Count; index++)
+        _visibleItems.Clear();
+        _visibleSet.Clear();
+        for (int i = 0; i < items.Count; i++)
         {
-            ItemInstance item = Inventory.Items[index];
-
-            if (item.amount > 0)
+            if (ShouldShowInInventory(items[i]))
             {
-                Transform storageItem = null;
-                if (index < Storage.transform.childCount)
-                {
-                    storageItem = Storage.transform.GetChild(index);
-                }
-                if (storageItem == null)
-                {
-                    AddInventoryButton(item);
-                }
-                else
-                {
-                    item.storage = storageItem;
-                }
-
-                ItemInstanceButton itemButton = item.storage.GetComponent<ItemInstanceButton>();
-                itemButton.Init(item, item.itemRef, 0);
-
-                item.storage.gameObject.SetActive(true);
+                _visibleItems.Add(items[i]);
+                _visibleSet.Add(items[i]);
             }
         }
 
-        foreach (Transform item in Storage.transform)
+        // 1) Gỡ nút của item không còn hiển thị (đã xoá / drop / bán...)
+        _staleItems.Clear();
+        foreach (KeyValuePair<ItemInstance, ItemInstanceButton> kv in _inventoryButtons)
         {
-            if (item != null && !item.gameObject.activeSelf)
+            if (kv.Value == null || !_visibleSet.Contains(kv.Key)) _staleItems.Add(kv.Key);
+        }
+        foreach (ItemInstance stale in _staleItems) ReleaseInventoryButton(stale);
+
+        // 2) Nút có sẵn trong Storage mà chưa gắn với item nào (đặt sẵn trong scene) → tái sử dụng
+        _trackedButtons.Clear();
+        foreach (ItemInstanceButton tracked in _inventoryButtons.Values) _trackedButtons.Add(tracked);
+        _freeButtons.Clear();
+        foreach (Transform child in Storage.transform)
+        {
+            ItemInstanceButton orphan = child.GetComponent<ItemInstanceButton>();
+            if (orphan != null && !_trackedButtons.Contains(orphan)) _freeButtons.Enqueue(orphan);
+        }
+
+        // 3) Tạo / cập nhật nút theo đúng thứ tự của Items. Lỗi ở 1 item không được ảnh hưởng các item khác.
+        for (int i = 0; i < _visibleItems.Count; i++)
+        {
+            ItemInstance item = _visibleItems[i];
+            try
             {
-                Destroy(item.gameObject);
+                if (!_inventoryButtons.TryGetValue(item, out ItemInstanceButton btn) || btn == null)
+                {
+                    btn = _freeButtons.Count > 0 ? _freeButtons.Dequeue() : CreateInventoryButton();
+                    _inventoryButtons[item] = btn;
+                }
+
+                item.storage = btn.transform;
+                btn.Init(item, item.itemRef, 0);
+                btn.gameObject.SetActive(true);
+                btn.transform.SetSiblingIndex(i);
+            }
+            catch (System.Exception e)
+            {
+                Debug.LogError("[PlayerUI] RebuildInventory lỗi ở item #" + i + " (" + (item.itemRef != null ? item.itemRef.itemName : "null") + "): " + e);
             }
         }
+
+        // 4) Nút thừa không dùng tới
+        while (_freeButtons.Count > 0)
+        {
+            ItemInstanceButton extra = _freeButtons.Dequeue();
+            if (extra == null) continue;
+            extra.gameObject.SetActive(false);
+            Destroy(extra.gameObject);
+        }
+
+        // 5) Item đang chọn đã bị xoá khỏi inventory
+        if (SelectedItem.ItemData != null && !items.Contains(SelectedItem.ItemData)) SelectedItem.ItemData = null;
 
         UpdateLoadOut();
-    }
-
-    public void AddInventoryButton(ItemInstance item)
-    {
-        if (item.storage == null)
-        {
-            item.storage = Instantiate(Button.transform, Vector3.zero, Quaternion.Euler(0f, 0f, 0f), Storage.transform);
-            item.storage.gameObject.transform.SetAsLastSibling();
-
-            ItemInstanceButton itemButton = item.storage.GetComponent<ItemInstanceButton>();
-            itemButton.Init(item, item.itemRef, 0);
-
-            item.storage.gameObject.SetActive(true);
-        }
     }
 
     public void UpdateWP()
@@ -891,8 +953,8 @@ public class PlayerUI : NetworkBehaviour
 
             if (wp.item != null && wp.item.itemRef)
             {
+                if (usingWP != wp.item) PlayerUI.Instance.audio_equip.Play();   // chỉ phát khi thật sự đổi vũ khí
                 usingWP = wp.item;
-                PlayerUI.Instance.audio_equip.Play();
                 wp_loadout.transform.GetComponent<UnityEngine.UI.Image>().sprite = wp.item.itemRef.icon;
                 wp_loadout.SetActive(true);
             }
@@ -902,10 +964,12 @@ public class PlayerUI : NetworkBehaviour
                 wp_loadout.SetActive(false);
             }
 
-            Inventory.Holding(usingWP);
+            // Chỉ báo Holding khi thực sự khác (trước đây mỗi lần inventory refresh đều gửi RPC + phát tiếng)
+            if (Inventory.holdingItem != usingWP) Inventory.Holding(usingWP);
         }
-        catch
+        catch (System.Exception e)
         {
+            Debug.LogError("[PlayerUI] UpdateWP lỗi (useMainWP=" + useMainWP + "): " + e);
         }
     }
 
