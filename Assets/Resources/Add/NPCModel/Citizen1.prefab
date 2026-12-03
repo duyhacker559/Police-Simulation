@@ -175,7 +175,7 @@ SpriteRenderer:
   m_Size: {x: 1, y: 1}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!114 &7597958433356011003
@@ -1245,7 +1245,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &3059993851629997736
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1721,6 +1721,15 @@ MonoBehaviour:
   chatHoldTime: 0
   carryHoldTime: 0.8
   handRadius: 0.5
+  rig: {fileID: 0}
+  skinHead: {fileID: 0}
+  skinHair: {fileID: 0}
+  skinBody: {fileID: 0}
+  skinLegL: {fileID: 0}
+  skinLegR: {fileID: 0}
+  skinHandL: {fileID: 0}
+  skinHandR: {fileID: 0}
+  aimRoot: {fileID: 0}
   carriedOffset: {x: 0.3, y: 0.2}
   _NpcID:
     _length: 0
@@ -1743,6 +1752,8 @@ MonoBehaviour:
   _AimPos: {x: 0, y: 0}
   _CarrierId:
     Raw: 0
+  _IsStunned:
+    RawValue: 0
   ZoneIndex: -1
 --- !u!1 &5414878219495334843
 GameObject:
@@ -2201,7 +2212,7 @@ SpriteRenderer:
   m_Size: {x: 0.5, y: 0.5}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!114 &1073544446778225647
@@ -3046,7 +3057,7 @@ SpriteRenderer:
   m_Size: {x: 1, y: 1}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 1
+  m_WasSpriteAssigned: 0
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!114 &4606489512885958833

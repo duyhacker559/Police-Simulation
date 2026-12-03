@@ -115,7 +115,7 @@ TrailRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 10306, guid: 0000000000000000f000000000000000, type: 0}
+  - {fileID: 2100000, guid: 07cb84f3de0db8b43ada279f3f14d9ef, type: 2}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -225,6 +225,7 @@ MonoBehaviour:
     lifeTime: 0
     kb: 0
     stun: 0
+    moraleDamage: 0
     effect: []
     special: {fileID: 0}
     targets: 0

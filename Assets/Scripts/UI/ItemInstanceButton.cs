@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -129,6 +129,7 @@ public class ItemInstanceButton : MonoBehaviour, IBeginDragHandler, IDragHandler
 
             dragger.transform.GetComponent<Image>().raycastTarget = false;
             dragger.transform.SetAsLastSibling();
+            DragPayload.FollowPointer(dragger.transform as RectTransform, eventData.position);   // đặt ngay tại con trỏ
         }
     }
 
@@ -138,7 +139,8 @@ public class ItemInstanceButton : MonoBehaviour, IBeginDragHandler, IDragHandler
         {
             if (dragger)
             {
-                dragger.transform.position = Vector3.Lerp(dragger.transform.position, Input.mousePosition, 10f);
+                // Không gán thẳng toạ độ màn hình vào position: với Canvas Screen Space - Camera, position là toạ độ world
+                DragPayload.FollowPointer(dragger.transform as RectTransform, eventData.position);
             }
         }
     }
@@ -185,6 +187,6 @@ public class ItemInstanceButton : MonoBehaviour, IBeginDragHandler, IDragHandler
 
     void Update()
     {
-        
+
     }
 }

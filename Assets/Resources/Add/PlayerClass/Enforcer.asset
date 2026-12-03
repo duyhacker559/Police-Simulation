@@ -23,7 +23,7 @@ MonoBehaviour:
   armor: 50
   regenArmor: 1
   speed: 1.5
-  maxSpeed: 2
+  maxSpeed: 3
   feetStep: 2
   range: 2
   sprintSpeedMultiplier: 2

@@ -272,24 +272,14 @@ public class Player : NetworkBehaviour, IStunnable
         foreach (ItemInstance item in _class.loadout)
             inventory.AddItem(item);
 
-        moveSpeed = _class.speed;
-        maxSpeed = _class.maxSpeed;
-        range = _class.range;
-        MaxMana = _class.mana;
-        _currentMana = MaxMana;
-
         PlaySpawn();
 
-        // Khi resume sau host migration thì giữ máu đã copy từ snapshot
-        if (!HostMigrationManager.IsResuming)
-        {
-            health.SetMaxHealth((int)_class.health);
-            health.SetHealth((int)_class.health);
-        }
-        health.SetBaseDefense((int)_class.defense);
-        health.SetBaseArmor(_class.armor);
+        // Stats theo class (HP/mana/giáp). Khi resume sau host migration thì giữ HP/mana đã copy từ snapshot.
+        // Áp lại 1 lần nữa ở tick đầu tiên (FixedUpdateNetwork) để không bị Spawned của component khác
+        // (HealthSystem) ghi đè về mặc định tuỳ thứ tự chạy.
+        ApplyClassStats(!HostMigrationManager.IsResuming);
+        _classStatsPending = true;
 
-        cash = _class.cash;
         fallen = false;
 
         // Client tự khai báo nick + class đã chọn (lưu trong PlayerPrefs)
@@ -311,6 +301,39 @@ public class Player : NetworkBehaviour, IStunnable
     // (do Rpc_MyInfo từ client gửi lên host) — áp dụng lại visual của class
     public void ApplyClass() { ApplyClass(ClassIndex); }
 
+    private bool _classStatsPending;
+
+    /// <summary>
+    /// Áp stats của _class. Thứ tự quan trọng: base armor/defense/regen phải set TRƯỚC calculateArmor
+    /// (calculateArmor tính MaxArmor = baseArmor + giáp đang mặc), nếu không MaxArmor chỉ là default của HealthSystem (50).
+    /// resetVitals = true: đặt lại HP / mana / giáp hiện tại về đầy (chỉ host ghi; client nhận qua replication).
+    /// </summary>
+    private void ApplyClassStats(bool resetVitals)
+    {
+        if (_class == null) return;
+
+        moveSpeed = _class.speed;
+        maxSpeed = _class.maxSpeed;
+        range = _class.range;
+        MaxMana = _class.mana;
+        cash = _class.cash;
+
+        if (health == null) return;
+
+        health.SetBaseDefense((int)_class.defense);
+        health.SetBaseArmor(_class.armor);
+        health.SetBaseRegenArmor(Mathf.RoundToInt(_class.regenArmor));
+        if (inventory != null) health.calculateArmor(inventory.Armor, inventory.holdingItem);
+
+        if (resetVitals)
+        {
+            _currentMana = MaxMana;                          // chỉ ghi trên host (setter)
+            health.SetMaxHealth((int)_class.health);         // chỉ có tác dụng trên state authority
+            health.SetHealth((int)_class.health);
+            health.SetArmor((int)_class.armorStart);           // bắt đầu với giáp đầy
+        }
+    }
+
     /// <summary>
     /// Áp class theo index truyền vào (không đọc [Networked] ClassIndex vì có thể chưa replicate kịp).
     /// Áp đủ stats: HP / giáp / def (host ghi HP, client nhận qua replication), mana, tốc độ, cash.
@@ -324,23 +347,7 @@ public class Player : NetworkBehaviour, IStunnable
         // Visual model theo class (skin do Animator đảm nhiệm)
         ApplyClassVisual();
 
-        // Stats theo class
-        moveSpeed = _class.speed;
-        maxSpeed = _class.maxSpeed;
-        range = _class.range;
-        MaxMana = _class.mana;
-        _currentMana = MaxMana;           // chỉ ghi trên host (setter)
-
-        if (health != null)
-        {
-            health.SetBaseDefense((int)_class.defense);
-            health.SetBaseArmor(_class.armor);
-            health.SetMaxHealth((int)_class.health);   // chỉ có tác dụng trên state authority
-            health.SetHealth((int)_class.health);
-            if (inventory != null) health.calculateArmor(inventory.Armor, inventory.holdingItem);
-        }
-
-        cash = _class.cash;
+        ApplyClassStats(true);
 
         Debug.Log($"[Player] ApplyClass: {_class.name} (index {index})");
     }
@@ -908,6 +915,13 @@ public class Player : NetworkBehaviour, IStunnable
     public override void FixedUpdateNetwork()
     {
         if (health == null || rb == null || _class == null) return;
+
+        // Tick đầu tiên: mọi Spawned() đã chạy xong → áp lại stats class (chống bị HealthSystem.Spawned ghi đè)
+        if (_classStatsPending)
+        {
+            _classStatsPending = false;
+            if (Object.HasStateAuthority) ApplyClassStats(!HostMigrationManager.IsResuming);
+        }
 
         if (Object.HasStateAuthority)
         {

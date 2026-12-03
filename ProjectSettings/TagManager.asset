@@ -60,11 +60,17 @@ TagManager:
   - name: Character
     uniqueID: 4025603579
     locked: 0
+  - name: Lighting
+    uniqueID: 2009348299
+    locked: 0
   - name: Roof
     uniqueID: 3155813401
     locked: 0
   - name: Darkness
     uniqueID: 3716752695
+    locked: 0
+  - name: UI
+    uniqueID: 1228534661
     locked: 0
   m_RenderingLayers:
   - Default
