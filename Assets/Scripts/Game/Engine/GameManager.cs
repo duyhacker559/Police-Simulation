@@ -239,7 +239,7 @@ public class GameManager : NetworkBehaviour
     public static void SetMana(GameObject target, float mana)
     {
         Player player = target.GetComponent<Player>();
-        player._currentMana = Mathf.Min(player.MaxMana, mana);
+        player._currentMana = Mathf.Min(player.EffectiveMaxMana, mana);
     }
 
     // -------------------------------------------------------------------------

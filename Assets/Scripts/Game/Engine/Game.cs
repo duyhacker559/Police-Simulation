@@ -153,6 +153,7 @@ public class Game : MonoBehaviour
                 break;
             }
         }
+
         return npcData;
     }
 

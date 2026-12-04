@@ -677,7 +677,8 @@ public class PlayerInventory : NetworkBehaviour
             {
                 dis = (item.position - transform.position).sqrMagnitude;
                 Player nearby = item.GetComponent<Player>();
-                if (nearby != player && dis < pickUpRange && nearby.fallen && item.name != LobbyNetworkManager.LocalPlayerNickName)
+                // Không lọc theo tên: tên người chơi có thể trùng nhau, chỉ cần khác chính mình
+                if (nearby != null && nearby != player && dis < pickUpRange && nearby.fallen)
                 {
                     if (nearest == null || (dis < nearestDis))
                     {
@@ -857,20 +858,13 @@ public class PlayerInventory : NetworkBehaviour
     // ===================== Revive =====================
 
     [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
-    private void Rpc_RevivePlayer(string playerName)
+    private void Rpc_RevivePlayer(NetworkId targetId)
     {
-        Player target = null;
+        // Tìm người bị gục theo NetworkId (tên người chơi có thể trùng nhau)
+        if (!Runner.TryFindObject(targetId, out NetworkObject targetObject)) return;
+        Player target = targetObject.GetComponent<Player>();
 
-        foreach (Transform ally in Game.g_players.transform)
-        {
-            if (ally.name == playerName)
-            {
-                target = ally.GetComponent<Player>();
-                break;
-            }
-        }
-
-        if (target == null || !target.fallen) return;
+        if (target == null || target == player || !target.fallen) return;
 
         int index = CheckForMedkit();
         if (index < 0) return;
@@ -1011,7 +1005,7 @@ public class PlayerInventory : NetworkBehaviour
                             int itemIndex = CheckForMedkit();
                             if (itemIndex >= 0)
                             {
-                                Rpc_RevivePlayer(nearestFallen.name);
+                                Rpc_RevivePlayer(player.Object.Id);
                             }
                             revivePower = 0f;
                             canvas.SetActive(false);
@@ -1444,7 +1438,8 @@ public class PlayerInventory : NetworkBehaviour
             }
         }
 
-        return damage;
+        // AttackPowerBoost (passive item / buff / debuff)
+        return Mathf.Max(0f, healthSystem.GetValue(ModifyKeys.AttackPowerBoost, damage));
     }
 
     public void Attack()

@@ -23,7 +23,7 @@ MonoBehaviour:
   handSprite: {fileID: 2837364959852939840, guid: b29a06188b8bc5849b3c4584ef9a1179, type: 3}
   animatorController: {fileID: 9100000, guid: 2082c1450a2225a4b94c4b423f17e320, type: 2}
   feetStep: 2
-  health: 80
+  health: 150
   armor: 0
   defense: 0
   speed: 2.5

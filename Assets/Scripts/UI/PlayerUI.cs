@@ -316,7 +316,7 @@ public class PlayerUI : NetworkBehaviour
         HP_Scale.localScale = new Vector3(1f - scale, 1, 1);
         HP_Txt.text = $"{health.CurrentHealth}";
 
-        scale = Mathf.Clamp01((float)player.CurrentMana / (float)player.MaxMana);
+        scale = Mathf.Clamp01((float)player.CurrentMana / (float)player.EffectiveMaxMana);
         MP_Scale.localScale = new Vector3(1f - scale, 1, 1);
         MP_Txt.text = $"{Mathf.FloorToInt(player.CurrentMana)}";
 

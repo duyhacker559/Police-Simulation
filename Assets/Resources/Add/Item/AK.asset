@@ -44,16 +44,19 @@ MonoBehaviour:
   defense: 0
   range: 1
   speed: 0
+  passiveEffects: []
+  passiveDamageEffects: []
+  passiveRefreshTime: 1
   useOnDelete: 0
   isConsumable: 0
   effectDescription: 
   consumeEffect: []
   isWeapon: 1
   canAttack: 1
-  handOffset_X: 0
+  handOffset_X: 0.1
   handOffset_Y: 0
   swing: 0
-  recoil: -0.2
+  recoil: -0.1
   swingOffset: 0
   damage: 25
   cooldown: 0.2

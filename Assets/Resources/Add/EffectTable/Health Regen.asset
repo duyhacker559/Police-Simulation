@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Health Regen
   m_EditorClassIdentifier: 
   items:
-  - particleId: HealRegen
+  - particleId: HealthRegen
     prefab: {fileID: 3478386488902713436, guid: d45be7350837efe46994bef2b1f631ce, type: 3}
     offset: {x: 0, y: 0, z: 0}
     scale: 0

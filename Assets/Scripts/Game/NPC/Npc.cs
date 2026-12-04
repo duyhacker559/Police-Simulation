@@ -48,7 +48,15 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
     [SerializeField] private Transform skinHandR;
     [Tooltip("Gốc xoay tay theo hướng nhắm (như Render/Hand của Player). Trống = tìm con tên 'Main'")]
     [SerializeField] private Transform aimRoot;
-    public Vector2 carriedOffset = new Vector2(0.3f, 0.2f);
+
+    [Header("Carry offset (khi bị player mang) — so với vị trí người mang")]
+    [Tooltip("Offset khi NPC đang Surrender. X lấy theo hướng người mang nhìn sang phải")]
+    [UnityEngine.Serialization.FormerlySerializedAs("carriedOffset")]
+    public Vector2 carriedOffsetSurrender = new Vector2(0.3f, 0.2f);
+    [Tooltip("Offset khi NPC đang Down (nằm gục)")]
+    public Vector2 carriedOffsetDown = new Vector2(0.3f, 0.2f);
+    [Tooltip("Đảo dấu X của offset (và lật model NPC) khi người mang nhìn sang trái")]
+    public bool mirrorCarryOffset = true;
 
     //  State được replicate 
     [Networked] public NetworkString<_32> NpcID { get; set; }
@@ -63,6 +71,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
     [Networked] public NetworkBool WeaponDrawn { get; set; }
     [Networked] public Vector2 AimPos { get; set; }
     [Networked] public NetworkId CarrierId { get; set; }
+    [Networked] public NetworkBool CarriedFacingRight { get; set; }   // người mang đang nhìn sang phải (để mọi máy lật NPC đúng hướng)
     [Networked] public NetworkBool IsStunned { get; set; }   // để mọi máy phát anim Stunned
 
     //  Host-only 
@@ -141,6 +150,9 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
         if (mainHand != null) handItem = FindChildOf(mainHand, "Item");
         if (model != null) { legL = FindChildOf(model, "LegL"); legR = FindChildOf(model, "LegR"); }
     }
+
+    // Tay giống Player (Hand → Recoil → HandRoot) do CharacterAnimDriver điều khiển
+    private bool UseHandRig => rig != null && rig.HasHandRig;
 
     private Transform FindChild(string n) => FindChildOf(transform, n);
     private static Transform FindChildOf(Transform root, string n)
@@ -482,7 +494,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
     {
         Stop();
         if (talker == null || talker.fallen ||
-            Vector2.Distance(talker.transform.position, rb.position) > interactRange * 3f)
+            Vector2.Distance(talker.transform.position, rb.position) > talker.npcConversationEndRadius)
         {
             EndTalking("");
             return;
@@ -777,6 +789,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
         Item item = data != null ? data.weapon : null;
         if (item == null || item.projectile == null) return;
         if (rig != null) rig.PlayHandAttack();
+        if (rig != null) rig.KickHand(item);
 
         GameManager.SummonProjectile(gameObject, pos, Quaternion.Euler(0, 0, look),
             new ProjectileData(item.bulletSpeed, item.damage, item.knockBack, item.EffectiveStun,
@@ -791,6 +804,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
         Item item = data != null ? data.weapon : null;
         if (item == null || item.hitbox == null) return;
         if (rig != null) rig.PlayHandAttack();
+        if (rig != null) rig.KickHand(item);
 
         GameManager.SummonAttackArea(pos, Quaternion.Euler(0, 0, look),
             new AreaInstance(item.damage, item.knockBack, item.EffectiveStun, item.effects,
@@ -954,7 +968,14 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
             return;
         }
 
-        Vector2 p = (Vector2)carrierPlayer.transform.position + carriedOffset;
+        // Offset riêng cho Surrender / Down; đảo X theo hướng người mang đang nhìn
+        bool carrierRight = Mathf.Cos(carrierPlayer.lookDir * Mathf.Deg2Rad) >= 0f;
+        CarriedFacingRight = carrierRight;
+
+        Vector2 off = State == NpcState.Down ? carriedOffsetDown : carriedOffsetSurrender;
+        if (mirrorCarryOffset && !carrierRight) off.x = -off.x;
+
+        Vector2 p = (Vector2)carrierPlayer.transform.position + off;
         rb.position = p;
         transform.position = new Vector3(p.x, p.y, transform.position.z);
         rb.linearVelocity = Vector2.zero;
@@ -1428,7 +1449,19 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
 
         if (Lying)
         {
-            if (useRig) { DriveRig(moving, false); return; }   // Animator (Fallen) lo tư thế nằm
+            if (useRig)
+            {
+                // Đang bị mang: quay mặt cùng hướng người mang (khớp với offset đã đảo X)
+                if (mirrorCarryOffset && CarrierId.IsValid)
+                {
+                    facingRight = CarriedFacingRight;
+                    Vector3 ls = model.localScale;
+                    ls.x = facingRight ? Mathf.Abs(ls.x) : -Mathf.Abs(ls.x);
+                    model.localScale = ls;
+                }
+                DriveRig(moving, false);   // Animator (Fallen) lo tư thế nằm
+                return;
+            }
             model.localRotation = Quaternion.Euler(0f, 0f, 90f);
             if (mainHand != null) mainHand.gameObject.SetActive(false);
             return;
@@ -1465,17 +1498,21 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
 
         // Main hand luôn bám theo một hướng như tay của Player: nhắm về AimPos khi rút vũ khí,
         // ngược lại theo hướng đi / hướng nhìn. Chỉ vũ khí (Item) mới ẩn khi không bị đe doạ.
-        if (mainHand != null)
+        Vector2 dir;
+        if (armed) dir = AimPos - pos;
+        else if (visualVel.sqrMagnitude > 0.04f) dir = visualVel;
+        else dir = facingRight ? Vector2.right : Vector2.left;
+        if (dir.sqrMagnitude > 0.0001f) handDir = dir.normalized;
+
+        // Rig tay giống Player (Hand → Recoil → HandRoot): Hand lật + xoay, Recoil đặt vị trí
+        if (UseHandRig)
+        {
+            AnimateHandRig(dt, armed);
+        }
+        else if (mainHand != null)
         {
             if (!mainHand.gameObject.activeSelf) mainHand.gameObject.SetActive(true);
             if (!useRig && handItem != null && handItem.gameObject.activeSelf != armed) handItem.gameObject.SetActive(armed);
-
-            Vector2 dir;
-            if (armed) dir = AimPos - pos;
-            else if (visualVel.sqrMagnitude > 0.04f) dir = visualVel;
-            else dir = facingRight ? Vector2.right : Vector2.left;
-
-            if (dir.sqrMagnitude > 0.0001f) handDir = dir.normalized;
 
             float angle = Mathf.Atan2(handDir.y, handDir.x) * Mathf.Rad2Deg;
             mainHand.rotation = Quaternion.Lerp(mainHand.rotation, Quaternion.Euler(0, 0, angle),
@@ -1486,5 +1523,12 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
             hs.y = handDir.x >= 0f ? Mathf.Abs(hs.y) : -Mathf.Abs(hs.y);
             mainHand.localScale = hs;
         }
+    }
+
+    /// <summary>Tay giống Player: CharacterAnimDriver lật theo hướng nhìn, xoay theo hướng nhắm, đặt recoil + handOffset của vũ khí.</summary>
+    private void AnimateHandRig(float dt, bool armed)
+    {
+        float angle = Mathf.Atan2(handDir.y, handDir.x) * Mathf.Rad2Deg;
+        rig.AimHand(angle, facingRight, dt);
     }
 }

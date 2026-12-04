@@ -28,6 +28,14 @@ public class ItemObject : NetworkBehaviour
     Transform muzzle;
     Transform particle;
 
+    // ── Chế độ "rig": Item.model là model giống Player (có CharacterAnimDriver) ──
+    // Tay (Hand/Recoil) hướng về mục tiêu, đạn bắn ra từ Muzzle của vũ khí nằm trong model.
+    // Không có CharacterAnimDriver → giữ nguyên cách cũ (xoay "Main", súng ở Main/Item).
+    private CharacterAnimDriver rig;
+    private Transform rigFlip;   // "Model" trong rig: lật trái/phải theo hướng nhắm
+    [Networked] public float AimAngle { get; set; }   // góc nhắm (độ) host cập nhật, mọi máy dùng để xoay tay
+    private bool RigMode => rig != null && rig.HasHandRig;
+
     /// <summary>
     /// Called by GameManager in the onBeforeSpawned callback to initialise
     /// the [Networked] properties before remote peers see the object.
@@ -68,12 +76,64 @@ public class ItemObject : NetworkBehaviour
 
             model = newModel.transform;
 
-            head = model.Find("Main");
+            rig = newModel.GetComponentInChildren<CharacterAnimDriver>(true);
 
-            if (head != null)
+            // Equip Held Item NGAY khi có rig — không phụ thuộc RigMode (HasHandRig).
+            // Trước đây thiếu 'Recoil'/'Hand' trong model → RigMode=false → bỏ qua SetHeldItem và không báo gì.
+            ItemAttack atk = Data.itemRef.attack;
+            if (rig != null)
             {
-                item = head.Find("Item").GetChild(0);
-                Attack();   // cache Muzzle / Particle ngay khi spawn
+                rig.SetHeldItem(atk != null ? atk.heldItem : null);
+                {
+                    // Chẩn đoán: cho biết CHÍNH XÁC item nào / prefab nào vừa được clone vào ItemR
+                    Item built = rig.HeldItemData;
+                    GameObject prefabR = built != null ? built.HeldModelR : null;
+                    int rendererCount = rig.HeldModelR != null ? rig.HeldModelR.GetComponentsInChildren<Renderer>(true).Length : 0;
+                    Debug.Log($"[ItemObject] '{Data.itemRef.itemName}': attack={(atk != null ? atk.name : "NULL")} " +
+                              $"heldItem={(atk != null && atk.heldItem != null ? atk.heldItem.itemName : "NULL → dùng Empty Hand")} " +
+                              $"built={(built != null ? built.itemName : "null")} prefabR={(prefabR != null ? prefabR.name : "null")} " +
+                              $"renderers={rendererCount}", gameObject);
+                }
+                if (!rig.HasHandRig)
+                    Debug.LogWarning($"[ItemObject] '{Data.itemRef.itemName}': rig thiếu Hand/Recoil nên không xoay tay/nhắm được " +
+                                     "(cần con tên 'Hand' và 'Recoil' dưới Hand, hoặc gán trong CharacterAnimDriver).", gameObject);
+                if (atk != null && atk.heldItem != null && rig.HeldModelR == null && rig.HeldModelL == null)
+                    Debug.LogWarning($"[ItemObject] '{Data.itemRef.itemName}': Held Item '{atk.heldItem.itemName}' không hiện được — " +
+                                     "model của rig thiếu slot 'ItemR'/'ItemL' (gán trong CharacterAnimDriver), " +
+                                     "hoặc Held Item chưa có model / model_R / model_L.", gameObject);
+            }
+            else if (atk != null && atk.heldItem != null)
+                Debug.LogWarning($"[ItemObject] '{Data.itemRef.itemName}': có Held Item nhưng Item.model không có CharacterAnimDriver.", gameObject);
+
+            if (RigMode)
+            {
+                rigFlip = FindDeep(model, "Model");
+                Attack();   // cache Muzzle / Particle của vũ khí trong model
+            }
+
+            // Model kiểu NPC cũ (Main/Item) hoặc rig không có slot ItemR/ItemL:
+            // tự clone Held Item vào Main/Item (giống Npc.BuildWeaponModel) rồi cache Muzzle/Particle.
+            bool heldDrawn = rig != null && (rig.HeldModelR != null || rig.HeldModelL != null);
+            if (!heldDrawn)
+            {
+                head = FindDeep(model, "Main");
+                Transform slot = head != null ? FindDeep(head, "Item") : null;
+                if (slot != null)
+                {
+                    GameObject heldPrefab = atk != null && atk.heldItem != null ? atk.heldItem.HeldModelR : null;
+                    if (heldPrefab != null)
+                    {
+                        foreach (Transform c in slot) Destroy(c.gameObject);
+                        item = Instantiate(heldPrefab, slot).transform;
+                        item.localPosition = Vector3.zero;
+                    }
+                    else if (slot.childCount > 0) item = slot.GetChild(0);   // súng đặt sẵn trong model
+
+                    if (!RigMode) Attack();
+                }
+                else if (atk != null && atk.heldItem != null)
+                    Debug.LogWarning($"[ItemObject] '{Data.itemRef.itemName}': không có slot để cầm Held Item " +
+                                     "(cần ItemR/ItemL trong CharacterAnimDriver hoặc Main/Item kiểu NPC).", gameObject);
             }
         }
         transform.Find("Canvas").Find("Name").GetComponent<TextMeshProUGUI>().SetText($"x{Data.amount} {Data.itemRef.itemName}");
@@ -159,9 +219,55 @@ public class ItemObject : NetworkBehaviour
     // Cache Muzzle / Particle của model vũ khí
     private void Attack()
     {
+        if (RigMode)
+        {
+            // Ưu tiên vũ khí đang cầm (Item.model_R / model_L), không có thì tìm trong cả model
+            Transform root = rig.HeldModelR != null ? rig.HeldModelR : rig.HeldModelL;
+            muzzle = null; particle = null;
+            if (root != null) { muzzle = FindDeep(root, "Muzzle"); particle = FindDeep(root, "Particle"); }
+            if (muzzle == null) muzzle = FindDeep(rig.transform, "Muzzle");
+            if (particle == null) particle = FindDeep(rig.transform, "Particle");
+            return;
+        }
+
         if (item == null) return;
         muzzle = item.Find("Muzzle");
         particle = item.Find("Particle");
+    }
+
+    private static Transform FindDeep(Transform root, string name)
+    {
+        if (root == null) return null;
+        foreach (Transform t in root.GetComponentsInChildren<Transform>(true))
+            if (t != root && t.name == name) return t;
+        return null;
+    }
+
+    // Gốc để tính hướng nhắm: trục xoay của tay (rig) / trục "Main" (cũ) / chính object
+    private Vector3 AimOrigin()
+    {
+        if (RigMode) return rig.HandPosition;
+        return head != null ? head.position : transform.position;
+    }
+
+    private void SetAim(float angle, bool snap = false)
+    {
+        if (!RigMode) return;
+        bool right = Mathf.Cos(angle * Mathf.Deg2Rad) >= 0f;
+        if (rigFlip != null)
+        {
+            Vector3 ls = rigFlip.localScale;
+            ls.x = right ? Mathf.Abs(ls.x) : -Mathf.Abs(ls.x);
+            rigFlip.localScale = ls;
+        }
+        rig.AimHand(angle, right, Time.deltaTime, snap);
+    }
+
+    // Mọi máy: tay luôn hướng theo AimAngle (host cập nhật khi có mục tiêu)
+    private void LateUpdate()
+    {
+        if (Runner == null || !RigMode) return;
+        SetAim(AimAngle);
     }
 
     private void Update()
@@ -200,6 +306,7 @@ public class ItemObject : NetworkBehaviour
                         if (detected != null && (CheckIfNear(detected.position, enemyMeleeAttack.Range)))
                         {
                             target = detected;
+                            TrackTarget(target);
                         }
                         else
                         {
@@ -219,12 +326,16 @@ public class ItemObject : NetworkBehaviour
                                 new AreaInstance(enemyMeleeAttack.Damage, enemyMeleeAttack.Attack_KB, enemyMeleeAttack.Attack_KBDuration, enemyMeleeAttack.Attack_Effect, enemyMeleeAttack.Attack_Hitbox, enemyMeleeAttack.GetTargets(), enemyMeleeAttack.areaAttackDat, transform)
                                 );
 
-                            if (head != null)
+                            if (RigMode) Rpc_MeleeVisual(lookDir);
+                            else
                             {
-                                head.localRotation = UnityEngine.Quaternion.Euler(0, 0, lookDir);
-                            }
+                                if (head != null)
+                                {
+                                    head.localRotation = UnityEngine.Quaternion.Euler(0, 0, lookDir);
+                                }
 
-                            Attack();
+                                Attack();
+                            }
 
                             meleeAttacks[i].ammo--;
 
@@ -260,6 +371,7 @@ public class ItemObject : NetworkBehaviour
                         if (detected != null && (CheckIfNear(detected.position, enemyRangedAttack.Range)))
                         {
                             target = detected;
+                            TrackTarget(target);
                         }
                         else
                         {
@@ -274,7 +386,7 @@ public class ItemObject : NetworkBehaviour
                             for (int j = 0; j < enemyRangedAttack.Attack_Amount; j++)
                             {
                                 // Hướng bắn tính từ trục xoay của nòng; vị trí đạn do từng máy lấy từ Muzzle sau khi nòng đã xoay
-                                Vector3 origin = head != null ? head.position : transform.position;
+                                Vector3 origin = AimOrigin();
                                 Vector3 direction = target.position - origin;
                                 float aim = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
                                 float look = aim + UnityEngine.Random.Range(-enemyRangedAttack.ranged_spread, enemyRangedAttack.ranged_spread);
@@ -308,13 +420,37 @@ public class ItemObject : NetworkBehaviour
         }
     }
 
+    // Host: cập nhật góc nhắm để mọi máy xoay tay theo mục tiêu
+    private void TrackTarget(Transform t)
+    {
+        if (!RigMode || t == null) return;
+        Vector3 d = t.position - AimOrigin();
+        AimAngle = Mathf.Atan2(d.y, d.x) * Mathf.Rad2Deg;
+    }
+
+    // Đánh gần ở chế độ rig: chỉ hiệu ứng tay (vùng sát thương do SummonAttackArea lo)
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    private void Rpc_MeleeVisual(float lookDir)
+    {
+        if (!RigMode) return;
+        SetAim(lookDir, true);
+        rig.KickHand();
+        rig.PlayHandAttack();
+    }
+
     [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
     private void Rpc_RangedAttack(int i, float aim, float look)
     {
         EnemyRangedAttack enemyRangedAttack = Data.itemRef.attack.rangedAttacks[i];
 
-        // 1) Xoay nòng về phía mục tiêu trước
-        if (head != null)
+        // 1) Xoay nòng / tay về phía mục tiêu trước (rig: xoay ngay, không nội suy, để Muzzle đúng hướng)
+        if (RigMode)
+        {
+            SetAim(aim, true);
+            rig.KickHand();
+            rig.PlayHandAttack();
+        }
+        else if (head != null)
         {
             head.localRotation = UnityEngine.Quaternion.Euler(0, 0, aim);
         }
@@ -322,7 +458,8 @@ public class ItemObject : NetworkBehaviour
         // 2) Rồi mới lấy vị trí Muzzle (muzzle/particle được cache ở Spawned, không chờ phát bắn đầu tiên)
         Attack();
         Vector3 pos = transform.position;
-        if (head != null) pos = head.position;
+        if (RigMode) pos = rig.HandPosition;
+        else if (head != null) pos = head.position;
         if (muzzle != null) pos = muzzle.position;
 
         GameManager.SummonProjectile(transform.gameObject,

@@ -44,6 +44,16 @@ MonoBehaviour:
   defense: 0
   range: 0
   speed: 0
+  passiveEffects:
+  - _show: 0
+    modify_ID: 
+    modify_Type: 0
+    modify_Des: 
+    modify_IntValue: 0
+    modify_FloatValue: 0
+    modify_BoolValue: 0
+    modify_StringValue: 
+    modify_Mode: 0
   useOnDelete: 0
   isConsumable: 1
   effectDescription: Heal HP
@@ -56,6 +66,7 @@ MonoBehaviour:
     modify_FloatValue: 0
     modify_BoolValue: 0
     modify_StringValue: 
+    modify_Mode: 0
   isWeapon: 0
   canAttack: 1
   handOffset_X: 0
@@ -94,6 +105,7 @@ MonoBehaviour:
       modify_FloatValue: 0
       modify_BoolValue: 0
       modify_StringValue: 
+      modify_Mode: 0
   canMelee: 0
   hitbox: {fileID: 0}
   hitboxData: {fileID: 0}

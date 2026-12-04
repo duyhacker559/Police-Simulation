@@ -36,7 +36,7 @@ public static class EffectIconRegistry
 
         if (Game.items != null)
             foreach (Item item in Game.items)
-                if (item != null) RegisterAll(item.effects);
+                if (item != null) { RegisterAll(item.effects); RegisterAll(item.passiveDamageEffects); }
 
         if (Game.enemies != null)
         {

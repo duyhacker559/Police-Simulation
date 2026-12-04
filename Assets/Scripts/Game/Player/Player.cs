@@ -13,7 +13,9 @@ using UnityEngine.XR;
 public class Player : NetworkBehaviour, IStunnable
 {
     // Basic stats
+    // MaxMana = mana tối đa GỐC (của class). Dùng EffectiveMaxMana để lấy giá trị đã cộng modifier (MaxMP).
     public float MaxMana = 100f;
+    public float EffectiveMaxMana => health != null ? Mathf.Max(1f, health.GetValue(ModifyKeys.MaxMP, MaxMana)) : MaxMana;
 
     // Mana do host quyết định và replicate sang mọi máy ([Networked]) → hồi/tiêu theo network tick,
     // client không tự trừ nên không lệch khi resim. Ghi chỉ có tác dụng trên state authority.
@@ -27,7 +29,7 @@ public class Player : NetworkBehaviour, IStunnable
         set
         {
             if (!IsNetReady) { _manaFallback = value; return; }
-            if (Object.HasStateAuthority) NetMana = Mathf.Clamp(value, 0f, MaxMana);
+            if (Object.HasStateAuthority) NetMana = Mathf.Clamp(value, 0f, EffectiveMaxMana);
         }
     }
     public int cash = 0;
@@ -36,6 +38,8 @@ public class Player : NetworkBehaviour, IStunnable
     [Header("Police Simulation")]
     [Networked] public NetworkBool IsCarrying { get; set; }
     public float carrySpeedMultiplier = 0.6f;
+    [Tooltip("Bán kính (đơn vị thế giới) quanh NPC: đi ra xa hơn mức này thì cuộc hội thoại / thẩm vấn tự kết thúc. Host kiểm tra mỗi frame.")]
+    public float npcConversationEndRadius = 6f;
     public float CurrentMana => _currentMana;
 
     // Vision Stats
@@ -282,14 +286,10 @@ public class Player : NetworkBehaviour, IStunnable
 
         fallen = false;
 
-        // Client tự khai báo nick + class đã chọn (lưu trong PlayerPrefs)
-        // Host set ClassIndex ban đầu có thể là 0 nếu dict trống.
-        if (Object.HasInputAuthority)
-        {
-            string myNick = PlayerPrefs.GetString("PlayerNick", "Player");
-            int myClass = PlayerPrefs.GetInt("SelectedClass", 0);
-            Rpc_MyInfo(myNick, myClass);
-        }
+        // Nick + class lấy từ PlayerRegistry trên host (nguồn duy nhất). Client chỉ nhờ host xác nhận lại,
+        // KHÔNG gửi giá trị từ PlayerPrefs: pref "PlayerNick" chưa từng được set (mọi người thành "Player"),
+        // còn "SelectedClass" là của máy/instance này nên có thể trùng hoặc lệch với class đã chọn trong lobby.
+        if (Object.HasInputAuthority) Rpc_MyInfo();
     }
 
     public override void Despawned(NetworkRunner runner, bool hasState)
@@ -327,9 +327,9 @@ public class Player : NetworkBehaviour, IStunnable
 
         if (resetVitals)
         {
-            _currentMana = MaxMana;                          // chỉ ghi trên host (setter)
-            health.SetMaxHealth((int)_class.health);         // chỉ có tác dụng trên state authority
-            health.SetHealth((int)_class.health);
+            _currentMana = EffectiveMaxMana;                 // chỉ ghi trên host (setter)
+            health.SetMaxHealth((int)_class.health);         // chỉ có tác dụng trên state authority (đã gồm bonus MaxHP)
+            health.SetHealth((int)health.MaxHealth);
             health.SetArmor((int)_class.armorStart);           // bắt đầu với giáp đầy
         }
     }
@@ -352,10 +352,22 @@ public class Player : NetworkBehaviour, IStunnable
         Debug.Log($"[Player] ApplyClass: {_class.name} (index {index})");
     }
 
-    // Client → Host: client tự báo nick + class đã chọn
+    // Client → Host: nhờ host xác nhận lại nick + class của người chơi này.
+    // Host lấy từ PlayerRegistry (nguồn duy nhất), không tin dữ liệu do client gửi.
     [Rpc(RpcSources.InputAuthority, RpcTargets.StateAuthority)]
-    private void Rpc_MyInfo(string nick, int classIndex)
+    private void Rpc_MyInfo()
     {
+        string nick = PlayerNick.ToString();
+        int classIndex = ClassIndex;
+        if (PlayerRegistry.Instance != null && PlayerRegistry.Instance.TryGet(Object.InputAuthority, out LobbyPlayerData data))
+        {
+            nick = data.Nick.ToString();
+            classIndex = data.ClassIndex;
+        }
+        if (string.IsNullOrEmpty(nick)) nick = "Player";
+        if (Game.player_Class != null && Game.player_Class.Length > 0)
+            classIndex = Mathf.Clamp(classIndex, 0, Game.player_Class.Length - 1);
+
         // Ghi lại vào [Networked] — Fusion replicate sang mọi client
         PlayerNick = new NetworkString<_32>(nick);
         if (classIndex != ClassIndex)
@@ -945,6 +957,10 @@ public class Player : NetworkBehaviour, IStunnable
             maxSpeed = _class.maxSpeed;
         }
 
+        // SpeedBoost (passive item / buff / debuff): (tốc độ + flat) × (1 + %), không âm
+        moveSpeed = Mathf.Max(0f, health.GetValue(ModifyKeys.SpeedBoost, moveSpeed));
+        maxSpeed  = Mathf.Max(0f, health.GetValue(ModifyKeys.SpeedBoost, maxSpeed));
+
         if (IsCarrying) maxSpeed *= carrySpeedMultiplier;   // mang NPC thì chậm lại
 
         float dt = Runner.DeltaTime;
@@ -1048,8 +1064,11 @@ public class Player : NetworkBehaviour, IStunnable
             return;
         }
 
-        if (_currentMana < MaxMana && _manaRegenTimer.ExpiredOrNotRunning(Runner))
-            _currentMana += _class.manaRegenPerSecond * dt;
+        float maxMana = EffectiveMaxMana;
+        if (_currentMana > maxMana) _currentMana = maxMana;   // MaxMP giảm (gỡ đồ / hết buff) thì cắt mana dư
+
+        if (_currentMana < maxMana && _manaRegenTimer.ExpiredOrNotRunning(Runner))
+            _currentMana += Mathf.Max(0f, health.GetValue(ModifyKeys.ManaRegenBoost, _class.manaRegenPerSecond)) * dt;
     }
 
     private void DelayManaRegen()

@@ -35,15 +35,7 @@ public class DamageEffect
         timer = 0f;
         foreach (Modify item in effects)
         {
-            Modify modify = new Modify();
-            modify.modify_BoolValue = item.modify_BoolValue;
-            modify.modify_FloatValue = item.modify_FloatValue;
-            modify.modify_IntValue = item.modify_IntValue;
-            modify.modify_StringValue = item.modify_StringValue;
-            modify.modify_Des = item.modify_Des;
-            modify.modify_ID = item.modify_ID;
-
-            effects.Add(modify);
+            this.effects.Add(item.Clone());
         }
     }
 
@@ -62,17 +54,12 @@ public class DamageEffect
         timer = 0f;
         foreach (Modify item in effect.effects)
         {
-            Modify modify = new Modify();
-            modify.modify_BoolValue = item.modify_BoolValue;
-            modify.modify_FloatValue = item.modify_FloatValue;
-            modify.modify_IntValue = item.modify_IntValue;
-            modify.modify_StringValue = item.modify_StringValue;
-            modify.modify_Des = item.modify_Des;
-            modify.modify_ID = item.modify_ID;
-
-            effects.Add(modify);
+            this.effects.Add(item.Clone());
         }
     }
+
+    /// <summary>Effect này có chứa passive modifier (key bất kỳ trừ HP/MP/AP/Cash) không.</summary>
+    public bool HasPassiveModifiers => ModifyKeys.HasPassive(effects);
 }
 
 
@@ -183,6 +170,16 @@ public class Item : ScriptableObject
 
     public float range = 0f;
     public float speed = 0f;
+
+    [Header("Passive")]
+    [Tooltip("Modify dạng stat (MaxHP, MaxMP, ArmorBoost, SpeedBoost, AttackPowerBoost...) có hiệu lực suốt lúc item đang được mặc hoặc cầm trên tay")]
+    public List<Modify> passiveEffects = new List<Modify>();
+
+    [Tooltip("Damage Effect tự gán lên người mang item (y như effect của consumable/đánh trúng), gán lại mỗi Passive Refresh Time giây. " +
+             "Tháo item không xoá effect: nó tự hết theo Time (lifeTime) của chính effect. Time nên lớn hơn Passive Refresh Time.")]
+    public List<DamageEffect> passiveDamageEffects = new List<DamageEffect>();
+    [Tooltip("Cứ mỗi bao nhiêu giây (khi item đang mặc/cầm) thì gán lại Passive Damage Effects để làm mới thời gian của chúng")]
+    public float passiveRefreshTime = 1f;
 
     // Consuming Stats
 

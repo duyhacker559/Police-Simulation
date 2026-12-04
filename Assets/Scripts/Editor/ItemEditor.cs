@@ -49,6 +49,7 @@ public class ItemEditor : Editor
             DrawHeldBonuses();
 
         DrawStats();
+        DrawPassive();
         DrawConsumable();
         DrawAttack();
 
@@ -341,6 +342,31 @@ public class ItemEditor : Editor
         });
     }
 
+    private void DrawPassive()
+    {
+        Section("passive", "Passive Effects (khi mặc / cầm)", () =>
+        {
+            EditorGUILayout.HelpBox(
+                "Modify dạng stat có hiệu lực suốt lúc item đang được mặc hoặc cầm trên tay.\n" +
+                "Key: gõ tên bất kỳ hoặc chọn ▾ (MaxHP, MaxMP, ArmorBoost, SpeedBoost, AttackPowerBoost...). Script đọc bằng health.GetValue(\"key\", giáTrịGốc).\n" +
+                "Mode Flat = cộng thẳng; Percent = cộng theo % (Value 10 = +10%). Giá trị âm = debuff.\n" +
+                "Buff có thời hạn: đặt cùng các Modify này trong Damage Effects với Time > 0.",
+                MessageType.Info);
+            DrawModifyList(P("passiveEffects"), "Passive");
+
+            SubSection("passiveDamageEffects", "Passive Damage Effects (tick liên tục)", () =>
+            {
+                EditorGUILayout.HelpBox(
+                    "Effect cùng kiểu với Damage Effects khi dùng/đánh trúng, tự gán lên người mang item mỗi Refresh Time giây (làm mới Time của effect).\n" +
+                    "Tháo item KHÔNG xoá effect: nó tự hết theo Time. Đặt Time của effect lớn hơn Refresh Time để không bị hở.\n" +
+                    "Effect cần ID (không trống) để được làm mới thay vì cộng thêm mỗi lần.",
+                    MessageType.Info);
+                F("passiveRefreshTime", "Passive Refresh Time (giây)");
+                DrawDamageEffects("passiveDamageEffects");
+            });
+        });
+    }
+
     private void DrawConsumable()
     {
         Section("consumable", "Consumable Effect", () =>
@@ -429,9 +455,11 @@ public class ItemEditor : Editor
         });
     }
 
-    private void DrawDamageEffects()
+    private void DrawDamageEffects() => DrawDamageEffects("effects");
+
+    private void DrawDamageEffects(string propertyName)
     {
-        SerializedProperty list = P("effects");
+        SerializedProperty list = P(propertyName);
 
         int removeIndex = -1;
         int moveFrom = -1;
@@ -551,7 +579,16 @@ public class ItemEditor : Editor
         list.drawHeaderCallback = rect => EditorGUI.LabelField(rect, title);
 
         list.elementHeightCallback = index =>
-            EditorGUIUtility.singleLineHeight * 2f + EditorGUIUtility.standardVerticalSpacing + 8f;
+        {
+            float h = EditorGUIUtility.singleLineHeight * 2f + EditorGUIUtility.standardVerticalSpacing + 8f;
+            if (index < list.serializedProperty.arraySize)
+            {
+                SerializedProperty el = list.serializedProperty.GetArrayElementAtIndex(index);
+                if (IsPassiveKey(el.FindPropertyRelative("modify_ID").stringValue))
+                    h += EditorGUIUtility.singleLineHeight + EditorGUIUtility.standardVerticalSpacing;
+            }
+            return h;
+        };
 
         list.drawElementCallback = (rect, index, isActive, isFocused) =>
         {
@@ -574,6 +611,7 @@ public class ItemEditor : Editor
             added.FindPropertyRelative("modify_FloatValue").floatValue = 0f;
             added.FindPropertyRelative("modify_BoolValue").boolValue = false;
             added.FindPropertyRelative("modify_StringValue").stringValue = string.Empty;
+            added.FindPropertyRelative("modify_Mode").enumValueIndex = (int)ModifyMode.Flat;
         };
 
         _modifyLists[key] = list;
@@ -605,11 +643,60 @@ public class ItemEditor : Editor
         float oldLabelWidth = EditorGUIUtility.labelWidth;
         EditorGUIUtility.labelWidth = 42f;
 
-        EditorGUI.PropertyField(keyRect, modify.FindPropertyRelative("modify_ID"), new GUIContent("Key"));
+        // Key: ô nhập + nút ▾ chọn nhanh trong danh sách key đã biết
+        SerializedProperty keyProp = modify.FindPropertyRelative("modify_ID");
+        Rect keyField = new Rect(keyRect.x, keyRect.y, keyRect.width - 22f, line);
+        Rect keyButton = new Rect(keyRect.xMax - 20f, keyRect.y, 20f, line);
+        EditorGUI.PropertyField(keyField, keyProp, new GUIContent("Key"));
+        if (EditorGUI.DropdownButton(keyButton, GUIContent.none, FocusType.Passive))
+        {
+            GenericMenu menu = new GenericMenu();
+            foreach (string k in ModifyKeys.Suggested) AddKeyItem(menu, "Passive/" + k, k, keyProp);
+            foreach (string k in ModifyKeys.LegacyActions) AddKeyItem(menu, "Instant/" + k, k, keyProp);
+            menu.DropDown(keyButton);
+        }
+
         EditorGUI.PropertyField(typeRect, type, new GUIContent("Type"));
         EditorGUI.PropertyField(valueRect, modify.FindPropertyRelative(valueField), new GUIContent("Value"));
         EditorGUI.PropertyField(desRect, modify.FindPropertyRelative("modify_Des"), new GUIContent("Des"));
 
+        if (IsPassiveKey(keyProp.stringValue))
+        {
+            Rect modeRect = new Rect(rect.x, rect.y + (line + spacing) * 2f, half - 4f, line);
+            Rect hintRect = new Rect(rect.x + half, modeRect.y, half, line);
+            SerializedProperty mode = modify.FindPropertyRelative("modify_Mode");
+            EditorGUI.PropertyField(modeRect, mode, new GUIContent("Mode"));
+
+            SerializedProperty num = modify.FindPropertyRelative(valueField);
+            bool numeric = (ValueType)type.enumValueIndex == ValueType.Int || (ValueType)type.enumValueIndex == ValueType.Float;
+            if (!numeric)
+                EditorGUI.LabelField(hintRect, "Type phải là Int hoặc Float", EditorStyles.miniLabel);
+            else
+            {
+                float v = (ValueType)type.enumValueIndex == ValueType.Int ? num.intValue : num.floatValue;
+                string sign = v >= 0f ? "+" : string.Empty;
+                string text = (ModifyMode)mode.enumValueIndex == ModifyMode.Percent ? sign + v + "%" : sign + v;
+                EditorGUI.LabelField(hintRect, "→ " + text, EditorStyles.miniLabel);
+            }
+        }
+
         EditorGUIUtility.labelWidth = oldLabelWidth;
+    }
+
+    private static bool IsPassiveKey(string key)
+    {
+        return !string.IsNullOrEmpty(key) && !ModifyKeys.IsLegacyAction(key);
+    }
+
+    private static void AddKeyItem(GenericMenu menu, string path, string key, SerializedProperty keyProp)
+    {
+        string propPath = keyProp.propertyPath;
+        SerializedObject so = keyProp.serializedObject;
+        menu.AddItem(new GUIContent(path), keyProp.stringValue == key, () =>
+        {
+            so.Update();
+            so.FindProperty(propPath).stringValue = key;
+            so.ApplyModifiedProperties();
+        });
     }
 }

@@ -323,12 +323,12 @@ GameObject:
   - component: {fileID: 1016287628094038155}
   - component: {fileID: 3137807571457790215}
   m_Layer: 5
-  m_Name: Revive
+  m_Name: Prompt
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &5097903555495734454
 RectTransform:
   m_ObjectHideFlags: 0
@@ -479,7 +479,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -597,7 +597,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -814,7 +814,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -1144,7 +1144,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!4 &96400950173054250
 Transform:
   m_ObjectHideFlags: 0
@@ -1155,7 +1155,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0.010681487}
-  m_LocalScale: {x: 0.4, y: 0.4, z: 0.4}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 4254438012286143499}
@@ -1205,7 +1205,7 @@ SpriteRenderer:
   m_SortingLayer: 0
   m_SortingOrder: -999
   m_Sprite: {fileID: -2413806693520163455, guid: a86470a33a6bf42c4b3595704624658b, type: 3}
-  m_Color: {r: 0, g: 1, b: 0.009653807, a: 1}
+  m_Color: {r: 0.4339623, g: 0.4339623, b: 0.4339623, a: 1}
   m_FlipX: 0
   m_FlipY: 0
   m_DrawMode: 0
@@ -1470,11 +1470,13 @@ MonoBehaviour:
   speedBonus: 0
   damageBonus: 0
   defenseBonus: 0
+  _MaxHealthBonus: 0
   deathAnim: 
   hurt:
   - {fileID: 0}
   heal: []
   model: {fileID: 0}
+  effectParticleContainer: {fileID: 0}
 --- !u!58 &7713016083501618822
 CircleCollider2D:
   m_ObjectHideFlags: 0
@@ -1509,8 +1511,8 @@ CircleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0, y: -0.1}
-  m_Radius: 0.2
+  m_Offset: {x: 0, y: -0.25}
+  m_Radius: 0.22471274
 --- !u!82 &5317799269332487589
 AudioSource:
   m_ObjectHideFlags: 0
@@ -1526,14 +1528,14 @@ AudioSource:
   m_PlayOnAwake: 0
   m_Volume: 1
   m_Pitch: 1
-  Loop: 1
+  Loop: 0
   Mute: 0
   Spatialize: 0
   SpatializePostEffects: 0
   Priority: 128
   DopplerLevel: 1
-  MinDistance: 1
-  MaxDistance: 500
+  MinDistance: 2
+  MaxDistance: 15
   Pan2D: 0
   rolloffMode: 0
   BypassEffects: 0
@@ -1658,8 +1660,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: -0.004629453, y: 0.10477094}
-  m_Size: {x: 0.40528807, y: 0.7821605}
+  m_Offset: {x: -0.004629448, y: -0.040135503}
+  m_Size: {x: 0.40528807, y: 0.85180557}
   m_Direction: 0
 --- !u!195 &6449858086897514107
 NavMeshAgent:
@@ -1714,7 +1716,9 @@ MonoBehaviour:
   skinHandL: {fileID: 1430298952432257374}
   skinHandR: {fileID: 8898233485045630672}
   aimRoot: {fileID: 7825169665328433919}
-  carriedOffset: {x: 0.3, y: 0.2}
+  carriedOffsetSurrender: {x: 0.3, y: 0.2}
+  carriedOffsetDown: {x: 0.3, y: 0.2}
+  mirrorCarryOffset: 1
   _NpcID:
     _length: 0
     _data:
@@ -1736,6 +1740,8 @@ MonoBehaviour:
   _AimPos: {x: 0, y: 0}
   _CarrierId:
     Raw: 0
+  _CarriedFacingRight:
+    RawValue: 0
   _IsStunned:
     RawValue: 0
   ZoneIndex: -1
@@ -1761,6 +1767,13 @@ MonoBehaviour:
   itemR: {fileID: 7933221437231063092}
   itemL: {fileID: 7145179338589513128}
   emptyHand: {fileID: 11400000, guid: b934ad88b68559d44ba4ed202a11a5e7, type: 2}
+  hand: {fileID: 7825169665328433919}
+  handRotation: {fileID: 7825169665328433919}
+  handRecoil: {fileID: 5676257987989473064}
+  recoilForce: 2
+  recoilRecoverySpeed: 5
+  swingSpeed: 10
+  rotationSpeed: 10
   handHoldingParam: IsHoldingItem
   handAttackTrigger: ItemAttack
   handReloadTrigger: ItemReload
@@ -1823,7 +1836,7 @@ ParticleSystem:
   ringBufferMode: 0
   ringBufferLoopRange: {x: 0, y: 1}
   emitterVelocityMode: 1
-  looping: 1
+  looping: 0
   prewarm: 0
   playOnAwake: 0
   useUnscaledTime: 0
@@ -1944,8 +1957,8 @@ ParticleSystem:
     startSpeed:
       serializedVersion: 2
       minMaxState: 3
-      scalar: 2
-      minScalar: 1
+      scalar: 0.5
+      minScalar: 0
       maxCurve:
         serializedVersion: 2
         m_Curve:
@@ -6877,7 +6890,7 @@ MonoBehaviour:
   - {fileID: 8300000, guid: 4d11813f5983ce047873c94858e6a6c1, type: 3}
   pitchJitter: 0.08
   volumeJitter: 0.1
-  baseVolume: 0.6
+  baseVolume: 0.3
   minInterval: 0.08
   emitAmount: 1
   particle: {fileID: 3020930193736463616}
@@ -6894,7 +6907,7 @@ GameObject:
   - component: {fileID: 3542238734690470401}
   - component: {fileID: 9151346865860434432}
   m_Layer: 5
-  m_Name: Text (TMP)
+  m_Name: Input
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7073,7 +7086,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -7160,7 +7173,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -7308,7 +7321,7 @@ GameObject:
   - component: {fileID: 1266256088245742547}
   - component: {fileID: 5660953077400386709}
   m_Layer: 5
-  m_Name: Text (TMP) (1)
+  m_Name: Des
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7361,7 +7374,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_text: Revive - x1 Medkit
+  m_text: Chat
   m_isRightToLeft: 0
   m_fontAsset: {fileID: 11400000, guid: 125cb55b44b24c4393181402bc6200e6, type: 2}
   m_sharedMaterial: {fileID: 2100000, guid: 125cb55b44b24c4393181402bc6200e6, type: 2}
@@ -7572,7 +7585,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -7659,7 +7672,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -7811,7 +7824,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0

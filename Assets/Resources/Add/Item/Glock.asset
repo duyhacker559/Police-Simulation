@@ -22,7 +22,7 @@ MonoBehaviour:
   model: {fileID: 8472142361449280045, guid: 6461a13b782bbac4d852848c9c54a111, type: 3}
   model_R: {fileID: 0}
   model_L: {fileID: 0}
-  holdAnimation: {fileID: 0}
+  holdAnimation: {fileID: 7400000, guid: a5fc19e14885e75419b815a0fa78bc54, type: 2}
   attackAnimation: {fileID: 0}
   reloadAnimation: {fileID: 0}
   equipAnimation: {fileID: 0}
@@ -44,12 +44,17 @@ MonoBehaviour:
   defense: 0
   range: 1
   speed: 0
+  passiveEffects: []
+  passiveDamageEffects: []
+  passiveRefreshTime: 1
   useOnDelete: 0
   isConsumable: 0
   effectDescription: 
   consumeEffect: []
   isWeapon: 1
   canAttack: 1
+  handOffset_X: 0
+  handOffset_Y: 0
   swing: 0
   recoil: -0.4
   swingOffset: 0
@@ -57,6 +62,8 @@ MonoBehaviour:
   cooldown: 0.5
   knockBack: 1
   knockBack_Duration: 0
+  stun: 0
+  moraleDamage: 0
   userKnockBack: 0
   userKnockBack_Duration: 1
   durability: 100
