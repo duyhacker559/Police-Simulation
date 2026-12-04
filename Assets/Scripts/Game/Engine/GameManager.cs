@@ -87,6 +87,45 @@ public class GameManager : NetworkBehaviour
         return Instance != null && Instance.SpawnNpcInternal(id, pos, criminal, evidenceIds);
     }
 
+    // -------------------------------------------------------------------------
+    // Vehicle spawning — server only
+    // -------------------------------------------------------------------------
+
+    /// <summary>Spawn xe theo tên prefab trong Resources/Add/Vehicle. Chỉ host. Trả về Vehicle đã spawn (null nếu thất bại).</summary>
+    public static Vehicle SpawnVehicle(string name, Vector3 pos)
+    {
+        return Instance != null ? Instance.SpawnVehicleInternal(name, pos) : null;
+    }
+
+    /// <summary>Spawn xe từ prefab truyền thẳng vào (ví dụ prefab kéo thả trong Inspector của Admin). Chỉ host.</summary>
+    public static Vehicle SpawnVehicle(GameObject prefab, Vector3 pos)
+    {
+        return Instance != null ? Instance.SpawnVehicleInternal(prefab, pos) : null;
+    }
+
+    private Vehicle SpawnVehicleInternal(string name, Vector3 pos)
+    {
+        GameObject prefab = Game.GetVehiclePrefab(name);
+        if (prefab == null) { Debug.LogError($"[GameManager] SpawnVehicle: không có prefab xe '{name}' (phải nằm trong Resources/Add/Vehicle và có component Vehicle)."); return null; }
+        return SpawnVehicleInternal(prefab, pos);
+    }
+
+    private Vehicle SpawnVehicleInternal(GameObject prefab, Vector3 pos)
+    {
+        if (Runner == null || !Runner.IsServer) { Debug.LogWarning("[GameManager] SpawnVehicle: chỉ host mới spawn được."); return null; }
+        if (prefab == null) return null;
+
+        if (prefab.GetComponent<NetworkObject>() == null)
+        {
+            Debug.LogError($"[GameManager] Prefab xe '{prefab.name}' thiếu NetworkObject!");
+            return null;
+        }
+
+        NetworkObject spawned = Runner.Spawn(prefab, pos, Quaternion.identity, inputAuthority: null);
+        if (spawned == null) { Debug.LogError($"[GameManager] Runner.Spawn trả về null cho xe '{prefab.name}' (prefab đã có trong Network Prefab Table chưa?)."); return null; }
+        return spawned.GetComponent<Vehicle>();
+    }
+
     private bool SpawnNpcInternal(string id, Vector3 pos, bool? criminal, List<string> evidenceIds)
     {
         if (Runner == null || !Runner.IsServer) { Debug.LogWarning("[GameManager] SpawnNpc: chỉ host mới spawn được."); return false; }

@@ -6,7 +6,7 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>Nguồn dữ liệu để đổ vào Dropdown của một hàng lệnh.</summary>
-public enum AdminOptionSource { None, NpcIds, BuildingNames, NpcStates, TeleportZones, Custom }
+public enum AdminOptionSource { None, NpcIds, BuildingNames, NpcStates, TeleportZones, Custom, VehicleIds }   // VehicleIds thêm cuối để không lệch giá trị đã lưu trong prefab
 
 /// <summary>
 /// Một hàng lệnh trong Admin UI. Hàng (Button / Dropdown / Input) dựng sẵn trong prefab rồi gán qua Inspector
@@ -40,6 +40,30 @@ public class Admin : MonoBehaviour
     // [0]=SpawnItem, [1]=SetHealth, [2]=SetMana, [3]=SpawnEnemy (mỗi hàng có Button, Dropdown/Amount)
     public List<Transform> buttons = new List<Transform>();
 
+    [Header("Vehicles")]
+    [Tooltip("Kéo prefab xe (có NetworkObject + Vehicle) vào đây để chọn trong dropdown SpawnVehicle. " +
+             "Để TRỐNG = dùng mặc định: mọi prefab trong Resources/Add/Vehicle. Prefab kéo vào phải có trong Network Prefab Table.")]
+    [SerializeField] private List<GameObject> vehiclePrefabs = new List<GameObject>();
+
+    /// <summary>Danh sách xe đang dùng: ưu tiên list kéo thả trong Inspector, trống thì lấy Game.vehicles (Resources/Add/Vehicle).</summary>
+    private static List<GameObject> _inspectorVehicles;
+    public static List<GameObject> ActiveVehiclePrefabs()
+    {
+        var l = new List<GameObject>();
+        if (_inspectorVehicles != null)
+            foreach (GameObject g in _inspectorVehicles)
+                if (g != null && g.GetComponent<Vehicle>() != null && !l.Contains(g)) l.Add(g);
+        if (l.Count == 0 && Game.vehicles != null) l.AddRange(Game.vehicles);
+        return l;
+    }
+
+    public static GameObject FindVehiclePrefab(string vehicleID)
+    {
+        foreach (GameObject g in ActiveVehiclePrefabs())
+            if (string.Equals(g.name, vehicleID, StringComparison.OrdinalIgnoreCase)) return g;
+        return null;
+    }
+
     [Header("Other admin commands")]
     [Tooltip("Mỗi hàng = 1 lệnh (AdminCmd). Dựng UI trong prefab rồi gán Button / Dropdown / Input vào đây.")]
     [SerializeField] private List<AdminCommandRow> commands = new List<AdminCommandRow>();
@@ -52,6 +76,7 @@ public class Admin : MonoBehaviour
 
     void OnEnable()
     {
+        _inspectorVehicles = vehiclePrefabs;
         if (!loaded)
         {
             try
@@ -176,6 +201,7 @@ public class Admin : MonoBehaviour
             case AdminOptionSource.NpcStates: return new List<string>(NpcStates);
             case AdminOptionSource.TeleportZones: return new List<string>(Zones);
             case AdminOptionSource.Custom: return new List<string>(row.customOptions);
+            case AdminOptionSource.VehicleIds: return VehicleIds();
             default: return new List<string>();
         }
     }
@@ -185,6 +211,14 @@ public class Admin : MonoBehaviour
         var l = new List<string>();
         if (Game.npcs != null) foreach (var n in Game.npcs) l.Add(n.ID);
         if (l.Count == 0) l.Add("(no NpcData)");
+        return l;
+    }
+
+    private static List<string> VehicleIds()
+    {
+        var l = new List<string>();
+        foreach (GameObject v in ActiveVehiclePrefabs()) l.Add(v.name);
+        if (l.Count == 0) l.Add("(no vehicle prefab)");
         return l;
     }
 

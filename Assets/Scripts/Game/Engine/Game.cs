@@ -25,6 +25,9 @@ public class Game : MonoBehaviour
 
     public static NpcData[] npcs;
 
+    /// <summary>Prefab xe (Resources/Add/Vehicle) — mỗi prefab có NetworkObject + Vehicle, tên prefab = ID xe.</summary>
+    public static GameObject[] vehicles;
+
     public static GameObject ItemObjectSample;
     public static GameObject AreaAtkSample;
 
@@ -87,6 +90,7 @@ public class Game : MonoBehaviour
             Game.items = Resources.LoadAll<Item>("Add/Item");
             Game.enemies = Resources.LoadAll<EnemyData>("Add/Enemy");
             Game.npcs = Resources.LoadAll<NpcData>("Add/Npc");
+            Game.vehicles = LoadVehiclePrefabs();
             Game.player_Class = Resources.LoadAll<PlayerClass>("Add/PlayerClass");
 
             Game.effects = Resources.LoadAll<GameObject>("Add/Effect");
@@ -141,6 +145,26 @@ public class Game : MonoBehaviour
 
         return enemyData;
     } 
+
+    private static GameObject[] LoadVehiclePrefabs()
+    {
+        var list = new System.Collections.Generic.List<GameObject>();
+        foreach (GameObject go in Resources.LoadAll<GameObject>("Add/Vehicle"))
+        {
+            if (go.GetComponent<Vehicle>() == null) { Debug.LogWarning($"[Game] Add/Vehicle/{go.name} không có component Vehicle — bỏ qua."); continue; }
+            list.Add(go);
+        }
+        return list.ToArray();
+    }
+
+    /// <summary>Lấy prefab xe theo tên prefab trong Resources/Add/Vehicle (không phân biệt hoa thường). Không thấy → null.</summary>
+    public static GameObject GetVehiclePrefab(string vehicleID)
+    {
+        if (vehicles == null || string.IsNullOrEmpty(vehicleID)) return null;
+        foreach (GameObject v in vehicles)
+            if (string.Equals(v.name, vehicleID, System.StringComparison.OrdinalIgnoreCase)) return v;
+        return null;
+    }
 
     public static NpcData GetNpcData(string npcID)
     {

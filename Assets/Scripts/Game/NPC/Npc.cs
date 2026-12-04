@@ -968,14 +968,25 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
             return;
         }
 
-        // Offset riêng cho Surrender / Down; đảo X theo hướng người mang đang nhìn
-        bool carrierRight = Mathf.Cos(carrierPlayer.lookDir * Mathf.Deg2Rad) >= 0f;
-        CarriedFacingRight = carrierRight;
+        Vector2 p;
+        Vehicle veh = carrierPlayer.IsDriving ? carrierPlayer.CurrentVehicle : null;
+        if (veh != null)
+        {
+            // Người mang đang lái xe → NPC ngồi ghế khách, quay theo hướng xe
+            CarriedFacingRight = veh.FacingRight;
+            p = veh.PassengerPosition;
+        }
+        else
+        {
+            // Offset riêng cho Surrender / Down; đảo X theo hướng người mang đang nhìn
+            bool carrierRight = Mathf.Cos(carrierPlayer.lookDir * Mathf.Deg2Rad) >= 0f;
+            CarriedFacingRight = carrierRight;
 
-        Vector2 off = State == NpcState.Down ? carriedOffsetDown : carriedOffsetSurrender;
-        if (mirrorCarryOffset && !carrierRight) off.x = -off.x;
+            Vector2 off = State == NpcState.Down ? carriedOffsetDown : carriedOffsetSurrender;
+            if (mirrorCarryOffset && !carrierRight) off.x = -off.x;
 
-        Vector2 p = (Vector2)carrierPlayer.transform.position + off;
+            p = (Vector2)carrierPlayer.transform.position + off;
+        }
         rb.position = p;
         transform.position = new Vector3(p.x, p.y, transform.position.z);
         rb.linearVelocity = Vector2.zero;
@@ -1286,6 +1297,8 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
         bool carryable = State == NpcState.Surrender || State == NpcState.Down;
         if (!carryable) return false;
         if (CarrierId.IsValid) return player.Object != null && CarrierId == player.Object.Id;
+        // Đang lái xe mà ghế khách đã có Player ngồi thì không nhấc NPC lên được
+        if (player.IsDriving && player.CurrentVehicle.PassengerId.IsValid) return false;
         return !player.IsCarrying;
     }
 
@@ -1427,8 +1440,23 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
 
     private bool Lying => State == NpcState.Surrender || State == NpcState.Down;
 
+    // NPC ngồi ghế khách: mọi máy bám thẳng vị trí ghế (cùng nguồn với xe) thay vì chờ NetworkTransform nội suy → không bị lệch / giật so với xe
+    private void SnapToVehicleSeat()
+    {
+        if (!CarrierId.IsValid || Runner == null) return;
+
+        Player carrier = carrierPlayer;
+        if (carrier == null || carrier.Object == null || carrier.Object.Id != CarrierId)
+            carrier = Runner.TryFindObject(CarrierId, out NetworkObject cno) ? cno.GetComponent<Player>() : null;
+        if (carrier == null || !carrier.IsDriving) return;
+
+        Vector2 seat = carrier.CurrentVehicle.PassengerPosition;
+        transform.position = new Vector3(seat.x, seat.y, transform.position.z);
+    }
+
     private void LateUpdate()
     {
+        SnapToVehicleSeat();
         UpdateOnTopDisplay();
         if (data == null || model == null) return;
 

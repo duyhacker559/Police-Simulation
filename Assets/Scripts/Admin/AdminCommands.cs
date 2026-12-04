@@ -10,7 +10,8 @@ public enum AdminCmd
     EnemySurrender, EnemyMoraleDamage,
     SpawnBuilding, DamageBuilding, UpgradeBuilding, DestroyAllBuildings,
     TeleportZone,
-    AddCash
+    AddCash,
+    SpawnVehicle, ClearVehicles   // thêm CUỐI enum: Admin prefab lưu AdminCmd theo số, chèn giữa sẽ lệch lệnh
 }
 
 /// <summary>Lệnh test cho các tính năng Police Simulation. Chỉ chạy trên host (Admin chỉ mở được ở host).</summary>
@@ -112,6 +113,29 @@ public static class AdminCommands
                 }
                 if (ok == 0) return $"Spawn FAILED for {arg} — xem Console";
                 return $"Spawned {ok}/{count}x {arg}{(cmd == AdminCmd.SpawnCriminalNpc ? " (criminal)" : "")}";
+            }
+
+            // ── Xe ──────────────────────────────────────────────────
+            case AdminCmd.SpawnVehicle:
+            {
+                GameObject vehiclePrefab = Admin.FindVehiclePrefab(arg);
+                if (vehiclePrefab == null) return "No vehicle prefab selected (kéo vào Admin.vehiclePrefabs hoặc đặt trong Resources/Add/Vehicle)";
+                int ok = 0;
+                for (int i = 0; i < count; i++)
+                {
+                    // Xe không cần NavMesh; đặt lệch sang bên cạnh người gọi, mỗi xe cách nhau 2.5
+                    Vector2 p = me + new Vector2(2.5f * (i + 1), 0f);
+                    if (GameManager.SpawnVehicle(vehiclePrefab, p) != null) ok++;
+                }
+                return ok == 0 ? $"Spawn FAILED for {arg} — xem Console" : $"Spawned {ok}/{count}x {arg}";
+            }
+
+            case AdminCmd.ClearVehicles:
+            {
+                int removed = 0;
+                foreach (Vehicle v in Vehicle.All.ToArray())
+                    if (v != null && v.Object != null && v.Object.IsValid) { runner.Despawn(v.Object); removed++; }
+                return $"Removed {removed} vehicle(s)";
             }
 
             case AdminCmd.ClearNpcs:

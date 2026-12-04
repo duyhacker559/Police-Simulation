@@ -24,6 +24,10 @@ public class PlayerInventory : NetworkBehaviour
     private Npc.PromptKind npcKind = Npc.PromptKind.None;
     private float npcPower = 0f;                         // tiến độ giữ phím
     private bool npcWaitRelease = false;                 // chặn lặp khi vẫn đang giữ phím sau khi thực thi
+    private Vehicle nearestVehicle = null;               // xe gần nhất có thể lái / ngồi / xuống
+    private Vehicle.PromptKind vehicleKind = Vehicle.PromptKind.None;
+    private float vehiclePower = 0f;
+    private bool vehicleWaitRelease = false;
     private Transform nearestShop = null;
     private Transform nearestBlackSmith = null;
 
@@ -619,6 +623,72 @@ public class PlayerInventory : NetworkBehaviour
         return nearest;
     }
 
+    // ===================== Vehicle interaction (drive / ride / get off) =====================
+
+    private Vehicle FindNearVehicle()
+    {
+        Vehicle nearest = null;
+        float best = float.MaxValue;
+        foreach (Vehicle v in Vehicle.All)
+        {
+            if (v == null || v.Object == null || !v.Object.IsValid) continue;
+            float d = Vector2.Distance(transform.position, v.InteractPoint.position);
+            if (d > v.InteractRange || d >= best) continue;
+            if (v.GetPromptKind(player) == Vehicle.PromptKind.None) continue;
+            nearest = v;
+            best = d;
+        }
+        return nearest;
+    }
+
+    private void ClearVehiclePrompt()
+    {
+        if (nearestVehicle != null) nearestVehicle.HideAllPrompts();
+        nearestVehicle = null;
+        vehicleKind = Vehicle.PromptKind.None;
+        vehiclePower = 0f;
+    }
+
+    private void UpdateVehicleInteraction()
+    {
+        if (player.fallen) { ClearVehiclePrompt(); return; }
+
+        if (nearestVehicle == null || nearestVehicle.Object == null || !nearestVehicle.Object.IsValid)
+        { nearestVehicle = null; vehicleKind = Vehicle.PromptKind.None; vehiclePower = 0f; return; }
+
+        Vehicle.PromptKind kind = nearestVehicle.GetPromptKind(player);
+        if (kind != vehicleKind)
+        {
+            vehicleKind = kind;
+            vehiclePower = 0f;
+            nearestVehicle.ShowPrompt(kind);
+        }
+        if (kind == Vehicle.PromptKind.None) return;
+
+        KeyCode key = nearestVehicle.interactKey;
+        float hold = nearestVehicle.holdTime;
+        bool blocked = PlayerUI.isChatting || InteractionHUD.InterrogationOpen;
+
+        if (!Input.GetKey(key)) vehicleWaitRelease = false;
+
+        if (!blocked && !vehicleWaitRelease && (hold <= 0f ? Input.GetKeyDown(key) : Input.GetKey(key)))
+        {
+            vehiclePower += Time.deltaTime;
+            if (hold <= 0f || vehiclePower >= hold)
+            {
+                player.RequestInteract(nearestVehicle.InteractId, InteractAction.Primary);
+                vehiclePower = 0f;
+                vehicleWaitRelease = true;
+            }
+        }
+        else
+        {
+            vehiclePower = 0f;
+        }
+
+        nearestVehicle.SetPromptFill(hold > 0f ? vehiclePower / hold : 0f);
+    }
+
     private void ClearNpcPrompt()
     {
         if (nearestNpc != null) nearestNpc.HideAllPrompts();
@@ -930,6 +1000,13 @@ public class PlayerInventory : NetworkBehaviour
 
                 nearestFallen = FindFallenAlly();
 
+                Vehicle newVehicle = FindNearVehicle();
+                if (newVehicle != nearestVehicle)
+                {
+                    ClearVehiclePrompt();
+                    nearestVehicle = newVehicle;
+                }
+
                 Npc newNpc = FindNearNpc();
                 if (newNpc != nearestNpc)
                 {
@@ -988,6 +1065,7 @@ public class PlayerInventory : NetworkBehaviour
             }
 
             UpdateNpcInteraction();
+            UpdateVehicleInteraction();
 
             if (nearestFallen != null)
             {

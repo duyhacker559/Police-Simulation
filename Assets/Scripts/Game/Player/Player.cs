@@ -38,6 +38,22 @@ public class Player : NetworkBehaviour, IStunnable
     [Header("Police Simulation")]
     [Networked] public NetworkBool IsCarrying { get; set; }
     public float carrySpeedMultiplier = 0.6f;
+
+    [Header("Vehicle")]
+    [Networked] public NetworkId VehicleId { get; set; }   // xe đang ngồi (host gán trong Vehicle.Enter/Exit)
+    [Networked] public int VehicleSeat { get; set; }        // 0 = không ở xe, 1 = ghế lái, 2 = ghế khách
+    private Vehicle _vehicle;
+    public Vehicle CurrentVehicle
+    {
+        get
+        {
+            if (!VehicleId.IsValid || Runner == null) { _vehicle = null; return null; }
+            if (_vehicle == null || _vehicle.Object == null || _vehicle.Object.Id != VehicleId)
+                _vehicle = Runner.TryFindObject(VehicleId, out NetworkObject vno) ? vno.GetComponent<Vehicle>() : null;
+            return _vehicle;
+        }
+    }
+    public bool IsDriving => VehicleSeat == 1 && CurrentVehicle != null;
     [Tooltip("Bán kính (đơn vị thế giới) quanh NPC: đi ra xa hơn mức này thì cuộc hội thoại / thẩm vấn tự kết thúc. Host kiểm tra mỗi frame.")]
     public float npcConversationEndRadius = 6f;
     public float CurrentMana => _currentMana;
@@ -961,7 +977,13 @@ public class Player : NetworkBehaviour, IStunnable
         moveSpeed = Mathf.Max(0f, health.GetValue(ModifyKeys.SpeedBoost, moveSpeed));
         maxSpeed  = Mathf.Max(0f, health.GetValue(ModifyKeys.SpeedBoost, maxSpeed));
 
-        if (IsCarrying) maxSpeed *= carrySpeedMultiplier;   // mang NPC thì chậm lại
+        // Lái xe: nhanh hơn, không bị chậm vì mang NPC (NPC ngồi ghế khách)
+        // Đang lái: tốc độ do XE quyết định (độc lập class / item / buff của Player)
+        Vehicle veh = IsDriving ? CurrentVehicle : null;
+        bool driving = veh != null;
+        float accel = acceleration, decel = deceleration;
+        if (driving) { maxSpeed = veh.maxSpeed; accel = veh.acceleration; decel = veh.deceleration; }
+        else if (IsCarrying) maxSpeed *= carrySpeedMultiplier;   // mang NPC thì chậm lại
 
         float dt = Runner.DeltaTime;
 
@@ -969,6 +991,18 @@ public class Player : NetworkBehaviour, IStunnable
         {
             NetVelocity = Vector2.zero;
             IsSprinting = false;
+            return;
+        }
+
+        // Ngồi ghế khách: đứng yên theo xe, không nhận input di chuyển
+        if (VehicleSeat == 2 && CurrentVehicle != null)
+        {
+            Vector2 seat = CurrentVehicle.PassengerPosition;
+            NetVelocity = Vector2.zero;
+            IsSprinting = false;
+            TickMana(Runner.DeltaTime, false);
+            transform.position = new Vector3(seat.x, seat.y, transform.position.z);
+            rb.position = seat;
             return;
         }
 
@@ -990,7 +1024,7 @@ public class Player : NetworkBehaviour, IStunnable
         bool dashing = DashTimer.IsRunning && !DashTimer.Expired(Runner);
 
         // ── Dash ────────────────────────────────────────────────────────────
-        if (wantDash && !IsCarrying && !dashing && !stunned
+        if (wantDash && !IsCarrying && !driving && !dashing && !stunned
             && DashCooldownTimer.ExpiredOrNotRunning(Runner)
             && _currentMana >= dashManaConsume)
         {
@@ -1012,7 +1046,7 @@ public class Player : NetworkBehaviour, IStunnable
         // ── Sprint (giữ Shift): tiêu mana mỗi tick; hết mana thì tự dừng ────
         // Đã sprint thì chạy tới khi mana = 0, chưa sprint thì cần >= sprintMinMana mới bắt đầu.
         bool sprinting = wantSprint && move.sqrMagnitude > 0.01f
-                         && !IsCarrying && !stunned && !dashing
+                         && !IsCarrying && !driving && !stunned && !dashing
                          && (IsSprinting ? _currentMana > 0f : _currentMana >= _class.sprintMinMana);
         IsSprinting = sprinting;
         if (sprinting) maxSpeed *= _class.sprintSpeedMultiplier;
@@ -1027,11 +1061,11 @@ public class Player : NetworkBehaviour, IStunnable
         }
         else if (!stunned && move.sqrMagnitude > 0.0001f)
         {
-            vel = Vector2.Lerp(vel, move.normalized * maxSpeed, 1f - Mathf.Exp(-acceleration * dt));
+            vel = Vector2.Lerp(vel, move.normalized * maxSpeed, 1f - Mathf.Exp(-accel * dt));
         }
         else
         {
-            vel = Vector2.Lerp(vel, Vector2.zero, 1f - Mathf.Exp(-deceleration * dt));
+            vel = Vector2.Lerp(vel, Vector2.zero, 1f - Mathf.Exp(-decel * dt));
         }
 
         // ── Di chuyển + va chạm, tách từng trục để trượt dọc tường ──────────
