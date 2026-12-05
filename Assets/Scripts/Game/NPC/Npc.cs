@@ -33,6 +33,10 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
     public float chatHoldTime = 0f;
     [Tooltip("Giữ phím bao lâu (giây) để nhấc / thả NPC")]
     public float carryHoldTime = 0.8f;
+    [Tooltip("Phím ép NPC đầu hàng (bắt giữ) — khác interactKey vì NPC Idle đã dùng interactKey để chat")]
+    public KeyCode detainKey = KeyCode.Q;
+    [Tooltip("Giữ phím bao lâu (giây) để ép NPC đầu hàng")]
+    public float detainHoldTime = 1.2f;
     public float handRadius = 0.5f;
 
     [Header("Rig dùng chung (1 prefab cho mọi NpcData — skin theo NpcData, giống Player)")]
@@ -71,6 +75,8 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
     [Networked] public NetworkBool WeaponDrawn { get; set; }
     [Networked] public Vector2 AimPos { get; set; }
     [Networked] public NetworkId CarrierId { get; set; }
+    /// <summary>true = NPC đang đầu hàng do người chơi ÉP (không tự đầu hàng). Hết đầu hàng khi bị thả ngoài vùng drop off.</summary>
+    [Networked] public NetworkBool ForcedSurrender { get; set; }
     [Networked] public NetworkBool CarriedFacingRight { get; set; }   // người mang đang nhìn sang phải (để mọi máy lật NPC đúng hướng)
     [Networked] public NetworkBool IsStunned { get; set; }   // để mọi máy phát anim Stunned
 
@@ -196,6 +202,8 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
 
         if (!All.Contains(this)) All.Add(this);
         PromptSystem.Register(this);
+        _detainPrompt = new DetainPrompt(this);
+        PromptSystem.Register(_detainPrompt);
         ApplySkin();
         // Gợi ý tương tác do PromptSystem lo (vòng sáng dưới chân + dòng phím trên PromptHUD), không qua InteractionSystem chung.
         BuildWeaponModel();
@@ -207,6 +215,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
     {
         All.Remove(this);
         PromptSystem.Unregister(this);
+        if (_detainPrompt != null) { PromptSystem.Unregister(_detainPrompt); _detainPrompt = null; }
         if (health != null) health.Damaged -= OnDamaged;
         if (hasState) RemoveClues(runner);
     }
@@ -215,6 +224,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
     {
         All.Remove(this);
         PromptSystem.Unregister(this);
+        if (_detainPrompt != null) { PromptSystem.Unregister(_detainPrompt); _detainPrompt = null; }
     }
 
     private void Start()
@@ -627,6 +637,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
         }
 
         State = s;
+        if (s != NpcState.Surrender || !_forcing) ForcedSurrender = false;   // tự đầu hàng / đổi state khác → không còn là 'bị ép'
         stateTimer = 0f;
         hasDest = false;
         lostTimer = 0f;
@@ -1015,7 +1026,70 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
         {
             DropOffZone zone = DropOffZone.Find(rb.position);
             if (zone != null) Deliver(zone.zone, p);
+            else if (State == NpcState.Surrender && ForcedSurrender) ReleaseDetained(p);   // thả ngoài vùng drop off → hết bị ép
         }
+    }
+
+    // ── Bắt giữ (ép đầu hàng) ──
+    private bool _forcing;
+    private DetainPrompt _detainPrompt;
+
+    /// <summary>Host: ép NPC (Idle / Fleeing) vào trạng thái đầu hàng. Sau đó nhấc bằng prompt Carry như bình thường.</summary>
+    public void Detain(Player by)
+    {
+        if (!Object.HasStateAuthority || !CanDetain(by)) return;
+        if (State == NpcState.Talking) EndTalking("");
+        _forcing = true;
+        SetState(NpcState.Surrender);
+        _forcing = false;
+        ForcedSurrender = true;
+        if (by != null) by.Rpc_Toast($"{DisplayName} detained. Carry them to the police station.");
+    }
+
+    public bool CanDetain(Player p)
+    {
+        if (data == null || p == null || p.fallen || CarrierId.IsValid) return false;
+        if (State == NpcState.Aggro) return IsStunned;   // đang tấn công: chỉ ép được khi bị choáng
+        return State == NpcState.Idle || State == NpcState.Fleeing;
+    }
+
+    // Host: thả ngoài vùng drop off → NPC không còn đầu hàng, bỏ chạy khỏi người chơi
+    private void ReleaseDetained(Player by)
+    {
+        SetState(NpcState.Idle);   // ForcedSurrender tự về false trong SetState
+        if (by != null)
+        {
+            by.Rpc_Toast($"{DisplayName} was released.");
+            Flee(by.transform.position);
+        }
+    }
+
+    /// <summary>Prompt "Detain" riêng của NPC (cùng PromptGroup "npc" để vòng sáng chỉ chọn NPC gần nhất).</summary>
+    private class DetainPrompt : IPromptSource
+    {
+        private readonly Npc _n;
+        public DetainPrompt(Npc n) { _n = n; }
+        private bool Dead => _n == null;
+
+        public Transform PromptPoint => Dead ? null : _n.InteractPoint;
+        public float PromptRange => Dead ? 0f : _n.interactRange;
+        public string PromptGroup => "npc";
+
+        public bool TryGetPrompt(Player player, out PromptInfo info)
+        {
+            info = default;
+            if (Dead || !_n.CanDetain(player)) return false;
+            info = new PromptInfo { key = _n.detainKey, text = "Detain " + _n.DisplayName, holdTime = _n.detainHoldTime };
+            return true;
+        }
+
+        public void OnPromptTriggered(Player player)
+        {
+            if (!Dead && player != null) player.RequestInteract(_n.InteractId, InteractAction.Detain);
+        }
+
+        public void OnPromptNear(bool near) { }
+        public void OnPromptHighlight(bool on) { if (!Dead) _n.OnPromptHighlight(on); }
     }
 
     private void Deliver(DropOffZone.ZoneType zone, Player by)
@@ -1026,6 +1100,13 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
             {
                 ReputationSystem.Add(data.arrestReputation, "Arrested " + DisplayName, by);
                 by.Rpc_Toast($"{DisplayName} arrested. +{data.arrestReputation} reputation.");
+                Runner.Despawn(Object);
+            }
+            else if (ForcedSurrender)
+            {
+                // Bắt nhầm người vô tội (bị ép đầu hàng) → trừ uy tín
+                ReputationSystem.Add(-data.wrongArrestPenalty, "Wrongful arrest of " + DisplayName, by);
+                by.Rpc_Toast($"{DisplayName} was innocent! -{data.wrongArrestPenalty} reputation.");
                 Runner.Despawn(Object);
             }
             else
@@ -1296,6 +1377,8 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
         if (action == InteractAction.Primary)
             return State == NpcState.Idle && !CarrierId.IsValid;
 
+        if (action == InteractAction.Detain) return CanDetain(player);
+
         // Carry: chỉ Surrender/Down; đang bị mang thì chỉ người mang mới thả được
         bool carryable = State == NpcState.Surrender || State == NpcState.Down;
         if (!carryable) return false;
@@ -1431,6 +1514,8 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
             if (State == NpcState.Idle) StartTalking(player);
             return;
         }
+
+        if (action == InteractAction.Detain) { Detain(player); return; }
 
         if (CarrierId.IsValid)
         {

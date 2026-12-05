@@ -93,6 +93,7 @@ public class NpcData : ScriptableObject
     public int downPenalty = 10;         // dân thường bị hạ gục
     public int rescueReputation = 8;     // đưa dân thường bị down tới bệnh xá
     public int arrestReputation = 15;    // đưa tội phạm tới đồn
+    public int wrongArrestPenalty = 10;  // đưa người vô tội bị ép đầu hàng tới đồn (bắt nhầm)
     public int dangerReputation = 10;    // hạ gục tội phạm nguy hiểm (isDangerous)
 
     [Header("Loot khi bị Down")]

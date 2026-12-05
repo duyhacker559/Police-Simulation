@@ -12,7 +12,7 @@ public class PointingLight : MonoBehaviour
     }
 
     // Update is called once per frame
-    void Update()
+    void LateUpdate()
     {
         if (transform.parent.parent != null)
         {
