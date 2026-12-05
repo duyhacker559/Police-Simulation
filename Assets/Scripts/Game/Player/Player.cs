@@ -10,7 +10,7 @@ using UnityEngine.UI;
 using UnityEngine.UIElements;
 using UnityEngine.XR;
 
-public class Player : NetworkBehaviour, IStunnable
+public class Player : NetworkBehaviour, IStunnable, IPromptSource
 {
     // Basic stats
     // MaxMana = mana tối đa GỐC (của class). Dùng EffectiveMaxMana để lấy giá trị đã cộng modifier (MaxMP).
@@ -318,6 +318,7 @@ public class Player : NetworkBehaviour, IStunnable
     // ---------------------------------------------------------------------------
     public override void Spawned()
     {
+        PromptSystem.Register(this);   // gợi ý hồi sinh khi người chơi này ngã
         _class = Game.player_Class[ClassIndex];
         Debug.Log("Loaded Class " + _class.name);
 
@@ -349,7 +350,45 @@ public class Player : NetworkBehaviour, IStunnable
 
     public override void Despawned(NetworkRunner runner, bool hasState)
     {
+        PromptSystem.Unregister(this);
         if (health != null) health.HitVisual -= OnHitVisual;
+    }
+
+    private void OnDestroy() { PromptSystem.Unregister(this); }
+
+    // ── IPromptSource: hồi sinh đồng đội đã ngã (người xem = người chơi local) ──
+    private PromptGlow _reviveGlow;
+
+    public Transform PromptPoint => transform;
+    public float PromptRange => 1.5f;
+    public string PromptGroup => "revive";
+
+    public bool TryGetPrompt(Player viewer, out PromptInfo info)
+    {
+        info = default;
+        if (viewer == null || viewer == this || !fallen) return false;
+
+        PlayerInventory inv = viewer.GetComponent<PlayerInventory>();
+        string nick = string.IsNullOrEmpty(PlayerNick.ToString()) ? "Player" : PlayerNick.ToString();
+
+        info = inv != null && inv.HasMedkit()
+            ? new PromptInfo { key = KeyCode.E, text = "Revive " + nick, holdTime = 5f }
+            : new PromptInfo { key = KeyCode.None, text = "Need a Medkit to revive " + nick, holdTime = 0f };   // dòng thông tin: không phím
+        return true;
+    }
+
+    public void OnPromptTriggered(Player viewer)
+    {
+        PlayerInventory inv = viewer != null ? viewer.GetComponent<PlayerInventory>() : null;
+        if (inv != null) inv.TryRevive(this);
+    }
+
+    public void OnPromptNear(bool near) { }
+
+    public void OnPromptHighlight(bool on)
+    {
+        if (_reviveGlow == null) _reviveGlow = PromptGlow.Ensure(gameObject);
+        _reviveGlow.SetVisible(on);
     }
 
     // Được gọi khi ClassIndex/PlayerNick thay đổi SAU khi Spawned() đã chạy

@@ -16,7 +16,7 @@ public enum NpcState { Idle, Talking, Fleeing, Aggro, Surrender, Down }
 /// Con (tuỳ chọn, tìm theo tên): "Model" (có "LegL","LegR"), "Main" (tay) chứa "Item".
 /// </summary>
 [RequireComponent(typeof(NavMeshAgent), typeof(HealthSystem), typeof(Rigidbody2D))]
-public class Npc : NetworkBehaviour, IInteractable, IStunnable
+public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
 {
     public static readonly List<Npc> All = new List<Npc>();
 
@@ -195,8 +195,9 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
         if (data == null) { Debug.LogError("[Npc] Unknown NpcID: " + NpcID); return; }
 
         if (!All.Contains(this)) All.Add(this);
+        PromptSystem.Register(this);
         ApplySkin();
-        // NPC được tương tác qua canvas trên đầu (PlayerInventory), không qua InteractionSystem chung.
+        // Gợi ý tương tác do PromptSystem lo (vòng sáng dưới chân + dòng phím trên PromptHUD), không qua InteractionSystem chung.
         BuildWeaponModel();
 
         if (Object.HasStateAuthority) health.Damaged += OnDamaged;
@@ -205,6 +206,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
     public override void Despawned(NetworkRunner runner, bool hasState)
     {
         All.Remove(this);
+        PromptSystem.Unregister(this);
         if (health != null) health.Damaged -= OnDamaged;
         if (hasState) RemoveClues(runner);
     }
@@ -212,6 +214,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
     private void OnDestroy()
     {
         All.Remove(this);
+        PromptSystem.Unregister(this);
     }
 
     private void Start()
@@ -1302,8 +1305,39 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
         return !player.IsCarrying;
     }
 
-    // NPC không dùng gợi ý HUD chung: gợi ý nằm ở canvas trên đầu NPC (xem PromptKind)
+    // NPC không dùng gợi ý của InteractionSystem chung: gợi ý do PromptSystem lo (xem IPromptSource bên dưới)
     public string GetPrompt(Player player) => null;
+
+    // ── IPromptSource (PromptSystem) ──
+    private PromptGlow _glow;
+
+    public Transform PromptPoint => InteractPoint;
+    public float PromptRange => interactRange;
+
+    public bool TryGetPrompt(Player player, out PromptInfo info)
+    {
+        PromptKind k = GetPromptKind(player);
+        info = new PromptInfo { key = KeyFor(k), text = PromptText(k), holdTime = HoldTimeFor(k) };
+        return k != PromptKind.None;
+    }
+
+    public void OnPromptTriggered(Player player)
+    {
+        PromptKind k = GetPromptKind(player);
+        if (k == PromptKind.None) return;
+        player.RequestInteract(InteractId, ActionFor(k));
+    }
+
+    public string PromptGroup => "npc";
+
+    public void OnPromptNear(bool near) { }   // tên NPC đã hiện sẵn trên đầu (onTopDisplay)
+
+    // Vòng sáng chỉ bật cho NPC gần nhất trong tất cả NPC đang ở gần
+    public void OnPromptHighlight(bool on)
+    {
+        if (_glow == null) _glow = PromptGlow.Ensure(gameObject);
+        _glow.SetVisible(on);
+    }
 
     // ── Gợi ý trên đầu NPC (giống "Revive" của fallen player) ──
     public enum PromptKind { None, Chat, Carry, Drop }

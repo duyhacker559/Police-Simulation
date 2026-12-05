@@ -1,8 +1,6 @@
 using System.Collections.Generic;
 using Fusion;
-using TMPro;
 using UnityEngine;
-using UnityEngine.UI;
 
 /// <summary>
 /// Xe 2D đơn giản: 1 ghế lái + 1 ghế khách. Người lái di chuyển bằng đúng code di chuyển của Player
@@ -12,23 +10,20 @@ using UnityEngine.UI;
 /// Prefab: NetworkObject + Vehicle (KHÔNG cần Rigidbody / NetworkTransform / Collider).
 /// Gắn sprite xe vào `visual` (con của prefab) — xe tự lật trái/phải theo hướng chạy.
 ///
-/// Gợi ý tương tác: canvas con tên "Prompt" (copy từ onTopDisplay/Prompt của NPC: Image fill + "Input" + "Des"),
-/// đặt NGOÀI `visual` để chữ không bị lật. PlayerInventory bật/tắt canvas này và giữ phím `interactKey`
-/// (không đăng ký vào InteractionSystem nên không dùng phím G/H chung).
+/// Gợi ý tương tác: dùng PromptSystem chung (vòng sáng dưới chân + dòng phím trên PromptHUD), phím = `interactKey`.
+/// Muốn chỉnh vòng sáng: gắn sẵn PromptGlow vào prefab (không gắn thì tự thêm vòng mặc định).
 /// </summary>
 [DefaultExecutionOrder(100)]   // LateUpdate chạy SAU Player/NetworkTransform → xe bám đúng vị trí đã nội suy của frame này (không trễ 1 frame)
-public class Vehicle : NetworkBehaviour, IInteractable
+public class Vehicle : NetworkBehaviour, IInteractable, IPromptSource
 {
     public static readonly List<Vehicle> All = new List<Vehicle>();
 
     [Header("Info")]
     public string displayName = "Vehicle";
     public float interactRange = 2.5f;
-    [Tooltip("Phím lên / xuống xe (giữ holdTime giây; 0 = bấm 1 lần). Khác phím của NPC (E) để không đè gợi ý nhau")]
+    [Tooltip("Phím lên / xuống xe (giữ holdTime giây; 0 = bấm 1 lần). Cùng phím với đối tượng khác thì đối tượng gần nhất được ưu tiên")]
     public KeyCode interactKey = KeyCode.V;
     public float holdTime = 0f;
-    [Tooltip("Canvas gợi ý (con tên 'Prompt'). Trống = tự tìm theo tên")]
-    [SerializeField] private Transform promptCanvas;
 
     [Header("Movement")]
     [Tooltip("Tốc độ tối đa CỦA XE (đơn vị/giây) — độc lập với tốc độ / class / buff của Player")]
@@ -133,12 +128,13 @@ public class Vehicle : NetworkBehaviour, IInteractable
     public override void Spawned()
     {
         All.Add(this);
+        PromptSystem.Register(this);
         if (Object.HasStateAuthority) { ParkedPos = transform.position; FacingRight = true; }
         else transform.position = new Vector3(ParkedPos.x, ParkedPos.y, transform.position.z);
     }
 
-    public override void Despawned(NetworkRunner runner, bool hasState) { All.Remove(this); }
-    private void OnDestroy() { All.Remove(this); }
+    public override void Despawned(NetworkRunner runner, bool hasState) { All.Remove(this); PromptSystem.Unregister(this); }
+    private void OnDestroy() { All.Remove(this); PromptSystem.Unregister(this); }
 
     // Host: xe bám theo người lái, dọn ghế khi người ngồi gục / thoát game
     public override void FixedUpdateNetwork()
@@ -282,51 +278,34 @@ public class Vehicle : NetworkBehaviour, IInteractable
         }
     }
 
-    private Transform Prompt()
+    // ── IPromptSource (PromptSystem) ────────────────────────────────────────
+    private PromptGlow _glow;
+
+    public Transform PromptPoint => transform;   // = vị trí người lái khi đang chạy
+    public float PromptRange => interactRange;
+
+    public bool TryGetPrompt(Player player, out PromptInfo info)
     {
-        if (promptCanvas == null)
-            foreach (Transform t in GetComponentsInChildren<Transform>(true))
-                if (t.name == "Prompt") { promptCanvas = t; break; }
-        return promptCanvas;
+        PromptKind k = GetPromptKind(player);
+        info = new PromptInfo { key = interactKey, text = PromptText(k), holdTime = holdTime };
+        return k != PromptKind.None;
     }
 
-    private static Transform FindChildOf(Transform root, string n)
+    public void OnPromptTriggered(Player player)
     {
-        foreach (Transform t in root.GetComponentsInChildren<Transform>(true))
-            if (t != root && t.name == n) return t;
-        return null;
+        if (GetPromptKind(player) == PromptKind.None) return;
+        player.RequestInteract(InteractId, InteractAction.Primary);
     }
 
-    /// <summary>Bật canvas Prompt (tắt nếu k == None) + cập nhật tên phím và mô tả (local, không đồng bộ).</summary>
-    public void ShowPrompt(PromptKind k)
+    public string PromptGroup => "vehicle";
+
+    public void OnPromptNear(bool near) { }
+
+    // Vòng sáng chỉ bật cho xe gần nhất trong các xe đang ở gần
+    public void OnPromptHighlight(bool on)
     {
-        Transform c = Prompt();
-        if (c == null) return;
-
-        bool on = k != PromptKind.None;
-        if (c.gameObject.activeSelf != on) c.gameObject.SetActive(on);
-        if (!on) return;
-
-        Transform input = FindChildOf(c, "Input");
-        TMP_Text keyText = input != null ? input.GetComponent<TMP_Text>() : null;
-        if (keyText != null) keyText.SetText(interactKey.ToString());
-
-        Transform des = FindChildOf(c, "Des") ?? FindChildOf(c, "Description");
-        TMP_Text desText = des != null ? des.GetComponent<TMP_Text>() : null;
-        if (desText == null)
-            foreach (TMP_Text t in c.GetComponentsInChildren<TMP_Text>(true))
-                if (t != keyText) { desText = t; break; }
-        if (desText != null) desText.SetText(PromptText(k));
-    }
-
-    public void HideAllPrompts() { ShowPrompt(PromptKind.None); }
-
-    /// <summary>Tiến độ giữ phím (0..1) lên Image của canvas.</summary>
-    public void SetPromptFill(float fill)
-    {
-        Transform c = Prompt();
-        Image img = c != null ? c.GetComponent<Image>() : null;
-        if (img != null) img.fillAmount = Mathf.Clamp01(fill);
+        if (_glow == null) _glow = PromptGlow.Ensure(gameObject);
+        _glow.SetVisible(on);
     }
 
     // ── IInteractable ───────────────────────────────────────────────────────
@@ -343,7 +322,7 @@ public class Vehicle : NetworkBehaviour, IInteractable
         return allowPlayerPassenger && !PassengerId.IsValid && !player.IsCarrying && d != null && !d.IsCarrying;
     }
 
-    // Xe không đăng ký InteractionSystem (phím G/H chung): gợi ý nằm ở canvas Prompt, phím = interactKey
+    // Xe không đăng ký InteractionSystem (phím G/H chung): gợi ý do PromptSystem lo, phím = interactKey
     public string GetPrompt(Player player) => null;
 
     public void Interact(Player player, InteractAction action)
