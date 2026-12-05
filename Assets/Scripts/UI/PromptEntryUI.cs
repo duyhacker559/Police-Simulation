@@ -31,6 +31,7 @@ public class PromptEntryUI : MonoBehaviour
         if (keyIcon != null)
         {
             keyIcon.sprite = sprite;
+            fill.sprite = sprite;
             keyIcon.enabled = sprite != null;
         }
         if (keyLabel != null)

@@ -1707,6 +1707,8 @@ MonoBehaviour:
   interactKey: 101
   chatHoldTime: 0
   carryHoldTime: 0.8
+  detainKey: 99
+  detainHoldTime: 1.2
   handRadius: 0.1
   rig: {fileID: 362796210241203250}
   skinHead: {fileID: 1110750215380956669}
@@ -1741,6 +1743,8 @@ MonoBehaviour:
   _AimPos: {x: 0, y: 0}
   _CarrierId:
     Raw: 0
+  _ForcedSurrender:
+    RawValue: 0
   _CarriedFacingRight:
     RawValue: 0
   _IsStunned:
