@@ -6202,6 +6202,9 @@ MonoBehaviour:
     ammo: 0
     reloading: 0
     attachments: []
+    clueId: 
+    caseInfo: 
+    clueClaimed: 0
   Armor: []
   currentWearing: []
 --- !u!114 &3259868755445158632
@@ -6442,7 +6445,7 @@ MonoBehaviour:
   ring: {fileID: 3452607549643097190}
   color: {r: 0, g: 0.91580486, b: 1, a: 0.9}
   diameter: 2.5
-  localOffset: {x: 0, y: -0.4}
+  localOffset: {x: 0, y: -0.5}
   pulseSpeed: 3
   pulseAmount: 0.12
   sortingLayer: 

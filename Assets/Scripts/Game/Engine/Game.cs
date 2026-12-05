@@ -90,6 +90,7 @@ public class Game : MonoBehaviour
             Game.items = Resources.LoadAll<Item>("Add/Item");
             Game.enemies = Resources.LoadAll<EnemyData>("Add/Enemy");
             Game.npcs = Resources.LoadAll<NpcData>("Add/Npc");
+            Game.npcGenders = Resources.LoadAll<NpcGenderProfile>("Add/NpcGender");
             Game.vehicles = LoadVehiclePrefabs();
             Game.player_Class = Resources.LoadAll<PlayerClass>("Add/PlayerClass");
 
@@ -163,6 +164,15 @@ public class Game : MonoBehaviour
         if (vehicles == null || string.IsNullOrEmpty(vehicleID)) return null;
         foreach (GameObject v in vehicles)
             if (string.Equals(v.name, vehicleID, System.StringComparison.OrdinalIgnoreCase)) return v;
+        return null;
+    }
+
+    public static NpcGenderProfile[] npcGenders = new NpcGenderProfile[0];
+
+    public static NpcGenderProfile GetGenderProfile(NpcGender g)
+    {
+        if (npcGenders == null) return null;
+        foreach (var p in npcGenders) if (p != null && p.gender == g) return p;
         return null;
     }
 

@@ -51,6 +51,7 @@ public class ItemEditor : Editor
         DrawStats();
         DrawPassive();
         DrawConsumable();
+        DrawUsable();
         DrawAttack();
 
         serializedObject.ApplyModifiedProperties();
@@ -262,9 +263,18 @@ public class ItemEditor : Editor
             F("model_L", "Held Model L (ItemL)", "Trống = tay trái không hiển thị gì.");
 
             EditorGUILayout.Space();
+            EditorGUILayout.LabelField("World Model Offset (dịch model trên ItemObject)", EditorStyles.boldLabel);
+            F("worldModelOffset", "Offset", "Cộng vào localPosition của Model khi render trên ItemObject. Dùng cho item Building (hoặc prefab có pivot lệch tâm).");
+
+            EditorGUILayout.Space();
             EditorGUILayout.LabelField("Hand Offset (khi cầm trên tay)", EditorStyles.boldLabel);
             F("handOffset_X", "Offset X");
             F("handOffset_Y", "Offset Y");
+
+            EditorGUILayout.Space();
+            EditorGUILayout.LabelField("Held Model Offset (dịch model trong tay)", EditorStyles.boldLabel);
+            F("heldModelOffset", "Offset R", "Cộng vào localPosition model tay phải. Dùng khi root/handle của prefab ở (0,0,0).");
+            F("heldModelOffset_L", "Offset L");
 
             EditorGUILayout.Space();
             EditorGUILayout.LabelField("Hand Animations", EditorStyles.boldLabel);
@@ -379,6 +389,21 @@ public class ItemEditor : Editor
             EditorGUILayout.Space();
 
             DrawModifyList(P("consumeEffect"), "Effects");
+        });
+    }
+
+    private void DrawUsable()
+    {
+        Section("usable", "Click Use (Petrol Can)", () =>
+        {
+            EditorGUILayout.HelpBox("Item không phải vũ khí tấn công, cầm trên tay: click = dùng (Consumable) / đặt xuống đất (Item Type = Building).", MessageType.None);
+            F("isPetrolCan", "Is Petrol Can", "Cầm can trên tay lại gần xe → xe hiện prompt Refuel. Click không làm gì. Nên bật Is Consumable để stack.");
+            if (P("isPetrolCan").boolValue)
+            {
+                F("fillsTank", "Fills Tank", "Mỗi can đổ đầy bình, bỏ qua Fuel Amount.");
+                using (new EditorGUI.DisabledScope(P("fillsTank").boolValue))
+                    F("fuelAmount", "Fuel Amount (L)");
+            }
         });
     }
 

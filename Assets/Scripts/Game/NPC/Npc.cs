@@ -22,6 +22,21 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
 
     public NpcData data;
     public LayerMask obstacleMask;       // tường/vật cản chắn tầm nhìn
+
+    [Tooltip("Số càng lớn → chân bước càng chậm so với tốc độ di chuyển (trước đây nằm trong NpcData)")]
+    public float feetStep = 2f;
+
+    [Header("Đi dạo (chọn hướng ngẫu nhiên + CircleCast tới barrier)")]
+    [Tooltip("Layer barrier chặn đường đi dạo. Trống = dùng obstacleMask")]
+    public LayerMask wanderBarrierMask;
+    [Tooltip("Bán kính CircleCast ≈ nửa bề rộng NPC")]
+    public float wanderProbeRadius = 0.35f;
+    [Tooltip("Quãng đi dạo tối thiểu (hướng bị barrier chặn gần hơn mức này thì bỏ, chọn hướng khác)")]
+    public float wanderMinDistance = 3f;
+    [Tooltip("Số hướng ngẫu nhiên thử mỗi lần chọn điểm; chọn điểm xa NPC khác nhất")]
+    [Min(1)] public int wanderAttempts = 8;
+    [Tooltip("Điểm cách mọi NPC khác (và điểm đến của họ) từ mức này trở lên thì nhận luôn")]
+    public float wanderSpacing = 4f;
     public float interactRange = 2f;
 
     [Header("On-top display (cấu trúc giống Player.onTopDisplay)")]
@@ -43,7 +58,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
     [Tooltip("Animator Body + tay (Override Controller) + ItemR/ItemL. Có component này và Animator Body thì NPC dùng Animator thay cho chân/tay code cũ. Trống = tự tìm trong con")]
     [SerializeField] private CharacterAnimDriver rig;
     [Tooltip("Slot skin (SpriteRenderer). Trống = tự tìm theo tên Head / Hair / Body")]
-    [SerializeField] private Transform skinHead;
+    [SerializeField] private Transform skinHead;   // chỉ để tắt Head sprite (body đã có đầu)
     [SerializeField] private Transform skinHair;
     [SerializeField] private Transform skinBody;
     [SerializeField] private Transform skinLegL;
@@ -71,6 +86,11 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
     [Networked] public float Bravery { get; set; }
     [Networked] public int Guilt { get; set; }          // điểm đầu mối đã thu thập (đủ detectThreshold là bị phát hiện)
     [Networked] public NetworkString<_32> NpcName { get; set; }   // tên 2 chữ duy nhất, vd "Lee Brown"
+    // Ngoại hình (host gán trong NpcSpawner.AssignIdentity, replicate để mọi máy vẽ giống nhau). -1 = giữ sprite prefab
+    [Networked] public int Gender { get; set; }        // NpcGender
+    [Networked] public int OutfitIndex { get; set; }   // NpcGenderProfile.outfits (body + tay)
+    [Networked] public int LegIndex { get; set; }
+    [Networked] public int HairIndex { get; set; }
     [Networked] public int Ammo { get; set; }
     [Networked] public NetworkBool WeaponDrawn { get; set; }
     [Networked] public Vector2 AimPos { get; set; }
@@ -169,7 +189,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
     }
 
     /// <summary>Host gọi trong onBeforeSpawned (GameManager.SpawnNpc).</summary>
-    public void InitOnSpawn(string id, bool? criminal, List<string> evidence)
+    public void InitOnSpawn(string id, bool? criminal, List<string> evidence, CriminalPackage package = null)
     {
         NpcID = id;
         NpcData d = Game.GetNpcData(id);
@@ -188,7 +208,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
         if (criminal == true)
         {
             pendingCriminal = true;     // xử lý ở tick đầu tiên, khi object đã spawn xong
-            pendingPackage = CriminalSystem.Instance != null ? CriminalSystem.Instance.defaultPackage : null;
+            pendingPackage = package != null ? package : (CriminalSystem.Instance != null ? CriminalSystem.Instance.defaultPackage : null);
         }
     }
 
@@ -286,6 +306,12 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
     {
         if (!Object.HasStateAuthority || data == null) return;
 
+        // Giới hạn thời gian tìm ra tội phạm (giờ trong game)
+        deadlinePkg = pkg;
+        deadlineLeft = pkg != null && pkg.timeLimitHours > 0f ? pkg.timeLimitHours : -1f;
+        if (deadlineLeft > 0f)
+            GameManager.Instance.NotifyAll($"New case: {pkg.CaseName}. Find the suspect within {pkg.timeLimitHours:0.#} hours.");
+
         RemoveClues(Runner);
         IsCriminal = true;
         Guilt = 0;
@@ -303,6 +329,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
     public void ClearCriminal()
     {
         if (!Object.HasStateAuthority) return;
+        deadlineLeft = -1f; deadlinePkg = null;
         RemoveClues(Runner);
         IsCriminal = false;
         Guilt = 0;
@@ -319,6 +346,47 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
     public void AddClue(ClueData clue, NetworkId worldObject)
     {
         if (clue != null) clues.Add(new ClueState { data = clue, worldObject = worldObject });
+    }
+
+    /// <summary>
+    /// Host: người chơi nhặt một item đầu mối (ItemObject). Tìm NPC đang giữ đầu mối đó và cộng điểm. Trả về true nếu khớp.
+    /// Chỉ tính một lần: PlayerInventory đánh dấu ItemInstance.clueClaimed nên nhặt lại / bán rồi mua lại không cộng nữa.
+    /// </summary>
+    public static bool ClaimClueItem(NetworkId itemObject, Player by)
+    {
+        for (int i = 0; i < All.Count; i++)
+        {
+            Npc npc = All[i];
+            if (npc == null || npc.Object == null || !npc.Object.IsValid || !npc.Object.HasStateAuthority) continue;
+            if (npc.clues.Exists(x => x.worldObject == itemObject))
+            {
+                npc.CollectClue(itemObject, by);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    // Đồng hồ giới hạn thời gian (host): giờ trong game còn lại, < 0 = không có
+    private float deadlineLeft = -1f;
+    private CriminalPackage deadlinePkg;
+
+    private void TickDeadline(float dt)
+    {
+        if (deadlineLeft < 0f || !IsCriminal || CarrierId.IsValid) return;   // đang bị mang đi: tạm dừng
+
+        deadlineLeft -= dt * DayNightCycle2D.timeScale * 24f / Mathf.Max(1f, DayNightCycle2D.DayDuration);
+        if (deadlineLeft > 0f) return;
+
+        deadlineLeft = -1f;
+        CriminalPackage pkg = deadlinePkg;
+        int penalty = pkg != null ? pkg.failReputationPenalty : 0;
+        string caseName = pkg != null ? pkg.CaseName : "case";
+
+        if (penalty > 0) ReputationSystem.Add(-penalty, "Case unsolved: " + caseName);
+        GameManager.Instance.NotifyAll($"Case unsolved: {caseName}. The suspect got away. -{penalty} reputation.");
+
+        if (pkg == null || pkg.escapeOnTimeout) Runner.Despawn(Object);   // Despawned → RemoveClues: đầu mối còn trên đất biến mất
     }
 
     /// <summary>ClueObject gọi khi người chơi nhặt đầu mối ngoài thế giới.</summary>
@@ -353,6 +421,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
     private void OnDetected(Player by)
     {
         detected = true;
+        if (deadlinePkg != null && deadlinePkg.deadlineEnd == CriminalPackage.DeadlineEnd.Detected) deadlineLeft = -1f;   // đã tìm ra
         RemoveClues(Runner);
 
         if (State == NpcState.Down || State == NpcState.Surrender) return;
@@ -390,6 +459,8 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
         }
 
         float dt = Runner.DeltaTime;
+        TickDeadline(dt);
+        if (Object == null || !Object.IsValid) return;   // vừa trốn thoát (despawn)
         stunTimer -= dt;
         IsStunned = stunTimer > 0f;
         attackTimer -= dt;
@@ -827,24 +898,60 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
             transform);
     }
 
-    // ── Skin theo NpcData (giống Player.ApplyClass): sprite null = giữ nguyên của prefab ──
+    // ── Skin theo giới tính + outfit (NpcGenderProfile). NpcData chỉ còn là thuộc tính. Sprite null = giữ của prefab ──
     private void ApplySkin()
     {
         if (data == null) return;
-        SetSprite(data.headSprite, skinHead != null ? skinHead : FindChild("Head"));
-        SetSprite(data.hairSprite, skinHair != null ? skinHair : FindChild("Hair"));
-        SetSprite(data.bodySprite, skinBody != null ? skinBody : FindChild("Body"));
-        SetSprite(data.legSprite, skinLegL != null ? skinLegL : legL);
-        SetSprite(data.legSprite, skinLegR != null ? skinLegR : legR);
+
+        // Body đã có đầu → tắt Head sprite của prefab
+        Transform head = skinHead != null ? skinHead : FindChild("Head");
+        if (head != null) { var hsr = head.GetComponent<SpriteRenderer>(); if (hsr != null) hsr.enabled = false; }
+
+        NpcGender g = (NpcGender)(byte)Mathf.Clamp(Gender, 0, 255);
+        NpcGenderProfile profile = NpcSpawner.Instance != null ? NpcSpawner.Instance.GetProfile(g) : Game.GetGenderProfile(g);
+        NpcOutfit outfit = profile != null ? profile.GetOutfit(OutfitIndex) : null;
+
+        ApplyHair(profile);
+
+        // Body + tay luôn cùng một outfit
+        SetSprite(outfit != null ? outfit.bodySprite : null, skinBody != null ? skinBody : FindChild("Body"));
+        Sprite hand = outfit != null ? outfit.handSprite : null;
         if (skinHandL != null || skinHandR != null)
         {
-            SetSprite(data.handSprite, skinHandL);
-            SetSprite(data.handSprite, skinHandR);
+            SetSprite(hand, skinHandL);
+            SetSprite(hand, skinHandR);
         }
-        else SetSprite(data.handSprite, mainHand);
+        else SetSprite(hand, mainHand);
 
-        // Controller Body theo data (giống PlayerClass.animatorController); trống = giữ controller của prefab
-        if (rig != null && data.animatorController != null) rig.SetBodyController(data.animatorController);
+        Sprite leg = profile != null ? profile.GetLeg(LegIndex) : null;
+        SetSprite(leg, skinLegL != null ? skinLegL : legL);
+        SetSprite(leg, skinLegR != null ? skinLegR : legR);
+
+        // Controller Body theo outfit; outfit không có = giữ controller của prefab
+        if (rig != null && outfit != null && outfit.animatorController != null) rig.SetBodyController(outfit.animatorController);
+    }
+
+    private void ApplyHair(NpcGenderProfile profile)
+    {
+        Transform hair = skinHair != null ? skinHair : FindChild("Hair");
+        if (hair == null) { Debug.LogWarning("[Npc] Prefab NPC không có object con tên 'Hair' (hoặc chưa gán skinHair) — NPC sẽ không có tóc.", this); return; }
+
+        Sprite sprite = profile != null ? profile.GetHair(HairIndex) : null;
+        if (sprite == null)
+        {
+            if (profile == null) Debug.LogWarning("[Npc] Không tìm thấy NpcGenderProfile cho Gender=" + Gender + " — kiểm tra ô male/female trên NpcSpawner.", this);
+            else if (profile.hairs.Count == 0) Debug.LogWarning("[Npc] NpcGenderProfile '" + profile.name + "' chưa có sprite tóc (hairs trống) — bấm Import trên profile.", this);
+            return;
+        }
+
+        SpriteRenderer sr = hair.GetComponent<SpriteRenderer>();
+        if (sr == null) sr = hair.GetComponentInChildren<SpriteRenderer>(true);
+        if (sr == null) { Debug.LogWarning("[Npc] 'Hair' không có SpriteRenderer.", this); return; }
+
+        sr.sprite = sprite;
+        sr.enabled = true;                              // prefab có thể để tắt vì trước đây chưa có sprite
+        sr.gameObject.SetActive(true);
+        for (Transform t = sr.transform.parent; t != null && t != transform; t = t.parent) t.gameObject.SetActive(true);
     }
 
     private static void SetSprite(Sprite s, Transform t)
@@ -890,43 +997,67 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
         rb.linearVelocity = (next - rb.position).normalized * speed;
     }
 
-    /// <summary>Điểm đến khi đi dạo: node gần trong bán kính wander (hoặc node gần nhất), không có node thì điểm ngẫu nhiên.</summary>
+    /// <summary>
+    /// Điểm đến khi đi dạo: chọn hướng ngẫu nhiên, CircleCast (bán kính wanderProbeRadius) theo hướng đó tới tối đa
+    /// wanderRadius; chạm barrier thì dừng ngay trước barrier. Lấy vài ứng viên rồi chọn điểm xa các NPC khác nhất
+    /// để NPC tản ra thay vì dồn về cùng một node. Node của spawner chỉ còn dùng cho chạy trốn.
+    /// </summary>
     private bool PickWanderDestination(out Vector2 result)
     {
         NpcSpawner spawner = NpcSpawner.Instance;
-        Transform skip = lastNode;
+        LayerMask mask = wanderBarrierMask.value != 0 ? wanderBarrierMask : obstacleMask;
+        float maxDist = Mathf.Max(1f, data.wanderRadius);
+        float minDist = Mathf.Min(wanderMinDistance, maxDist);
 
-        // Thử nhiều ứng viên; chỉ nhận điểm nằm trên NavMesh, đủ xa và THỰC SỰ đi tới được
-        for (int attempt = 0; attempt < 8; attempt++)
+        bool found = false;
+        Vector2 best = rb.position;
+        float bestScore = float.MinValue;
+
+        for (int attempt = 0; attempt < wanderAttempts; attempt++)
         {
-            Vector2 cand;
-            bool ok;
+            Vector2 dir = Random.insideUnitCircle.normalized;
+            if (dir.sqrMagnitude < 0.01f) continue;
 
-            if (spawner != null && spawner.HasNodes && attempt < 5)
-            {
-                Transform node = spawner.PickWanderNode(rb.position, data.wanderRadius, skip, ZoneIndex);
-                if (node == null) { skip = null; continue; }
-                skip = node;                                      // ứng viên bị loại sẽ không bị chọn lại
-                ok = SnapToNavMesh(node.position, out cand);
-                if (ok && IsReachable(rb.position, cand)) { lastNode = node; result = cand; return true; }
-                continue;
-            }
+            float dist = Random.Range(minDist, maxDist);
+            RaycastHit2D hit = Physics2D.CircleCast(rb.position, wanderProbeRadius, dir, dist, mask);
+            if (hit.collider != null) dist = Mathf.Max(0f, hit.distance - 0.05f);   // dừng sát barrier
+            if (dist < minDist) continue;                                         // hướng bị chặn quá gần → thử hướng khác
 
-            if (spawner != null && spawner.TryGetZonePoint(ZoneIndex, out Vector2 zonePoint))
-                ok = SnapToNavMesh(zonePoint, out cand);
-            else
-            {
-                // Điểm ngẫu nhiên trong vòng bán kính wander, tránh điểm quá gần chỗ đang đứng
-                float r = Random.Range(data.wanderRadius * 0.4f, Mathf.Max(1f, data.wanderRadius));
-                Vector2 p = rb.position + Random.insideUnitCircle.normalized * r;
-                ok = SnapToNavMesh(p, out cand);
-            }
+            Vector2 p = rb.position + dir * dist;
+            if (!SnapToNavMesh(p, out Vector2 cand)) continue;
+            if (Vector2.Distance(rb.position, cand) < minDist * 0.5f) continue;
+            if (spawner != null && !spawner.IsNearZone(cand, ZoneIndex, spawner.zoneWanderMargin)) continue;
+            if (!IsReachable(rb.position, cand)) continue;
 
-            if (ok && Vector2.Distance(rb.position, cand) > 1f && IsReachable(rb.position, cand)) { result = cand; return true; }
+            // Điểm càng xa NPC khác (vị trí + điểm đến của họ) càng tốt
+            float score = NearestOtherNpcDistance(cand);
+            if (score > bestScore) { bestScore = score; best = cand; found = true; }
+            if (score >= wanderSpacing) break;                                    // đã đủ thưa, không cần thử tiếp
         }
+
+        if (found) { result = best; return true; }
+
+        // Không hướng nào dùng được (kẹt giữa các barrier): điểm ngẫu nhiên trong zone
+        if (spawner != null && spawner.TryGetZonePoint(ZoneIndex, out Vector2 zonePoint) &&
+            SnapToNavMesh(zonePoint, out Vector2 zc) && Vector2.Distance(rb.position, zc) > 1f && IsReachable(rb.position, zc))
+        { result = zc; return true; }
 
         result = rb.position;
         return false;
+    }
+
+    private float NearestOtherNpcDistance(Vector2 p)
+    {
+        float best = float.MaxValue;
+        for (int i = 0; i < All.Count; i++)
+        {
+            Npc n = All[i];
+            if (n == null || n == this) continue;
+            float d = Vector2.Distance(p, n.rb != null ? n.rb.position : (Vector2)n.transform.position);
+            if (d < best) best = d;
+            if (n.hasDest) { d = Vector2.Distance(p, n.dest); if (d < best) best = d; }
+        }
+        return best;
     }
 
     private NavMeshPath _wanderPath;
@@ -1538,7 +1669,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
     {
         float speed = visualVel.magnitude;
         float dirSign = (visualVel.x >= 0f) == facingRight ? 1f : -1f;   // +1 đi về phía nhìn, -1 đi lùi
-        float walkDir = dirSign * (speed / Mathf.Max(data.feetStep, 0.01f));
+        float walkDir = dirSign * (speed / Mathf.Max(feetStep, 0.01f));
         bool running = State == NpcState.Fleeing || (State == NpcState.Aggro && moving);
 
         rig.SetBody(moving, speed, walkDir, Lying, running, IsStunned, State == NpcState.Talking);
@@ -1635,8 +1766,10 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
 
         bool armed = WeaponDrawn && data.weapon != null;
 
-        // Hướng nhìn: về phía mục tiêu khi cầm vũ khí, ngược lại theo hướng đi (đứng yên thì giữ hướng cũ)
-        if (armed) facingRight = AimPos.x >= pos.x;
+        // Hướng nhìn: về phía mục tiêu khi cầm vũ khí; đang chat thì luôn nhìn người chơi (AimPos = vị trí người đang chat,
+        // host cập nhật mỗi tick nên mọi máy giống nhau); ngược lại theo hướng đi (đứng yên thì giữ hướng cũ)
+        bool talking = State == NpcState.Talking;
+        if (armed || talking) facingRight = AimPos.x >= pos.x;
         else if (Mathf.Abs(visualVel.x) > 0.05f) facingRight = visualVel.x > 0f;
 
         Vector3 scale = model.localScale;
@@ -1645,11 +1778,10 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
 
         if (useRig) DriveRig(moving, armed);
 
-        // Main hand luôn bám theo một hướng như tay của Player: nhắm về AimPos khi rút vũ khí,
-        // ngược lại theo hướng đi / hướng nhìn. Chỉ vũ khí (Item) mới ẩn khi không bị đe doạ.
+        // Tay chỉ xoay (nhắm về AimPos) khi rút vũ khí lúc aggro. Idle / đi / chạy / chat: tay ở tư thế gốc
+        // (hướng theo mặt nhìn, KHÔNG xoay theo hướng đi) — hết aggro tay tự nội suy về tư thế gốc.
         Vector2 dir;
         if (armed) dir = AimPos - pos;
-        else if (visualVel.sqrMagnitude > 0.04f) dir = visualVel;
         else dir = facingRight ? Vector2.right : Vector2.left;
         if (dir.sqrMagnitude > 0.0001f) handDir = dir.normalized;
 

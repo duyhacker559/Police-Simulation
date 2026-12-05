@@ -77,7 +77,8 @@ public enum ItemType
     Armor,
     Consumable,
     QuestItem,
-    Building
+    Building,
+    Evidence   // vật chứng vụ án (đầu mối dạng item): không stack, mang dữ liệu vụ án trong ItemInstance, có thể bán
 }
 
 [System.Serializable]
@@ -123,6 +124,10 @@ public class Item : ScriptableObject
 
     public GameObject model;
 
+    [Header("World model offset (dịch model khi rơi ngoài thế giới / ItemObject)")]
+    [Tooltip("Cộng vào localPosition của model trên ItemObject. Dùng khi root/pivot của prefab lệch khỏi tâm item")]
+    public Vector2 worldModelOffset = Vector2.zero;
+
     // Held models (rig Animator của player): hiển thị ở ItemR / ItemL khi cầm trên tay.
     // model_R trống → tay phải dùng `model`; model_L trống → tay trái không hiển thị gì.
     public GameObject model_R;
@@ -140,6 +145,12 @@ public class Item : ScriptableObject
     public AnimationClip reloadAnimation;
     [Tooltip("Phát 1 lần khi vừa đổi sang item này (trigger)")]
     public AnimationClip equipAnimation;
+
+    [Header("Held model offset (dịch model trong slot ItemR / ItemL)")]
+    [Tooltip("Cộng vào localPosition của model cầm tay phải. Dùng khi root/handle của prefab ở (0,0,0) khiến item không nằm giữa tay")]
+    public Vector2 heldModelOffset = Vector2.zero;
+    [Tooltip("Như trên, cho model tay trái (model_L)")]
+    public Vector2 heldModelOffset_L = Vector2.zero;
 
     // Storage Stats
 
@@ -245,6 +256,17 @@ public class Item : ScriptableObject
     public GameObject projectile;
     public ProjectileItem projectileDat;
     public string projectilePath = "";
+
+    /// <summary>Item không phải vũ khí tấn công: click khi cầm = dùng (consumable) / đặt xuống đất (Building). Chỉ nhận click 1 lần, không giữ chuột.</summary>
+    public bool IsClickUse => !canShoot && !canMelee;
+
+    [Header("Fuel (Petrol Can)")]
+    [Tooltip("Item là bình xăng: cầm trên tay (hoặc có trong túi, tuỳ Vehicle.refuelRequiresHolding) thì xe gần đó hiện prompt Refuel; xong mất 1 can. Click không làm gì. Nên bật isConsumable để stack")]
+    public bool isPetrolCan = false;
+    [Tooltip("Số lít xăng mỗi can đổ vào xe (phần vượt quá bình chứa bị bỏ phí)")]
+    [Min(0f)] public float fuelAmount = 2f;
+    [Tooltip("Bật: mỗi can đổ ĐẦY bình xe, bỏ qua Fuel Amount")]
+    public bool fillsTank = false;
 
     // Other
     public List<MonoBehaviour> options;

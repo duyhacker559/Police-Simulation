@@ -988,8 +988,8 @@ public class Player : NetworkBehaviour, IStunnable, IPromptSource
         _heldBuilt = true;
 
         // Render: model trên tay đọc từ Held Item Data
-        HeldModelR = BuildHeldModel(itemR, data != null ? data.HeldModelR : null);
-        HeldModelL = BuildHeldModel(itemL, data != null ? data.model_L : null);
+        HeldModelR = BuildHeldModel(itemR, data != null ? data.HeldModelR : null, data != null ? data.heldModelOffset : Vector2.zero);
+        HeldModelL = BuildHeldModel(itemL, data != null ? data.model_L : null, data != null ? data.heldModelOffset_L : Vector2.zero);
 
         // Animation: clip của Held Item Data ghi đè clip base trong layer Item.
         // Item thiếu holdAnimation thì dùng holdAnimation của Empty Hand để tay không bị đứng yên.
@@ -1005,7 +1005,7 @@ public class Player : NetworkBehaviour, IStunnable, IPromptSource
 
     private bool _heldBuilt;
 
-    private static Transform BuildHeldModel(Transform slot, GameObject prefab)
+    private static Transform BuildHeldModel(Transform slot, GameObject prefab, Vector2 offset)
     {
         if (slot == null) return null;
 
@@ -1014,6 +1014,7 @@ public class Player : NetworkBehaviour, IStunnable, IPromptSource
 
         GameObject go = Instantiate(prefab, slot);
         go.name = "Model";
+        go.transform.localPosition += (Vector3)offset;   // Item.heldModelOffset: dịch model khi root prefab không ở giữa
 
         // Vẽ sau (dưới) bàn tay nếu HandR/HandL có SpriteRenderer, như cách cũ
         SpriteRenderer handSr = slot.parent != null ? slot.parent.GetComponent<SpriteRenderer>() : null;
@@ -1067,7 +1068,7 @@ public class Player : NetworkBehaviour, IStunnable, IPromptSource
         Vehicle veh = IsDriving ? CurrentVehicle : null;
         bool driving = veh != null;
         float accel = acceleration, decel = deceleration;
-        if (driving) { maxSpeed = veh.maxSpeed; accel = veh.acceleration; decel = veh.deceleration; }
+        if (driving) { maxSpeed = veh.CurrentMaxSpeed; accel = veh.acceleration; decel = veh.deceleration; }
         else if (IsCarrying) maxSpeed *= carrySpeedMultiplier;   // mang NPC thì chậm lại
 
         float dt = Runner.DeltaTime;

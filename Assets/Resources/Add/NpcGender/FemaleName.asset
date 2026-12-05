@@ -1,0 +1,116 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fc0fe9ef9ef32634b8ddc2a077eab136, type: 3}
+  m_Name: FemaleName
+  m_EditorClassIdentifier: 
+  firstNames:
+  - Alice
+  - Amelia
+  - Anna
+  - Ava
+  - Abigail
+  - Audrey
+  - Aria
+  - Aurora
+  - Bella
+  - Beatrice
+  - Charlotte
+  - Chloe
+  - Clara
+  - Celine
+  - Daisy
+  - Eleanor
+  - Elena
+  - Emily
+  - Emma
+  - Evelyn
+  - Ella
+  - Grace
+  - Hannah
+  - Harper
+  - Isabella
+  - Ivy
+  - Jasmine
+  - Jessica
+  - Lily
+  - Lucy
+  - Luna
+  - Maya
+  - Mia
+  - Mila
+  - Naomi
+  - Natalie
+  - Nora
+  - Olivia
+  - Penelope
+  - Rose
+  - Sophia
+  - Sofia
+  - Stella
+  - Sarah
+  - Victoria
+  - Violet
+  - Zoe
+  - Zara
+  - Julia
+  - Katherine
+  lastNames:
+  - Anderson
+  - Baker
+  - Bennett
+  - Brooks
+  - Brown
+  - Campbell
+  - Carter
+  - Clark
+  - Collins
+  - Cook
+  - Cooper
+  - Davis
+  - Edwards
+  - Evans
+  - Foster
+  - Garcia
+  - Green
+  - Harris
+  - Hill
+  - Hughes
+  - Jackson
+  - Johnson
+  - Kelly
+  - King
+  - Lee
+  - Lewis
+  - Martin
+  - Miller
+  - Mitchell
+  - Morgan
+  - Morris
+  - Nelson
+  - Parker
+  - Perry
+  - Phillips
+  - Reed
+  - Richardson
+  - Roberts
+  - Scott
+  - Smith
+  - Taylor
+  - Thomas
+  - Thompson
+  - Turner
+  - Walker
+  - White
+  - Wilson
+  - Wood
+  - Wright
+  - Young

@@ -74,7 +74,8 @@ public class ItemObject : NetworkBehaviour, IPromptSource
         {
             GameObject newModel = Instantiate(Data.itemRef.model, model);
 
-            newModel.transform.localPosition = Vector3.zero;
+            // Item.worldModelOffset: dịch model khi render trên ItemObject (cần cho item Building có pivot lệch)
+            newModel.transform.localPosition = (Vector3)Data.itemRef.worldModelOffset;
 
             model = newModel.transform;
 

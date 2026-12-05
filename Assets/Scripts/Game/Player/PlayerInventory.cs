@@ -322,6 +322,7 @@ public class PlayerInventory : NetworkBehaviour
     {
         ItemInstance item = GetItemInstanceFromID(id);
         if (item == null || !item.itemRef.isConsumable || item.amount <= 0) return;
+        if (item.itemRef.isPetrolCan) return;   // không tự tiêu hao: chỉ dùng qua Vehicle (Refuel)
 
         Rpc_UseItem(id, pos, look);
     }
@@ -387,6 +388,12 @@ public class PlayerInventory : NetworkBehaviour
     {
         if (item == null || !Items.Contains(item)) return;
 
+        if (item.itemRef.isPetrolCan)
+        {
+            // Bình xăng không tự dùng: nó chỉ mở prompt đổ xăng ở xe (Vehicle.RefuelPrompt) khi cầm trên tay
+            return;
+        }
+
         if (item.itemRef.isConsumable && item.amount > 0)
         {
             Vector2 fireDirection = (Camera.main.ScreenToWorldPoint(Input.mousePosition) - transform.position).normalized;
@@ -407,6 +414,32 @@ public class PlayerInventory : NetworkBehaviour
     // ===================== Hành động do PromptSystem gọi =====================
 
     public bool HasMedkit() { return CheckForMedkit() >= 0; }
+
+    /// <summary>Bình xăng đầu tiên còn trong túi (mọi máy đọc được), null nếu không có.</summary>
+    public ItemInstance FindPetrolCan()
+    {
+        foreach (ItemInstance it in Items)
+            if (it != null && it.itemRef != null && it.itemRef.isPetrolCan && it.amount > 0) return it;
+        return null;
+    }
+
+    /// <summary>Bình xăng ĐANG CẦM trên tay (null nếu tay không cầm bình xăng).</summary>
+    public ItemInstance HeldPetrolCan()
+    {
+        ItemInstance h = holdingItem;
+        return h != null && h.itemRef != null && h.itemRef.isPetrolCan && h.amount > 0 ? h : null;
+    }
+
+    /// <summary>CHỈ host: trừ 1 bình xăng, trả về Item đã trừ (null nếu không có). heldOnly = chỉ lấy bình đang cầm.</summary>
+    public Item ConsumePetrolCan(bool heldOnly = false)
+    {
+        ItemInstance can = heldOnly ? HeldPetrolCan() : FindPetrolCan();
+        if (can == null) return null;
+        Item data = can.itemRef;
+        can.amount--;
+        SyncItem(can);
+        return data;
+    }
 
     /// <summary>Hồi sinh người chơi đã ngã (giữ đủ phím; cần Medkit).</summary>
     public void TryRevive(Player target)
@@ -560,6 +593,16 @@ public class PlayerInventory : NetworkBehaviour
                                 }
                             }
                         }
+
+                        // Vật chứng vụ án: lần nhặt ĐẦU TIÊN cộng điểm đầu mối cho NPC (như ClueObject); các lần sau (nhặt lại, mua bán) không cộng
+                        string toast = null;
+                        if (itemData.IsCaseEvidence && !itemData.clueClaimed)
+                        {
+                            itemData.clueClaimed = true;
+                            bool linked = Npc.ClaimClueItem(item.GetComponent<NetworkObject>().Id, player);
+                            toast = linked ? $"{itemData.itemRef.itemName} collected — it points to a suspect." : null;
+                        }
+                        if (toast != null) player.Rpc_Toast(toast);
 
                         string json = new ItemInstanceSender(itemData).ToJson();
                         AddItem(itemData);
@@ -1169,6 +1212,15 @@ public class PlayerInventory : NetworkBehaviour
 
     public void Attack()
     {
+        // Item không phải vũ khí tấn công: click = đặt (Building) / đổ xăng (Petrol Can) / dùng (Consumable)
+        ItemInstance held = holdingItem;
+        if (held != null && held.itemRef != null && held.itemRef.IsClickUse && held.amount > 0)
+        {
+            if (held.itemRef._itemType == ItemType.Building) DropItem(held, 1);   // Building: đặt = thả đúng item đó xuống tại vị trí người chơi
+            else UseItem(held);   // consumable → dùng; Petrol Can / quest item → không làm gì (Petrol Can chỉ mở prompt ở xe)
+            return;
+        }
+
         if (CanAttack())
         {
             Vector2 fireDirection = (Camera.main.ScreenToWorldPoint(Input.mousePosition) - transform.position).normalized;

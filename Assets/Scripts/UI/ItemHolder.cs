@@ -14,11 +14,17 @@ public class ItemHolder : MonoBehaviour, IDropHandler
 
     [SerializeReference] private bool sell = false;
 
+    /// <summary>Ô cầm trên tay ("Weapon") nhận mọi item trừ Armor (Armor có ô mặc riêng).</summary>
+    private bool AcceptsAnyHeldItem()
+    {
+        return ItemType == "Weapon" && !string.IsNullOrEmpty(DragPayload.dragType) && DragPayload.dragType != "Armor";
+    }
+
     public void OnDrop(PointerEventData eventData)
     {
         if (DragPayload.ItemData != null)
         {
-            if (DragPayload.dragType == ItemType || sell)
+            if (DragPayload.dragType == ItemType || sell || AcceptsAnyHeldItem())
             {
                 if (ItemType == "Armor" && !sell)
                 {

@@ -56,6 +56,15 @@ public class DayNightCycle2D : NetworkBehaviour
     public static float timeScale = 1f;
 
     static public int currentDay = 1;
+
+    /// <summary>
+    /// Số vòng lặp của daySpawn (1-based): ngày 1..N = loop 1, ngày N+1..2N = loop 2... (N = daySpawn.Count - 1,
+    /// cùng chu kỳ với Generate). NpcSpawner dùng để tăng weight NPC khó.
+    /// </summary>
+    static public int LoopCount { get; private set; } = 1;
+
+    /// <summary>Bắn khi kết thúc kịch bản daySpawn (ngày cuối của kịch bản xong) và loop tăng +1; tham số = LoopCount mới.</summary>
+    public static event System.Action<int> LoopCompleted;
     static public int hour = 0;
     static public int minute = 0;
 
@@ -73,7 +82,10 @@ public class DayNightCycle2D : NetworkBehaviour
     public ZoneGroup[] zoneGroups;
 
     [Space]
-    public List<DaySpawn> daySpawn = new List<DaySpawn>();
+    public List<DaySpawn> daySpawn = new List<DaySpawn>();   // Legacy: chỉ dùng khi dailyTasks trống
+
+    [Tooltip("Kịch bản theo ngày: phần tử n = ngày n (phần tử 0 để trống). Có phần tử → dùng thay cho daySpawn")]
+    public List<DailyTask> dailyTasks = new List<DailyTask>();
 
     private void Awake()
     {
@@ -114,41 +126,45 @@ public class DayNightCycle2D : NetworkBehaviour
         return default;
     }
 
+    /// <summary>Số ngày của một vòng kịch bản. Phần tử 0 của danh sách là chỗ trống (ngày 1 = phần tử 1), nên trừ 1.</summary>
+    private int CycleLength => Mathf.Max(1, (UseDailyTasks ? dailyTasks.Count : daySpawn.Count) - 1);
+
+    /// <summary>Có DailyTask thì dùng DailyTask; danh sách trống thì rơi về daySpawn cũ (Gen).</summary>
+    private bool UseDailyTasks => dailyTasks != null && dailyTasks.Count > 0;
+
     void Generate(int _day)
     {
         // Runner chưa sẵn sàng (trước Spawned) hoặc không phải server thì bỏ qua.
         if (Runner == null || !Runner.IsServer) return;
 
-        int maxDay    = daySpawn.Count - 1;
+        int maxDay    = CycleLength;
         int day       = ((_day - 1) % maxDay + maxDay) % maxDay + 1;
         int multiplier = math.clamp((int)Mathf.Ceil(_day / maxDay), 1, 10);
 
+        if (UseDailyTasks)
+        {
+            DailyTask daily = day < dailyTasks.Count ? dailyTasks[day] : null;
+            if (daily == null) return;
+
+            foreach (DailyTask.Task task in daily.tasks)
+            {
+                if (task == null) continue;
+                if (!(task.time < timeOfDay && _timeOfDay < task.time)) continue;
+                _timeOfDay = task.time;
+                RunTask(task, multiplier);
+            }
+            return;
+        }
+
+        // ── Legacy: daySpawn (Gen) ───────────────────────────────────────
+        if (day >= daySpawn.Count) return;
         foreach (Gen genAction in daySpawn[day].Data)
         {
             if (genAction.time < timeOfDay && _timeOfDay < genAction.time)
             {
                 _timeOfDay = genAction.time;
 
-                if (genAction.enemyPackage != null)
-                foreach (EnemyPackage.Entry enemyPackage in genAction.enemyPackage.entries)
-                {
-                    if (enemyPackage == null || enemyPackage.group == null) continue;
-                    for (int i = 0; i < enemyPackage.amount * multiplier; i++)
-                    {
-                        int randomPlace      = UnityEngine.Random.Range(0, zoneGroups[genAction.zoneGroup].EnemyZone.Count);
-                        EnemyData randomEnemy = GetRandomWeightedItem<EnemyData>(enemyPackage.group.groups);
-                        if ((randomEnemy.isBoss && GameManager.bossCount < 1) || !randomEnemy.isBoss)
-                        {
-                            GameManager.SpawnEnemy(
-                                randomEnemy.ID,
-                                GetRandomPositionInBarrier(
-                                    zoneGroups[genAction.zoneGroup].EnemyZone[randomPlace].GetComponent<BoxCollider2D>(),
-                                    new Vector2(0.1f, 0.1f)
-                                )
-                            );
-                        }
-                    }
-                }
+                SpawnEnemyPackage(genAction.enemyPackage, genAction.zoneGroup, multiplier);
 
                 // Criminal package: cùng mốc giờ với spawn enemy / item
                 if (genAction.criminalPackage != null)
@@ -162,26 +178,99 @@ public class DayNightCycle2D : NetworkBehaviour
                     }
                 }
 
-                if (genAction.itemPackage != null)
-                foreach (ItemPackage.Entry itemPackage in genAction.itemPackage.entries)
+                SpawnItemPackage(genAction.itemPackage, genAction.zoneGroup);
+            }
+        }
+    }
+
+    // ── Thực thi task (host) ─────────────────────────────────────────────
+
+    private void RunTask(DailyTask.Task task, int multiplier)
+    {
+        switch (task.type)
+        {
+            case DailyTaskType.Enemy:
+                SpawnEnemyPackage(task.enemyPackage, task.zoneGroup, multiplier);
+                break;
+
+            case DailyTaskType.Item:
+                SpawnItemPackage(task.itemPackage, task.zoneGroup);
+                break;
+
+            case DailyTaskType.SpawnNPC:
+                SpawnCriminalNpcs(task);
+                break;
+        }
+    }
+
+    private bool ValidZoneGroup(int zoneGroup)
+    {
+        if (zoneGroups != null && zoneGroup >= 0 && zoneGroup < zoneGroups.Length) return true;
+        Debug.LogWarning($"[DayNightCycle2D] zoneGroup {zoneGroup} không tồn tại (có {(zoneGroups != null ? zoneGroups.Length : 0)} zone group).");
+        return false;
+    }
+
+    private void SpawnEnemyPackage(EnemyPackage package, int zoneGroup, int multiplier)
+    {
+        if (package == null || !ValidZoneGroup(zoneGroup)) return;
+        List<Transform> zones = zoneGroups[zoneGroup].EnemyZone;
+        if (zones == null || zones.Count == 0) { Debug.LogWarning($"[DayNightCycle2D] zoneGroup {zoneGroup} chưa có EnemyZone."); return; }
+
+        foreach (EnemyPackage.Entry enemyPackage in package.entries)
+        {
+            if (enemyPackage == null || enemyPackage.group == null) continue;
+            for (int i = 0; i < enemyPackage.amount * multiplier; i++)
+            {
+                int randomPlace      = UnityEngine.Random.Range(0, zones.Count);
+                EnemyData randomEnemy = GetRandomWeightedItem<EnemyData>(enemyPackage.group.groups);
+                if (randomEnemy == null) continue;
+                if ((randomEnemy.isBoss && GameManager.bossCount < 1) || !randomEnemy.isBoss)
                 {
-                    if (itemPackage == null || itemPackage.group == null) continue;
-                    for (int i = 0; i < itemPackage.amount; i++)
-                    {
-                        int randomPlace         = UnityEngine.Random.Range(0, zoneGroups[genAction.zoneGroup].ItemZone.Count);
-                        ItemInstance randomItem  = GetRandomWeightedItem<ItemInstance>(itemPackage.group.Items);
-                        GameManager.SpawnItem(
-                            randomItem,
-                            GetRandomPositionInBarrier(
-                                zoneGroups[genAction.zoneGroup].ItemZone[randomPlace].GetComponent<BoxCollider2D>(),
-                                new Vector2(0.1f, 0.1f)
-                            ),
-                            quaternion.identity
-                        );
-                    }
+                    GameManager.SpawnEnemy(
+                        randomEnemy.ID,
+                        GetRandomPositionInBarrier(
+                            zones[randomPlace].GetComponent<BoxCollider2D>(),
+                            new Vector2(0.1f, 0.1f)
+                        )
+                    );
                 }
             }
         }
+    }
+
+    private void SpawnItemPackage(ItemPackage package, int zoneGroup)
+    {
+        if (package == null || !ValidZoneGroup(zoneGroup)) return;
+        List<Transform> zones = zoneGroups[zoneGroup].ItemZone;
+        if (zones == null || zones.Count == 0) { Debug.LogWarning($"[DayNightCycle2D] zoneGroup {zoneGroup} chưa có ItemZone."); return; }
+
+        foreach (ItemPackage.Entry itemPackage in package.entries)
+        {
+            if (itemPackage == null || itemPackage.group == null) continue;
+            for (int i = 0; i < itemPackage.amount; i++)
+            {
+                int randomPlace         = UnityEngine.Random.Range(0, zones.Count);
+                ItemInstance randomItem  = GetRandomWeightedItem<ItemInstance>(itemPackage.group.Items);
+                if (randomItem == null) continue;
+                GameManager.SpawnItem(
+                    randomItem,
+                    GetRandomPositionInBarrier(
+                        zones[randomPlace].GetComponent<BoxCollider2D>(),
+                        new Vector2(0.1f, 0.1f)
+                    ),
+                    quaternion.identity
+                );
+            }
+        }
+    }
+
+    /// <summary>Task SpawnNPC: spawn `amount` NPC tội phạm. npcData có → override; không thì NpcSpawner random theo weight.</summary>
+    private void SpawnCriminalNpcs(DailyTask.Task task)
+    {
+        if (NpcSpawner.Instance == null) { Debug.LogWarning("[DayNightCycle2D] Task SpawnNPC nhưng scene thiếu NpcSpawner."); return; }
+
+        for (int i = 0; i < Mathf.Max(1, task.amount); i++)
+            NpcSpawner.Instance.SpawnCriminal(task.npcData, task.npcZone, task.crime);
     }
 
     public override void Spawned()
@@ -191,6 +280,7 @@ public class DayNightCycle2D : NetworkBehaviour
         if (Runner.IsServer)
         {
             currentDay = 1;
+            LoopCount  = 1;
             hour       = 0;
             minute     = 0;
         }
@@ -202,6 +292,13 @@ public class DayNightCycle2D : NetworkBehaviour
 
         timeOfDay  += (24f / dayDuration) * Time.deltaTime * timeScale;
         DayDuration = dayDuration;
+        int cycle = CycleLength;
+        int newLoop = (Mathf.Max(1, currentDay) - 1) / cycle + 1;
+        if (newLoop != LoopCount)
+        {
+            LoopCount = newLoop;
+            if (newLoop > 1) LoopCompleted?.Invoke(newLoop);
+        }
         Generate(currentDay);
 
         if (timeOfDay >= 24f)

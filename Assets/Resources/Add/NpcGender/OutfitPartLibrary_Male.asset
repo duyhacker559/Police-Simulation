@@ -1,0 +1,86 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 320f7ecd48152f34993fd19a70c8b19f, type: 3}
+  m_Name: OutfitPartLibrary_Male
+  m_EditorClassIdentifier: 
+  parts:
+  - key: Clothe1
+    tags:
+    - color:red
+    - clothes:shirt
+  - key: Clothe2
+    tags:
+    - color:blue
+    - clothes:shirt
+  - key: Clothe3
+    tags:
+    - color:green
+    - clothes:shirt
+  - key: Clothe4
+    tags:
+    - color:yellow
+    - clothes:shirt
+  - key: Clothe5
+    tags:
+    - color:white
+    - clothes:shirt
+  - key: Clothe6
+    tags:
+    - color:yellow
+    - clothes:jacket
+  - key: Clothe7
+    tags:
+    - color:purple
+    - clothes:jacket
+  - key: Clothe8
+    tags:
+    - color:blue
+    - clothes:jacket
+  - key: Clothe9
+    tags:
+    - color:red
+    - clothes:jacket
+  - key: Clothe14
+    tags:
+    - clothes:vest
+    - clothes:vest
+  - key: Clothe10
+    tags:
+    - color:yellow
+    - clothes:shirt
+  - key: Clothe11
+    tags:
+    - color:white
+    - clothes:shirt
+  - key: Clothe12
+    tags:
+    - color:gray
+    - clothes:shirt
+  - key: Clothe13
+    tags:
+    - color:brown
+    - clothes:shirt
+  - key: Face3
+    tags:
+    - wear:glasses
+  - key: Face10
+    tags:
+    - wear:glasses
+  - key: Face13
+    tags:
+    - wear:mask
+  - key: Face14
+    tags:
+    - wear:glasses
+  - key: Face9
+    tags:
+    - wear:glasses

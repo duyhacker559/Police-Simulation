@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using System.Globalization;
 using Fusion;
 using UnityEngine;
 
@@ -33,6 +34,26 @@ public class Vehicle : NetworkBehaviour, IInteractable, IPromptSource
     [Tooltip("Độ giảm tốc khi thả phím (càng nhỏ xe càng trượt lâu)")]
     public float deceleration = 6f;
 
+    [Header("Fuel")]
+    [Tooltip("Dung tích bình xăng (lít)")]
+    [Min(0.1f)] public float tankCapacity = 4f;
+    [Tooltip("Xăng ban đầu khi xe spawn, theo % dung tích (random trong khoảng min..max)")]
+    public Vector2 startFuelPercent = new Vector2(0.3f, 0.6f);
+    [Tooltip("Lít xăng tiêu hao cho mỗi đơn vị quãng đường người lái di chuyển")]
+    [Min(0f)] public float litersPerUnit = 0.02f;
+    [Tooltip("Lít/giây tiêu hao khi có người lái (kể cả đứng yên, máy nổ). 0 = chỉ tốn khi chạy")]
+    [Min(0f)] public float idleLitersPerSecond = 0f;
+    [Tooltip("Hết xăng: tốc độ tối đa = maxSpeed × hệ số này (0 = xe đứng yên)")]
+    [Range(0f, 1f)] public float emptyTankSpeedMultiplier = 0f;
+    [Tooltip("Phím đổ xăng (cần Petrol Can trong túi). Đừng trùng F / R / G / H / V")]
+    public KeyCode refuelKey = KeyCode.T;
+    [Tooltip("Giữ phím bao lâu (giây) để đổ xăng; 0 = bấm 1 lần")]
+    public float refuelHoldTime = 0.8f;
+    [Tooltip("Bật: chỉ đổ xăng được khi ĐANG CẦM Petrol Can trên tay (prompt chỉ hiện lúc đó). Tắt: chỉ cần có can trong túi")]
+    public bool refuelRequiresHolding = true;
+    [Tooltip("Dưới mức % này mà người chơi không có Petrol Can thì prompt nhắc 'need a Petrol Can'")]
+    [Range(0f, 1f)] public float lowFuelWarning = 0.25f;
+
     [Header("Seats")]
     [Tooltip("Vị trí ghế khách so với người lái khi xe quay PHẢI (tự đảo X khi quay trái)")]
     public Vector2 passengerOffset = new Vector2(-0.6f, 0f);
@@ -63,6 +84,8 @@ public class Vehicle : NetworkBehaviour, IInteractable, IPromptSource
     [Networked] public NetworkId DriverId { get; set; }
     [Networked] public NetworkId PassengerId { get; set; }
     [Networked] public NetworkBool FacingRight { get; set; }
+    /// <summary>Xăng còn lại (lít). Host ghi, mọi máy đọc.</summary>
+    [Networked] public float Fuel { get; set; }
     [Networked] private Vector2 ParkedPos { get; set; }
 
     private Player _driver, _passenger;
@@ -70,6 +93,42 @@ public class Vehicle : NetworkBehaviour, IInteractable, IPromptSource
     private Rigidbody2D _rb;
     private Vector2 _lastDriverPos;
     private bool _hasLastPos;
+
+    // ── Xăng ────────────────────────────────────────────────────────────────
+    public float TankCapacity => Mathf.Max(0.1f, tankCapacity);
+    public float FuelRatio => Mathf.Clamp01(Fuel / TankCapacity);
+    public bool HasFuel => Fuel > 0.001f;
+    /// <summary>Tốc độ tối đa thực tế: hết xăng thì bị hạ theo emptyTankSpeedMultiplier. Player đọc giá trị này khi lái.</summary>
+    public float CurrentMaxSpeed => HasFuel ? maxSpeed : maxSpeed * emptyTankSpeedMultiplier;
+
+    private static string Liters(float v) => v.ToString("0.#", CultureInfo.InvariantCulture) + "L";
+    /// <summary>"2.5L/4L"</summary>
+    public string FuelText => Liters(Fuel) + "/" + Liters(TankCapacity);
+
+    /// <summary>CHỈ host: thêm xăng, trả về số lít thực sự vào bình.</summary>
+    public float AddFuel(float liters)
+    {
+        if (!Object.HasStateAuthority || liters <= 0f) return 0f;
+        float added = Mathf.Min(liters, TankCapacity - Fuel);
+        if (added <= 0f) return 0f;
+        Fuel += added;
+        return added;
+    }
+
+    /// <summary>Xe gần `pos` nhất trong tầm tương tác (null nếu không có).</summary>
+    public static Vehicle NearestTo(Vector2 pos, float extraRange = 0f)
+    {
+        Vehicle best = null;
+        float bestSqr = float.MaxValue;
+        foreach (Vehicle v in All)
+        {
+            if (v == null) continue;
+            float r = v.interactRange + extraRange;
+            float d = ((Vector2)v.transform.position - pos).sqrMagnitude;
+            if (d <= r * r && d < bestSqr) { bestSqr = d; best = v; }
+        }
+        return best;
+    }
 
     public Player Driver => Resolve(DriverId, ref _driver);
     public Player Passenger => Resolve(PassengerId, ref _passenger);
@@ -129,12 +188,19 @@ public class Vehicle : NetworkBehaviour, IInteractable, IPromptSource
     {
         All.Add(this);
         PromptSystem.Register(this);
-        if (Object.HasStateAuthority) { ParkedPos = transform.position; FacingRight = true; }
+        _refuelPrompt = new RefuelPrompt(this);
+        PromptSystem.Register(_refuelPrompt);
+        if (Object.HasStateAuthority)
+        {
+            ParkedPos = transform.position;
+            FacingRight = true;
+            Fuel = TankCapacity * UnityEngine.Random.Range(Mathf.Min(startFuelPercent.x, startFuelPercent.y), Mathf.Max(startFuelPercent.x, startFuelPercent.y));
+        }
         else transform.position = new Vector3(ParkedPos.x, ParkedPos.y, transform.position.z);
     }
 
-    public override void Despawned(NetworkRunner runner, bool hasState) { All.Remove(this); PromptSystem.Unregister(this); }
-    private void OnDestroy() { All.Remove(this); PromptSystem.Unregister(this); }
+    public override void Despawned(NetworkRunner runner, bool hasState) { All.Remove(this); PromptSystem.Unregister(this); PromptSystem.Unregister(_refuelPrompt); }
+    private void OnDestroy() { All.Remove(this); PromptSystem.Unregister(this); PromptSystem.Unregister(_refuelPrompt); }
 
     // Host: xe bám theo người lái, dọn ghế khi người ngồi gục / thoát game
     public override void FixedUpdateNetwork()
@@ -154,6 +220,10 @@ public class Vehicle : NetworkBehaviour, IInteractable, IPromptSource
             {
                 float dx = pos.x - _lastDriverPos.x;
                 if (Mathf.Abs(dx) > flipThreshold) FacingRight = dx > 0f;
+
+                // Tiêu hao xăng theo quãng đường đã chạy + (tuỳ chọn) máy nổ không tải
+                float burn = Vector2.Distance(pos, _lastDriverPos) * litersPerUnit + idleLitersPerSecond * Runner.DeltaTime;
+                if (burn > 0f && Fuel > 0f) Fuel = Mathf.Max(0f, Fuel - burn);
             }
             _lastDriverPos = pos;
             _hasLastPos = true;
@@ -271,9 +341,9 @@ public class Vehicle : NetworkBehaviour, IInteractable, IPromptSource
     {
         switch (k)
         {
-            case PromptKind.Drive: return "Drive " + displayName;
-            case PromptKind.Ride:  return "Ride " + displayName;
-            case PromptKind.Exit:  return "Get off " + displayName;
+            case PromptKind.Drive: return "Drive " + displayName + " (" + FuelText + ")";
+            case PromptKind.Ride:  return "Ride " + displayName + " (" + FuelText + ")";
+            case PromptKind.Exit:  return "Get off " + displayName + " (" + FuelText + ")";
             default:               return "";
         }
     }
@@ -308,6 +378,82 @@ public class Vehicle : NetworkBehaviour, IInteractable, IPromptSource
         _glow.SetVisible(on);
     }
 
+    // ── Đổ xăng (prompt riêng, cùng nhóm "vehicle") ─────────────────────────
+    private RefuelPrompt _refuelPrompt;
+
+    private bool CanRefuel(Player player)
+    {
+        if (player == null || player.fallen || Fuel >= TankCapacity - 0.01f) return false;
+        if (player.VehicleId.IsValid && player.VehicleId != Object.Id) return false;
+        PlayerInventory inv = player.GetComponent<PlayerInventory>();
+        return inv != null && CanItem(inv) != null;
+    }
+
+    private ItemInstance CanItem(PlayerInventory inv) => refuelRequiresHolding ? inv.HeldPetrolCan() : inv.FindPetrolCan();
+
+    private bool TryGetRefuelPrompt(Player player, out PromptInfo info)
+    {
+        info = default;
+        if (player == null || player.fallen || Fuel >= TankCapacity - 0.01f) return false;
+        if (player.VehicleId.IsValid && player.VehicleId != Object.Id) return false;
+
+        PlayerInventory inv = player.GetComponent<PlayerInventory>();
+        ItemInstance canInst = inv != null ? CanItem(inv) : null;
+        if (canInst != null)
+        {
+            Item can = canInst.itemRef;
+            float room = TankCapacity - Fuel;
+            float add = can.fillsTank ? room : Mathf.Min(room, can.fuelAmount);
+            info = new PromptInfo { key = refuelKey, text = "Refuel " + displayName + " +" + Liters(add) + " (" + FuelText + ")", holdTime = refuelHoldTime };
+            return true;
+        }
+
+        if (FuelRatio < lowFuelWarning)
+        {
+            info = new PromptInfo { key = KeyCode.None, text = displayName + ": low fuel (" + FuelText + ") - " + (refuelRequiresHolding ? "hold a Petrol Can" : "need a Petrol Can"), holdTime = 0f };
+            return true;
+        }
+        return false;
+    }
+
+    // Host: dùng 1 bình xăng trong túi người chơi để đổ vào xe
+    private void TryRefuel(Player player)
+    {
+        if (!CanRefuel(player)) return;
+        PlayerInventory inv = player.GetComponent<PlayerInventory>();
+        float room = TankCapacity - Fuel;
+        Item can = inv.ConsumePetrolCan(refuelRequiresHolding);
+        if (can == null) return;
+
+        float added = AddFuel(can.fillsTank ? room : can.fuelAmount);
+        player.Rpc_Toast(displayName + " refueled +" + Liters(added) + " (" + FuelText + ")");
+    }
+
+    private class RefuelPrompt : IPromptSource
+    {
+        private readonly Vehicle _v;
+        public RefuelPrompt(Vehicle v) { _v = v; }
+        private bool Dead => _v == null;
+
+        public Transform PromptPoint => Dead ? null : _v.transform;
+        public float PromptRange => Dead ? 0f : _v.interactRange;
+        public string PromptGroup => "vehicle";
+
+        public bool TryGetPrompt(Player player, out PromptInfo info)
+        {
+            info = default;
+            return !Dead && _v.TryGetRefuelPrompt(player, out info);
+        }
+
+        public void OnPromptTriggered(Player player)
+        {
+            if (!Dead && player != null) player.RequestInteract(_v.InteractId, InteractAction.Refuel);
+        }
+
+        public void OnPromptNear(bool near) { }
+        public void OnPromptHighlight(bool on) { if (!Dead) _v.OnPromptHighlight(on); }
+    }
+
     // ── IInteractable ───────────────────────────────────────────────────────
     public NetworkId InteractId => Object.Id;
     public Transform InteractPoint => transform;   // = vị trí người lái → khi đang ngồi trên xe, xe luôn là mục tiêu gần nhất để xuống
@@ -315,7 +461,9 @@ public class Vehicle : NetworkBehaviour, IInteractable, IPromptSource
 
     public bool CanInteract(Player player, InteractAction action)
     {
-        if (action != InteractAction.Primary || player == null || player.fallen) return false;
+        if (player == null || player.fallen) return false;
+        if (action == InteractAction.Refuel) return CanRefuel(player);
+        if (action != InteractAction.Primary) return false;
         if (player.VehicleId.IsValid) return player.VehicleId == Object.Id;   // đang ở xe này → được xuống
         if (!DriverId.IsValid) return true;
         Player d = Driver;
@@ -327,7 +475,9 @@ public class Vehicle : NetworkBehaviour, IInteractable, IPromptSource
 
     public void Interact(Player player, InteractAction action)
     {
-        if (!Object.HasStateAuthority || action != InteractAction.Primary) return;
+        if (!Object.HasStateAuthority) return;
+        if (action == InteractAction.Refuel) { TryRefuel(player); return; }
+        if (action != InteractAction.Primary) return;
 
         if (player.VehicleId.IsValid)
         {

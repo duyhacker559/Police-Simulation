@@ -12,5 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 506b921749d079b48af72242a0bdfc70, type: 3}
   m_Name: EnemyPackage
   m_EditorClassIdentifier: 
-  group: {fileID: 0}
-  amount: 1
+  entries:
+  - group: {fileID: 0}
+    amount: 0

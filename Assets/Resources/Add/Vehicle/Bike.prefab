@@ -1585,8 +1585,8 @@ CapsuleCollider2D:
   m_UsedByEffector: 0
   m_CompositeOperation: 0
   m_CompositeOrder: 0
-  m_Offset: {x: 0.035380494, y: -0.4442516}
-  m_Size: {x: 1.5822598, y: 0.578512}
+  m_Offset: {x: 0.035380483, y: -0.52736217}
+  m_Size: {x: 1.58226, y: 0.7447333}
   m_Direction: 1
 --- !u!114 &1239859593026009578
 MonoBehaviour:
@@ -1607,6 +1607,15 @@ MonoBehaviour:
   maxSpeed: 12
   acceleration: 8
   deceleration: 6
+  tankCapacity: 4
+  startFuelPercent: {x: 0.3, y: 0.6}
+  litersPerUnit: 0.01
+  idleLitersPerSecond: 0
+  emptyTankSpeedMultiplier: 0
+  refuelKey: 101
+  refuelHoldTime: 0.8
+  refuelRequiresHolding: 1
+  lowFuelWarning: 0.25
   passengerOffset: {x: -0.6, y: 0.1}
   allowPlayerPassenger: 1
   bodyCollider: {fileID: 3226343643288975216}
@@ -1622,6 +1631,7 @@ MonoBehaviour:
     Raw: 0
   _FacingRight:
     RawValue: 0
+  _Fuel: 4
 --- !u!50 &5249862545571650487
 Rigidbody2D:
   serializedVersion: 5

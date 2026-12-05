@@ -16,7 +16,10 @@ public class ClueData : ScriptableObject
 
     [Header("Info")]
     public string clueName = "Clue";
-    [Tooltip("Model hiển thị ngoài thế giới (đặt làm con của ClueObject)")]
+    [Tooltip("ITEM của đầu mối: spawn ngoài thế giới như mọi item (ItemObject), nhặt vào inventory, có thể bán (Item.canSell/value). " +
+             "Nên đặt Item Type = Evidence, Have Life Time = false. Trống = dùng kiểu cũ (ClueObject + model bên dưới)")]
+    public Item item;
+    [Tooltip("(Kiểu cũ) Model hiển thị ngoài thế giới của ClueObject. Chỉ dùng khi Item trống")]
     public GameObject model;
     [Tooltip("Điểm đầu mối cộng cho NPC khi lấy được đầu mối này")]
     public int points = 25;

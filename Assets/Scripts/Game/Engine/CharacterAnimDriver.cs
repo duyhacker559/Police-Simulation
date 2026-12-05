@@ -227,8 +227,8 @@ public class CharacterAnimDriver : MonoBehaviour
         HeldItemData = data;
         _heldBuilt = true;
 
-        HeldModelR = BuildHeldModel(itemR, data != null ? data.HeldModelR : null);
-        HeldModelL = BuildHeldModel(itemL, data != null ? data.model_L : null);
+        HeldModelR = BuildHeldModel(itemR, data != null ? data.HeldModelR : null, data != null ? data.heldModelOffset : Vector2.zero);
+        HeldModelL = BuildHeldModel(itemL, data != null ? data.model_L : null, data != null ? data.heldModelOffset_L : Vector2.zero);
 
         EnsureHandOverride();
         ApplyHandClips(data);
@@ -243,7 +243,7 @@ public class CharacterAnimDriver : MonoBehaviour
     public void PlayHandAttack() { PlayHandTrigger(HeldItemData != null ? HeldItemData.attackAnimation : null, handAttackTrigger); }
     public void PlayHandReload() { PlayHandTrigger(HeldItemData != null ? HeldItemData.reloadAnimation : null, handReloadTrigger); }
 
-    private static Transform BuildHeldModel(Transform slot, GameObject prefab)
+    private static Transform BuildHeldModel(Transform slot, GameObject prefab, Vector2 offset)
     {
         if (slot == null) return null;
 
@@ -252,6 +252,7 @@ public class CharacterAnimDriver : MonoBehaviour
 
         GameObject go = Instantiate(prefab, slot);
         go.name = "Model";
+        go.transform.localPosition += (Vector3)offset;   // Item.heldModelOffset: dịch model khi root prefab không ở giữa
 
         // Vẽ sau (dưới) bàn tay nếu HandR/HandL có SpriteRenderer
         SpriteRenderer handSr = slot.parent != null ? slot.parent.GetComponent<SpriteRenderer>() : null;

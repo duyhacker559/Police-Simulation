@@ -1702,6 +1702,14 @@ MonoBehaviour:
   obstacleMask:
     serializedVersion: 2
     m_Bits: 128
+  feetStep: 2
+  wanderBarrierMask:
+    serializedVersion: 2
+    m_Bits: 0
+  wanderProbeRadius: 0.35
+  wanderMinDistance: 3
+  wanderAttempts: 8
+  wanderSpacing: 4
   interactRange: 2
   onTopDisplay: {fileID: 4173505764230990865}
   interactKey: 101
@@ -1737,6 +1745,10 @@ MonoBehaviour:
     _length: 0
     _data:
       Data: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  _Gender: 0
+  _OutfitIndex: 0
+  _LegIndex: 0
+  _HairIndex: 0
   _Ammo: 0
   _WeaponDrawn:
     RawValue: 0
@@ -1808,7 +1820,7 @@ MonoBehaviour:
   ring: {fileID: 3473548527104196852}
   color: {r: 0, g: 0.91580486, b: 1, a: 0.9}
   diameter: 2.5
-  localOffset: {x: 0, y: -0.4}
+  localOffset: {x: 0, y: -0.5}
   pulseSpeed: 3
   pulseAmount: 0.12
   sortingLayer: 
