@@ -1,0 +1,80 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca46334995a3b404283aa87710d221f7, type: 3}
+  m_Name: Josh
+  m_EditorClassIdentifier: 
+  ID: Jeff
+  displayName: Jeff
+  NpcModel: {fileID: 5316107548548077316, guid: abbcc7264c216754380f1bdd02861655, type: 3}
+  path: Add/NpcModel/NPC
+  headSprite: {fileID: 0}
+  hairSprite: {fileID: 6962558095822825713, guid: 1eaf4cc0b04160f42984b7b4d1bdd8c2, type: 3}
+  bodySprite: {fileID: -5895984078913229833, guid: 1eaf4cc0b04160f42984b7b4d1bdd8c2, type: 3}
+  legSprite: {fileID: 3962419890035513126, guid: 1eaf4cc0b04160f42984b7b4d1bdd8c2, type: 3}
+  handSprite: {fileID: -362173430233548720, guid: 1eaf4cc0b04160f42984b7b4d1bdd8c2, type: 3}
+  animatorController: {fileID: 9100000, guid: 2082c1450a2225a4b94c4b423f17e320, type: 2}
+  feetStep: 2
+  health: 150
+  armor: 0
+  defense: 0
+  speed: 2.5
+  runSpeed: 5
+  weapon: {fileID: 11400000, guid: a1656f578e98ffa419fc1931e880b4c1, type: 2}
+  attackRange: 2
+  bravery: 0.35
+  braveryBonusRange: 0.15
+  isDangerous: 0
+  targetBuildings: 0
+  wanderRadius: 10
+  wanderWait: {x: 2, y: 6}
+  surrenderHealthRatio: 0.25
+  surrenderBraveryLimit: 0.7
+  moraleSurrenderBonus: 0.5
+  breakBravery: 0.1
+  fleeDuration: 8
+  fleeDistance: 12
+  aggroLoseTime: 8
+  loseSightRange: 15
+  revealChance: 0.25
+  aggroOnConfess: 0.6
+  fleeChanceOnConfess: 0.4
+  denyLines:
+  - I haven't done anything wrong.
+  confessLines:
+  - ...Alright. I did it.
+  refuseLines:
+  - Leave me alone!
+  greetLines:
+  - Hello, officer. Can I help you?
+  chatPresets: []
+  smallTalkLines:
+  - Hmm, I see.
+  - Interesting. Anything else?
+  - I'm just minding my own business.
+  hitPenalty: 1
+  downPenalty: 10
+  rescueReputation: 8
+  arrestReputation: 15
+  dangerReputation: 10
+  dropLootOnDown: 1
+  Loot:
+  - item:
+      Items:
+      - itemID: 0
+        amount: 1
+        holder: {fileID: 0}
+        storage: {fileID: 0}
+        itemRef: {fileID: 11400000, guid: 3862a6be148332948ac0df68458a50b2, type: 2}
+        ammo: 0
+        reloading: 0
+        attachments: []
+    weight: 0

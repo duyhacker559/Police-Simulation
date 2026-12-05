@@ -15,11 +15,17 @@ MonoBehaviour:
   itemName: Lantern
   itemType: Weapon
   _itemType: 0
-  icon: {fileID: 9120274773078298782, guid: c13f26927b1be7f48b16d55be380f34c, type: 3}
+  icon: {fileID: 21300000, guid: a897993821df2014faf91d5d15fe8f1f, type: 3}
   itemID: Lantern
   itemDescription: Light your way out
   inputKey: 103
   model: {fileID: 7085547375228859915, guid: ab06f2cf254e0654f89b359a346ccc1d, type: 3}
+  model_R: {fileID: 0}
+  model_L: {fileID: 0}
+  holdAnimation: {fileID: 0}
+  attackAnimation: {fileID: 0}
+  reloadAnimation: {fileID: 0}
+  equipAnimation: {fileID: 0}
   weight: 1
   canSell: 1
   value: 10

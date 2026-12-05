@@ -25,6 +25,9 @@ public class Game : MonoBehaviour
 
     public static NpcData[] npcs;
 
+    /// <summary>Prefab xe (Resources/Add/Vehicle) — mỗi prefab có NetworkObject + Vehicle, tên prefab = ID xe.</summary>
+    public static GameObject[] vehicles;
+
     public static GameObject ItemObjectSample;
     public static GameObject AreaAtkSample;
 
@@ -34,6 +37,31 @@ public class Game : MonoBehaviour
 
     public static GameObject localPlayer;
 
+    /// <summary>
+    /// Tìm object nhóm theo tên, không phân biệt hoa/thường và KỂ CẢ object đang inactive
+    /// (GameObject.Find bỏ qua inactive và phân biệt hoa/thường, nên "NPCs" ≠ "Npcs").
+    /// </summary>
+    private static GameObject FindGroup(params string[] names)
+    {
+        foreach (Transform t in UnityEngine.Object.FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None))
+        {
+            if (!t.gameObject.scene.IsValid()) continue;
+            foreach (string n in names)
+                if (string.Equals(t.name, n, System.StringComparison.OrdinalIgnoreCase)) return t.gameObject;
+        }
+        return null;
+    }
+
+    /// <summary>Folder chứa NPC. Tìm lại / tạo lại nếu tham chiếu cũ đã bị huỷ (đổi scene, host migration...).</summary>
+    public static Transform NpcGroup
+    {
+        get
+        {
+            if (g_npcs == null) g_npcs = FindGroup("Npcs", "NPCs", "Npc", "NPC") ?? new GameObject("Npcs");
+            return g_npcs.transform;
+        }
+    }
+
     private void Awake()
     {
         if (Instance == null)
@@ -41,6 +69,7 @@ public class Game : MonoBehaviour
             Instance = this;
 
             g_enemies = GameObject.Find("Enemies");
+            if (g_enemies == null) g_enemies = new GameObject("Enemies");   // thiếu thì Enemy.Start() sẽ NRE ở SetParent
             g_items = GameObject.Find("Items");
             g_clues = GameObject.Find("Clues");
             if (g_clues == null) g_clues = new GameObject("Clues");
@@ -48,8 +77,12 @@ public class Game : MonoBehaviour
             g_projectiles = GameObject.Find("Projectiles");
             g_shops = GameObject.Find("Shops");
             g_blackSmiths = GameObject.Find("BlackSmiths");
-            g_npcs = GameObject.Find("Npcs");
-            if (g_npcs == null) g_npcs = new GameObject("Npcs");
+            g_npcs = FindGroup("Npcs", "NPCs", "Npc", "NPC");
+            if (g_npcs == null)
+            {
+                Debug.LogWarning("[Game] Không tìm thấy folder 'Npcs' trong scene — tự tạo mới ở root.");
+                g_npcs = new GameObject("Npcs");
+            }
 
             ItemObjectSample = Resources.Load<GameObject>("Add/ItemObject");
             AreaAtkSample = Resources.Load<GameObject>("Add/AreaAttack");
@@ -57,6 +90,7 @@ public class Game : MonoBehaviour
             Game.items = Resources.LoadAll<Item>("Add/Item");
             Game.enemies = Resources.LoadAll<EnemyData>("Add/Enemy");
             Game.npcs = Resources.LoadAll<NpcData>("Add/Npc");
+            Game.vehicles = LoadVehiclePrefabs();
             Game.player_Class = Resources.LoadAll<PlayerClass>("Add/PlayerClass");
 
             Game.effects = Resources.LoadAll<GameObject>("Add/Effect");
@@ -65,12 +99,6 @@ public class Game : MonoBehaviour
             {
                 obj.ID = obj.name;
                 obj.path = "Add/EnemyModel/" + obj.EnemyModel.name;
-            }
-
-            foreach (var obj in Game.npcs)
-            {
-                obj.ID = obj.name;
-                if (obj.NpcModel != null) obj.path = "Add/NpcModel/" + obj.NpcModel.name;
             }
 
             foreach (var obj in Game.effects)
@@ -118,12 +146,39 @@ public class Game : MonoBehaviour
         return enemyData;
     } 
 
+    private static GameObject[] LoadVehiclePrefabs()
+    {
+        var list = new System.Collections.Generic.List<GameObject>();
+        foreach (GameObject go in Resources.LoadAll<GameObject>("Add/Vehicle"))
+        {
+            if (go.GetComponent<Vehicle>() == null) { Debug.LogWarning($"[Game] Add/Vehicle/{go.name} không có component Vehicle — bỏ qua."); continue; }
+            list.Add(go);
+        }
+        return list.ToArray();
+    }
+
+    /// <summary>Lấy prefab xe theo tên prefab trong Resources/Add/Vehicle (không phân biệt hoa thường). Không thấy → null.</summary>
+    public static GameObject GetVehiclePrefab(string vehicleID)
+    {
+        if (vehicles == null || string.IsNullOrEmpty(vehicleID)) return null;
+        foreach (GameObject v in vehicles)
+            if (string.Equals(v.name, vehicleID, System.StringComparison.OrdinalIgnoreCase)) return v;
+        return null;
+    }
+
     public static NpcData GetNpcData(string npcID)
     {
-        if (npcs == null) return null;
-        foreach (var obj in npcs)
-            if (npcID == obj.ID) return obj;
-        return null;
+        NpcData npcData = null;
+        foreach (var obj in Game.npcs)
+        {
+            if (npcID == obj.ID)
+            {
+                npcData = obj;
+                break;
+            }
+        }
+
+        return npcData;
     }
 
     public static Item GetItemDataFromName(string name)

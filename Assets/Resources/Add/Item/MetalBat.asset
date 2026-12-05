@@ -15,11 +15,17 @@ MonoBehaviour:
   itemName: Metal Bat
   itemType: Weapon
   _itemType: 0
-  icon: {fileID: 8782888047612958264, guid: e283b6eb131fef043801dd118c38b079, type: 3}
+  icon: {fileID: 21300000, guid: 7e22a41db899bb045868704b866717a9, type: 3}
   itemID: MetalBat
   itemDescription: Medium+ damage with wide AOE range and stun
   inputKey: 101
   model: {fileID: 6994442434215011227, guid: 976528f7f3b74fa44aa487cd527b2483, type: 3}
+  model_R: {fileID: 0}
+  model_L: {fileID: 0}
+  holdAnimation: {fileID: 0}
+  attackAnimation: {fileID: 0}
+  reloadAnimation: {fileID: 0}
+  equipAnimation: {fileID: 0}
   weight: 1
   canSell: 1
   value: 40

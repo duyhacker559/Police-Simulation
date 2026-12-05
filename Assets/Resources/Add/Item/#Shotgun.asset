@@ -15,11 +15,17 @@ MonoBehaviour:
   itemName: Shotgun
   itemType: Weapon
   _itemType: 0
-  icon: {fileID: -2408530018317867212, guid: cad1f0e53515ac64b8c0c6c3b491e435, type: 3}
+  icon: {fileID: 21300000, guid: ae222e2798be79e419a3bd7af769ec01, type: 3}
   itemID: '#Shotgun'
   itemDescription: Admin Shotgun
   inputKey: 101
   model: {fileID: 7712177893306523388, guid: 9b05f05c7acfaab4b980039e03ea386d, type: 3}
+  model_R: {fileID: 0}
+  model_L: {fileID: 0}
+  holdAnimation: {fileID: 0}
+  attackAnimation: {fileID: 0}
+  reloadAnimation: {fileID: 0}
+  equipAnimation: {fileID: 0}
   weight: 3
   canSell: 0
   value: 0
@@ -36,24 +42,115 @@ MonoBehaviour:
   armor: 0
   armor_regen: 5
   defense: 50
-  range: 2
-  speed: 5
+  range: 0
+  speed: 0
+  passiveEffects: []
+  passiveDamageEffects:
+  - _show: 1
+    timer: 0
+    tick: 2
+    lifeTime: 2
+    id: HealthRegeneration
+    power: 0
+    canStack: 0
+    canOveride: 1
+    icon: {fileID: -5355267046387244644, guid: 39fa8f0bd7ea8db4da961e105955ba23, type: 3}
+    displayName: 1
+    particleId: HealthRegen
+    effects:
+    - _show: 0
+      modify_ID: HP
+      modify_Type: 0
+      modify_Des: 
+      modify_IntValue: -5
+      modify_FloatValue: 0
+      modify_BoolValue: 0
+      modify_StringValue: 
+      modify_Mode: 0
+  - _show: 1
+    timer: 0
+    tick: 2
+    lifeTime: 2
+    id: StaminaRegeneration
+    power: 0
+    canStack: 0
+    canOveride: 1
+    icon: {fileID: -581214730, guid: 1e9fc56d80dcb504dbf2ae1bf0149637, type: 3}
+    displayName: 1
+    particleId: 
+    effects:
+    - _show: 0
+      modify_ID: MP
+      modify_Type: 0
+      modify_Des: 
+      modify_IntValue: -20
+      modify_FloatValue: 0
+      modify_BoolValue: 0
+      modify_StringValue: 
+      modify_Mode: 0
+  - _show: 1
+    timer: 0
+    tick: 2
+    lifeTime: 2
+    id: SpeedBoost
+    power: 0
+    canStack: 0
+    canOveride: 1
+    icon: {fileID: -7193077640334090067, guid: 61dac2dfbf4f4b940b7be86a9b3ad197, type: 3}
+    displayName: 1
+    particleId: 
+    effects:
+    - _show: 0
+      modify_ID: SpeedBoost
+      modify_Type: 0
+      modify_Des: 
+      modify_IntValue: 100
+      modify_FloatValue: 0
+      modify_BoolValue: 0
+      modify_StringValue: 
+      modify_Mode: 1
+  - _show: 1
+    timer: 0
+    tick: 2
+    lifeTime: 2
+    id: ArmorBoost
+    power: 1
+    canStack: 0
+    canOveride: 1
+    icon: {fileID: -8891073170446720262, guid: 5da5f5cb113e93d4fa3d43adf675b1aa, type: 3}
+    displayName: 1
+    particleId: 
+    effects:
+    - _show: 0
+      modify_ID: ArmorBoost
+      modify_Type: 0
+      modify_Des: 
+      modify_IntValue: 5
+      modify_FloatValue: 0
+      modify_BoolValue: 0
+      modify_StringValue: 
+      modify_Mode: 0
+  passiveRefreshTime: 1
   useOnDelete: 0
   isConsumable: 0
   effectDescription: 
   consumeEffect: []
   isWeapon: 1
   canAttack: 1
+  handOffset_X: 0.1
+  handOffset_Y: 0
   swing: 0
-  recoil: -1
+  recoil: -0.1
   swingOffset: 0
   damage: 25
   cooldown: 0.2
   knockBack: 1
   knockBack_Duration: 1
+  stun: 0
+  moraleDamage: 0
   userKnockBack: 0
   userKnockBack_Duration: 1
-  durability: 180
+  durability: 999
   weaponType: 1
   effects: []
   canMelee: 0
@@ -67,7 +164,7 @@ MonoBehaviour:
   bulletSpeed: 40
   bulletLifetime: 3
   shooting_manaConsume: 0
-  reload_manaConsume: 15
+  reload_manaConsume: 1
   clipSize: 8
   reload: 1
   emit: 10

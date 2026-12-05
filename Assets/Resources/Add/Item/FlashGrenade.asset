@@ -20,6 +20,12 @@ MonoBehaviour:
   itemDescription: Stun Enemy
   inputKey: 101
   model: {fileID: 1281956672415766616, guid: f69a64fba9ea5524886155cfed8ff099, type: 3}
+  model_R: {fileID: 0}
+  model_L: {fileID: 0}
+  holdAnimation: {fileID: 0}
+  attackAnimation: {fileID: 0}
+  reloadAnimation: {fileID: 0}
+  equipAnimation: {fileID: 0}
   weight: 0
   canSell: 1
   value: 5
@@ -44,6 +50,8 @@ MonoBehaviour:
   consumeEffect: []
   isWeapon: 0
   canAttack: 1
+  handOffset_X: 0
+  handOffset_Y: 0
   swing: 40
   recoil: 0
   swingOffset: 0
@@ -51,7 +59,9 @@ MonoBehaviour:
   cooldown: 1
   knockBack: 0
   knockBack_Duration: 1
-  userKnockBack: 0
+  stun: 0
+  moraleDamage: 0.2
+  userKnockBack: 1
   userKnockBack_Duration: 1
   durability: 100
   weaponType: 0

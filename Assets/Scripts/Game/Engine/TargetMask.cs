@@ -62,9 +62,9 @@ public static class HitUtility
     }
 
     /// <summary>Tính độ gan dạ bị mất và mức kích động của một đòn đánh.</summary>
-    public static void ResolveImpact(ProjectileItem special, HealthSystem attacker, out float moraleDamage, out float aggro)
+    public static void ResolveImpact(ProjectileItem special, HealthSystem attacker, out float moraleDamage, out float aggro, float extraMorale = 0f)
     {
-        float m = special != null ? special.moraleDamage : 0f;
+        float m = (special != null ? special.moraleDamage : 0f) + extraMorale;
         float a = special != null ? special.aggro : 1f;
 
         Player p = attacker != null ? attacker.GetComponent<Player>() : null;
@@ -81,10 +81,10 @@ public static class HitUtility
     /// <summary>Gây sát thương + hiệu ứng + choáng + đẩy lùi lên một mục tiêu đã hợp lệ.</summary>
     public static void ApplyHit(HealthSystem health, float damage, float kb, float stun,
                                 Vector2 knockDir, List<DamageEffect> effects, ProjectileItem special,
-                                HealthSystem attacker = null)
+                                HealthSystem attacker = null, float extraMorale = 0f)
     {
         // Morale/aggro = giá trị của vũ khí × hệ số class của người bắn (nếu là Player)
-        ResolveImpact(special, attacker, out float moraleDamage, out float aggro);
+        ResolveImpact(special, attacker, out float moraleDamage, out float aggro, extraMorale);
 
         // attacker đi kèm đòn đánh → nạn nhân biết ai đánh mình (NPC dùng để đánh trả/bỏ chạy)
         health.TakeDamage((int)damage, attacker, knockDir, moraleDamage, aggro);   // chỉ có tác dụng trên state authority

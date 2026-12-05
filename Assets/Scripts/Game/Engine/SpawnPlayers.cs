@@ -113,6 +113,9 @@ public class SpawnPlayers : MonoBehaviour, INetworkRunnerCallbacks
         // Người chơi đã thoát trong lúc chờ
         if (!_spawnedPlayers.Contains(player)) yield break;
 
+        if (!found)
+            Debug.LogWarning($"[SpawnPlayers] Không nhận được nick/class của player={player} trong 5s → spawn bằng class mặc định (0).");
+
         string nick = found ? data.Nick.ToString() : "Player";
         int classIndex = found ? data.ClassIndex : 0;
 

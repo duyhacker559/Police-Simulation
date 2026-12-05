@@ -34,7 +34,29 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
     [Tooltip("Giữ phím bao lâu (giây) để nhấc / thả NPC")]
     public float carryHoldTime = 0.8f;
     public float handRadius = 0.5f;
-    public Vector2 carriedOffset = new Vector2(0.3f, 0.2f);
+
+    [Header("Rig dùng chung (1 prefab cho mọi NpcData — skin theo NpcData, giống Player)")]
+    [Tooltip("Animator Body + tay (Override Controller) + ItemR/ItemL. Có component này và Animator Body thì NPC dùng Animator thay cho chân/tay code cũ. Trống = tự tìm trong con")]
+    [SerializeField] private CharacterAnimDriver rig;
+    [Tooltip("Slot skin (SpriteRenderer). Trống = tự tìm theo tên Head / Hair / Body")]
+    [SerializeField] private Transform skinHead;
+    [SerializeField] private Transform skinHair;
+    [SerializeField] private Transform skinBody;
+    [SerializeField] private Transform skinLegL;
+    [SerializeField] private Transform skinLegR;
+    [SerializeField] private Transform skinHandL;
+    [SerializeField] private Transform skinHandR;
+    [Tooltip("Gốc xoay tay theo hướng nhắm (như Render/Hand của Player). Trống = tìm con tên 'Main'")]
+    [SerializeField] private Transform aimRoot;
+
+    [Header("Carry offset (khi bị player mang) — so với vị trí người mang")]
+    [Tooltip("Offset khi NPC đang Surrender. X lấy theo hướng người mang nhìn sang phải")]
+    [UnityEngine.Serialization.FormerlySerializedAs("carriedOffset")]
+    public Vector2 carriedOffsetSurrender = new Vector2(0.3f, 0.2f);
+    [Tooltip("Offset khi NPC đang Down (nằm gục)")]
+    public Vector2 carriedOffsetDown = new Vector2(0.3f, 0.2f);
+    [Tooltip("Đảo dấu X của offset (và lật model NPC) khi người mang nhìn sang trái")]
+    public bool mirrorCarryOffset = true;
 
     //  State được replicate 
     [Networked] public NetworkString<_32> NpcID { get; set; }
@@ -49,6 +71,8 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
     [Networked] public NetworkBool WeaponDrawn { get; set; }
     [Networked] public Vector2 AimPos { get; set; }
     [Networked] public NetworkId CarrierId { get; set; }
+    [Networked] public NetworkBool CarriedFacingRight { get; set; }   // người mang đang nhìn sang phải (để mọi máy lật NPC đúng hướng)
+    [Networked] public NetworkBool IsStunned { get; set; }   // để mọi máy phát anim Stunned
 
     //  Host-only 
     public int ZoneIndex = -1;                               // zone NPC thuộc về (NpcSpawner.zones)
@@ -109,6 +133,8 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
 
         health.SetFaction(TargetMask.Civilian);
 
+        if (rig == null) rig = GetComponentInChildren<CharacterAnimDriver>(true);
+
         if (onTopDisplay == null) onTopDisplay = FindChild("onTopDisplay") ?? FindChild("OnTopDisplay");
         if (onTopDisplay != null)
         {
@@ -120,10 +146,13 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
         }
 
         model = FindChild("Model");
-        mainHand = FindChild("Main");
+        mainHand = aimRoot != null ? aimRoot : FindChild("Main");
         if (mainHand != null) handItem = FindChildOf(mainHand, "Item");
         if (model != null) { legL = FindChildOf(model, "LegL"); legR = FindChildOf(model, "LegR"); }
     }
+
+    // Tay giống Player (Hand → Recoil → HandRoot) do CharacterAnimDriver điều khiển
+    private bool UseHandRig => rig != null && rig.HasHandRig;
 
     private Transform FindChild(string n) => FindChildOf(transform, n);
     private static Transform FindChildOf(Transform root, string n)
@@ -141,7 +170,9 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
         if (d == null) return;
 
         // NPC spawn ra luôn vô tội. Tội phạm do server gán (CriminalSystem), hoặc admin yêu cầu criminal = true.
-        // `evidence` không còn dùng (đầu mối do CriminalPackage tạo).
+        // Đầu mối chính do CriminalPackage tạo; `evidence` chỉ giữ lại để EvidenceItem (vật chứng cũ) còn khớp được.
+        evidenceIds.Clear();
+        if (evidence != null) evidenceIds.AddRange(evidence);
         IsCriminal = false;
         Bravery = Mathf.Clamp01(d.bravery + Random.Range(-d.braveryBonusRange, d.braveryBonusRange));
         Ammo = d.weapon != null ? Mathf.Max(0, d.weapon.clipSize) : 0;
@@ -157,11 +188,10 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
 
     public override void Spawned()
     {
-        if (!string.IsNullOrEmpty(NpcID.ToString()))
-        {
-            NpcData loaded = Game.GetNpcData(NpcID.ToString());
-            if (loaded != null) data = loaded;
-        }
+        // Gắn vào folder ngay lúc spawn (như ItemObject / ClueObject), không đợi Start()
+        transform.SetParent(Game.NpcGroup);
+
+        data = Game.GetNpcData(NpcID.ToString());
         if (data == null) { Debug.LogError("[Npc] Unknown NpcID: " + NpcID); return; }
 
         if (!All.Contains(this)) All.Add(this);
@@ -186,13 +216,13 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
 
     private void Start()
     {
-        if (Game.g_npcs != null) transform.SetParent(Game.g_npcs.transform);
+        if (transform.parent != Game.NpcGroup) transform.SetParent(Game.NpcGroup);
         if (data == null) return;
 
         agent.speed = data.speed;
         if (Object.HasStateAuthority)
         {
-            if (agent != null && agent.enabled && agent.isOnNavMesh) agent.Warp(transform.position);
+            if (agent.enabled) agent.Warp(transform.position);
 
             if (!HostMigrationManager.IsResuming)
             {
@@ -292,6 +322,12 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
 
     public void AddGuilt(int v) { AddClueScore(v, null); }
 
+    // Id vật chứng (EvidenceItem) gắn với NPC này — host-only, truyền qua GameManager.SpawnNpc(..., evidenceIds)
+    private readonly List<string> evidenceIds = new List<string>();
+
+    /// <summary>EvidenceItem dùng: NPC này có chứa vật chứng id đó không (host).</summary>
+    public bool HasEvidence(string id) => !string.IsNullOrEmpty(id) && evidenceIds.Contains(id);
+
     private void AddClueScore(int points, Player by)
     {
         if (!Object.HasStateAuthority || points == 0) return;
@@ -342,6 +378,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
 
         float dt = Runner.DeltaTime;
         stunTimer -= dt;
+        IsStunned = stunTimer > 0f;
         attackTimer -= dt;
         stateTimer += dt;
         vandalTimer -= dt;
@@ -457,7 +494,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
     {
         Stop();
         if (talker == null || talker.fallen ||
-            Vector2.Distance(talker.transform.position, rb.position) > interactRange * 3f)
+            Vector2.Distance(talker.transform.position, rb.position) > talker.npcConversationEndRadius)
         {
             EndTalking("");
             return;
@@ -641,6 +678,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
     private void OnDamaged(HealthSystem victim, DamageInfo info)
     {
         if (State == NpcState.Down || State == NpcState.Surrender) return;
+        Rpc_Hit();
         if (info.attacker == null) return;
 
         if (!IsCriminal && info.attackerFaction.Overlaps(TargetMask.Player))
@@ -724,7 +762,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
         {
             if (item.clipSize > 0 && Ammo <= 0)
             {
-                if (reloadTimer <= 0f) reloadTimer = Mathf.Max(0.5f, item.reload);
+                if (reloadTimer <= 0f) { reloadTimer = Mathf.Max(0.5f, item.reload); Rpc_Reload(); }
                 return;
             }
             for (int i = 0; i < Mathf.Max(1, item.fireAmount); i++)
@@ -740,15 +778,23 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
     }
 
     [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    private void Rpc_Hit() { if (rig != null) rig.PlayHit(); }
+
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    private void Rpc_Reload() { if (rig != null) rig.PlayHandReload(); }
+
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
     private void Rpc_Shoot(Vector3 pos, float look, int mask)
     {
         Item item = data != null ? data.weapon : null;
         if (item == null || item.projectile == null) return;
+        if (rig != null) rig.PlayHandAttack();
+        if (rig != null) rig.KickHand(item);
 
         GameManager.SummonProjectile(gameObject, pos, Quaternion.Euler(0, 0, look),
-            new ProjectileData(item.bulletSpeed, item.damage, item.knockBack, item.knockBack_Duration,
+            new ProjectileData(item.bulletSpeed, item.damage, item.knockBack, item.EffectiveStun,
                                item.bulletLifetime, item.effects, item.projectileDat, (TargetMask)mask, transform)
-            { lockTargets = true },
+            { lockTargets = true, moraleDamage = item.moraleDamage },
             item.projectile);
     }
 
@@ -757,11 +803,13 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
     {
         Item item = data != null ? data.weapon : null;
         if (item == null || item.hitbox == null) return;
+        if (rig != null) rig.PlayHandAttack();
+        if (rig != null) rig.KickHand(item);
 
         GameManager.SummonAttackArea(pos, Quaternion.Euler(0, 0, look),
-            new AreaInstance(item.damage, item.knockBack, item.knockBack_Duration, item.effects,
+            new AreaInstance(item.damage, item.knockBack, item.EffectiveStun, item.effects,
                              item.hitbox, (TargetMask)mask, item.hitboxData, transform)
-            { lockTargets = true },
+            { lockTargets = true, moraleDamage = item.moraleDamage },
             transform);
     }
 
@@ -769,12 +817,20 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
     private void ApplySkin()
     {
         if (data == null) return;
-        SetSprite(data.headSprite, FindChild("Head"));
-        SetSprite(data.hairSprite, FindChild("Hair"));
-        SetSprite(data.bodySprite, FindChild("Body"));
-        SetSprite(data.legSprite, legL);
-        SetSprite(data.legSprite, legR);
-        SetSprite(data.handSprite, mainHand);
+        SetSprite(data.headSprite, skinHead != null ? skinHead : FindChild("Head"));
+        SetSprite(data.hairSprite, skinHair != null ? skinHair : FindChild("Hair"));
+        SetSprite(data.bodySprite, skinBody != null ? skinBody : FindChild("Body"));
+        SetSprite(data.legSprite, skinLegL != null ? skinLegL : legL);
+        SetSprite(data.legSprite, skinLegR != null ? skinLegR : legR);
+        if (skinHandL != null || skinHandR != null)
+        {
+            SetSprite(data.handSprite, skinHandL);
+            SetSprite(data.handSprite, skinHandR);
+        }
+        else SetSprite(data.handSprite, mainHand);
+
+        // Controller Body theo data (giống PlayerClass.animatorController); trống = giữ controller của prefab
+        if (rig != null && data.animatorController != null) rig.SetBodyController(data.animatorController);
     }
 
     private static void SetSprite(Sprite s, Transform t)
@@ -786,6 +842,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
 
     private void BuildWeaponModel()
     {
+        if (UseRig) return;   // rig vẽ item qua CharacterAnimDriver.SetHeldItem
         if (weaponBuilt || handItem == null || data == null || data.weapon == null || data.weapon.model == null) return;
         weaponBuilt = true;
         foreach (Transform c in handItem) Destroy(c.gameObject);
@@ -911,7 +968,25 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
             return;
         }
 
-        Vector2 p = (Vector2)carrierPlayer.transform.position + carriedOffset;
+        Vector2 p;
+        Vehicle veh = carrierPlayer.IsDriving ? carrierPlayer.CurrentVehicle : null;
+        if (veh != null)
+        {
+            // Người mang đang lái xe → NPC ngồi ghế khách, quay theo hướng xe
+            CarriedFacingRight = veh.FacingRight;
+            p = veh.PassengerPosition;
+        }
+        else
+        {
+            // Offset riêng cho Surrender / Down; đảo X theo hướng người mang đang nhìn
+            bool carrierRight = Mathf.Cos(carrierPlayer.lookDir * Mathf.Deg2Rad) >= 0f;
+            CarriedFacingRight = carrierRight;
+
+            Vector2 off = State == NpcState.Down ? carriedOffsetDown : carriedOffsetSurrender;
+            if (mirrorCarryOffset && !carrierRight) off.x = -off.x;
+
+            p = (Vector2)carrierPlayer.transform.position + off;
+        }
         rb.position = p;
         transform.position = new Vector3(p.x, p.y, transform.position.z);
         rb.linearVelocity = Vector2.zero;
@@ -1018,7 +1093,6 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
     {
         Player p = talker;
         talker = null;
-
         if (p != null) Say(p, finalText, true);
         if (State == NpcState.Talking) SetState(NpcState.Idle);
     }
@@ -1063,7 +1137,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
     }
 
     // ── Chat offline (chưa có AI) ────────────────────────────────────────────
-    public const int MaxChatLength = 300;
+    public const int MaxChatLength = 120;
 
     /// <summary>
     /// Host: xử lý câu chat của người chơi. Câu phải có ít nhất 2 từ. Lọc theo tên / worldKeys của các
@@ -1223,6 +1297,8 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
         bool carryable = State == NpcState.Surrender || State == NpcState.Down;
         if (!carryable) return false;
         if (CarrierId.IsValid) return player.Object != null && CarrierId == player.Object.Id;
+        // Đang lái xe mà ghế khách đã có Player ngồi thì không nhấc NPC lên được
+        if (player.IsDriving && player.CurrentVehicle.PassengerId.IsValid) return false;
         return !player.IsCarrying;
     }
 
@@ -1333,10 +1409,54 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
     }
 
     // Hiển thị (mọi máy)
+    private bool UseRig => rig != null && rig.HasBodyAnimator;
+    private bool _rigLying;
+    private int _heldState = -1;   // -1 chưa dựng, 0 tay không, 1 cầm vũ khí
+
+    /// <summary>Đẩy state NPC sang Animator Body + tay (cùng parameter với Player).</summary>
+    private void DriveRig(bool moving, bool armed)
+    {
+        float speed = visualVel.magnitude;
+        float dirSign = (visualVel.x >= 0f) == facingRight ? 1f : -1f;   // +1 đi về phía nhìn, -1 đi lùi
+        float walkDir = dirSign * (speed / Mathf.Max(data.feetStep, 0.01f));
+        bool running = State == NpcState.Fleeing || (State == NpcState.Aggro && moving);
+
+        rig.SetBody(moving, speed, walkDir, Lying, running, IsStunned, State == NpcState.Talking);
+
+        if (Lying != _rigLying)
+        {
+            _rigLying = Lying;
+            if (Lying) { if (State == NpcState.Down) rig.PlayDeath(); }
+            else rig.PlaySpawn();
+        }
+
+        int want = armed ? 1 : 0;
+        if (_heldState != want)
+        {
+            _heldState = want;
+            rig.SetHeldItem(armed ? data.weapon : null);   // null → Empty Hand
+        }
+    }
+
     private bool Lying => State == NpcState.Surrender || State == NpcState.Down;
+
+    // NPC ngồi ghế khách: mọi máy bám thẳng vị trí ghế (cùng nguồn với xe) thay vì chờ NetworkTransform nội suy → không bị lệch / giật so với xe
+    private void SnapToVehicleSeat()
+    {
+        if (!CarrierId.IsValid || Runner == null) return;
+
+        Player carrier = carrierPlayer;
+        if (carrier == null || carrier.Object == null || carrier.Object.Id != CarrierId)
+            carrier = Runner.TryFindObject(CarrierId, out NetworkObject cno) ? cno.GetComponent<Player>() : null;
+        if (carrier == null || !carrier.IsDriving) return;
+
+        Vector2 seat = carrier.CurrentVehicle.PassengerPosition;
+        transform.position = new Vector3(seat.x, seat.y, transform.position.z);
+    }
 
     private void LateUpdate()
     {
+        SnapToVehicleSeat();
         UpdateOnTopDisplay();
         if (data == null || model == null) return;
 
@@ -1352,17 +1472,33 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
         lastVisualPos = pos;
 
         // Nằm xuống giống player khi Surrender/Down
+        bool useRig = UseRig;
+        bool moving = visualVel.magnitude > 0.2f;
+
         if (Lying)
         {
+            if (useRig)
+            {
+                // Đang bị mang: quay mặt cùng hướng người mang (khớp với offset đã đảo X)
+                if (mirrorCarryOffset && CarrierId.IsValid)
+                {
+                    facingRight = CarriedFacingRight;
+                    Vector3 ls = model.localScale;
+                    ls.x = facingRight ? Mathf.Abs(ls.x) : -Mathf.Abs(ls.x);
+                    model.localScale = ls;
+                }
+                DriveRig(moving, false);   // Animator (Fallen) lo tư thế nằm
+                return;
+            }
             model.localRotation = Quaternion.Euler(0f, 0f, 90f);
             if (mainHand != null) mainHand.gameObject.SetActive(false);
             return;
         }
-        model.localRotation = Quaternion.identity;
+        if (!useRig) model.localRotation = Quaternion.identity;
 
-        // Chân
-        bool moving = visualVel.magnitude > 0.2f;
-        if (moving)
+        // Chân (rig dùng Animator thì bỏ qua)
+        if (useRig) { }
+        else if (moving)
         {
             legProgress += visualVel.magnitude * (visualVel.x < 0 ? -1f : 1f) * 2f * dt;
             legLSwing = Mathf.MoveTowards(legLSwing, 60 * Mathf.Cos(legProgress), dt * 1000);
@@ -1373,8 +1509,8 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
             legLSwing = Mathf.MoveTowards(legLSwing, 0, dt * 250);
             legRSwing = Mathf.MoveTowards(legRSwing, 0, dt * 250);
         }
-        if (legL != null) legL.localRotation = Quaternion.Euler(0, 0, legLSwing);
-        if (legR != null) legR.localRotation = Quaternion.Euler(0, 0, legRSwing);
+        if (!useRig && legL != null) legL.localRotation = Quaternion.Euler(0, 0, legLSwing);
+        if (!useRig && legR != null) legR.localRotation = Quaternion.Euler(0, 0, legRSwing);
 
         bool armed = WeaponDrawn && data.weapon != null;
 
@@ -1386,19 +1522,25 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
         scale.x = facingRight ? Mathf.Abs(scale.x) : -Mathf.Abs(scale.x);
         model.localScale = scale;
 
+        if (useRig) DriveRig(moving, armed);
+
         // Main hand luôn bám theo một hướng như tay của Player: nhắm về AimPos khi rút vũ khí,
         // ngược lại theo hướng đi / hướng nhìn. Chỉ vũ khí (Item) mới ẩn khi không bị đe doạ.
-        if (mainHand != null)
+        Vector2 dir;
+        if (armed) dir = AimPos - pos;
+        else if (visualVel.sqrMagnitude > 0.04f) dir = visualVel;
+        else dir = facingRight ? Vector2.right : Vector2.left;
+        if (dir.sqrMagnitude > 0.0001f) handDir = dir.normalized;
+
+        // Rig tay giống Player (Hand → Recoil → HandRoot): Hand lật + xoay, Recoil đặt vị trí
+        if (UseHandRig)
+        {
+            AnimateHandRig(dt, armed);
+        }
+        else if (mainHand != null)
         {
             if (!mainHand.gameObject.activeSelf) mainHand.gameObject.SetActive(true);
-            if (handItem != null && handItem.gameObject.activeSelf != armed) handItem.gameObject.SetActive(armed);
-
-            Vector2 dir;
-            if (armed) dir = AimPos - pos;
-            else if (visualVel.sqrMagnitude > 0.04f) dir = visualVel;
-            else dir = facingRight ? Vector2.right : Vector2.left;
-
-            if (dir.sqrMagnitude > 0.0001f) handDir = dir.normalized;
+            if (!useRig && handItem != null && handItem.gameObject.activeSelf != armed) handItem.gameObject.SetActive(armed);
 
             float angle = Mathf.Atan2(handDir.y, handDir.x) * Mathf.Rad2Deg;
             mainHand.rotation = Quaternion.Lerp(mainHand.rotation, Quaternion.Euler(0, 0, angle),
@@ -1409,5 +1551,12 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
             hs.y = handDir.x >= 0f ? Mathf.Abs(hs.y) : -Mathf.Abs(hs.y);
             mainHand.localScale = hs;
         }
+    }
+
+    /// <summary>Tay giống Player: CharacterAnimDriver lật theo hướng nhìn, xoay theo hướng nhắm, đặt recoil + handOffset của vũ khí.</summary>
+    private void AnimateHandRig(float dt, bool armed)
+    {
+        float angle = Mathf.Atan2(handDir.y, handDir.x) * Mathf.Rad2Deg;
+        rig.AimHand(angle, facingRight, dt);
     }
 }

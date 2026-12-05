@@ -1,0 +1,2217 @@
+fileFormatVersion: 2
+guid: 39fa8f0bd7ea8db4da961e105955ba23
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 811347052310813615
+    second: Regen_0
+  - first:
+      213: -7381742433597249931
+    second: Regen_1
+  - first:
+      213: -2213251716885577517
+    second: Regen_2
+  - first:
+      213: -6858592841175458186
+    second: Regen_3
+  - first:
+      213: 1989297006627275161
+    second: Regen_4
+  - first:
+      213: 8116206656836447375
+    second: Regen_5
+  - first:
+      213: 3898613890118606039
+    second: Regen_6
+  - first:
+      213: -6557091236594477124
+    second: Regen_7
+  - first:
+      213: -83484421127220141
+    second: Regen_8
+  - first:
+      213: 7713268320234168779
+    second: Regen_9
+  - first:
+      213: 7877993851178052294
+    second: Regen_10
+  - first:
+      213: -8117722262356311797
+    second: Regen_11
+  - first:
+      213: 5432472434452737656
+    second: Regen_12
+  - first:
+      213: 1352241817186129505
+    second: Regen_13
+  - first:
+      213: -7790136809123587346
+    second: Regen_14
+  - first:
+      213: 461050686565319777
+    second: Regen_15
+  - first:
+      213: 6012176357111639572
+    second: Regen_16
+  - first:
+      213: -2320006263624837145
+    second: Regen_17
+  - first:
+      213: 5774267093322428112
+    second: Regen_18
+  - first:
+      213: 8634530642206419286
+    second: Regen_19
+  - first:
+      213: 2184753571200897975
+    second: Regen_20
+  - first:
+      213: -1989424625185414736
+    second: Regen_21
+  - first:
+      213: 7486242298269945887
+    second: Regen_22
+  - first:
+      213: -6925607506735154818
+    second: Regen_23
+  - first:
+      213: -8364623510518103531
+    second: Regen_24
+  - first:
+      213: -6863175170282382845
+    second: Regen_25
+  - first:
+      213: -483275325609301967
+    second: Regen_26
+  - first:
+      213: 7888086837414694859
+    second: Regen_27
+  - first:
+      213: 1880395630705960443
+    second: Regen_28
+  - first:
+      213: -1051698073366740504
+    second: Regen_29
+  - first:
+      213: -1147487354709676496
+    second: Regen_30
+  - first:
+      213: 5873873030348547100
+    second: Regen_31
+  - first:
+      213: -7200423346507040502
+    second: Regen_32
+  - first:
+      213: 5775010878244898743
+    second: Regen_33
+  - first:
+      213: 5512163562732938093
+    second: Regen_34
+  - first:
+      213: -1306428462948570391
+    second: Regen_35
+  - first:
+      213: -4031061280814876223
+    second: Regen_36
+  - first:
+      213: 2800919650258121042
+    second: Regen_37
+  - first:
+      213: 5265455142545739845
+    second: Regen_38
+  - first:
+      213: 1575214632168576086
+    second: Regen_39
+  - first:
+      213: -5492578899926874652
+    second: Regen_40
+  - first:
+      213: -3080137348805953905
+    second: Regen_41
+  - first:
+      213: -2116721447107763160
+    second: Regen_42
+  - first:
+      213: -7764728241319016835
+    second: Regen_43
+  - first:
+      213: 4920410922880658773
+    second: Regen_44
+  - first:
+      213: 4439410888022697094
+    second: Regen_45
+  - first:
+      213: -3387016987258805791
+    second: Regen_46
+  - first:
+      213: -7358479929246634395
+    second: Regen_47
+  - first:
+      213: -5992505394325769412
+    second: Regen_48
+  - first:
+      213: -5355267046387244644
+    second: Regen_49
+  - first:
+      213: 4101584404866649459
+    second: Regen_50
+  - first:
+      213: 3707705665234232222
+    second: Regen_51
+  - first:
+      213: -3228752764237053263
+    second: Regen_52
+  - first:
+      213: -7867582645067344901
+    second: Regen_53
+  - first:
+      213: -3764824131802212704
+    second: Regen_54
+  - first:
+      213: -5500273869084086313
+    second: Regen_55
+  - first:
+      213: 1622108584721412482
+    second: Regen_56
+  - first:
+      213: -3872102851104429989
+    second: Regen_57
+  - first:
+      213: -7394122839318334557
+    second: Regen_58
+  - first:
+      213: -5679106449065923688
+    second: Regen_59
+  - first:
+      213: 1435663742802191726
+    second: Regen_60
+  - first:
+      213: -6905569191894714449
+    second: Regen_61
+  - first:
+      213: 7717841892141846088
+    second: Regen_62
+  - first:
+      213: 803110528028622804
+    second: Regen_63
+  - first:
+      213: 8091016978768735264
+    second: Regen_64
+  - first:
+      213: 2519260932643091449
+    second: Regen_65
+  - first:
+      213: -482290990062180390
+    second: Regen_66
+  - first:
+      213: 1271771160166873780
+    second: Regen_67
+  - first:
+      213: 1487370927714445146
+    second: Regen_68
+  - first:
+      213: 5780921680536842681
+    second: Regen_69
+  - first:
+      213: 3963051130501446703
+    second: Regen_70
+  - first:
+      213: -9030249105428733235
+    second: Regen_71
+  - first:
+      213: -5252111682344485953
+    second: Regen_72
+  - first:
+      213: -2540444553749028678
+    second: Regen_73
+  - first:
+      213: -3404923957729876341
+    second: Regen_74
+  - first:
+      213: -7995270483088982257
+    second: Regen_75
+  - first:
+      213: 4262838876274742305
+    second: Regen_76
+  - first:
+      213: -5062888466643422014
+    second: Regen_77
+  - first:
+      213: -7138918022378020719
+    second: Regen_78
+  - first:
+      213: 2553204879472103298
+    second: Regen_79
+  - first:
+      213: 2385537136935832350
+    second: Regen_80
+  - first:
+      213: -4653577058547602726
+    second: Regen_81
+  - first:
+      213: 4172426119551768200
+    second: Regen_82
+  - first:
+      213: 4535562389963281780
+    second: Regen_83
+  - first:
+      213: 1774229704924821656
+    second: Regen_84
+  - first:
+      213: -7597552437181615748
+    second: Regen_85
+  - first:
+      213: -261219314400194503
+    second: Regen_86
+  - first:
+      213: 7128859113544912101
+    second: Regen_87
+  - first:
+      213: -5679351840139930932
+    second: Regen_88
+  - first:
+      213: -2094686985707997386
+    second: Regen_89
+  - first:
+      213: -2757888679620429677
+    second: Regen_90
+  - first:
+      213: -713268754830208091
+    second: Regen_91
+  - first:
+      213: -1609452854878292212
+    second: Regen_92
+  - first:
+      213: 8391984729364129524
+    second: Regen_93
+  - first:
+      213: -8563705445285672944
+    second: Regen_94
+  - first:
+      213: -7694699543266752252
+    second: Regen_95
+  - first:
+      213: 4912254269743559604
+    second: Regen_96
+  - first:
+      213: 8408707388252019658
+    second: Regen_97
+  - first:
+      213: 5508681826681742769
+    second: Regen_98
+  - first:
+      213: 1995279399648044210
+    second: Regen_99
+  - first:
+      213: 8995975904135378833
+    second: Regen_100
+  - first:
+      213: 1938433608027333318
+    second: Regen_101
+  - first:
+      213: 3234610367656728311
+    second: Regen_102
+  - first:
+      213: 5278737080154765901
+    second: Regen_103
+  - first:
+      213: 5087346234316574792
+    second: Regen_104
+  - first:
+      213: 5565147091673361628
+    second: Regen_105
+  - first:
+      213: -4543977932371950463
+    second: Regen_106
+  - first:
+      213: 1817547772256911499
+    second: Regen_107
+  - first:
+      213: 2556524278131002019
+    second: Regen_108
+  - first:
+      213: -2911805673703571933
+    second: Regen_109
+  - first:
+      213: 8955889287219431838
+    second: Regen_110
+  - first:
+      213: 4975354799949062489
+    second: Regen_111
+  - first:
+      213: 1270771417803026236
+    second: Regen_112
+  - first:
+      213: -5287957468076007875
+    second: Regen_113
+  - first:
+      213: 5777605278397797093
+    second: Regen_114
+  - first:
+      213: -4889329846925222959
+    second: Regen_115
+  - first:
+      213: -5686620527904576579
+    second: Regen_116
+  - first:
+      213: -32030555846015692
+    second: Regen_117
+  - first:
+      213: -2138373096836698867
+    second: Regen_118
+  - first:
+      213: 3268653780947412516
+    second: Regen_119
+  - first:
+      213: 5981062166960826609
+    second: Regen_120
+  - first:
+      213: 9175997340948891967
+    second: Regen_121
+  - first:
+      213: -4561451056630269690
+    second: Regen_122
+  - first:
+      213: -5560211010379395280
+    second: Regen_123
+  - first:
+      213: 1682259422881544609
+    second: Regen_124
+  - first:
+      213: 7037632129737498701
+    second: Regen_125
+  - first:
+      213: 3608121437230082900
+    second: Regen_126
+  - first:
+      213: -5533363917682141890
+    second: Regen_127
+  - first:
+      213: -6460502178995277871
+    second: Regen_128
+  - first:
+      213: -1608682639596727043
+    second: Regen_129
+  - first:
+      213: -8760085483859193366
+    second: Regen_130
+  - first:
+      213: 3770012881395094171
+    second: Regen_131
+  - first:
+      213: -5852673935010862979
+    second: Regen_132
+  - first:
+      213: -3880281039968519851
+    second: Regen_133
+  - first:
+      213: -7569090239587624192
+    second: Regen_134
+  - first:
+      213: 1426432535669249052
+    second: Regen_135
+  - first:
+      213: 4279099829345473270
+    second: Regen_136
+  - first:
+      213: -3716573042584027983
+    second: Regen_137
+  - first:
+      213: 8338421767197814104
+    second: Regen_138
+  - first:
+      213: -3669321848059934304
+    second: Regen_139
+  - first:
+      213: 790170118821727079
+    second: Regen_140
+  - first:
+      213: -9174820773097838497
+    second: Regen_141
+  - first:
+      213: 7693810861428018290
+    second: Regen_142
+  - first:
+      213: -5989364712572848617
+    second: Regen_143
+  - first:
+      213: 910864937622092832
+    second: Regen_144
+  - first:
+      213: -4916503603258900789
+    second: Regen_145
+  - first:
+      213: -5451813378799429298
+    second: Regen_146
+  - first:
+      213: 4578864087573122196
+    second: Regen_147
+  - first:
+      213: 3641673458673143118
+    second: Regen_148
+  - first:
+      213: 4794212005043996121
+    second: Regen_149
+  - first:
+      213: -5953664580157033912
+    second: Regen_150
+  - first:
+      213: 3160163765429134862
+    second: Regen_151
+  - first:
+      213: 1516986370929005918
+    second: Regen_152
+  - first:
+      213: 2410401988514229928
+    second: Regen_153
+  - first:
+      213: 8092546429958579658
+    second: Regen_154
+  - first:
+      213: 8656402899045931544
+    second: Regen_155
+  - first:
+      213: -5733486544570852440
+    second: Regen_156
+  - first:
+      213: -2852452859893057056
+    second: Regen_157
+  - first:
+      213: 3772021918967303431
+    second: Regen_158
+  - first:
+      213: -7174959602295172702
+    second: Regen_159
+  - first:
+      213: 1119904540528220182
+    second: Regen_160
+  - first:
+      213: -7525162456643081200
+    second: Regen_161
+  - first:
+      213: 1935382216705449377
+    second: Regen_162
+  - first:
+      213: 7844334744395321481
+    second: Regen_163
+  - first:
+      213: -8745187169557883982
+    second: Regen_164
+  - first:
+      213: -3352684874557354883
+    second: Regen_165
+  - first:
+      213: 3674025172028977322
+    second: Regen_166
+  - first:
+      213: -7679816867935862754
+    second: Regen_167
+  - first:
+      213: -398682621178757912
+    second: Regen_168
+  - first:
+      213: -4174082252088574404
+    second: Regen_169
+  - first:
+      213: 2603286758651745941
+    second: Regen_170
+  - first:
+      213: 2042489942094125969
+    second: Regen_171
+  - first:
+      213: -7618843203458414034
+    second: Regen_172
+  - first:
+      213: 5837349858611868155
+    second: Regen_173
+  - first:
+      213: -5222374404171307459
+    second: Regen_174
+  - first:
+      213: -6624201161450271658
+    second: Regen_175
+  - first:
+      213: -6665510380568442113
+    second: Regen_176
+  - first:
+      213: -2602000172589982818
+    second: Regen_177
+  - first:
+      213: -8043882630824304275
+    second: Regen_178
+  - first:
+      213: -8914506975481001773
+    second: Regen_179
+  - first:
+      213: 5061479658920503804
+    second: Regen_180
+  - first:
+      213: 3046636338990959327
+    second: Regen_181
+  - first:
+      213: -6399747779951796446
+    second: Regen_182
+  - first:
+      213: 1901950865979210225
+    second: Regen_183
+  - first:
+      213: 7004925083371159089
+    second: Regen_184
+  - first:
+      213: 3955664813572093927
+    second: Regen_185
+  - first:
+      213: -7166230229541577506
+    second: Regen_186
+  - first:
+      213: 8490006972298689241
+    second: Regen_187
+  - first:
+      213: 1658320797426137295
+    second: Regen_188
+  - first:
+      213: 4388215372218287770
+    second: Regen_189
+  - first:
+      213: -8825305314815878787
+    second: Regen_190
+  - first:
+      213: -1958937860701074878
+    second: Regen_191
+  - first:
+      213: -9203041892973948127
+    second: Regen_192
+  - first:
+      213: -8001946721880085327
+    second: Regen_193
+  - first:
+      213: -3885473650841976588
+    second: Regen_194
+  - first:
+      213: -726844689765268163
+    second: Regen_195
+  - first:
+      213: 282773828272980518
+    second: Regen_196
+  - first:
+      213: -9160078995158365208
+    second: Regen_197
+  - first:
+      213: 5274928783760899473
+    second: Regen_198
+  - first:
+      213: -3117649159934986927
+    second: Regen_199
+  - first:
+      213: 9170032520132265338
+    second: Regen_200
+  - first:
+      213: -7543599316141964060
+    second: Regen_201
+  - first:
+      213: 4752330595976700660
+    second: Regen_202
+  - first:
+      213: -9063591514488273769
+    second: Regen_203
+  - first:
+      213: 1280682061170294978
+    second: Regen_204
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 2
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Regen_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 224
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fabdb8a68db724b00800000000000000
+      internalID: 811347052310813615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_1
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 224
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5762206ed58ce8990800000000000000
+      internalID: -7381742433597249931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_2
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 224
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d003803a43f841e0800000000000000
+      internalID: -2213251716885577517
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_3
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 224
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67e13ba362261d0a0800000000000000
+      internalID: -6858592841175458186
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_4
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 224
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99144c876176b9b10800000000000000
+      internalID: 1989297006627275161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_5
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 224
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8ca560f3fe82a070800000000000000
+      internalID: 8116206656836447375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_6
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 224
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7dc5ce46da8aa1630800000000000000
+      internalID: 3898613890118606039
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_7
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 224
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb795f2e2488005a0800000000000000
+      internalID: -6557091236594477124
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 192
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 354de6e7c5767def0800000000000000
+      internalID: -83484421127220141
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_9
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 192
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc1e4dcaba80b0b60800000000000000
+      internalID: 7713268320234168779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_10
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 192
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6caed221ba1445d60800000000000000
+      internalID: 7877993851178052294
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_11
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 192
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b01c8f6ac9e085f80800000000000000
+      internalID: -8117722262356311797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_12
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 192
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87e28ab85e4046b40800000000000000
+      internalID: 5432472434452737656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_13
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 192
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 166decba4c024c210800000000000000
+      internalID: 1352241817186129505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_14
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 192
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eea5e7498dfd3e390800000000000000
+      internalID: -7790136809123587346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_15
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 192
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1640d2c182bf56600800000000000000
+      internalID: 461050686565319777
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 160
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41e24acfa8a8f6350800000000000000
+      internalID: 6012176357111639572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_17
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 160
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e7d5fb589eadcfd0800000000000000
+      internalID: -2320006263624837145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_18
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 160
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dee5b7f351522050800000000000000
+      internalID: 5774267093322428112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_19
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 160
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65960f21fd304d770800000000000000
+      internalID: 8634530642206419286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_20
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 160
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b312353ccdc15e10800000000000000
+      internalID: 2184753571200897975
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_21
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 160
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b1a86408d42464e0800000000000000
+      internalID: -1989424625185414736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_22
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 160
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f1052ead4b974e760800000000000000
+      internalID: 7486242298269945887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_23
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 160
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e79b5438aac43ef90800000000000000
+      internalID: -6925607506735154818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_24
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 128
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51200bf1c33eaeb80800000000000000
+      internalID: -8364623510518103531
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_25
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 128
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30a99089b8a11c0a0800000000000000
+      internalID: -6863175170282382845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_26
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 128
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 138a850e6af0b49f0800000000000000
+      internalID: -483275325609301967
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_27
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 128
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcf898d8f2d187d60800000000000000
+      internalID: 7888086837414694859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_28
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 128
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf5ec650dd1881a10800000000000000
+      internalID: 1880395630705960443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_29
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 128
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e14306ac2e9761f0800000000000000
+      internalID: -1051698073366740504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_30
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 128
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03ee64e945e4310f0800000000000000
+      internalID: -1147487354709676496
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_31
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 128
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c142ca56660348150800000000000000
+      internalID: 5873873030348547100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 96
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a09b407ad15f21c90800000000000000
+      internalID: -7200423346507040502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_33
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 96
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b7cdc3ebc5f42050800000000000000
+      internalID: 5775010878244898743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_34
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 96
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d636c8c3e832f7c40800000000000000
+      internalID: 5512163562732938093
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_35
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 96
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9eaad751c32aedde0800000000000000
+      internalID: -1306428462948570391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_36
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 96
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c9b2316f1bce08c0800000000000000
+      internalID: -4031061280814876223
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_37
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 96
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 251fb0ef49dded620800000000000000
+      internalID: 2800919650258121042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_38
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 96
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5405138fd87a21940800000000000000
+      internalID: 5265455142545739845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_39
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 96
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 654d763bc594cd510800000000000000
+      internalID: 1575214632168576086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_40
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 64
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4e58d09679076c3b0800000000000000
+      internalID: -5492578899926874652
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_41
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 64
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f86f10986672145d0800000000000000
+      internalID: -3080137348805953905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_42
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 64
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 824e0b80f05ef92e0800000000000000
+      internalID: -2116721447107763160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_43
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 64
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d768cb6cdc42e3490800000000000000
+      internalID: -7764728241319016835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_44
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 64
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55de0473aafc84440800000000000000
+      internalID: 4920410922880658773
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_45
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 64
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68428908ea4fb9d30800000000000000
+      internalID: 4439410888022697094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_46
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 64
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e1a93acef5eef0d0800000000000000
+      internalID: -3387016987258805791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_47
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 64
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56ea962cd7d61e990800000000000000
+      internalID: -7358479929246634395
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 32
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c33b990f71856dca0800000000000000
+      internalID: -5992505394325769412
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_49
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 32
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c91abb6aef44ea5b0800000000000000
+      internalID: -5355267046387244644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_50
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 32
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37dcb5cf841cbe830800000000000000
+      internalID: 4101584404866649459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_51
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 32
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e936df388aa647330800000000000000
+      internalID: 3707705665234232222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_52
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 32
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b20714b77a2133d0800000000000000
+      internalID: -3228752764237053263
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_53
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 32
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf39bbfb44bb0d290800000000000000
+      internalID: -7867582645067344901
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_54
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 32
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a65c162668a0cbc0800000000000000
+      internalID: -3764824131802212704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_55
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 32
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7df21e9ce0a1ba3b0800000000000000
+      internalID: -5500273869084086313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_56
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2817e6bd923e28610800000000000000
+      internalID: 1622108584721412482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_57
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b58a422e8f6834ac0800000000000000
+      internalID: -3872102851104429989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_58
+      rect:
+        serializedVersion: 2
+        x: 64
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a3f3d0147cc26990800000000000000
+      internalID: -7394122839318334557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_59
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89babc516c2cf21b0800000000000000
+      internalID: -5679106449065923688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_60
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e65e1ae41908ce310800000000000000
+      internalID: 1435663742802191726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_61
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa7fb31486d7a20a0800000000000000
+      internalID: -6905569191894714449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_62
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84e4ebd5f484b1b60800000000000000
+      internalID: 7717841892141846088
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Regen_63
+      rect:
+        serializedVersion: 2
+        x: 224
+        y: 0
+        width: 32
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4dfb58a25c8352b00800000000000000
+      internalID: 803110528028622804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 4baafb85e974e6244badb6304f8ef848
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Regen_0: 811347052310813615
+      Regen_1: -7381742433597249931
+      Regen_10: 7877993851178052294
+      Regen_11: -8117722262356311797
+      Regen_12: 5432472434452737656
+      Regen_13: 1352241817186129505
+      Regen_14: -7790136809123587346
+      Regen_15: 461050686565319777
+      Regen_16: 6012176357111639572
+      Regen_17: -2320006263624837145
+      Regen_18: 5774267093322428112
+      Regen_19: 8634530642206419286
+      Regen_2: -2213251716885577517
+      Regen_20: 2184753571200897975
+      Regen_21: -1989424625185414736
+      Regen_22: 7486242298269945887
+      Regen_23: -6925607506735154818
+      Regen_24: -8364623510518103531
+      Regen_25: -6863175170282382845
+      Regen_26: -483275325609301967
+      Regen_27: 7888086837414694859
+      Regen_28: 1880395630705960443
+      Regen_29: -1051698073366740504
+      Regen_3: -6858592841175458186
+      Regen_30: -1147487354709676496
+      Regen_31: 5873873030348547100
+      Regen_32: -7200423346507040502
+      Regen_33: 5775010878244898743
+      Regen_34: 5512163562732938093
+      Regen_35: -1306428462948570391
+      Regen_36: -4031061280814876223
+      Regen_37: 2800919650258121042
+      Regen_38: 5265455142545739845
+      Regen_39: 1575214632168576086
+      Regen_4: 1989297006627275161
+      Regen_40: -5492578899926874652
+      Regen_41: -3080137348805953905
+      Regen_42: -2116721447107763160
+      Regen_43: -7764728241319016835
+      Regen_44: 4920410922880658773
+      Regen_45: 4439410888022697094
+      Regen_46: -3387016987258805791
+      Regen_47: -7358479929246634395
+      Regen_48: -5992505394325769412
+      Regen_49: -5355267046387244644
+      Regen_5: 8116206656836447375
+      Regen_50: 4101584404866649459
+      Regen_51: 3707705665234232222
+      Regen_52: -3228752764237053263
+      Regen_53: -7867582645067344901
+      Regen_54: -3764824131802212704
+      Regen_55: -5500273869084086313
+      Regen_56: 1622108584721412482
+      Regen_57: -3872102851104429989
+      Regen_58: -7394122839318334557
+      Regen_59: -5679106449065923688
+      Regen_6: 3898613890118606039
+      Regen_60: 1435663742802191726
+      Regen_61: -6905569191894714449
+      Regen_62: 7717841892141846088
+      Regen_63: 803110528028622804
+      Regen_7: -6557091236594477124
+      Regen_8: -83484421127220141
+      Regen_9: 7713268320234168779
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

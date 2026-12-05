@@ -53,7 +53,8 @@ public class ItemHolder : MonoBehaviour, IDropHandler
                 {
                     PlayerUI.UI.GetComponent<PlayerUI>().SellItem(item);
                     PlayerUI.UI.GetComponent<PlayerUI>().UpdateInventory();
-                } else
+                }
+                else
                 {
                     item.holder = transform;
                     showImage.sprite = item.itemRef.icon;
@@ -70,7 +71,8 @@ public class ItemHolder : MonoBehaviour, IDropHandler
                 }
             }
 
-        } else
+        }
+        else
         {
             showImage.enabled = false;
         }
@@ -94,7 +96,11 @@ public class ItemHolder : MonoBehaviour, IDropHandler
 
             showImage.enabled = false;
 
-            item.storage.GetComponent<ItemInstanceButton>().UpdateUI();
+            if (item.storage != null)
+            {
+                ItemInstanceButton button = item.storage.GetComponent<ItemInstanceButton>();
+                if (button != null) button.UpdateUI();
+            }
 
             bool canUpdate = (item.itemRef.itemType != "Armor");
 
@@ -105,7 +111,8 @@ public class ItemHolder : MonoBehaviour, IDropHandler
                 if (canUpdate)
                 {
                     PlayerUI.UI.GetComponent<PlayerUI>().UpdateLoadOut();
-                } else
+                }
+                else
                 {
                     PlayerUI.UI.GetComponent<PlayerUI>().ToggleArmor(this);
                 }
@@ -131,6 +138,6 @@ public class ItemHolder : MonoBehaviour, IDropHandler
     // Update is called once per frame
     void Update()
     {
-        
+
     }
 }

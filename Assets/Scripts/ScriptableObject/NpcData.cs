@@ -22,6 +22,7 @@ public class NpcData : ScriptableObject
     [Header("Info")]
     public string ID;                    // tự gán = tên asset
     public string displayName = "Citizen";
+    [Tooltip("TRỐNG = dùng prefab chung (GameManager.npcPrefab), chỉ đổi skin theo data. Chỉ gán khi NPC này cần prefab riêng.")]
     public GameObject NpcModel;
     [HideInInspector] public string path = "";
 
@@ -31,6 +32,10 @@ public class NpcData : ScriptableObject
     public Sprite bodySprite;
     public Sprite legSprite;        // dùng cho cả chân trái và phải
     public Sprite handSprite;
+    [Tooltip("AnimatorController Body riêng cho loại NPC này (giống PlayerClass.animatorController). Trống = giữ controller của prefab")]
+    public RuntimeAnimatorController animatorController;
+    [Tooltip("Số càng lớn → chân bước càng chậm so với tốc độ di chuyển (giống PlayerClass.feetStep)")]
+    public float feetStep = 2f;
 
     [Header("Stats")]
     public float health = 80f;

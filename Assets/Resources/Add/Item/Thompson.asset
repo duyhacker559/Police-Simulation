@@ -15,11 +15,17 @@ MonoBehaviour:
   itemName: Thompson
   itemType: Weapon
   _itemType: 0
-  icon: {fileID: 3002415473981381342, guid: 2305ca8f2ba344a4ca8feb4f510a5680, type: 3}
+  icon: {fileID: 21300000, guid: b1c80533079a1f7469369e21c790b271, type: 3}
   itemID: Thompson
   itemDescription: Come with lot of ammo but reload very slow
   inputKey: 101
   model: {fileID: 6430733109803348369, guid: 83403ac01da6c1e4b990fafd69f4b1cc, type: 3}
+  model_R: {fileID: 0}
+  model_L: {fileID: 0}
+  holdAnimation: {fileID: 0}
+  attackAnimation: {fileID: 0}
+  reloadAnimation: {fileID: 0}
+  equipAnimation: {fileID: 0}
   weight: 0
   canSell: 1
   value: 60

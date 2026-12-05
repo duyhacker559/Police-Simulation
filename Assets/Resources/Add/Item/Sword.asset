@@ -15,11 +15,17 @@ MonoBehaviour:
   itemName: Sword
   itemType: Weapon
   _itemType: 0
-  icon: {fileID: -3944723101261518829, guid: aa654356a0196e5428b1f67d63080965, type: 3}
+  icon: {fileID: 21300000, guid: ed70597e515f24a4588c735dd72ab42f, type: 3}
   itemID: Sword
   itemDescription: Medium damage with wide AOE range
   inputKey: 101
   model: {fileID: 6994442434215011227, guid: 64eb925160bd0ae458585fa97940ce16, type: 3}
+  model_R: {fileID: 0}
+  model_L: {fileID: 0}
+  holdAnimation: {fileID: 0}
+  attackAnimation: {fileID: 0}
+  reloadAnimation: {fileID: 0}
+  equipAnimation: {fileID: 0}
   weight: 1
   canSell: 1
   value: 20

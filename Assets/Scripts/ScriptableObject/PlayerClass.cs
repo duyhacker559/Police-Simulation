@@ -26,15 +26,31 @@ public class PlayerClass : ScriptableObject
     public float mana = 100f;
     public int defense = 0;
     public float armor = 0f;
+    public float armorStart = 0f;
     public float regenArmor = 0f;
 
     [Space]
 
-    public float speed = 5f;
-    public float maxSpeed = 5f;
+    public float speed = 2f;
+    public float maxSpeed = 3f;
+    public float feetStep = 2f;
 
     [Space]
     public float range = 5f;
+
+    [Space]
+
+    [Header("Sprint & Mana Regen")]
+    [Tooltip("Hệ số nhân tốc độ tối đa khi giữ Shift")]
+    public float sprintSpeedMultiplier = 1.5f;
+    [Tooltip("Mana tiêu hao mỗi giây khi đang sprint")]
+    public float sprintManaPerSecond = 10f;
+    [Tooltip("Mana tối thiểu để BẮT ĐẦU sprint (tránh nhấp nháy khi mana gần cạn). Đã sprint thì chạy tới khi hết mana")]
+    public float sprintMinMana = 10f;
+    [Tooltip("Mana hồi mỗi giây (cộng dồn theo từng network tick)")]
+    public float manaRegenPerSecond = 5f;
+    [Tooltip("Sau khi tiêu mana (sprint, dash, bắn, đánh...) phải chờ bao nhiêu giây mới bắt đầu hồi")]
+    public float manaRegenDelay = 1f;
 
     [Space]
 
@@ -52,7 +68,9 @@ public class PlayerClass : ScriptableObject
 
     [Header("Model")]
 
-    public Sprite Head;
+    [Tooltip("AnimatorController của class (skin do Animation đảm nhiệm). Trống = giữ controller của prefab Player")]
+    public RuntimeAnimatorController animatorController;
+
     public Sprite Hair;
     public Sprite Body;
     public Sprite Leg;

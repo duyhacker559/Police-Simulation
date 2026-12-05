@@ -15,11 +15,17 @@ MonoBehaviour:
   itemName: Crowbar
   itemType: Weapon
   _itemType: 0
-  icon: {fileID: 6003113951198659176, guid: 98a631087d0cd2a4494d9756f712a689, type: 3}
+  icon: {fileID: 21300000, guid: 10fa917def5c2594bb7e3bfe6fca33c3, type: 3}
   itemID: Crowbar
   itemDescription: Medium+ damage with wide AOE range
   inputKey: 101
   model: {fileID: 6994442434215011227, guid: 9986d54697beebe449aaee0a7193046d, type: 3}
+  model_R: {fileID: 0}
+  model_L: {fileID: 0}
+  holdAnimation: {fileID: 0}
+  attackAnimation: {fileID: 0}
+  reloadAnimation: {fileID: 0}
+  equipAnimation: {fileID: 0}
   weight: 1
   canSell: 1
   value: 15

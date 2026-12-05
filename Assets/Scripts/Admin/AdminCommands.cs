@@ -10,7 +10,8 @@ public enum AdminCmd
     EnemySurrender, EnemyMoraleDamage,
     SpawnBuilding, DamageBuilding, UpgradeBuilding, DestroyAllBuildings,
     TeleportZone,
-    AddCash
+    AddCash,
+    SpawnVehicle, ClearVehicles   // thêm CUỐI enum: Admin prefab lưu AdminCmd theo số, chèn giữa sẽ lệch lệnh
 }
 
 /// <summary>Lệnh test cho các tính năng Police Simulation. Chỉ chạy trên host (Admin chỉ mở được ở host).</summary>
@@ -96,10 +97,46 @@ public static class AdminCommands
             case AdminCmd.SpawnNpc:
             case AdminCmd.SpawnCriminalNpc:
                 if (Game.GetNpcData(arg) == null) return "No NpcData selected";
+            {
+                int ok = 0;
                 for (int i = 0; i < count; i++)
-                    GameManager.SpawnNpc(arg, me + UnityEngine.Random.insideUnitCircle * 3f + Vector2.up,
-                                         cmd == AdminCmd.SpawnCriminalNpc ? true : (bool?)false, null);
-                return $"Spawned {count}x {arg}{(cmd == AdminCmd.SpawnCriminalNpc ? " (criminal)" : "")}";
+                {
+                    Vector3 p = me + UnityEngine.Random.insideUnitCircle * 3f + Vector2.up;
+
+                    // NavMeshAgent của NPC cần đứng trên NavMesh, nếu không NPC không di chuyển / không hoạt động
+                    if (UnityEngine.AI.NavMesh.SamplePosition(p, out UnityEngine.AI.NavMeshHit nh, 4f, UnityEngine.AI.NavMesh.AllAreas))
+                        p = new Vector3(nh.position.x, nh.position.y, 0f);
+                    else
+                        Debug.LogWarning("[Admin] Không có NavMesh gần " + p + " — NPC có thể không hoạt động.");
+
+                    if (GameManager.SpawnNpc(arg, p, cmd == AdminCmd.SpawnCriminalNpc ? true : (bool?)false, null)) ok++;
+                }
+                if (ok == 0) return $"Spawn FAILED for {arg} — xem Console";
+                return $"Spawned {ok}/{count}x {arg}{(cmd == AdminCmd.SpawnCriminalNpc ? " (criminal)" : "")}";
+            }
+
+            // ── Xe ──────────────────────────────────────────────────
+            case AdminCmd.SpawnVehicle:
+            {
+                GameObject vehiclePrefab = Admin.FindVehiclePrefab(arg);
+                if (vehiclePrefab == null) return "No vehicle prefab selected (kéo vào Admin.vehiclePrefabs hoặc đặt trong Resources/Add/Vehicle)";
+                int ok = 0;
+                for (int i = 0; i < count; i++)
+                {
+                    // Xe không cần NavMesh; đặt lệch sang bên cạnh người gọi, mỗi xe cách nhau 2.5
+                    Vector2 p = me + new Vector2(2.5f * (i + 1), 0f);
+                    if (GameManager.SpawnVehicle(vehiclePrefab, p) != null) ok++;
+                }
+                return ok == 0 ? $"Spawn FAILED for {arg} — xem Console" : $"Spawned {ok}/{count}x {arg}";
+            }
+
+            case AdminCmd.ClearVehicles:
+            {
+                int removed = 0;
+                foreach (Vehicle v in Vehicle.All.ToArray())
+                    if (v != null && v.Object != null && v.Object.IsValid) { runner.Despawn(v.Object); removed++; }
+                return $"Removed {removed} vehicle(s)";
+            }
 
             case AdminCmd.ClearNpcs:
                 int n = 0;

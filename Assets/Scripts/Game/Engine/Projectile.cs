@@ -10,6 +10,7 @@ public class ProjectileData
     public float lifeTime = 2f;
     public float kb = 0f;
     public float stun = 0f;
+    public float moraleDamage = 0f;   // morale bonus từ Item (cộng vào moraleDamage của special)
     public List<DamageEffect> effect;
     public ProjectileItem special;
 
@@ -53,6 +54,7 @@ public class ProjectileData
         this.damage = item.damage;
         this.kb = item.kb;
         this.stun = item.stun;
+        this.moraleDamage = item.moraleDamage;
         this.lifeTime = item.lifeTime;
         this.effect = item.effect;
         this.special = item.special;
@@ -210,7 +212,7 @@ public class Projectile : MonoBehaviour
             piercedTargets.Add(health);
 
             HitUtility.ApplyHit(health, itemData.damage, itemData.kb, itemData.stun,
-                                lookVT.normalized, itemData.effect, sp, itemData.attacker);
+                                lookVT.normalized, itemData.effect, sp, itemData.attacker, itemData.moraleDamage);
 
             if (sp != null && sp.emitEffect && GameManager.Instance != null
                 && GameManager.Instance.Runner != null && GameManager.Instance.Runner.IsServer)

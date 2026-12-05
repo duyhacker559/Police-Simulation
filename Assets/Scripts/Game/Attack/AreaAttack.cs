@@ -8,6 +8,7 @@ public class AreaInstance
     public float damage;
     public float kb;
     public float stun;
+    public float moraleDamage;   // morale bonus từ Item (cộng vào moraleDamage của special)
     public GameObject collider;
     public List<DamageEffect> effects;
     public AreaAttackItem special;
@@ -87,7 +88,7 @@ public class AreaAttack : MonoBehaviour
             if (health.CurrentHealth <= 0f || !piercedTargets.Add(health)) continue;
 
             Vector2 dir = ((Vector2)health.transform.position - (Vector2)transform.position).normalized;
-            HitUtility.ApplyHit(health, data.damage, data.kb, data.stun, dir, data.effects, data.special, data.attacker);
+            HitUtility.ApplyHit(health, data.damage, data.kb, data.stun, dir, data.effects, data.special, data.attacker, data.moraleDamage);
         }
 
         Destroy(gameObject);

@@ -1035,7 +1035,7 @@ Transform:
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: -2.58, y: -32.98, z: 0.011866402}
-  m_LocalScale: {x: 2, y: 2, z: 1}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4117329725227616227}
@@ -1138,12 +1138,17 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 770d151b31a877144a213695cab4e5f7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _maxHealth: 100
+  _maxHealthDefault: 100
   _destroyOnDeath: 1
-  _maxArmor: 100
-  _currentArmor: 0
+  _faction: 0
+  _hostileTo: 0
+  _maxArmorDefault: 0
   _damageColor: {r: 1, g: 0, b: 0, a: 1}
   _healColor: {r: 0, g: 1, b: 0, a: 1}
+  _CurrentHealth: 0
+  _MaxHealth: 0
+  _CurrentArmor: 0
+  _MaxArmor: 0
   _defense: 0
   baseArmor: 50
   baseDefense: 0
@@ -1152,7 +1157,10 @@ MonoBehaviour:
   damageBonus: 0
   defenseBonus: 0
   deathAnim: 
-  hurt: {fileID: 7670269440582959360}
+  hurt:
+  - {fileID: 0}
+  heal: []
+  model: {fileID: 0}
 --- !u!195 &5591387431694869499
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -1208,10 +1216,14 @@ MonoBehaviour:
   deathAnim:
   - {fileID: 7400000, guid: 44d5cede0aaafef49914230edb0db659, type: 2}
   - {fileID: 7400000, guid: 4005fddbbd050264896882a74de8384e, type: 2}
+  render: {fileID: 0}
   _EnemyID:
     _length: 0
     _data:
       Data: 0000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+  _Surrendered:
+    RawValue: 0
+  _Morale: 0
 --- !u!114 &6900542119324737675
 MonoBehaviour:
   m_ObjectHideFlags: 0

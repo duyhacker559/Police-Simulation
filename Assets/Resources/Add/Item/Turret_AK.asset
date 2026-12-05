@@ -20,6 +20,12 @@ MonoBehaviour:
   itemDescription: A tower use AK as firearm nice!!! Tier1
   inputKey: 116
   model: {fileID: 1281956672415766616, guid: 9b35e07e04cf491419e2fd8c07a66e11, type: 3}
+  model_R: {fileID: 0}
+  model_L: {fileID: 0}
+  holdAnimation: {fileID: 0}
+  attackAnimation: {fileID: 0}
+  reloadAnimation: {fileID: 0}
+  equipAnimation: {fileID: 0}
   weight: 0
   canSell: 1
   value: 50
@@ -44,6 +50,8 @@ MonoBehaviour:
   consumeEffect: []
   isWeapon: 0
   canAttack: 0
+  handOffset_X: 0
+  handOffset_Y: 0
   swing: 0
   recoil: 0
   swingOffset: 0
@@ -51,6 +59,8 @@ MonoBehaviour:
   cooldown: 0
   knockBack: 0
   knockBack_Duration: 1
+  stun: 0
+  moraleDamage: 0
   userKnockBack: 0
   userKnockBack_Duration: 1
   durability: 100

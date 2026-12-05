@@ -24,6 +24,10 @@ public class PlayerInventory : NetworkBehaviour
     private Npc.PromptKind npcKind = Npc.PromptKind.None;
     private float npcPower = 0f;                         // tiến độ giữ phím
     private bool npcWaitRelease = false;                 // chặn lặp khi vẫn đang giữ phím sau khi thực thi
+    private Vehicle nearestVehicle = null;               // xe gần nhất có thể lái / ngồi / xuống
+    private Vehicle.PromptKind vehicleKind = Vehicle.PromptKind.None;
+    private float vehiclePower = 0f;
+    private bool vehicleWaitRelease = false;
     private Transform nearestShop = null;
     private Transform nearestBlackSmith = null;
 
@@ -42,6 +46,8 @@ public class PlayerInventory : NetworkBehaviour
 
     private HealthSystem healthSystem;
     private Player player;
+
+    private GameObject usingShop;
 
     // Attack
 
@@ -294,13 +300,6 @@ public class PlayerInventory : NetworkBehaviour
         if (item == null) return;
         if (item.IsStackable && amount <= 0) return;
 
-        if (item.IsBroken)
-        {
-            // Vũ khí hỏng: drop thì biến mất, không spawn ra thế giới
-            Rpc_RemoveItem(id);
-            return;
-        }
-
         if (item.IsStackable)
         {
             int DropAmount = (int)Mathf.Min(amount, item.amount);
@@ -360,12 +359,12 @@ public class PlayerInventory : NetworkBehaviour
                         item.itemRef.bulletSpeed,
                         item.itemRef.damage,
                         item.itemRef.knockBack,
-                        item.itemRef.knockBack_Duration,
+                        item.itemRef.EffectiveStun,
                         item.itemRef.bulletLifetime,
                         item.itemRef.effects,
                         item.itemRef.projectileDat,
                         player.HostileTo
-                    ),
+                    ) { moraleDamage = item.itemRef.moraleDamage },
                     item.itemRef.projectile
                 );
             }
@@ -624,6 +623,72 @@ public class PlayerInventory : NetworkBehaviour
         return nearest;
     }
 
+    // ===================== Vehicle interaction (drive / ride / get off) =====================
+
+    private Vehicle FindNearVehicle()
+    {
+        Vehicle nearest = null;
+        float best = float.MaxValue;
+        foreach (Vehicle v in Vehicle.All)
+        {
+            if (v == null || v.Object == null || !v.Object.IsValid) continue;
+            float d = Vector2.Distance(transform.position, v.InteractPoint.position);
+            if (d > v.InteractRange || d >= best) continue;
+            if (v.GetPromptKind(player) == Vehicle.PromptKind.None) continue;
+            nearest = v;
+            best = d;
+        }
+        return nearest;
+    }
+
+    private void ClearVehiclePrompt()
+    {
+        if (nearestVehicle != null) nearestVehicle.HideAllPrompts();
+        nearestVehicle = null;
+        vehicleKind = Vehicle.PromptKind.None;
+        vehiclePower = 0f;
+    }
+
+    private void UpdateVehicleInteraction()
+    {
+        if (player.fallen) { ClearVehiclePrompt(); return; }
+
+        if (nearestVehicle == null || nearestVehicle.Object == null || !nearestVehicle.Object.IsValid)
+        { nearestVehicle = null; vehicleKind = Vehicle.PromptKind.None; vehiclePower = 0f; return; }
+
+        Vehicle.PromptKind kind = nearestVehicle.GetPromptKind(player);
+        if (kind != vehicleKind)
+        {
+            vehicleKind = kind;
+            vehiclePower = 0f;
+            nearestVehicle.ShowPrompt(kind);
+        }
+        if (kind == Vehicle.PromptKind.None) return;
+
+        KeyCode key = nearestVehicle.interactKey;
+        float hold = nearestVehicle.holdTime;
+        bool blocked = PlayerUI.isChatting || InteractionHUD.InterrogationOpen;
+
+        if (!Input.GetKey(key)) vehicleWaitRelease = false;
+
+        if (!blocked && !vehicleWaitRelease && (hold <= 0f ? Input.GetKeyDown(key) : Input.GetKey(key)))
+        {
+            vehiclePower += Time.deltaTime;
+            if (hold <= 0f || vehiclePower >= hold)
+            {
+                player.RequestInteract(nearestVehicle.InteractId, InteractAction.Primary);
+                vehiclePower = 0f;
+                vehicleWaitRelease = true;
+            }
+        }
+        else
+        {
+            vehiclePower = 0f;
+        }
+
+        nearestVehicle.SetPromptFill(hold > 0f ? vehiclePower / hold : 0f);
+    }
+
     private void ClearNpcPrompt()
     {
         if (nearestNpc != null) nearestNpc.HideAllPrompts();
@@ -682,7 +747,8 @@ public class PlayerInventory : NetworkBehaviour
             {
                 dis = (item.position - transform.position).sqrMagnitude;
                 Player nearby = item.GetComponent<Player>();
-                if (nearby != player && dis < pickUpRange && nearby.fallen && item.name != LobbyNetworkManager.LocalPlayerNickName)
+                // Không lọc theo tên: tên người chơi có thể trùng nhau, chỉ cần khác chính mình
+                if (nearby != null && nearby != player && dis < pickUpRange && nearby.fallen)
                 {
                     if (nearest == null || (dis < nearestDis))
                     {
@@ -756,22 +822,13 @@ public class PlayerInventory : NetworkBehaviour
         {
             currentWeaponModel = model;
 
-            if (holdingItem != null && holdingItem.itemRef != null)
-            {
+            // Player vẽ item vào ItemR/ItemL; không cầm gì (null) → Player tự dùng emptyHand
+            Item held = (holdingItem != null && holdingItem.itemRef != null) ? holdingItem.itemRef : null;
+            player.SetHeldItem(held);
 
-                foreach (Transform item in player.HandItem.transform)
-                {
-                    Destroy(item.gameObject);
-                }
-
-                GameObject wp_model = Instantiate(holdingItem.itemRef.model, player.HandItem.transform);
-                wp_model.name = "Model";
-
-                wp_model.GetComponent<SpriteRenderer>().sortingOrder = player.HandItem.parent.GetComponent<SpriteRenderer>().sortingOrder - 1;
-
-                weaponMuzzle = wp_model.transform.Find("Muzzle");
-                particleEmitter = wp_model.transform.Find("Particle");
-            }
+            Transform main = player.HeldModelR;
+            weaponMuzzle = main != null ? main.Find("Muzzle") : null;
+            particleEmitter = main != null ? main.Find("Particle") : null;
         }
     }
 
@@ -836,11 +893,11 @@ public class PlayerInventory : NetworkBehaviour
                         GetWearModel(Armor[slot], player.model_Hat, null);
                         break;
                     case 1:
-                        GetWearModel(Armor[slot], player.model_Body, player._class.Body);
+                        GetWearModel(Armor[slot], player.model_Body, null);   // overlay Armor: tháo ra thì để trống, skin Body do Animator vẽ
                         break;
                     case 2:
-                        GetWearModel(Armor[slot], player.model_Pant_L, player._class.Leg);
-                        GetWearModel(Armor[slot], player.model_Pant_R, player._class.Leg);
+                        GetWearModel(Armor[slot], player.model_Pant_L, null);
+                        GetWearModel(Armor[slot], player.model_Pant_R, null);
                         break;
                     default:
                         break;
@@ -855,11 +912,11 @@ public class PlayerInventory : NetworkBehaviour
                         GetWearModel(null, player.model_Hat, null);
                         break;
                     case 1:
-                        GetWearModel(null, player.model_Body, player._class.Body);
+                        GetWearModel(null, player.model_Body, null);
                         break;
                     case 2:
-                        GetWearModel(null, player.model_Pant_L, player._class.Leg);
-                        GetWearModel(null, player.model_Pant_R, player._class.Leg);
+                        GetWearModel(null, player.model_Pant_L, null);
+                        GetWearModel(null, player.model_Pant_R, null);
                         break;
                     default:
                         break;
@@ -871,20 +928,13 @@ public class PlayerInventory : NetworkBehaviour
     // ===================== Revive =====================
 
     [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
-    private void Rpc_RevivePlayer(string playerName)
+    private void Rpc_RevivePlayer(NetworkId targetId)
     {
-        Player target = null;
+        // Tìm người bị gục theo NetworkId (tên người chơi có thể trùng nhau)
+        if (!Runner.TryFindObject(targetId, out NetworkObject targetObject)) return;
+        Player target = targetObject.GetComponent<Player>();
 
-        foreach (Transform ally in Game.g_players.transform)
-        {
-            if (ally.name == playerName)
-            {
-                target = ally.GetComponent<Player>();
-                break;
-            }
-        }
-
-        if (target == null || !target.fallen) return;
+        if (target == null || target == player || !target.fallen) return;
 
         int index = CheckForMedkit();
         if (index < 0) return;
@@ -950,6 +1000,13 @@ public class PlayerInventory : NetworkBehaviour
 
                 nearestFallen = FindFallenAlly();
 
+                Vehicle newVehicle = FindNearVehicle();
+                if (newVehicle != nearestVehicle)
+                {
+                    ClearVehiclePrompt();
+                    nearestVehicle = newVehicle;
+                }
+
                 Npc newNpc = FindNearNpc();
                 if (newNpc != nearestNpc)
                 {
@@ -1008,6 +1065,7 @@ public class PlayerInventory : NetworkBehaviour
             }
 
             UpdateNpcInteraction();
+            UpdateVehicleInteraction();
 
             if (nearestFallen != null)
             {
@@ -1025,7 +1083,7 @@ public class PlayerInventory : NetworkBehaviour
                             int itemIndex = CheckForMedkit();
                             if (itemIndex >= 0)
                             {
-                                Rpc_RevivePlayer(nearestFallen.name);
+                                Rpc_RevivePlayer(player.Object.Id);
                             }
                             revivePower = 0f;
                             canvas.SetActive(false);
@@ -1061,6 +1119,7 @@ public class PlayerInventory : NetworkBehaviour
                         {
                             if (!playerUI.Iventory_UI.activeSelf)
                             {
+                                usingShop = nearestShop.gameObject;
                                 playerUI.OpenSell();
                             }
                         }
@@ -1068,6 +1127,7 @@ public class PlayerInventory : NetworkBehaviour
                         {
                             if (!playerUI.Shop_UI.gameObject.activeSelf)
                             {
+                                usingShop = nearestShop.gameObject;
                                 playerUI.OpenShop(shopOwner);
                             }
                         }
@@ -1145,7 +1205,6 @@ public class PlayerInventory : NetworkBehaviour
         {
             player.swingOffset = holdingItem.itemRef.swingOffset;
             GetWeaponModel(holdingItem.itemRef.itemID);
-            player.HandItem.gameObject.SetActive(true);
             if (holdingItem.itemRef.canShoot && holdingItem.reloading && reloadCheckTimer >= 0)
             {
                 if (Object.HasInputAuthority)
@@ -1158,8 +1217,7 @@ public class PlayerInventory : NetworkBehaviour
         else
         {
             player.swingOffset = 0f;
-            GetWeaponModel("");
-            player.HandItem.gameObject.SetActive(false);
+            GetWeaponModel("");   // tay không: hiển thị emptyHand
         }
 
         for (int i = 0; i < 3; i++)
@@ -1366,12 +1424,12 @@ public class PlayerInventory : NetworkBehaviour
                         holdingItem.itemRef.bulletSpeed,
                         damageDealt,
                         holdingItem.itemRef.knockBack,
-                        holdingItem.itemRef.knockBack_Duration,
+                        holdingItem.itemRef.EffectiveStun,
                         holdingItem.itemRef.bulletLifetime,
                         holdingItem.itemRef.effects,
                         holdingItem.itemRef.projectileDat,
                         player.HostileTo
-                    ),
+                    ) { moraleDamage = holdingItem.itemRef.moraleDamage },
                     holdingItem.itemRef.projectile
                 );
             }
@@ -1413,14 +1471,24 @@ public class PlayerInventory : NetworkBehaviour
                  new AreaInstance(
                      GetWeaponDamage(),
                      holdingItem.itemRef.knockBack,
-                     holdingItem.itemRef.knockBack_Duration,
+                     holdingItem.itemRef.EffectiveStun,
                      holdingItem.itemRef.effects,
                      holdingItem.itemRef.hitbox,
                      player.HostileTo,
                      holdingItem.itemRef.hitboxData,
                      transform
-                     )
+                     ) { moraleDamage = holdingItem.itemRef.moraleDamage }
                 );
+        }
+
+        if (usingShop != null)
+        {
+            float dis = (usingShop.transform.position - transform.position).sqrMagnitude;
+            if (dis > 4 * pickUpRange)
+            {
+                usingShop = null;
+                PlayerUI.Instance.CloseShop();
+            }
         }
 
         // Gán lại (không cộng dồn) vì atkCooldown giảm xuống âm khi không tấn công
@@ -1448,7 +1516,8 @@ public class PlayerInventory : NetworkBehaviour
             }
         }
 
-        return damage;
+        // AttackPowerBoost (passive item / buff / debuff)
+        return Mathf.Max(0f, healthSystem.GetValue(ModifyKeys.AttackPowerBoost, damage));
     }
 
     public void Attack()
@@ -1499,6 +1568,7 @@ public class PlayerInventory : NetworkBehaviour
         holdingItem.ammo = 0;
         atkCooldown = holdingItem.itemRef.reload;
         holdingItem.reloading = true;
+        player.PlayHandReload();
     }
 
     [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
@@ -1514,7 +1584,7 @@ public class PlayerInventory : NetworkBehaviour
 
         player.ConsumeMana(holdingItem.itemRef.reload_manaConsume);
         holdingItem.reloading = false;
-        holdingItem.ammo = holdingItem.itemRef.clipSize;
+        holdingItem.ammo = (int)Mathf.Min(holdingItem.itemRef.clipSize, holdingItem.amount);
     }
 
     public void CheckReload()

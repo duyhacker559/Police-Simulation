@@ -15,11 +15,17 @@ MonoBehaviour:
   itemName: Bow
   itemType: Weapon
   _itemType: 0
-  icon: {fileID: 1020468522976622029, guid: f244471d2edaa8142a9d684f62a7da63, type: 3}
+  icon: {fileID: 21300000, guid: aa9a38d024e93c5419fae3ffc184741d, type: 3}
   itemID: Bow
   itemDescription: Low range but powerful impact
   inputKey: 101
   model: {fileID: 7896927009034923347, guid: f0fda1a8beafa8a4abd954e253748fac, type: 3}
+  model_R: {fileID: 0}
+  model_L: {fileID: 0}
+  holdAnimation: {fileID: 0}
+  attackAnimation: {fileID: 0}
+  reloadAnimation: {fileID: 0}
+  equipAnimation: {fileID: 0}
   weight: 3
   canSell: 1
   value: 10

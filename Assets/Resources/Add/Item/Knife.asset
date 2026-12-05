@@ -15,11 +15,17 @@ MonoBehaviour:
   itemName: Knife
   itemType: Weapon
   _itemType: 0
-  icon: {fileID: 5151419490667711304, guid: 131d21822916c474ea4ad833b248a6b4, type: 3}
+  icon: {fileID: 21300000, guid: ab02340449977414aa0b6bed0bff9e2c, type: 3}
   itemID: Knife
   itemDescription: Fast light damage attack
   inputKey: 101
   model: {fileID: 5688164655049515616, guid: 8f575885ef349bc458f0cb8e057c9a9f, type: 3}
+  model_R: {fileID: 0}
+  model_L: {fileID: 0}
+  holdAnimation: {fileID: 0}
+  attackAnimation: {fileID: 0}
+  reloadAnimation: {fileID: 0}
+  equipAnimation: {fileID: 0}
   weight: 1
   canSell: 1
   value: 20

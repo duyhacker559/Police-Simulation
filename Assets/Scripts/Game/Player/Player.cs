@@ -1,27 +1,62 @@
-using System;
-using UnityEngine;
-using UnityEngine.Tilemaps;
-using UnityEngine.UIElements;
-using UnityEngine.UI;
 using Fusion;
+using System;
+using System.Collections.Generic;
+using System.Linq;
 using TMPro;
 using Unity.Mathematics;
-using System.Linq;
+using UnityEngine;
+using UnityEngine.Tilemaps;
+using UnityEngine.UI;
+using UnityEngine.UIElements;
+using UnityEngine.XR;
 
 public class Player : NetworkBehaviour, IStunnable
 {
     // Basic stats
-    public float _currentMana = 100f;
+    // MaxMana = mana tối đa GỐC (của class). Dùng EffectiveMaxMana để lấy giá trị đã cộng modifier (MaxMP).
     public float MaxMana = 100f;
+    public float EffectiveMaxMana => health != null ? Mathf.Max(1f, health.GetValue(ModifyKeys.MaxMP, MaxMana)) : MaxMana;
+
+    // Mana do host quyết định và replicate sang mọi máy ([Networked]) → hồi/tiêu theo network tick,
+    // client không tự trừ nên không lệch khi resim. Ghi chỉ có tác dụng trên state authority.
+    [Networked] private float NetMana { get; set; }
+    private float _manaFallback = 100f;   // dùng khi object chưa Spawned (editor, trước Spawned)
+    private bool IsNetReady => Object != null && Object.IsValid;
+
+    public float _currentMana
+    {
+        get => IsNetReady ? NetMana : _manaFallback;
+        set
+        {
+            if (!IsNetReady) { _manaFallback = value; return; }
+            if (Object.HasStateAuthority) NetMana = Mathf.Clamp(value, 0f, EffectiveMaxMana);
+        }
+    }
     public int cash = 0;
     public bool fallen = false;
 
     [Header("Police Simulation")]
     [Networked] public NetworkBool IsCarrying { get; set; }
     public float carrySpeedMultiplier = 0.6f;
-    public float CurrentMana => _currentMana;
 
-    [SerializeField] private AudioSource _audioSource;
+    [Header("Vehicle")]
+    [Networked] public NetworkId VehicleId { get; set; }   // xe đang ngồi (host gán trong Vehicle.Enter/Exit)
+    [Networked] public int VehicleSeat { get; set; }        // 0 = không ở xe, 1 = ghế lái, 2 = ghế khách
+    private Vehicle _vehicle;
+    public Vehicle CurrentVehicle
+    {
+        get
+        {
+            if (!VehicleId.IsValid || Runner == null) { _vehicle = null; return null; }
+            if (_vehicle == null || _vehicle.Object == null || _vehicle.Object.Id != VehicleId)
+                _vehicle = Runner.TryFindObject(VehicleId, out NetworkObject vno) ? vno.GetComponent<Vehicle>() : null;
+            return _vehicle;
+        }
+    }
+    public bool IsDriving => VehicleSeat == 1 && CurrentVehicle != null;
+    [Tooltip("Bán kính (đơn vị thế giới) quanh NPC: đi ra xa hơn mức này thì cuộc hội thoại / thẩm vấn tự kết thúc. Host kiểm tra mỗi frame.")]
+    public float npcConversationEndRadius = 6f;
+    public float CurrentMana => _currentMana;
 
     // Vision Stats
     public float range = 5f;
@@ -29,7 +64,7 @@ public class Player : NetworkBehaviour, IStunnable
     public float minVision = -2f;
     public float maxVision = 2f;
     public float zoomSpeed = 5f;
-    public float moveZoomDecrease = 2f;
+    public float moveZoomDecrease = 0.5f;
 
     // Movement Stats
     public float moveSpeed = 5f;
@@ -42,10 +77,17 @@ public class Player : NetworkBehaviour, IStunnable
     public Vector2 minBounds = new Vector2(-999999, 999999);
     public Vector2 maxBounds = new Vector2(-999999, 999999);
 
-    public float dashSpeed = 10f;
+    [Tooltip("Quãng đường dash (đơn vị world). Tốc độ dash được tính = distance / duration.")]
+    public float dashDistance = 2f;
+    [Tooltip("Thời gian dash (giây).")]
     public float dashDuration = 0.2f;
+    [Tooltip("Thời gian chờ giữa 2 lần dash (giây).")]
     public float dashCooldown = 1f;
+    [Tooltip("Mana tiêu mỗi lần dash. Không đủ mana thì không dash được.")]
     public float dashManaConsume = 5f;
+
+    /// <summary>Tốc độ dash suy ra từ dashDistance / dashDuration (chỉ đọc).</summary>
+    public float dashSpeed => Mathf.Max(0f, dashDistance) / Mathf.Max(dashDuration, 0.01f);
 
     // ── Trạng thái di chuyển được replicate (resim-safe) ────────────────────
     // Mọi thứ ảnh hưởng tới vị trí đều nằm trong [Networked] để khi client
@@ -56,6 +98,15 @@ public class Player : NetworkBehaviour, IStunnable
     [Networked] private TickTimer DashCooldownTimer { get; set; }
     [Networked] private TickTimer StunTimer { get; set; }
     [Networked] private Vector2 AimPos { get; set; }   // để máy khác xoay tay theo chuột
+    [Networked] private NetworkBool IsSprinting { get; set; }
+    [Networked] public NetworkBool IsTalking { get; set; }   // đang thẩm vấn / chat với NPC
+
+    private TickTimer _manaRegenTimer;   // chỉ host dùng: chờ bao lâu sau khi tiêu mana thì mới hồi
+    private bool _talkingSent;           // máy có input authority: trạng thái Talking đã báo lên host
+    private float _nextEmoteTime;
+
+    public bool Sprinting => IsSprinting;
+    private bool IsStunnedNow => IsNetReady && Runner != null && StunTimer.IsRunning && !StunTimer.Expired(Runner);
 
     [Header("Collision (tự quét thay cho physics)")]
     [SerializeField] private float collisionSkin = 0.02f;
@@ -98,11 +149,6 @@ public class Player : NetworkBehaviour, IStunnable
     [HideInInspector] private float inverse = 1f;
 
     private bool isMoving = false;
-    private float legProgresion = 0f;
-
-    private float leg_R_swing = 0f;
-    private float leg_L_swing = 0f;
-    private float body_swing = 0f;
 
     private PlayerInventory inventory;
     private Collider2D player_collider;
@@ -135,18 +181,94 @@ public class Player : NetworkBehaviour, IStunnable
     [Header("Animation Transforms")]
     [SerializeField] private Transform model;
 
-    [SerializeField] private GameObject main_hand;
-    [SerializeField] public Transform HandItem;
-    [SerializeField] private Transform leg_R;
-    [SerializeField] private Transform leg_L;
-    [SerializeField] private Transform body;
+    [Tooltip("Animator điều khiển Body / chân (đi, đứng, nằm...). Skin do Animation đảm nhiệm.")]
+    [SerializeField] private Animator animator;
 
-    [SerializeField] public Transform model_Head;
-    [SerializeField] public Transform model_Hat;
-    [SerializeField] public Transform model_Hair;
-    [SerializeField] public Transform model_Body;
-    [SerializeField] public Transform model_Pant_L;
-    [SerializeField] public Transform model_Pant_R;
+    [Header("Skin / Armor slots (Render/Model/BodyRoot/...)")]
+    [Tooltip("Mũ giáp (SpriteRenderer) — con của Body")]
+    [SerializeField] private Transform hat;
+    [Tooltip("Tóc — tự ẩn khi mũ có hide_Hair")]
+    [SerializeField] private Transform hair;
+    [Tooltip("Skin thân người (do Animator điều khiển)")]
+    [SerializeField] private Transform body;
+    [Tooltip("Giáp thân (SpriteRenderer) — con của Body")]
+    [SerializeField] private Transform armor;
+    [Tooltip("Giày/quần giáp chân phải (SpriteRenderer) — thường là LegR/Square")]
+    [SerializeField] private Transform bootR;
+    [Tooltip("Giày/quần giáp chân trái (SpriteRenderer) — thường là LegL/Square")]
+    [SerializeField] private Transform bootL;
+
+    [Header("Hands (Render/Hand/HandRoot/...)")]
+    [Tooltip("Render/Hand — flip")]
+    [SerializeField] private Transform hand;
+    [Tooltip("Render/Hand — xoay")]
+    [SerializeField] private Transform hand_rotation;
+    [Tooltip("Render/Hand — đặt vị trí: recoil + radius")]
+    [SerializeField] private Transform hand_recoil;
+    [Tooltip("Skin class cho tay phai")]
+    [SerializeField] private Transform handR;
+    [Tooltip("Skin class cho tay trai")]
+    [SerializeField] private Transform handL;
+    [Tooltip("Nơi hiển thị model tay phải (Item.model_R)")]
+    [SerializeField] private Transform itemR;
+    [Tooltip("Nơi hiển thị model tay trái (Item.model_L)")]
+    [SerializeField] private Transform itemL;
+    [Tooltip("Dữ liệu 'tay không' — dùng khi người chơi không cầm item nào")]
+    [SerializeField] private Item emptyHand;
+
+    [Tooltip("Animator của TAY — chỉ là nơi 'chạy' clip lấy từ Held Item Data (holding / attack / reload / equip). " +
+             "KHÔNG cần AnimatorController (nếu có thì sẽ bị bỏ qua). Nên gắn ở Render/Hand")]
+    [SerializeField] private Animator handAnimator;
+
+    [Header("Hand Animator — layer 'Item' (Override Controller)")]
+    [Tooltip("Controller của tay (layer Item). Trống = dùng controller đang gắn trên handAnimator")]
+    [SerializeField] private RuntimeAnimatorController handBaseController;
+    [Tooltip("4 clip base: phải đúng là clip đang dùng trong các state của layer Item. Item có clip riêng sẽ ghi đè các clip này")]
+    [SerializeField] private AnimationClip holdBaseClip;
+    [SerializeField] private AnimationClip attackBaseClip;
+    [SerializeField] private AnimationClip reloadBaseClip;
+    [SerializeField] private AnimationClip equipBaseClip;
+
+    [Tooltip("Bool: true khi đang cầm item thật, false khi tay không (Empty Hand)")]
+    [SerializeField] private string handHoldingParam = "IsHoldingItem";
+    [SerializeField] private string handAttackTrigger = "ItemAttack";
+    [SerializeField] private string handReloadTrigger = "ItemReload";
+    [SerializeField] private string handEquipTrigger = "ItemEquip";
+
+    [Header("Animator parameters — Body (bỏ trống / không tồn tại / sai kiểu trong controller thì bỏ qua)")]
+    [SerializeField] private string animMoving = "Moving";    // bool
+    [SerializeField] private string animSpeed = "Speed";      // float: tốc độ hiển thị
+    [SerializeField] private string animWalkDir = "WalkDir";  // float: +1 đi về phía chuột, -1 đi lùi
+    [SerializeField] private string animFallen = "Fallen";    // bool: nằm gục (giữ trạng thái)
+    [SerializeField] private string animRunning = "Running";  // bool: đang sprint (Shift)
+    [SerializeField] private string animStunned = "Stunned";  // bool: đang bị choáng
+    [SerializeField] private string animTalking = "Talking";  // bool: đang thẩm vấn / chat NPC
+    [SerializeField] private string animDeath = "Death";      // trigger: lúc ngã xuống
+    [SerializeField] private string animSpawn = "Spawn";      // trigger: lúc xuất hiện / được hồi sinh
+    [SerializeField] private string animHit = "Hit";          // trigger: bị trúng đòn
+
+    [Header("Emotes — id = vị trí trong list, giá trị = tên Trigger trong Animator Body")]
+    [SerializeField] private List<string> emoteTriggers = new List<string>();
+    [SerializeField] private float emoteCooldown = 0.5f;
+    public int EmoteCount => emoteTriggers.Count;
+
+    /// <summary>
+    /// Held Item Data — item đang được vẽ trên tay (item đang cầm, hoặc emptyHand nếu không cầm gì).
+    /// Render model + animation tay đều đọc từ đây.
+    /// </summary>
+    public Item HeldItemData { get; private set; }
+
+    /// <summary>Instance model tay phải đang hiển thị (chứa Muzzle / Particle của vũ khí).</summary>
+    public Transform HeldModelR { get; private set; }
+    public Transform HeldModelL { get; private set; }
+
+    // Tên cũ — giữ lại để PlayerInventory (mặc áo giáp) tiếp tục dùng
+    public Transform model_Hat => hat;
+    public Transform model_Hair => hair;
+    public Transform model_Body => armor;     // slot giáp thân = overlay Armor, không ghi đè skin Body
+    public Transform model_Pant_L => bootL;
+    public Transform model_Pant_R => bootR;
+    public Transform HandItem => itemR;
 
     [SerializeField] public Transform minimapPart;
 
@@ -161,7 +283,8 @@ public class Player : NetworkBehaviour, IStunnable
         Debug.Log("Loaded Class " + _class.name);
 
         inventory = GetComponent<PlayerInventory>();
-        health    = GetComponent<HealthSystem>();
+        health = GetComponent<HealthSystem>();
+        health.HitVisual += OnHitVisual;
 
         // InitPlayer trước để PlayerUI sẵn sàng nhận UpdateInventory
         InitPlayer();
@@ -169,64 +292,98 @@ public class Player : NetworkBehaviour, IStunnable
         foreach (ItemInstance item in _class.loadout)
             inventory.AddItem(item);
 
-        moveSpeed = _class.speed;
-        maxSpeed  = _class.maxSpeed;
-        range     = _class.range;
-        MaxMana   = _class.mana;
-        _currentMana = MaxMana;
+        PlaySpawn();
 
-        // Khi resume sau host migration thì giữ máu đã copy từ snapshot
-        if (!HostMigrationManager.IsResuming)
-        {
-            health.SetMaxHealth((int)_class.health);
-            health.SetHealth((int)_class.health);
-        }
-        health.SetBaseDefense((int)_class.defense);
-        health.SetBaseArmor(_class.armor);
+        // Stats theo class (HP/mana/giáp). Khi resume sau host migration thì giữ HP/mana đã copy từ snapshot.
+        // Áp lại 1 lần nữa ở tick đầu tiên (FixedUpdateNetwork) để không bị Spawned của component khác
+        // (HealthSystem) ghi đè về mặc định tuỳ thứ tự chạy.
+        ApplyClassStats(!HostMigrationManager.IsResuming);
+        _classStatsPending = true;
 
-        cash   = _class.cash;
         fallen = false;
 
-        // Client tự khai báo nick + class đã chọn (lưu trong PlayerPrefs)
-        // Host set ClassIndex ban đầu có thể là 0 nếu dict trống.
-        if (Object.HasInputAuthority)
-        {
-            string myNick  = PlayerPrefs.GetString("PlayerNick", "Player");
-            int    myClass = PlayerPrefs.GetInt("SelectedClass", 0);
-            Rpc_MyInfo(myNick, myClass);
-        }
+        // Nick + class lấy từ PlayerRegistry trên host (nguồn duy nhất). Client chỉ nhờ host xác nhận lại,
+        // KHÔNG gửi giá trị từ PlayerPrefs: pref "PlayerNick" chưa từng được set (mọi người thành "Player"),
+        // còn "SelectedClass" là của máy/instance này nên có thể trùng hoặc lệch với class đã chọn trong lobby.
+        if (Object.HasInputAuthority) Rpc_MyInfo();
+    }
+
+    public override void Despawned(NetworkRunner runner, bool hasState)
+    {
+        if (health != null) health.HitVisual -= OnHitVisual;
     }
 
     // Được gọi khi ClassIndex/PlayerNick thay đổi SAU khi Spawned() đã chạy
     // (do Rpc_MyInfo từ client gửi lên host) — áp dụng lại visual của class
-    public void ApplyClass()
+    public void ApplyClass() { ApplyClass(ClassIndex); }
+
+    private bool _classStatsPending;
+
+    /// <summary>
+    /// Áp stats của _class. Thứ tự quan trọng: base armor/defense/regen phải set TRƯỚC calculateArmor
+    /// (calculateArmor tính MaxArmor = baseArmor + giáp đang mặc), nếu không MaxArmor chỉ là default của HealthSystem (50).
+    /// resetVitals = true: đặt lại HP / mana / giáp hiện tại về đầy (chỉ host ghi; client nhận qua replication).
+    /// </summary>
+    private void ApplyClassStats(bool resetVitals)
     {
-        _class = Game.player_Class[ClassIndex];
+        if (_class == null) return;
 
-        // Visual model theo class
-        model_Pant_L.GetComponent<SpriteRenderer>().sprite = _class.Leg;
-        model_Pant_R.GetComponent<SpriteRenderer>().sprite = _class.Leg;
-        model_Body.GetComponent<SpriteRenderer>().sprite    = _class.Body;
-        model_Head.GetComponent<SpriteRenderer>().sprite   = _class.Head;
-        model_Hair.GetComponent<SpriteRenderer>().sprite  = _class.Hair;
-        main_hand.GetComponent<SpriteRenderer>().sprite    = _class.Hand;
-
-        // Stats theo class
         moveSpeed = _class.speed;
-        maxSpeed  = _class.maxSpeed;
-        range     = _class.range;
-        MaxMana   = _class.mana;
-        _currentMana = MaxMana;
-
+        maxSpeed = _class.maxSpeed;
+        range = _class.range;
+        MaxMana = _class.mana;
         cash = _class.cash;
 
-        Debug.Log($"[Player] ApplyClass: {_class.name} (index {ClassIndex})");
+        if (health == null) return;
+
+        health.SetBaseDefense((int)_class.defense);
+        health.SetBaseArmor(_class.armor);
+        health.SetBaseRegenArmor(Mathf.RoundToInt(_class.regenArmor));
+        if (inventory != null) health.calculateArmor(inventory.Armor, inventory.holdingItem);
+
+        if (resetVitals)
+        {
+            _currentMana = EffectiveMaxMana;                 // chỉ ghi trên host (setter)
+            health.SetMaxHealth((int)_class.health);         // chỉ có tác dụng trên state authority (đã gồm bonus MaxHP)
+            health.SetHealth((int)health.MaxHealth);
+            health.SetArmor((int)_class.armorStart);           // bắt đầu với giáp đầy
+        }
     }
 
-    // Client → Host: client tự báo nick + class đã chọn
-    [Rpc(RpcSources.InputAuthority, RpcTargets.StateAuthority)]
-    private void Rpc_MyInfo(string nick, int classIndex)
+    /// <summary>
+    /// Áp class theo index truyền vào (không đọc [Networked] ClassIndex vì có thể chưa replicate kịp).
+    /// Áp đủ stats: HP / giáp / def (host ghi HP, client nhận qua replication), mana, tốc độ, cash.
+    /// Loadout KHÔNG đổi ở đây (item của class cũ đã nằm trong inventory).
+    /// </summary>
+    public void ApplyClass(int index)
     {
+        if (Game.player_Class == null || index < 0 || index >= Game.player_Class.Length) return;
+        _class = Game.player_Class[index];
+
+        // Visual model theo class (skin do Animator đảm nhiệm)
+        ApplyClassVisual();
+
+        ApplyClassStats(true);
+
+        Debug.Log($"[Player] ApplyClass: {_class.name} (index {index})");
+    }
+
+    // Client → Host: nhờ host xác nhận lại nick + class của người chơi này.
+    // Host lấy từ PlayerRegistry (nguồn duy nhất), không tin dữ liệu do client gửi.
+    [Rpc(RpcSources.InputAuthority, RpcTargets.StateAuthority)]
+    private void Rpc_MyInfo()
+    {
+        string nick = PlayerNick.ToString();
+        int classIndex = ClassIndex;
+        if (PlayerRegistry.Instance != null && PlayerRegistry.Instance.TryGet(Object.InputAuthority, out LobbyPlayerData data))
+        {
+            nick = data.Nick.ToString();
+            classIndex = data.ClassIndex;
+        }
+        if (string.IsNullOrEmpty(nick)) nick = "Player";
+        if (Game.player_Class != null && Game.player_Class.Length > 0)
+            classIndex = Mathf.Clamp(classIndex, 0, Game.player_Class.Length - 1);
+
         // Ghi lại vào [Networked] — Fusion replicate sang mọi client
         PlayerNick = new NetworkString<_32>(nick);
         if (classIndex != ClassIndex)
@@ -234,7 +391,7 @@ public class Player : NetworkBehaviour, IStunnable
 
         // Cập nhật dict tĩnh trên host để các hệ thống khác đọc được
         LobbyNetworkManager.PlayerNickNames[Object.InputAuthority] = nick;
-        LobbyNetworkManager.PlayerAvatars[Object.InputAuthority]   = classIndex;
+        LobbyNetworkManager.PlayerAvatars[Object.InputAuthority] = classIndex;
 
         Debug.Log($"[Player] Rpc_MyInfo host received: {nick} class={classIndex}");
 
@@ -248,13 +405,16 @@ public class Player : NetworkBehaviour, IStunnable
     {
         gameObject.name = nick;
         LobbyNetworkManager.PlayerNickNames[Object.InputAuthority] = nick;
-        LobbyNetworkManager.PlayerAvatars[Object.InputAuthority]   = classIndex;
+        LobbyNetworkManager.PlayerAvatars[Object.InputAuthority] = classIndex;
 
-        // Áp dụng lại visual nếu class khác với class đã load ban đầu
-        if (ClassIndex != classIndex || _class == null)
+        // Áp lại class nếu khác class đang dùng. So theo _class (không so với ClassIndex): trên host
+        // Rpc_MyInfo đã ghi ClassIndex trước đó nên so ClassIndex sẽ không bao giờ áp lại; trên client
+        // ClassIndex có thể chưa replicate kịp. ClassIndex là [Networked] nên chỉ host được ghi.
+        if (Game.player_Class != null && classIndex >= 0 && classIndex < Game.player_Class.Length
+            && (_class == null || _class != Game.player_Class[classIndex]))
         {
-            ClassIndex = classIndex;
-            if (model_Pant_L != null) ApplyClass();
+            if (Object.HasStateAuthority) ClassIndex = classIndex;
+            if (animator != null) ApplyClass(classIndex);
         }
 
         Debug.Log($"[Player] Applied info: {nick} class={classIndex}");
@@ -280,12 +440,10 @@ public class Player : NetworkBehaviour, IStunnable
         player_collider = GetComponent<BoxCollider2D>();
         inventory = GetComponent<PlayerInventory>();
 
-        model_Pant_L.GetComponent<SpriteRenderer>().sprite = _class.Leg;
-        model_Pant_R.GetComponent<SpriteRenderer>().sprite = _class.Leg;
-        model_Body.GetComponent<SpriteRenderer>().sprite = _class.Body;
-        model_Head.GetComponent<SpriteRenderer>().sprite = _class.Head;
-        model_Hair.GetComponent<SpriteRenderer>().sprite = _class.Hair;
-        main_hand.GetComponent<SpriteRenderer>().sprite = _class.Hand;
+        ValidateRig();
+        ApplyClassVisual();
+        CacheAnimatorParams();
+        SetHeldItem(null);   // chưa cầm gì → hiển thị tay không (emptyHand)
 
         Tilemap tilemap = GetComponent<Tilemap>();
         if (tilemap != null)
@@ -312,9 +470,9 @@ public class Player : NetworkBehaviour, IStunnable
         // trùng host (vị trí enemy/người khác ở mỗi máy hơi khác nhau).
         int mask = Physics2D.GetLayerCollisionMask(gameObject.layer);
         int playerLayer = LayerMask.NameToLayer("Player");
-        int enemyLayer  = LayerMask.NameToLayer("Enemy");
+        int enemyLayer = LayerMask.NameToLayer("Enemy");
         if (playerLayer >= 0) mask &= ~(1 << playerLayer);
-        if (enemyLayer  >= 0) mask &= ~(1 << enemyLayer);
+        if (enemyLayer >= 0) mask &= ~(1 << enemyLayer);
         Debug.Log($"[Player] Move collision: playerLayer={LayerMask.LayerToName(gameObject.layer)} mask={mask} collider={(_col != null ? _col.GetType().Name : "NONE")}");
         _moveFilter = new ContactFilter2D { useTriggers = false };
         _moveFilter.SetLayerMask(mask);
@@ -330,10 +488,10 @@ public class Player : NetworkBehaviour, IStunnable
             transform.name = ownerNick;
             Debug.Log($"[Player] Local player name: {ownerNick}");
 
-            Transform UI    = GameObject.Find("PlayerUI").transform;
+            Transform UI = GameObject.Find("PlayerUI").transform;
             Transform UICam = GameObject.Find("UICam").transform;
 
-            Transform Stats  = UI.Find("PlayerStats");
+            Transform Stats = UI.Find("PlayerStats");
             PlayerUI playerUI = Stats.GetComponent<PlayerUI>();
             playerUI.enabled = true;
             Stats.Find("UI").gameObject.SetActive(true);
@@ -341,8 +499,8 @@ public class Player : NetworkBehaviour, IStunnable
 
             UI.Find("Loadout").GetComponent<LoadOut>().gameObject.SetActive(true);
 
-            UICam.Find("MinimapCam").GetComponent<FollowObject>().TargetObject        = gameObject;
-            UICam.Find("PlayerTrackerCam").GetComponent<FollowObject>().TargetObject  = gameObject;
+            UICam.Find("MinimapCam").GetComponent<FollowObject>().TargetObject = gameObject.transform.Find("Render").Find("Model").gameObject;
+            UICam.Find("PlayerTrackerCam").GetComponent<FollowObject>().TargetObject = model.gameObject;
 
             Game.localPlayer = transform.gameObject;
         }
@@ -359,7 +517,7 @@ public class Player : NetworkBehaviour, IStunnable
 
     private void Awake()
     {
-        _audioSource = transform.GetComponent<AudioSource>();
+
     }
 
     // Start() is intentionally empty — setup is done in Spawned() → InitPlayer()
@@ -375,7 +533,10 @@ public class Player : NetworkBehaviour, IStunnable
     void Update()
     {
         if (health == null || healthBar == null || rb == null) return;
-        if (!Object.HasInputAuthority || fallen) return;
+        if (!Object.HasInputAuthority) return;
+
+        SyncTalking();
+        if (fallen) return;
 
         InteractionSystem.Tick(this);
 
@@ -441,73 +602,340 @@ public class Player : NetworkBehaviour, IStunnable
 
     private void AnimateVisual(Vector2 pos, float dt)
     {
+        Vector3 mousePos = mousePosition;
         if (fallen)
         {
-            model.localRotation = Quaternion.Euler(0f, 0f, 90f);
-            if (Object.HasInputAuthority && _audioSource != null && _audioSource.isPlaying) _audioSource.Stop();
+            //model.localRotation = Quaternion.Euler(0f, 0f, 90f);
+            SetAnimatorState(false, 0f, 1f, true, false, false, false);
             return;
         }
-        model.localRotation = Quaternion.identity;
+        //model.localRotation = Quaternion.identity;
 
-        bool lastMovingState = isMoving;
         isMoving = _visualVelocity.magnitude > 0.2f;
         float forward = _visualVelocity.x < 0 ? -1f : 1f;
 
-        if (Object.HasInputAuthority && _audioSource != null)
-        {
-            if (isMoving && !_audioSource.isPlaying) _audioSource.Play();
-            else if (!isMoving && _audioSource.isPlaying) _audioSource.Stop();
-        }
-
-        if (isMoving)
-        {
-            if (!lastMovingState) { legProgresion = 0f; body_swing = 0f; }
-            // 0.04 mỗi tick 50Hz cũ = 2.0 mỗi giây
-            legProgresion += _visualVelocity.magnitude * forward * inverse * 2f * dt;
-            body_swing  = 0.05f * Mathf.Sin(legProgresion);
-            leg_L_swing = Mathf.MoveTowards(leg_L_swing, 60 * Mathf.Cos(legProgresion),            dt * 1000);
-            leg_R_swing = Mathf.MoveTowards(leg_R_swing, 60 * Mathf.Cos(legProgresion + Mathf.PI), dt * 1000);
-        }
-        else
-        {
-            body_swing  = Mathf.MoveTowards(body_swing,  0, dt * 100);
-            leg_L_swing = Mathf.MoveTowards(leg_L_swing, 0, dt * 250);
-            leg_R_swing = Mathf.MoveTowards(leg_R_swing, 0, dt * 250);
-        }
-
-        leg_L.localRotation = Quaternion.Euler(0, 0, leg_L_swing);
-        leg_R.localRotation = Quaternion.Euler(0, 0, leg_R_swing);
-        model.localPosition = new Vector3(0, body_swing, 0);
+        // Chân / thân do Animator điều khiển: +1 = đi về phía chuột, -1 = đi lùi
+        SetAnimatorState(isMoving, _visualVelocity.magnitude, (forward * inverse) * (moveSpeed / Mathf.Max(_class.feetStep, 0.01f)), false,
+                         isMoving && IsSprinting, IsStunnedNow, IsTalking);
 
         // Flip model và tay theo hướng chuột
-        Vector3 localScale = main_hand.transform.localScale;
-        Vector3 scale      = model.localScale;
+        Vector3 localScale = hand.localScale;
+        Vector3 scale = model.localScale;
 
         if (mousePosition.x > pos.x)
-        { scale.x = Math.Abs(scale.x); inverse = 1f;  localScale.y =  Mathf.Abs(localScale.y); }
+        { scale.x = 1f; inverse = 1f; localScale.y = Mathf.Abs(localScale.y); }
         else
-        { scale.x = -Math.Abs(scale.x); inverse = -1f; localScale.y = -Mathf.Abs(localScale.y); }
+        { scale.x = -1f; inverse = -1f; localScale.y = -Mathf.Abs(localScale.y); }
 
-        model.localScale               = scale;
-        main_hand.transform.localScale = localScale;
+        model.localScale = scale;
+        hand.localScale = localScale;
 
-        recoilOffset = Mathf.SmoothDamp(recoilOffset, 0f, ref recoilVelocity, recoilRecoverySpeed * 0.02f, Mathf.Infinity, dt);
+        recoilOffset = Mathf.Lerp(recoilOffset, 0f, 1f - Mathf.Exp(-recoilRecoverySpeed * dt));
         currentSwing = Mathf.MoveTowards(currentSwing, targetSwing, swingSpeed * dt);
         if (currentSwing == targetSwing) targetSwing = 0f;
 
-        Vector3 direction = mousePosition - main_hand.transform.position;
+        Vector3 direction = mousePos - (Vector3)pos;
+
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
         lookDir = angle;
 
-        main_hand.transform.rotation = Quaternion.Lerp(
-            main_hand.transform.rotation,
-            Quaternion.Euler(0, 0, angle + (currentSwing + swingOffset) * inverse),
-            1f - Mathf.Exp(-rotationSpeed * 1.1f * dt));
+        Quaternion handPre_Rotation = Quaternion.Lerp(
+            hand_rotation.rotation,
+            Quaternion.Euler(
+                0f,
+                0f,
+                angle + (currentSwing + swingOffset) * -1f
+            ),
+            1f - Mathf.Exp(-rotationSpeed * 1.1f * dt)
+        );
 
-        main_hand.transform.position =
-            new Vector2(model.position.x, model.position.y) +
-            (new Vector2(mousePosition.x - pos.x, mousePosition.y - pos.y)).normalized *
-            (1 + recoilOffset) * Hand_Radius;
+        float offset_X = 0f;
+        float offset_Y = 0f;
+
+        if (inventory.holdingItem != null)
+        {
+            offset_X = inventory.holdingItem.itemRef.handOffset_X;
+            offset_Y = inventory.holdingItem.itemRef.handOffset_Y;
+        }
+
+        hand_recoil.localPosition = new Vector2(recoilOffset + offset_X, offset_Y);
+        hand_rotation.rotation = handPre_Rotation;
+    }
+
+    // ---------------------------------------------------------------------------
+    // Animator / skin
+    // ---------------------------------------------------------------------------
+
+    // model + hand bắt buộc (AnimateVisual dùng mỗi frame); phần còn lại chỉ cảnh báo
+    private void ValidateRig()
+    {
+        if (model == null) Debug.LogError("[Player] Thiếu reference 'Model' (Render/Model).", this);
+        if (hand == null) Debug.LogError("[Player] Thiếu reference 'Hand' (Render/Hand).", this);
+        if (animator == null) Debug.LogWarning("[Player] Chưa gán Animator — chân/thân sẽ không animate.", this);
+        if (hat == null || hair == null || armor == null || bootR == null || bootL == null)
+            Debug.LogWarning("[Player] Thiếu Hat/Hair/Armor/BootR/BootL — đồ giáp sẽ lỗi khi mặc.", this);
+        if (itemR == null && itemL == null) Debug.LogWarning("[Player] Chưa gán ItemR/ItemL — không hiển thị item cầm tay.", this);
+        if (emptyHand == null) Debug.LogWarning("[Player] Chưa gán emptyHand — tay không sẽ không có model.", this);
+    }
+
+    /// <summary>
+    /// Cache tên + kiểu parameter của một Animator. Parameter không có / sai kiểu thì bỏ qua,
+    /// nên controller thiếu trigger nào cũng không lỗi.
+    /// </summary>
+    private sealed class AnimParams
+    {
+        private Animator _a;
+        private readonly Dictionary<int, AnimatorControllerParameterType> _types = new Dictionary<int, AnimatorControllerParameterType>();
+
+        public void Bind(Animator a)
+        {
+            _a = a;
+            _types.Clear();
+            if (a == null || a.runtimeAnimatorController == null) return;
+            foreach (AnimatorControllerParameter p in a.parameters) _types[p.nameHash] = p.type;
+        }
+
+        private bool Has(string name, AnimatorControllerParameterType type)
+        {
+            return _a != null && !string.IsNullOrEmpty(name)
+                && _types.TryGetValue(Animator.StringToHash(name), out AnimatorControllerParameterType t) && t == type;
+        }
+
+        public void Bool(string name, bool v) { if (Has(name, AnimatorControllerParameterType.Bool)) _a.SetBool(name, v); }
+        public void Float(string name, float v) { if (Has(name, AnimatorControllerParameterType.Float)) _a.SetFloat(name, v); }
+        public void Trigger(string name) { if (Has(name, AnimatorControllerParameterType.Trigger)) _a.SetTrigger(name); }
+        public void ResetTrigger(string name) { if (Has(name, AnimatorControllerParameterType.Trigger)) _a.ResetTrigger(name); }
+    }
+
+    private readonly AnimParams _bodyAnim = new AnimParams();
+
+    private void CacheAnimatorParams()
+    {
+        _bodyAnim.Bind(animator);
+    }
+
+    private void SetAnimatorState(bool moving, float speed, float walkDir, bool isFallen,
+                                  bool running, bool stunned, bool talking)
+    {
+        if (animator == null) return;
+        _bodyAnim.Bool(animMoving, moving);
+        _bodyAnim.Float(animSpeed, speed);
+        _bodyAnim.Float(animWalkDir, walkDir);
+        _bodyAnim.Bool(animFallen, isFallen);
+        _bodyAnim.Bool(animRunning, running);
+        _bodyAnim.Bool(animStunned, stunned);
+        _bodyAnim.Bool(animTalking, talking);
+    }
+
+    // ── Trigger body ────────────────────────────────────────────────────────
+    private void PlaySpawn()
+    {
+        _bodyAnim.ResetTrigger(animDeath);
+        _bodyAnim.Trigger(animSpawn);
+    }
+
+    private void PlayDeath()
+    {
+        _bodyAnim.ResetTrigger(animHit);
+        _bodyAnim.ResetTrigger(animSpawn);
+        _bodyAnim.Trigger(animDeath);
+    }
+
+    private void OnHitVisual()
+    {
+        if (fallen) return;
+        _bodyAnim.Trigger(animHit);
+    }
+
+    // ── Animation tay: AnimatorOverrideController, layer "Item" ─────────────
+    // Controller của tay có layer Item với 4 state (Hold / Attack / Reload / Equip) dùng 4 clip base.
+    // Khi đổi item, clip của Held Item Data (Item.holdAnimation / attackAnimation / ...) ghi đè clip base.
+    // Parameter: IsHoldingItem (bool) + ItemAttack / ItemReload / ItemEquip (trigger).
+    private readonly AnimParams _handAnim = new AnimParams();
+    private AnimatorOverrideController _handOverride;
+    private readonly List<KeyValuePair<AnimationClip, AnimationClip>> _overrideBuf =
+        new List<KeyValuePair<AnimationClip, AnimationClip>>();
+
+    public void PlayHandAttack() { PlayHandTrigger(HeldItemData != null ? HeldItemData.attackAnimation : null, handAttackTrigger); }
+    public void PlayHandReload() { PlayHandTrigger(HeldItemData != null ? HeldItemData.reloadAnimation : null, handReloadTrigger); }
+
+    private void EnsureHandOverride()
+    {
+        if (_handOverride != null || handAnimator == null) return;
+
+        RuntimeAnimatorController baseCtrl = handBaseController != null
+            ? handBaseController : handAnimator.runtimeAnimatorController;
+        if (baseCtrl == null)
+        {
+            Debug.LogWarning("[Player] handAnimator chưa có Animator Controller (layer Item) — tay sẽ không animate.", this);
+            return;
+        }
+
+        _handOverride = new AnimatorOverrideController(baseCtrl) { name = baseCtrl.name + "_ItemOverride" };
+        handAnimator.runtimeAnimatorController = _handOverride;
+        _handAnim.Bind(handAnimator);
+    }
+
+    /// <summary>Ghi đè 4 clip base bằng clip của item. Item thiếu clip nào thì giữ clip base của state đó.</summary>
+    private void ApplyHandClips(Item data)
+    {
+        if (_handOverride == null) return;
+
+        AnimationClip hold = data != null ? data.holdAnimation : null;
+        if (hold == null && emptyHand != null) hold = emptyHand.holdAnimation;   // thiếu hold → dùng của Empty Hand
+        AnimationClip attack = data != null ? data.attackAnimation : null;
+        AnimationClip reload = data != null ? data.reloadAnimation : null;
+        AnimationClip equip = data != null ? data.equipAnimation : null;
+
+        _overrideBuf.Clear();
+        _handOverride.GetOverrides(_overrideBuf);
+        for (int i = 0; i < _overrideBuf.Count; i++)
+        {
+            AnimationClip src = _overrideBuf[i].Key;
+            AnimationClip rep = null;
+            if (src == holdBaseClip) rep = hold;
+            else if (src == attackBaseClip) rep = attack;
+            else if (src == reloadBaseClip) rep = reload;
+            else if (src == equipBaseClip) rep = equip;
+
+            _overrideBuf[i] = new KeyValuePair<AnimationClip, AnimationClip>(src, rep != null ? rep : src);
+        }
+        _handOverride.ApplyOverrides(_overrideBuf);
+    }
+
+    private void ResetHandTriggers()
+    {
+        _handAnim.ResetTrigger(handAttackTrigger);
+        _handAnim.ResetTrigger(handReloadTrigger);
+        _handAnim.ResetTrigger(handEquipTrigger);
+    }
+
+    /// <summary>Item không có clip cho hành động này thì không phát gì.</summary>
+    private void PlayHandTrigger(AnimationClip clip, string trigger)
+    {
+        if (clip == null || handAnimator == null || _handOverride == null) return;
+        ResetHandTriggers();
+        _handAnim.Trigger(trigger);
+    }
+
+    // ── Emote ───────────────────────────────────────────────────────────────
+    /// <summary>
+    /// Gọi từ UI / phím: gửi id emote (vị trí trong list emoteTriggers). Chỉ máy có input authority gọi được;
+    /// mọi máy sẽ phát Trigger tương ứng trên Animator Body. Trả về false nếu bị chặn (cooldown, choáng, nằm gục, id sai).
+    /// </summary>
+    public bool RequestEmote(int id)
+    {
+        if (!IsNetReady || !Object.HasInputAuthority) return false;
+        if (id < 0 || id >= emoteTriggers.Count) return false;
+        if (fallen || IsStunnedNow) return false;
+        if (Time.time < _nextEmoteTime) return false;
+
+        _nextEmoteTime = Time.time + emoteCooldown;
+        Rpc_Emote(id);
+        return true;
+    }
+
+    [Rpc(RpcSources.InputAuthority, RpcTargets.All)]
+    private void Rpc_Emote(int id)
+    {
+        if (id < 0 || id >= emoteTriggers.Count || fallen) return;
+        _bodyAnim.Trigger(emoteTriggers[id]);
+    }
+
+    // ── Talking (thẩm vấn) ──────────────────────────────────────────────────
+    // InteractionHUD.InterrogationOpen chỉ có trên máy người chơi → báo lên host để replicate cho mọi máy.
+    private void SyncTalking()
+    {
+        bool talking = InteractionHUD.InterrogationOpen && !fallen;
+        if (talking == _talkingSent) return;
+        _talkingSent = talking;
+
+        if (Object.HasStateAuthority) IsTalking = talking;
+        else Rpc_SetTalking(talking);
+    }
+
+    [Rpc(RpcSources.InputAuthority, RpcTargets.StateAuthority)]
+    private void Rpc_SetTalking(bool talking) { IsTalking = talking; }
+
+    /// <summary>Skin theo class: sprite luôn áp; đổi AnimatorController nếu class có cấu hình (không thì giữ controller của prefab).</summary>
+    private void ApplyClassVisual()
+    {
+        if (_class == null) return;
+
+        // Sprite luôn áp, không phụ thuộc controller
+        SetSprite(body, _class.Body);
+        SetSprite(hair, _class.Hair);
+        SetSprite(bootL, _class.Leg);
+        SetSprite(bootR, _class.Leg);
+        SetSprite(handL, _class.Hand);
+        SetSprite(handR, _class.Hand);
+
+        if (animator == null) return;
+        if (_class.animatorController != null && animator.runtimeAnimatorController != _class.animatorController)
+        {
+            animator.runtimeAnimatorController = _class.animatorController;
+            CacheAnimatorParams();
+            if (!fallen) PlaySpawn();   // đổi controller reset state → phát lại Spawn
+        }
+    }
+
+    private static void SetSprite(Transform t, Sprite s)
+    {
+        if (t == null || s == null) return;   // field trống hoặc class không có sprite → giữ sprite của prefab
+        SpriteRenderer sr = t.GetComponent<SpriteRenderer>();
+        if (sr != null) sr.sprite = s;
+    }
+
+    // ---------------------------------------------------------------------------
+    // Held hand: vẽ item cầm tay (hoặc emptyHand) vào ItemR / ItemL
+    // ---------------------------------------------------------------------------
+
+    /// <summary>
+    /// Đặt item hiển thị trên tay. `item == null` (không cầm gì) → dùng emptyHand để tay không vẫn có model.
+    /// Gọi lại với cùng item thì không dựng lại.
+    /// </summary>
+    public void SetHeldItem(Item item)
+    {
+        Item data = item != null ? item : emptyHand;   // null (bỏ cầm / unequip) → Empty Hand
+        if (data == HeldItemData && _heldBuilt) return;
+        bool changed = HeldItemData != null;   // lần dựng đầu tiên (lúc spawn) thì không phát Equip
+        HeldItemData = data;
+        _heldBuilt = true;
+
+        // Render: model trên tay đọc từ Held Item Data
+        HeldModelR = BuildHeldModel(itemR, data != null ? data.HeldModelR : null);
+        HeldModelL = BuildHeldModel(itemL, data != null ? data.model_L : null);
+
+        // Animation: clip của Held Item Data ghi đè clip base trong layer Item.
+        // Item thiếu holdAnimation thì dùng holdAnimation của Empty Hand để tay không bị đứng yên.
+        EnsureHandOverride();
+        ApplyHandClips(data);
+        if (handAnimator != null && _handOverride != null && handAnimator.isActiveAndEnabled)
+            handAnimator.Update(0f);   // áp clip mới ngay, tránh giật pose 1 frame
+
+        ResetHandTriggers();
+        _handAnim.Bool(handHoldingParam, item != null);   // true = đang cầm item thật, false = tay không
+        if (changed && data != null) PlayHandTrigger(data.equipAnimation, handEquipTrigger);
+    }
+
+    private bool _heldBuilt;
+
+    private static Transform BuildHeldModel(Transform slot, GameObject prefab)
+    {
+        if (slot == null) return null;
+
+        foreach (Transform child in slot) Destroy(child.gameObject);
+        if (prefab == null) return null;
+
+        GameObject go = Instantiate(prefab, slot);
+        go.name = "Model";
+
+        // Vẽ sau (dưới) bàn tay nếu HandR/HandL có SpriteRenderer, như cách cũ
+        SpriteRenderer handSr = slot.parent != null ? slot.parent.GetComponent<SpriteRenderer>() : null;
+        SpriteRenderer sr = go.GetComponent<SpriteRenderer>();
+        if (handSr != null && sr != null) sr.sortingOrder = handSr.sortingOrder - 1;
+
+        return go.transform;
     }
 
     // Fusion gọi FixedUpdateNetwork mỗi network tick — logic di chuyển nằm ở đây.
@@ -515,6 +943,13 @@ public class Player : NetworkBehaviour, IStunnable
     public override void FixedUpdateNetwork()
     {
         if (health == null || rb == null || _class == null) return;
+
+        // Tick đầu tiên: mọi Spawned() đã chạy xong → áp lại stats class (chống bị HealthSystem.Spawned ghi đè)
+        if (_classStatsPending)
+        {
+            _classStatsPending = false;
+            if (Object.HasStateAuthority) ApplyClassStats(!HostMigrationManager.IsResuming);
+        }
 
         if (Object.HasStateAuthority)
         {
@@ -527,51 +962,76 @@ public class Player : NetworkBehaviour, IStunnable
 
         if (inventory.holdingItem != null && inventory.holdingItem.itemRef != null)
         {
-            range     = _class.range     + inventory.holdingItem.itemRef.range;
-            moveSpeed = _class.speed     + inventory.holdingItem.itemRef.speed;
-            maxSpeed  = _class.maxSpeed  + inventory.holdingItem.itemRef.speed;
+            range = _class.range + inventory.holdingItem.itemRef.range;
+            moveSpeed = _class.speed + inventory.holdingItem.itemRef.speed;
+            maxSpeed = _class.maxSpeed + inventory.holdingItem.itemRef.speed;
         }
         else
         {
-            range     = _class.range;
+            range = _class.range;
             moveSpeed = _class.speed;
-            maxSpeed  = _class.maxSpeed;
+            maxSpeed = _class.maxSpeed;
         }
 
-        if (IsCarrying) maxSpeed *= carrySpeedMultiplier;   // mang NPC thì chậm lại
+        // SpeedBoost (passive item / buff / debuff): (tốc độ + flat) × (1 + %), không âm
+        moveSpeed = Mathf.Max(0f, health.GetValue(ModifyKeys.SpeedBoost, moveSpeed));
+        maxSpeed  = Mathf.Max(0f, health.GetValue(ModifyKeys.SpeedBoost, maxSpeed));
+
+        // Lái xe: nhanh hơn, không bị chậm vì mang NPC (NPC ngồi ghế khách)
+        // Đang lái: tốc độ do XE quyết định (độc lập class / item / buff của Player)
+        Vehicle veh = IsDriving ? CurrentVehicle : null;
+        bool driving = veh != null;
+        float accel = acceleration, decel = deceleration;
+        if (driving) { maxSpeed = veh.maxSpeed; accel = veh.acceleration; decel = veh.deceleration; }
+        else if (IsCarrying) maxSpeed *= carrySpeedMultiplier;   // mang NPC thì chậm lại
 
         float dt = Runner.DeltaTime;
 
         if (fallen)
         {
             NetVelocity = Vector2.zero;
+            IsSprinting = false;
+            return;
+        }
+
+        // Ngồi ghế khách: đứng yên theo xe, không nhận input di chuyển
+        if (VehicleSeat == 2 && CurrentVehicle != null)
+        {
+            Vector2 seat = CurrentVehicle.PassengerPosition;
+            NetVelocity = Vector2.zero;
+            IsSprinting = false;
+            TickMana(Runner.DeltaTime, false);
+            transform.position = new Vector3(seat.x, seat.y, transform.position.z);
+            rb.position = seat;
             return;
         }
 
         // ── Input ───────────────────────────────────────────────────────────
         Vector2 move = Vector2.zero;
         bool wantDash = false;
+        bool wantSprint = false;
         if (GetInput(out PlayerNetworkInput input))
         {
             move = Vector2.ClampMagnitude(input.Movement, 1f);
             AimPos = input.MouseWorldPos;
             wantDash = input.Dash;
+            wantSprint = input.Sprint;
         }
         movement = move;
 
         Vector2 pos = transform.position;
-        bool stunned  = StunTimer.IsRunning && !StunTimer.Expired(Runner);
-        bool dashing  = DashTimer.IsRunning && !DashTimer.Expired(Runner);
+        bool stunned = StunTimer.IsRunning && !StunTimer.Expired(Runner);
+        bool dashing = DashTimer.IsRunning && !DashTimer.Expired(Runner);
 
         // ── Dash ────────────────────────────────────────────────────────────
-        if (wantDash && !IsCarrying && !dashing && !stunned
+        if (wantDash && !IsCarrying && !driving && !dashing && !stunned
             && DashCooldownTimer.ExpiredOrNotRunning(Runner)
             && _currentMana >= dashManaConsume)
         {
             Vector2 dir;
-            if (move.sqrMagnitude > 0.01f)                 dir = move.normalized;
-            else if (NetVelocity.sqrMagnitude > 0.25f)     dir = NetVelocity.normalized;
-            else                                            dir = ((Vector2)AimPos - pos).normalized;
+            if (move.sqrMagnitude > 0.01f) dir = move.normalized;
+            else if (NetVelocity.sqrMagnitude > 0.25f) dir = NetVelocity.normalized;
+            else dir = ((Vector2)AimPos - pos).normalized;
             if (dir.sqrMagnitude < 0.0001f) dir = Vector2.right;
 
             // Mana chỉ trừ trên host (client nhận lại qua Rpc_UpdateMana) → không bị trừ 2 lần khi resim
@@ -583,6 +1043,16 @@ public class Player : NetworkBehaviour, IStunnable
             dashing = true;
         }
 
+        // ── Sprint (giữ Shift): tiêu mana mỗi tick; hết mana thì tự dừng ────
+        // Đã sprint thì chạy tới khi mana = 0, chưa sprint thì cần >= sprintMinMana mới bắt đầu.
+        bool sprinting = wantSprint && move.sqrMagnitude > 0.01f
+                         && !IsCarrying && !driving && !stunned && !dashing
+                         && (IsSprinting ? _currentMana > 0f : _currentMana >= _class.sprintMinMana);
+        IsSprinting = sprinting;
+        if (sprinting) maxSpeed *= _class.sprintSpeedMultiplier;
+
+        TickMana(dt, sprinting);
+
         // ── Vận tốc (độc lập frame-rate/tick-rate) ──────────────────────────
         Vector2 vel = NetVelocity;
         if (dashing)
@@ -591,11 +1061,11 @@ public class Player : NetworkBehaviour, IStunnable
         }
         else if (!stunned && move.sqrMagnitude > 0.0001f)
         {
-            vel = Vector2.Lerp(vel, move.normalized * maxSpeed, 1f - Mathf.Exp(-acceleration * dt));
+            vel = Vector2.Lerp(vel, move.normalized * maxSpeed, 1f - Mathf.Exp(-accel * dt));
         }
         else
         {
-            vel = Vector2.Lerp(vel, Vector2.zero, 1f - Mathf.Exp(-deceleration * dt));
+            vel = Vector2.Lerp(vel, Vector2.zero, 1f - Mathf.Exp(-decel * dt));
         }
 
         // ── Di chuyển + va chạm, tách từng trục để trượt dọc tường ──────────
@@ -614,6 +1084,31 @@ public class Player : NetworkBehaviour, IStunnable
         NetVelocity = vel;
         transform.position = new Vector3(pos.x, pos.y, transform.position.z);
         rb.position = pos;
+    }
+
+    // Mana theo network tick — chỉ host ghi (client nhận NetMana qua replication).
+    private void TickMana(float dt, bool sprinting)
+    {
+        if (!Object.HasStateAuthority) return;
+
+        if (sprinting)
+        {
+            _currentMana -= _class.sprintManaPerSecond * dt;
+            DelayManaRegen();
+            return;
+        }
+
+        float maxMana = EffectiveMaxMana;
+        if (_currentMana > maxMana) _currentMana = maxMana;   // MaxMP giảm (gỡ đồ / hết buff) thì cắt mana dư
+
+        if (_currentMana < maxMana && _manaRegenTimer.ExpiredOrNotRunning(Runner))
+            _currentMana += Mathf.Max(0f, health.GetValue(ModifyKeys.ManaRegenBoost, _class.manaRegenPerSecond)) * dt;
+    }
+
+    private void DelayManaRegen()
+    {
+        if (_class == null || Runner == null) return;
+        _manaRegenTimer = TickTimer.CreateFromSeconds(Runner, _class.manaRegenDelay);
     }
 
     // Quét collider theo 1 trục, dừng sát vật cản (chừa collisionSkin)
@@ -671,18 +1166,12 @@ public class Player : NetworkBehaviour, IStunnable
         }
     }
 
-    public void TriggerSwing(float angle) { targetSwing = angle; }
+    public void TriggerSwing(float angle) { targetSwing = angle; PlayHandAttack(); }
     public void TriggerRecoil(float intensity) { recoilOffset = recoilForce * intensity; }
 
     // ---------------------------------------------------------------------------
     // RPCs
     // ---------------------------------------------------------------------------
-
-    [Rpc(RpcSources.All, RpcTargets.All)]
-    public void Rpc_UpdateMana(float amount)
-    {
-        _currentMana = amount;
-    }
 
     [Rpc(RpcSources.All, RpcTargets.All)]
     public void Rpc_UpdateCash(int amount)
@@ -809,16 +1298,17 @@ public class Player : NetworkBehaviour, IStunnable
         Rpc_UpdateCash(cash);
     }
 
+    // Gọi được trên mọi máy (Rpc_Attack chạy trên All) nhưng chỉ host thực sự trừ — client đọc lại qua replication.
     public bool ConsumeMana(float value)
     {
-        if (_currentMana >= value)
+        if (_currentMana < value) return false;
+
+        if (Object.HasStateAuthority)
         {
             _currentMana -= value;
-            if (Object.HasStateAuthority)
-                Rpc_UpdateMana(_currentMana);
-            return true;
+            DelayManaRegen();
         }
-        return false;
+        return true;
     }
 
     public void SetHealth(float amount)
@@ -833,14 +1323,14 @@ public class Player : NetworkBehaviour, IStunnable
 
     public void GainMana(float value)
     {
-        _currentMana = Mathf.Min(MaxMana, _currentMana + value);
-        Rpc_UpdateMana(_currentMana);
+        _currentMana += value;   // setter chỉ ghi trên host và tự kẹp [0, MaxMana]
     }
 
     public void LoseMana(float value)
     {
-        _currentMana = Mathf.Max(0, _currentMana - value);
-        Rpc_UpdateMana(_currentMana);
+        if (!IsNetReady || !Object.HasStateAuthority) return;
+        _currentMana -= value;
+        DelayManaRegen();
     }
 
     public void Revive()
@@ -854,6 +1344,8 @@ public class Player : NetworkBehaviour, IStunnable
     private void Rpc_Fallen(bool toggle)
     {
         fallen = toggle;
+        if (fallen) PlayDeath();
+        else PlaySpawn();
 
         if (fallen)
         {

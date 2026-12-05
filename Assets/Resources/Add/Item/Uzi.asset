@@ -15,11 +15,17 @@ MonoBehaviour:
   itemName: Uzi
   itemType: Weapon
   _itemType: 0
-  icon: {fileID: 5519093569847424708, guid: eee15293f51dfa848a61037f4a2820ab, type: 3}
+  icon: {fileID: 21300000, guid: 49c26240552908841abf97d68f349bc4, type: 3}
   itemID: Uzi
   itemDescription: Fast firerate but worse spread
   inputKey: 101
   model: {fileID: 8472142361449280045, guid: 5baec3a4c344e1d4d86f6490a1f83604, type: 3}
+  model_R: {fileID: 0}
+  model_L: {fileID: 0}
+  holdAnimation: {fileID: 0}
+  attackAnimation: {fileID: 0}
+  reloadAnimation: {fileID: 0}
+  equipAnimation: {fileID: 0}
   weight: 3
   canSell: 1
   value: 2

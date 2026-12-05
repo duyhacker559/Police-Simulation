@@ -15,12 +15,18 @@ MonoBehaviour:
   itemName: M249
   itemType: Weapon
   _itemType: 0
-  icon: {fileID: 6018391774712498234, guid: 4ad9527bb6e939f4b918cd8ab627fd8c, type: 3}
+  icon: {fileID: 21300000, guid: 6618abcbd326cf44c8b8fb0d39b8598e, type: 3}
   itemID: M249
   itemDescription: One of the strongest weapon. With pericing ammo. It's like v2
     of Machingunner but more controlable.
   inputKey: 101
   model: {fileID: 218332431691062314, guid: 00ba94c66c61e25449a30eed78fb976e, type: 3}
+  model_R: {fileID: 0}
+  model_L: {fileID: 0}
+  holdAnimation: {fileID: 0}
+  attackAnimation: {fileID: 0}
+  reloadAnimation: {fileID: 0}
+  equipAnimation: {fileID: 0}
   weight: 0
   canSell: 1
   value: 20

@@ -1,4 +1,4 @@
-using System;
+﻿using System;
 using System.Collections;
 using System.Collections.Generic;
 using TMPro;
@@ -31,74 +31,92 @@ public class ItemInstanceButton : MonoBehaviour, IBeginDragHandler, IDragHandler
 
     [Header("Basic Info")]
 
-    [SerializeReference] public ItemInstance item;
+    [SerializeReference] public ItemInstance item = null;
     [SerializeReference] public string itemType;
 
-    [SerializeReference] public Item itemReference;
+    [SerializeReference] public Item itemReference = null;
+
+    [SerializeField] Image itemIcon;
+    [SerializeField] TMPro.TextMeshProUGUI itemPriceText;
+    [SerializeField] TMPro.TextMeshProUGUI itemAmmoText;
+    [SerializeField] TMPro.TextMeshProUGUI itemTotalAmmoText;
+    [SerializeField] TMPro.TextMeshProUGUI itemTypeText;
+
+    [SerializeReference] GameObject itemIsUsing;
 
     GameObject dragger;
 
     // Update is called once per frame
     public void UpdateUI()
     {
-        try
+        if (ShopButton)
         {
-            // Display Ammo
-            GameObject ammoDisplay = transform.Find("Ammo").gameObject;
+
             if (itemReference.canShoot && !itemReference.isConsumable)
             {
-                ammoDisplay.transform.GetComponent<TextMeshProUGUI>().SetText("Ammo:" + item.ammo + "/" + itemReference.clipSize);
-                ammoDisplay.SetActive(true);
+                itemTotalAmmoText.SetText($"x{itemReference.durability}");
             }
-            else ammoDisplay.SetActive(false);
-
-            // Display Name
-            GameObject itemNameDisplay = transform.Find("Name").gameObject;
-            itemNameDisplay.transform.GetComponent<TextMeshProUGUI>().SetText(itemReference.itemName);
-
-            if (!ShopButton)
+        }
+        else
+        {
+            if (item != null)
             {
-                // Display Amount
+                if (itemReference.canSell)
+                {
+                    int earn = (int)(itemReference.value * (item.amount / itemReference.amountThreshold));
+                    itemPriceText.SetText($"${earn}");
+                }
 
-                GameObject amountDisplay = transform.Find("Amount").gameObject;
                 if (item.amount > 1)
                 {
-                    amountDisplay.transform.GetComponent<TextMeshProUGUI>().SetText("x" + item.amount.ToString());
-                    amountDisplay.SetActive(true);
+                    itemTotalAmmoText.SetText("x" + item.amount.ToString());
+                    itemTotalAmmoText.gameObject.SetActive(true);
                 }
-                else amountDisplay.SetActive(false);
+                else
+                {
+                    itemTotalAmmoText.SetText("");
+                }
 
-                // Display Equiped
-                GameObject equipedDisplay = transform.Find("IsUsing").gameObject;
-                if (item.holder != null) equipedDisplay.SetActive(true);
-                else equipedDisplay.SetActive(false);
-            } else
-            {
-                GameObject equipedDisplay = transform.Find("Cost").gameObject;
-                equipedDisplay.transform.GetComponent<TextMeshProUGUI>().SetText("$" + cost.ToString());
+                if (item.holder != null) itemIsUsing.SetActive(true);
+                else itemIsUsing.SetActive(false);
+
+                if (itemReference.canShoot && !itemReference.isConsumable)
+                {
+                    itemAmmoText.SetText("Ammo:" + item.ammo + "/" + itemReference.clipSize);
+                    itemAmmoText.gameObject.SetActive(true);
+                }
             }
-
+        }
+        
+        if (itemReference != null)
+        {
             // Display Type
-            GameObject typeDisplay = transform.Find("Type").gameObject;
-            typeDisplay.transform.GetComponent<TextMeshProUGUI>().SetText(itemReference.itemType);
+            itemTypeText.SetText(itemReference.itemType);
 
             // Display Icon
-            GameObject iconDisplay = transform.Find("Icon").transform.Find("Item").gameObject;
-            iconDisplay.transform.GetComponent<Image>().sprite = itemReference.icon;
-
-        } catch
-        {
-
+            itemIcon.sprite = itemReference.icon;
         }
     }
 
-    void OnEnable()
+    public void Init(ItemInstance item, Item itemData, int cost)
     {
-        UpdateUI();
-    }
+        if (item != null)
+        {
+            this.item = item;
+            itemReference = item.itemRef;
+        }
 
-    void Start()
-    {
+        if (itemData != null)
+        {
+            this.itemReference = itemData;
+        }
+
+        if (ShopButton)
+        {
+            // Sell price display
+            itemPriceText.SetText($"${cost}");
+        }
+
         UpdateUI();
     }
 
@@ -106,7 +124,8 @@ public class ItemInstanceButton : MonoBehaviour, IBeginDragHandler, IDragHandler
     {
         if (!ShopButton)
         {
-            GameObject icon = transform.Find("Icon").transform.Find("Item").gameObject;
+            Select();
+            GameObject icon = itemIcon.gameObject;
 
             dragger = Instantiate(icon, UI.transform);
 
@@ -117,6 +136,7 @@ public class ItemInstanceButton : MonoBehaviour, IBeginDragHandler, IDragHandler
 
             dragger.transform.GetComponent<Image>().raycastTarget = false;
             dragger.transform.SetAsLastSibling();
+            DragPayload.FollowPointer(dragger.transform as RectTransform, eventData.position);   // đặt ngay tại con trỏ
         }
     }
 
@@ -126,7 +146,8 @@ public class ItemInstanceButton : MonoBehaviour, IBeginDragHandler, IDragHandler
         {
             if (dragger)
             {
-                dragger.transform.position = Vector3.Lerp(dragger.transform.position, Input.mousePosition, 10f);
+                // Không gán thẳng toạ độ màn hình vào position: với Canvas Screen Space - Camera, position là toạ độ world
+                DragPayload.FollowPointer(dragger.transform as RectTransform, eventData.position);
             }
         }
     }
@@ -173,6 +194,6 @@ public class ItemInstanceButton : MonoBehaviour, IBeginDragHandler, IDragHandler
 
     void Update()
     {
-        
+
     }
 }

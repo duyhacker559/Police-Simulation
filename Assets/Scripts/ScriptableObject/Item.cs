@@ -17,6 +17,14 @@ public class DamageEffect
     public bool canStack = false;
     public bool canOveride = false;
 
+    [Header("Hiển thị trên màn hình")]
+    [Tooltip("Icon hiện trên HUD khi effect đang chạy. Cần ID duy nhất để các máy client tìm lại đúng icon")]
+    public Sprite icon;
+    [Tooltip("Chữ hiện cạnh icon (ví dụ tier: I, II, III). Mặc định \"0\". Để trống = không hiện chữ")]
+    public string displayName = "0";
+    [Tooltip("ID dòng trong EffectTable (Resources/Add/EffectTable) để hiện particle trên thực thể bị effect. Để trống = không có particle")]
+    public string particleId = "";
+
     public List<Modify> effects = new List<Modify>();
 
     public DamageEffect(float lifeTime, float tick, List<Modify> effects)
@@ -27,15 +35,7 @@ public class DamageEffect
         timer = 0f;
         foreach (Modify item in effects)
         {
-            Modify modify = new Modify();
-            modify.modify_BoolValue = item.modify_BoolValue;
-            modify.modify_FloatValue = item.modify_FloatValue;
-            modify.modify_IntValue = item.modify_IntValue;
-            modify.modify_StringValue = item.modify_StringValue;
-            modify.modify_Des = item.modify_Des;
-            modify.modify_ID = item.modify_ID;
-
-            effects.Add(modify);
+            this.effects.Add(item.Clone());
         }
     }
 
@@ -43,21 +43,23 @@ public class DamageEffect
     {
         this.lifeTime = effect.lifeTime;
         this.tick = effect.tick;
+        this.id = effect.id;
+        this.power = effect.power;
+        this.canStack = effect.canStack;
+        this.canOveride = effect.canOveride;
+        this.icon = effect.icon;
+        this.displayName = effect.displayName;
+        this.particleId = effect.particleId;
         this.effects = new List<Modify>();
         timer = 0f;
         foreach (Modify item in effect.effects)
         {
-            Modify modify = new Modify();
-            modify.modify_BoolValue = item.modify_BoolValue;
-            modify.modify_FloatValue = item.modify_FloatValue;
-            modify.modify_IntValue = item.modify_IntValue;
-            modify.modify_StringValue = item.modify_StringValue;
-            modify.modify_Des = item.modify_Des;
-            modify.modify_ID = item.modify_ID;
-
-            effects.Add(modify);
+            this.effects.Add(item.Clone());
         }
     }
+
+    /// <summary>Effect này có chứa passive modifier (key bất kỳ trừ HP/MP/AP/Cash) không.</summary>
+    public bool HasPassiveModifiers => ModifyKeys.HasPassive(effects);
 }
 
 
@@ -121,6 +123,24 @@ public class Item : ScriptableObject
 
     public GameObject model;
 
+    // Held models (rig Animator của player): hiển thị ở ItemR / ItemL khi cầm trên tay.
+    // model_R trống → tay phải dùng `model`; model_L trống → tay trái không hiển thị gì.
+    public GameObject model_R;
+    public GameObject model_L;
+    public GameObject HeldModelR => model_R != null ? model_R : model;
+
+    // Hand animations (chạy trên Animator của tay trong Player — không cần AnimatorController).
+    // Player đọc các clip này từ Held Item Data (item đang cầm, hoặc Empty Hand nếu không cầm gì).
+    [Header("Hand Animations")]
+    [Tooltip("Loop liên tục khi item này đang được cầm trên tay")]
+    public AnimationClip holdAnimation;
+    [Tooltip("Phát 1 lần khi tấn công / bắn (trigger)")]
+    public AnimationClip attackAnimation;
+    [Tooltip("Phát 1 lần khi nạp đạn (trigger)")]
+    public AnimationClip reloadAnimation;
+    [Tooltip("Phát 1 lần khi vừa đổi sang item này (trigger)")]
+    public AnimationClip equipAnimation;
+
     // Storage Stats
 
     public float weight = 0f;
@@ -151,6 +171,16 @@ public class Item : ScriptableObject
     public float range = 0f;
     public float speed = 0f;
 
+    [Header("Passive")]
+    [Tooltip("Modify dạng stat (MaxHP, MaxMP, ArmorBoost, SpeedBoost, AttackPowerBoost...) có hiệu lực suốt lúc item đang được mặc hoặc cầm trên tay")]
+    public List<Modify> passiveEffects = new List<Modify>();
+
+    [Tooltip("Damage Effect tự gán lên người mang item (y như effect của consumable/đánh trúng), gán lại mỗi Passive Refresh Time giây. " +
+             "Tháo item không xoá effect: nó tự hết theo Time (lifeTime) của chính effect. Time nên lớn hơn Passive Refresh Time.")]
+    public List<DamageEffect> passiveDamageEffects = new List<DamageEffect>();
+    [Tooltip("Cứ mỗi bao nhiêu giây (khi item đang mặc/cầm) thì gán lại Passive Damage Effects để làm mới thời gian của chúng")]
+    public float passiveRefreshTime = 1f;
+
     // Consuming Stats
 
     // Pickup Stats
@@ -165,49 +195,57 @@ public class Item : ScriptableObject
     public bool isWeapon = false;
     public bool canAttack = false;
 
-        // Animation
+    // Animation
 
-        public float swing = 0f;
-        public float recoil = 0f;
-        public float swingOffset = 0f;
+    public float handOffset_X = 0f;
+    public float handOffset_Y = 0f;
 
-        // Stats
+    public float swing = 0f;
+    public float recoil = 0f;
+    public float swingOffset = 0f;
 
-        public float damage = 0f;
-        public float cooldown = 0f;
-        public float knockBack = 0f;
-        public float knockBack_Duration = 1f;
-        public float userKnockBack = 0f;
-        public float userKnockBack_Duration = 1f;
-        public int durability = 100;
-        public WeaponType weaponType;
+    // Stats
 
-        public List<DamageEffect> effects = new List<DamageEffect>(); 
+    public float damage = 0f;
+    public float cooldown = 0f;
+    public float knockBack = 0f;
+    public float knockBack_Duration = 1f;
+    [Tooltip("Thời gian choáng (giây) lên mục tiêu trúng đòn. Dùng giá trị lớn hơn giữa Stun và Knock Back Duration.")]
+    public float stun = 0f;
+    [Tooltip("Độ gan dạ (0..1) mục tiêu mất mỗi lần trúng đòn, cộng thêm moraleDamage của ProjectileItem (nếu có).")]
+    [Range(0f, 1f)] public float moraleDamage = 0f;
+    public float EffectiveStun => Mathf.Max(knockBack_Duration, stun);
+    public float userKnockBack = 0f;
+    public float userKnockBack_Duration = 1f;
+    public int durability = 100;
+    public WeaponType weaponType;
 
-        // Melee
-        public bool canMelee = false;
-        public GameObject hitbox;
-        public AreaAttackItem hitboxData;
-        public float mele_manaConsume = 0f;
-        // Shooting
+    public List<DamageEffect> effects = new List<DamageEffect>(); 
 
-        public bool canShoot = false;
-        public int fireAmount = 1;
-        public int maxAmmo = 1;
-        public float spread = 0f;
-        public float bulletSpeed = 5f;
-        public float bulletLifetime = 5f;
-        public float shooting_manaConsume = 0f;
-        public float reload_manaConsume = 0f;
+    // Melee
+    public bool canMelee = false;
+    public GameObject hitbox;
+    public AreaAttackItem hitboxData;
+    public float mele_manaConsume = 0f;
+    // Shooting
 
-        public int clipSize = 0;
-        public float reload = 0f;
-        public int emit = 0;
+    public bool canShoot = false;
+    public int fireAmount = 1;
+    public int maxAmmo = 1;
+    public float spread = 0f;
+    public float bulletSpeed = 5f;
+    public float bulletLifetime = 5f;
+    public float shooting_manaConsume = 0f;
+    public float reload_manaConsume = 0f;
 
-        public GameObject projectile;
-        public ProjectileItem projectileDat;
-        public string projectilePath = "";
+    public int clipSize = 0;
+    public float reload = 0f;
+    public int emit = 0;
 
-        // Other
-        public List<MonoBehaviour> options;
+    public GameObject projectile;
+    public ProjectileItem projectileDat;
+    public string projectilePath = "";
+
+    // Other
+    public List<MonoBehaviour> options;
 }

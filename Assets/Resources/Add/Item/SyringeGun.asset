@@ -15,11 +15,17 @@ MonoBehaviour:
   itemName: Syringe Gun
   itemType: Weapon
   _itemType: 0
-  icon: {fileID: -2175301479841739688, guid: 642b04e22a427b44490f001680b9e42d, type: 3}
+  icon: {fileID: 21300000, guid: 6cb5befbbd56d8741b4b355e69d24b2b, type: 3}
   itemID: SyringeGun
   itemDescription: A gun to heal your teamate
   inputKey: 101
   model: {fileID: 6430733109803348369, guid: af8a71697a767f747a9c86c83d4baf4c, type: 3}
+  model_R: {fileID: 0}
+  model_L: {fileID: 0}
+  holdAnimation: {fileID: 0}
+  attackAnimation: {fileID: 0}
+  reloadAnimation: {fileID: 0}
+  equipAnimation: {fileID: 0}
   weight: 0
   canSell: 0
   value: 0

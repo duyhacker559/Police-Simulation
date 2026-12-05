@@ -33,13 +33,14 @@ public class PlayerInputCollector : MonoBehaviour, INetworkRunnerCallbacks
 
         if (!PlayerUI.isChatting)
         {
-            data.Movement   = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
-            data.Dash       = Input.GetKey(KeyCode.Q);
-            data.Fire       = Input.GetMouseButton(0);
-            data.Reload     = Input.GetKeyDown(KeyCode.R);
-            data.SwitchWP   = Input.GetKeyDown(KeyCode.F);
-            data.Inventory  = Input.GetKeyDown(KeyCode.B);
-            data.Interact   = Input.GetKey(KeyCode.E);
+            data.Movement = new Vector2(Input.GetAxisRaw("Horizontal"), Input.GetAxisRaw("Vertical"));
+            data.Dash = Input.GetKey(KeyCode.Q);
+            data.Sprint = Input.GetKey(KeyCode.LeftShift) || Input.GetKey(KeyCode.RightShift);
+            data.Fire = Input.GetMouseButton(0) && !AttackBlocker.IsAttackBlocked();
+            data.Reload = Input.GetKeyDown(KeyCode.R);
+            data.SwitchWP = Input.GetKeyDown(KeyCode.F);
+            data.Inventory = Input.GetKeyDown(KeyCode.B);
+            data.Interact = Input.GetKey(KeyCode.E);
         }
 
         // Mouse world position — cần camera của local player

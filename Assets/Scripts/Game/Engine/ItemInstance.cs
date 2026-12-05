@@ -90,8 +90,8 @@ public class ItemInstance
     // Basic Stats
     public int itemID = 0;
     public int amount = 0;
-    [HideInInspector]public Transform holder = null;
-    [HideInInspector]public Transform storage = null;
+    [HideInInspector] public Transform holder = null;
+    [HideInInspector] public Transform storage = null;
     public Item itemRef;
 
     // Firearm
@@ -106,7 +106,7 @@ public class ItemInstance
 
     /// <summary>
     /// Với vũ khí không stack, amount = độ bền. Hết độ bền = hỏng (broken): vẫn nằm trong
-    /// inventory/tay cho tới khi sửa ở blacksmith; drop thì biến mất.
+    /// inventory/tay cho tới khi sửa ở blacksmith; drop thì rơi ra thế giới bình thường (không bị xoá).
     /// </summary>
     public bool IsBroken =>
         itemRef != null && itemRef.isWeapon && !IsStackable && amount <= 0;
@@ -136,8 +136,9 @@ public class ItemInstance
     {
         this.itemID = id;
         this.amount = other.amount;
-        this.holder = other.holder;
-        this.storage = other.storage;
+        // holder/storage là ô UI riêng của từng máy: item mới vào inventory chưa nằm trong ô trang bị / nút nào
+        this.holder = null;
+        this.storage = null;
         this.itemRef = other.itemRef;
         this.ammo = other.ammo;
         this.reloading = other.reloading;

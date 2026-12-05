@@ -15,11 +15,17 @@ MonoBehaviour:
   itemName: SlegeHammer
   itemType: Weapon
   _itemType: 0
-  icon: {fileID: 195189875694779388, guid: 7ecdbedd7e94d4543ad3961da9931224, type: 3}
+  icon: {fileID: 21300000, guid: 02892f6fc06464b4985b0ea79bfaa4bd, type: 3}
   itemID: SlegeHammer
   itemDescription: Medium+ damage with wide AOE range and stun
   inputKey: 101
   model: {fileID: 6994442434215011227, guid: 5794c759cfa3252409a4ac5784d9b460, type: 3}
+  model_R: {fileID: 0}
+  model_L: {fileID: 0}
+  holdAnimation: {fileID: 0}
+  attackAnimation: {fileID: 0}
+  reloadAnimation: {fileID: 0}
+  equipAnimation: {fileID: 0}
   weight: 1
   canSell: 1
   value: 30

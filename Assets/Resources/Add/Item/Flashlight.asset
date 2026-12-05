@@ -15,11 +15,17 @@ MonoBehaviour:
   itemName: Flashlight
   itemType: Weapon
   _itemType: 0
-  icon: {fileID: -5913738696227704600, guid: 17b31ede1f3453a4f9eedbef84b08968, type: 3}
+  icon: {fileID: 21300000, guid: 9f54f6f04d8f98545bd753cb40304bad, type: 3}
   itemID: Flashlight
   itemDescription: Light you way!
   inputKey: 101
   model: {fileID: 9081472294502579287, guid: 84ed49c992ae5874d9dd63a0df83d7e1, type: 3}
+  model_R: {fileID: 0}
+  model_L: {fileID: 0}
+  holdAnimation: {fileID: 0}
+  attackAnimation: {fileID: 0}
+  reloadAnimation: {fileID: 0}
+  equipAnimation: {fileID: 0}
   weight: 1
   canSell: 1
   value: 5

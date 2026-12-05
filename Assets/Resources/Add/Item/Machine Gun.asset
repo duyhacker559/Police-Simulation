@@ -15,11 +15,17 @@ MonoBehaviour:
   itemName: Machine Gun
   itemType: Weapon
   _itemType: 0
-  icon: {fileID: 1130123410398433707, guid: 705ab60ffeb3e2846bff2a30e7d3bdb2, type: 3}
+  icon: {fileID: 21300000, guid: c7aeace1d1f14534b8c2b27ef8806c95, type: 3}
   itemID: Machine Gun
   itemDescription: Come with lot of ammo but reload very slow. Piercing ammo.
   inputKey: 101
   model: {fileID: 218332431691062314, guid: 887f0b91dce231745a85ec47dab54163, type: 3}
+  model_R: {fileID: 0}
+  model_L: {fileID: 0}
+  holdAnimation: {fileID: 0}
+  attackAnimation: {fileID: 0}
+  reloadAnimation: {fileID: 0}
+  equipAnimation: {fileID: 0}
   weight: 0
   canSell: 1
   value: 20
