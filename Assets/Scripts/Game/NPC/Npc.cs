@@ -974,7 +974,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
         {
             // Người mang đang lái xe → NPC ngồi ghế khách, quay theo hướng xe
             CarriedFacingRight = veh.FacingRight;
-            p = veh.PassengerPosition;
+            p = veh.PassengerTickPosition;   // logic tick (host)
         }
         else
         {
@@ -1473,7 +1473,8 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
 
         // Nằm xuống giống player khi Surrender/Down
         bool useRig = UseRig;
-        bool moving = visualVel.magnitude > 0.2f;
+        // Đang bị mang (kể cả ngồi trên xe): không phát animation đi bộ / tiếng bước chân
+        bool moving = !CarrierId.IsValid && visualVel.magnitude > 0.2f;
 
         if (Lying)
         {

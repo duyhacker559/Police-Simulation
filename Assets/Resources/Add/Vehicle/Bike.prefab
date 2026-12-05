@@ -765,7 +765,7 @@ MonoBehaviour:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4616651166299109669}
-  m_Enabled: 1
+  m_Enabled: 0
   m_EditorHideFlags: 0
   m_Script: {fileID: 158639473, guid: e725a070cec140c4caffb81624c8c787, type: 3}
   m_Name: 
@@ -1520,9 +1520,13 @@ MonoBehaviour:
   maxSpeed: 12
   acceleration: 8
   deceleration: 6
-  passengerOffset: {x: -0.6, y: 0.2}
+  passengerOffset: {x: -0.6, y: 0.1}
   allowPlayerPassenger: 1
-  bodyCollider: {fileID: 0}
+  bodyCollider: {fileID: 3226343643288975216}
+  hasMoveSound: 0
+  moveSound: {fileID: 0}
+  soundMinSpeed: 0.5
+  pitchRange: {x: 0.9, y: 1.3}
   visual: {fileID: 6938652756615608254}
   flipThreshold: 0.002
   _DriverId:

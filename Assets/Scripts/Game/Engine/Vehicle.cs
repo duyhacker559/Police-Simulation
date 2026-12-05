@@ -49,6 +49,16 @@ public class Vehicle : NetworkBehaviour, IInteractable
              "Trống = tự lấy Collider2D non-trigger đầu tiên trong prefab. Nên đặt ngoài `Visual` hoặc đối xứng trái/phải.")]
     [SerializeField] private Collider2D bodyCollider;
 
+    [Header("Audio")]
+    [Tooltip("Xe có âm thanh di chuyển (động cơ)? Bật thì AudioSource bên dưới tự phát (loop) khi xe chạy và tắt khi đứng yên. " +
+             "Player ngồi trên xe không phát tiếng bước chân (Animator bị ép đứng yên).")]
+    public bool hasMoveSound = false;
+    [SerializeField] private AudioSource moveSound;
+    [Tooltip("Xe chạy nhanh hơn mức này (đơn vị/giây) thì coi là đang di chuyển")]
+    [SerializeField] private float soundMinSpeed = 0.5f;
+    [Tooltip("Pitch ở tốc độ 0 → maxSpeed (để trống hiệu ứng = cùng giá trị)")]
+    [SerializeField] private Vector2 pitchRange = new Vector2(0.9f, 1.3f);
+
     [Header("Visual")]
     [Tooltip("Sprite xe — lật theo hướng chạy. Trống = lật cả object")]
     [SerializeField] private Transform visual;
@@ -88,17 +98,19 @@ public class Vehicle : NetworkBehaviour, IInteractable
         return cache;
     }
 
-    /// <summary>Vị trí ghế khách (đặt NPC / Player khách tại đây).</summary>
-    public Vector2 PassengerPosition
+    /// <summary>Vị trí ghế khách để HIỂN THỊ (dựa trên vị trí đã nội suy của người lái) — dùng trong LateUpdate.</summary>
+    public Vector2 PassengerPosition => SeatPosition(true);
+
+    /// <summary>Vị trí ghế khách theo TICK (dựa trên transform thật của người lái) — dùng trong FixedUpdateNetwork / logic host.</summary>
+    public Vector2 PassengerTickPosition => SeatPosition(false);
+
+    private Vector2 SeatPosition(bool visualPos)
     {
-        get
-        {
-            Player d = Driver;
-            Vector2 basePos = d != null ? (Vector2)d.transform.position : (Vector2)transform.position;
-            Vector2 off = passengerOffset;
-            if (!FacingRight) off.x = -off.x;
-            return basePos + off;
-        }
+        Player d = Driver;
+        Vector2 basePos = d != null ? (visualPos ? d.VisualPosition : (Vector2)d.transform.position) : (Vector2)transform.position;
+        Vector2 off = passengerOffset;
+        if (!FacingRight) off.x = -off.x;
+        return basePos + off;
     }
 
     // ── Vòng đời ────────────────────────────────────────────────────────────
@@ -155,20 +167,68 @@ public class Vehicle : NetworkBehaviour, IInteractable
     }
 
     // Mọi máy: xe bám người lái (sau khi Player đã được nội suy), không có người lái thì đứng ở ParkedPos
+    private int _snapFrame = -1;
+    private Vector2 _soundLastPos;
+    private float _soundSpeed;
+    private bool _soundInit;
+
+    /// <summary>
+    /// Đặt xe đúng vị trí người lái. Player gọi hàm này ở cuối LateUpdate của chính nó với cùng `pos` đã dùng cho camera/animation
+    /// → xe luôn cùng frame, cùng vị trí với người lái (không phụ thuộc thứ tự LateUpdate giữa các script).
+    /// </summary>
+    public void SnapToDriver(Vector2 pos)
+    {
+        //_snapFrame = Time.frameCount;
+        transform.position = new Vector3(pos.x, pos.y, transform.position.z);
+        transform.rotation = _baseRotation;   // chạm barrier cũng không xoay
+        //if (_rb != null) { _rb.position = pos; _rb.angularVelocity = 0f; _rb.linearVelocity = Vector2.zero; }   // giữ collider khớp vị trí xe
+    }
+
     private void LateUpdate()
     {
         if (Runner == null) return;
 
+        // Có người lái mà Player chưa snap trong frame này (Player.LateUpdate return sớm) → tự bám theo như dự phòng
         Player d = Driver;
-        Vector2 pos = d != null ? (Vector2)d.transform.position : ParkedPos;
-        transform.position = new Vector3(pos.x, pos.y, transform.position.z);
-        transform.rotation = _baseRotation;   // chạm barrier cũng không xoay
-        if (_rb != null) { _rb.position = pos; _rb.angularVelocity = 0f; _rb.linearVelocity = Vector2.zero; }   // giữ collider khớp vị trí xe
+        if (d != null) { SnapToDriver(d.renderPart.transform.position); }
+        else
+        {
+            transform.position = new Vector3(ParkedPos.x, ParkedPos.y, transform.position.z);
+            transform.rotation = _baseRotation;
+            if (_rb != null) { _rb.position = ParkedPos; _rb.angularVelocity = 0f; _rb.linearVelocity = Vector2.zero; }
+        }
 
         Transform flip = visual != null ? visual : transform;
         Vector3 ls = flip.localScale;
         ls.x = FacingRight ? Mathf.Abs(ls.x) : -Mathf.Abs(ls.x);
         flip.localScale = ls;
+
+        UpdateMoveSound(d != null);
+    }
+
+    // Âm thanh di chuyển (mọi máy): tốc độ lấy từ vị trí hiển thị của xe nên khớp với những gì người chơi nhìn thấy
+    private void UpdateMoveSound(bool driven)
+    {
+        if (!hasMoveSound || moveSound == null) return;
+
+        Vector2 p = transform.position;
+        float dt = Time.deltaTime;
+        if (!_soundInit) { _soundLastPos = p; _soundInit = true; }
+        if (dt > 0.0001f)
+        {
+            float raw = (p - _soundLastPos).magnitude / dt;
+            _soundSpeed = Mathf.Lerp(_soundSpeed, raw, 1f - Mathf.Exp(-15f * dt));
+        }
+        _soundLastPos = p;
+
+        bool moving = driven && _soundSpeed > soundMinSpeed;
+        if (moving)
+        {
+            moveSound.loop = true;
+            moveSound.pitch = Mathf.Lerp(pitchRange.x, pitchRange.y, Mathf.Clamp01(_soundSpeed / Mathf.Max(maxSpeed, 0.01f)));
+            if (!moveSound.isPlaying) moveSound.Play();
+        }
+        else if (moveSound.isPlaying) moveSound.Stop();
     }
 
     // ── Lên / xuống xe (host) ───────────────────────────────────────────────
