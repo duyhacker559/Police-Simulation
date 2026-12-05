@@ -1,0 +1,136 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ca2a361a16e7b54daf22615a853368e, type: 3}
+  m_Name: D005_WifeCooperation
+  m_EditorClassIdentifier: 
+  id: D005
+  dataVersion: 1
+  displayTitle: Boss's Wife Cooperation
+  designerNotes: 
+  dealTitle: Boss's Wife Cooperation
+  targetNPC: {fileID: 11400000, guid: b757cf43a70a3364ca876ef2c73e759a, type: 2}
+  initiative: 0
+  benefitType: 4
+  triggerKeywords:
+  - password
+  - affair
+  - reputation
+  - privacy
+  offerDescription: Keep the affair scandal private after presenting identified E004
+    in exchange for the safe password.
+  initialPrice: 0
+  minimumPrice: 0
+  maximumPrice: 0
+  allowCounterOffer: 0
+  triggerConditions:
+    anyOf:
+    - allOf:
+      - type: 7
+        negate: 0
+        threshold: 0
+        evidence: {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
+        targetNPC: {fileID: 0}
+        requiredStageId: STAGE_IDENTIFIED
+        deal: {fileID: 0}
+        fact: {fileID: 0}
+        minimumDisclosureLevel: 1
+        requiredAbilityId: 
+        requiredObjectiveId: 
+        requiredLocationId: 
+        requiredInteractionId: 
+      - type: 6
+        negate: 0
+        threshold: 0
+        evidence: {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
+        targetNPC: {fileID: 11400000, guid: b757cf43a70a3364ca876ef2c73e759a, type: 2}
+        requiredStageId: 
+        deal: {fileID: 0}
+        fact: {fileID: 0}
+        minimumDisclosureLevel: 1
+        requiredAbilityId: 
+        requiredObjectiveId: 
+        requiredLocationId: 
+        requiredInteractionId: 
+  acceptanceConditions:
+    anyOf:
+    - allOf:
+      - type: 7
+        negate: 0
+        threshold: 0
+        evidence: {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
+        targetNPC: {fileID: 0}
+        requiredStageId: STAGE_IDENTIFIED
+        deal: {fileID: 0}
+        fact: {fileID: 0}
+        minimumDisclosureLevel: 1
+        requiredAbilityId: 
+        requiredObjectiveId: 
+        requiredLocationId: 
+        requiredInteractionId: 
+      - type: 6
+        negate: 0
+        threshold: 0
+        evidence: {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
+        targetNPC: {fileID: 11400000, guid: b757cf43a70a3364ca876ef2c73e759a, type: 2}
+        requiredStageId: 
+        deal: {fileID: 0}
+        fact: {fileID: 0}
+        minimumDisclosureLevel: 1
+        requiredAbilityId: 
+        requiredObjectiveId: 
+        requiredLocationId: 
+        requiredInteractionId: 
+  fulfillmentConditions:
+    anyOf:
+    - allOf:
+      - type: 7
+        negate: 0
+        threshold: 0
+        evidence: {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
+        targetNPC: {fileID: 0}
+        requiredStageId: STAGE_IDENTIFIED
+        deal: {fileID: 0}
+        fact: {fileID: 0}
+        minimumDisclosureLevel: 1
+        requiredAbilityId: 
+        requiredObjectiveId: 
+        requiredLocationId: 
+        requiredInteractionId: 
+      - type: 6
+        negate: 0
+        threshold: 0
+        evidence: {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
+        targetNPC: {fileID: 11400000, guid: b757cf43a70a3364ca876ef2c73e759a, type: 2}
+        requiredStageId: 
+        deal: {fileID: 0}
+        fact: {fileID: 0}
+        minimumDisclosureLevel: 1
+        requiredAbilityId: 
+        requiredObjectiveId: 
+        requiredLocationId: 
+        requiredInteractionId: 
+  authorizedFacts:
+  - {fileID: 11400000, guid: dda2e086d168c6c4a8bea2486a1386df, type: 2}
+  rewards:
+  - effectType: 2
+    targetAsset: {fileID: 0}
+    targetId: INT_OPEN_SAFE
+    intAmount: 0
+    description: Unlock safe unlocking interaction.
+  brokenPromiseConsequences:
+    fearDelta: 10
+    trustDelta: -30
+    reputationDelta: -10
+    lockRepeatableDeal: 1
+    description: 
+    effects: []
+  repeatable: 0

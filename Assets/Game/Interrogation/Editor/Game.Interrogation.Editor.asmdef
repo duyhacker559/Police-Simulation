@@ -1,0 +1,21 @@
+{
+  "name": "Game.Interrogation.Editor",
+  "rootNamespace": "Game.Interrogation.Editor",
+  "references": [
+    "Game.Interrogation",
+    "UnityEngine.UI",
+    "Unity.TextMeshPro",
+    "Unity.InputSystem"
+  ],
+  "includePlatforms": [
+    "Editor"
+  ],
+  "excludePlatforms": [],
+  "allowUnsafeCode": false,
+  "overrideReferences": false,
+  "precompiledReferences": [],
+  "autoReferenced": false,
+  "defineConstraints": [],
+  "versionDefines": [],
+  "noEngineReferences": false
+}

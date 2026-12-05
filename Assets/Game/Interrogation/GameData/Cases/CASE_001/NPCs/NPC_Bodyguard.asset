@@ -1,0 +1,424 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7425bb496367d04e8549e9bf173854a, type: 3}
+  m_Name: NPC_Bodyguard
+  m_EditorClassIdentifier: 
+  id: NPC_BODYGUARD
+  dataVersion: 1
+  displayTitle: Bodyguard
+  designerNotes: 
+  displayName: Bodyguard
+  occupation: Boss's personal bodyguard
+  portrait: {fileID: 0}
+  personalityDescription: Tough, aggressive, only shaken when confronted with identified
+    photo E004.
+  background: Trusted bodyguard who knows the next transaction schedule while hiding
+    his secret affair with the boss's wife.
+  motivation: Self-preservation and protecting his standing.
+  speechStyle: Terse, confrontational, guarded.
+  selfPronoun: I
+  playerPronoun: detective
+  maxResponseSentences: 2
+  traits: 0500000004000000
+  dialogueExamples:
+  - exampleId: BG_EX_1
+    strategy: 1
+    playerPrompt: "Anh c\xF3 bi\u1EBFt l\u1ECBch giao d\u1ECBch ti\u1EBFp theo kh\xF4ng?"
+    npcResponse: "\u0110\u1EEBng t\u1ED1n th\u1EDDi gian h\u1ECFi nh\u1EA3m. T\xF4i
+      kh\xF4ng c\xF3 g\xEC \u0111\u1EC3 n\xF3i v\u1EDBi anh."
+    indexable: 1
+  personality:
+    toughness: 95
+    greed: 30
+  initialPsychology:
+    fear: 10
+    trust: 5
+  knowledge:
+  - knowledgeId: F002
+    caseId: CASE_001
+    fact: {fileID: 11400000, guid: 612f7f112b9fe5247bc3bb74f5c34a20, type: 2}
+    knowledgeType: 0
+    certainty: 1
+    personalBelief: 
+    disclosures:
+    - disclosureId: BG_F002_FULL
+      level: 3
+      useCanonicalContent: 1
+      content: 
+      searchAliases: []
+      conditions:
+        anyOf:
+        - allOf:
+          - type: 7
+            negate: 0
+            threshold: 0
+            evidence: {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
+            targetNPC: {fileID: 0}
+            requiredStageId: STAGE_IDENTIFIED
+            deal: {fileID: 0}
+            fact: {fileID: 0}
+            minimumDisclosureLevel: 1
+            requiredAbilityId: 
+            requiredObjectiveId: 
+            requiredLocationId: 
+            requiredInteractionId: 
+          - type: 6
+            negate: 0
+            threshold: 0
+            evidence: {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
+            targetNPC: {fileID: 0}
+            requiredStageId: 
+            deal: {fileID: 0}
+            fact: {fileID: 0}
+            minimumDisclosureLevel: 1
+            requiredAbilityId: 
+            requiredObjectiveId: 
+            requiredLocationId: 
+            requiredInteractionId: 
+          - type: 9
+            negate: 0
+            threshold: 0
+            evidence: {fileID: 0}
+            targetNPC: {fileID: 0}
+            requiredStageId: 
+            deal: {fileID: 11400000, guid: d6c1c52eb8efceb4bb477f8650023ab5, type: 2}
+            fact: {fileID: 0}
+            minimumDisclosureLevel: 1
+            requiredAbilityId: 
+            requiredObjectiveId: 
+            requiredLocationId: 
+            requiredInteractionId: 
+    coverStory: 
+    coverStoryConditions:
+      anyOf: []
+    coverStoryContradictions: []
+  - knowledgeId: F010
+    caseId: CASE_001
+    fact: {fileID: 11400000, guid: 31fa87189ee36c34eb25380512ff58bd, type: 2}
+    knowledgeType: 0
+    certainty: 1
+    personalBelief: 
+    disclosures:
+    - disclosureId: BG_F010_FULL
+      level: 3
+      useCanonicalContent: 1
+      content: 
+      searchAliases: []
+      conditions:
+        anyOf:
+        - allOf:
+          - type: 7
+            negate: 0
+            threshold: 0
+            evidence: {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
+            targetNPC: {fileID: 0}
+            requiredStageId: STAGE_IDENTIFIED
+            deal: {fileID: 0}
+            fact: {fileID: 0}
+            minimumDisclosureLevel: 1
+            requiredAbilityId: 
+            requiredObjectiveId: 
+            requiredLocationId: 
+            requiredInteractionId: 
+          - type: 6
+            negate: 0
+            threshold: 0
+            evidence: {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
+            targetNPC: {fileID: 0}
+            requiredStageId: 
+            deal: {fileID: 0}
+            fact: {fileID: 0}
+            minimumDisclosureLevel: 1
+            requiredAbilityId: 
+            requiredObjectiveId: 
+            requiredLocationId: 
+            requiredInteractionId: 
+    coverStory: I have nothing to do with the boss's business.
+    coverStoryConditions:
+      anyOf:
+      - allOf:
+        - type: 9
+          negate: 1
+          threshold: 0
+          evidence: {fileID: 0}
+          targetNPC: {fileID: 0}
+          requiredStageId: 
+          deal: {fileID: 11400000, guid: d6c1c52eb8efceb4bb477f8650023ab5, type: 2}
+          fact: {fileID: 0}
+          minimumDisclosureLevel: 1
+          requiredAbilityId: 
+          requiredObjectiveId: 
+          requiredLocationId: 
+          requiredInteractionId: 
+    coverStoryContradictions:
+    - {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
+  - knowledgeId: F012
+    caseId: CASE_001
+    fact: {fileID: 11400000, guid: 7f9aba2951567b94ba86b8ba1942319d, type: 2}
+    knowledgeType: 0
+    certainty: 1
+    personalBelief: 
+    disclosures:
+    - disclosureId: BG_F012_PARTIAL
+      level: 2
+      useCanonicalContent: 0
+      content: There's a big shipment coming up, but without a signed cooperation
+        deal I won't name the spot.
+      searchAliases: []
+      conditions:
+        anyOf:
+        - allOf:
+          - type: 7
+            negate: 0
+            threshold: 0
+            evidence: {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
+            targetNPC: {fileID: 0}
+            requiredStageId: STAGE_IDENTIFIED
+            deal: {fileID: 0}
+            fact: {fileID: 0}
+            minimumDisclosureLevel: 1
+            requiredAbilityId: 
+            requiredObjectiveId: 
+            requiredLocationId: 
+            requiredInteractionId: 
+          - type: 6
+            negate: 0
+            threshold: 0
+            evidence: {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
+            targetNPC: {fileID: 0}
+            requiredStageId: 
+            deal: {fileID: 0}
+            fact: {fileID: 0}
+            minimumDisclosureLevel: 1
+            requiredAbilityId: 
+            requiredObjectiveId: 
+            requiredLocationId: 
+            requiredInteractionId: 
+    - disclosureId: BG_F012_FULL
+      level: 3
+      useCanonicalContent: 1
+      content: 
+      searchAliases: []
+      conditions:
+        anyOf:
+        - allOf:
+          - type: 7
+            negate: 0
+            threshold: 0
+            evidence: {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
+            targetNPC: {fileID: 0}
+            requiredStageId: STAGE_IDENTIFIED
+            deal: {fileID: 0}
+            fact: {fileID: 0}
+            minimumDisclosureLevel: 1
+            requiredAbilityId: 
+            requiredObjectiveId: 
+            requiredLocationId: 
+            requiredInteractionId: 
+          - type: 6
+            negate: 0
+            threshold: 0
+            evidence: {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
+            targetNPC: {fileID: 0}
+            requiredStageId: 
+            deal: {fileID: 0}
+            fact: {fileID: 0}
+            minimumDisclosureLevel: 1
+            requiredAbilityId: 
+            requiredObjectiveId: 
+            requiredLocationId: 
+            requiredInteractionId: 
+          - type: 9
+            negate: 0
+            threshold: 0
+            evidence: {fileID: 0}
+            targetNPC: {fileID: 0}
+            requiredStageId: 
+            deal: {fileID: 11400000, guid: d6c1c52eb8efceb4bb477f8650023ab5, type: 2}
+            fact: {fileID: 0}
+            minimumDisclosureLevel: 1
+            requiredAbilityId: 
+            requiredObjectiveId: 
+            requiredLocationId: 
+            requiredInteractionId: 
+    coverStory: I have nothing to do with the boss's business.
+    coverStoryConditions:
+      anyOf:
+      - allOf:
+        - type: 9
+          negate: 1
+          threshold: 0
+          evidence: {fileID: 0}
+          targetNPC: {fileID: 0}
+          requiredStageId: 
+          deal: {fileID: 11400000, guid: d6c1c52eb8efceb4bb477f8650023ab5, type: 2}
+          fact: {fileID: 0}
+          minimumDisclosureLevel: 1
+          requiredAbilityId: 
+          requiredObjectiveId: 
+          requiredLocationId: 
+          requiredInteractionId: 
+    coverStoryContradictions: []
+  - knowledgeId: F013
+    caseId: CASE_001
+    fact: {fileID: 11400000, guid: 0628fbe8543fce34ca110707dcbe8936, type: 2}
+    knowledgeType: 0
+    certainty: 1
+    personalBelief: 
+    disclosures:
+    - disclosureId: BG_F013_FULL
+      level: 3
+      useCanonicalContent: 1
+      content: 
+      searchAliases: []
+      conditions:
+        anyOf:
+        - allOf:
+          - type: 7
+            negate: 0
+            threshold: 0
+            evidence: {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
+            targetNPC: {fileID: 0}
+            requiredStageId: STAGE_IDENTIFIED
+            deal: {fileID: 0}
+            fact: {fileID: 0}
+            minimumDisclosureLevel: 1
+            requiredAbilityId: 
+            requiredObjectiveId: 
+            requiredLocationId: 
+            requiredInteractionId: 
+          - type: 6
+            negate: 0
+            threshold: 0
+            evidence: {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
+            targetNPC: {fileID: 0}
+            requiredStageId: 
+            deal: {fileID: 0}
+            fact: {fileID: 0}
+            minimumDisclosureLevel: 1
+            requiredAbilityId: 
+            requiredObjectiveId: 
+            requiredLocationId: 
+            requiredInteractionId: 
+          - type: 9
+            negate: 0
+            threshold: 0
+            evidence: {fileID: 0}
+            targetNPC: {fileID: 0}
+            requiredStageId: 
+            deal: {fileID: 11400000, guid: d6c1c52eb8efceb4bb477f8650023ab5, type: 2}
+            fact: {fileID: 0}
+            minimumDisclosureLevel: 1
+            requiredAbilityId: 
+            requiredObjectiveId: 
+            requiredLocationId: 
+            requiredInteractionId: 
+    coverStory: 
+    coverStoryConditions:
+      anyOf: []
+    coverStoryContradictions: []
+  initiative: 0
+  preferredBenefits: 0300000002000000
+  availableDeals:
+  - {fileID: 11400000, guid: d6c1c52eb8efceb4bb477f8650023ab5, type: 2}
+  vulnerabilities:
+  - vulnerabilityId: VUL_BODYGUARD_AFFAIR
+    vulnerabilityType: 0
+    description: Fears exposure of his affair with the boss's wife when confronted
+      with identified E004.
+    sensitivity: 0.85
+    relatedEvidence:
+    - {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
+    relatedKeywords:
+    - affair
+    - photo
+    - intimate
+    relatedDeals:
+    - {fileID: 11400000, guid: d6c1c52eb8efceb4bb477f8650023ab5, type: 2}
+    fearImpactModifier: 1.6
+    trustImpactModifier: 1
+  behaviorSettings:
+    defaultStrategy: 3
+    fearResponseCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0.5
+        inSlope: 0
+        outSlope: 1
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1.5
+        inSlope: 1
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    trustResponseCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0.5
+        inSlope: 0
+        outSlope: 1
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1.5
+        inSlope: 1
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    baseStrategyWeights:
+    - strategy: 0
+      baseWeight: 1
+    - strategy: 1
+      baseWeight: 1
+    - strategy: 2
+      baseWeight: 0.8
+    - strategy: 3
+      baseWeight: 1.2
+    - strategy: 4
+      baseWeight: 0.9
+    - strategy: 5
+      baseWeight: 0.7
+    - strategy: 6
+      baseWeight: 0.6
+    - strategy: 7
+      baseWeight: 0.8
+    - strategy: 8
+      baseWeight: 0.7
+    - strategy: 9
+      baseWeight: 0.9
+    - strategy: 10
+      baseWeight: 1
+    - strategy: 11
+      baseWeight: 0.2
+    traitModifiers: []

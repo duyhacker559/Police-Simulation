@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a12df7fab4fd8044ca582dc91705f8b4, type: 3}
+  m_Name: E001_DealerDrugs
+  m_EditorClassIdentifier: 
+  id: E001
+  dataVersion: 1
+  displayTitle: Drugs in Dealer's Hideout
+  designerNotes: 
+  evidenceTitle: Drugs in Dealer's Hideout
+  evidenceType: 3
+  publicDescription: Narcotics seized at the dealer's residence.
+  image: {fileID: 0}
+  mediaAsset: {fileID: 0}
+  usesPlaceholderMedia: 1
+  sourceLocationId: LOC_DEALER_HIDEOUT
+  keywords:
+  - drugs
+  - narcotics
+  - dealer
+  relatedFacts:
+  - {fileID: 11400000, guid: c769c06c2d817a84884dedef8ef42815, type: 2}
+  analysisStages: []
+  leverage: []
+  internalMetadataNotes: Use to pressure the Dealer into considering deal D002.

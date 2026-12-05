@@ -1,0 +1,98 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ca2a361a16e7b54daf22615a853368e, type: 3}
+  m_Name: D002_DealerCooperation
+  m_EditorClassIdentifier: 
+  id: D002
+  dataVersion: 1
+  displayTitle: Dealer Cooperation Deal
+  designerNotes: 
+  dealTitle: Dealer Cooperation Deal
+  targetNPC: {fileID: 11400000, guid: 7b4238466da93964ca4995e4484ab94d, type: 2}
+  initiative: 0
+  benefitType: 2
+  triggerKeywords:
+  - sentence
+  - reduction
+  - cooperate
+  - warehouse
+  - deal
+  offerDescription: Offer sentence reduction if the Dealer reveals the warehouse
+    location after confronting him with E001.
+  initialPrice: 0
+  minimumPrice: 0
+  maximumPrice: 0
+  allowCounterOffer: 0
+  triggerConditions:
+    anyOf:
+    - allOf:
+      - type: 6
+        negate: 0
+        threshold: 0
+        evidence: {fileID: 11400000, guid: b2d6da86fa509b247835af8fd111279e, type: 2}
+        targetNPC: {fileID: 11400000, guid: 7b4238466da93964ca4995e4484ab94d, type: 2}
+        requiredStageId: 
+        deal: {fileID: 0}
+        fact: {fileID: 0}
+        minimumDisclosureLevel: 1
+        requiredAbilityId: 
+        requiredObjectiveId: 
+        requiredLocationId: 
+        requiredInteractionId: 
+  acceptanceConditions:
+    anyOf:
+    - allOf:
+      - type: 6
+        negate: 0
+        threshold: 0
+        evidence: {fileID: 11400000, guid: b2d6da86fa509b247835af8fd111279e, type: 2}
+        targetNPC: {fileID: 11400000, guid: 7b4238466da93964ca4995e4484ab94d, type: 2}
+        requiredStageId: 
+        deal: {fileID: 0}
+        fact: {fileID: 0}
+        minimumDisclosureLevel: 1
+        requiredAbilityId: 
+        requiredObjectiveId: 
+        requiredLocationId: 
+        requiredInteractionId: 
+  fulfillmentConditions:
+    anyOf:
+    - allOf:
+      - type: 6
+        negate: 0
+        threshold: 0
+        evidence: {fileID: 11400000, guid: b2d6da86fa509b247835af8fd111279e, type: 2}
+        targetNPC: {fileID: 11400000, guid: 7b4238466da93964ca4995e4484ab94d, type: 2}
+        requiredStageId: 
+        deal: {fileID: 0}
+        fact: {fileID: 0}
+        minimumDisclosureLevel: 1
+        requiredAbilityId: 
+        requiredObjectiveId: 
+        requiredLocationId: 
+        requiredInteractionId: 
+  authorizedFacts:
+  - {fileID: 11400000, guid: 612f7f112b9fe5247bc3bb74f5c34a20, type: 2}
+  rewards:
+  - effectType: 1
+    targetAsset: {fileID: 0}
+    targetId: LOC_WAREHOUSE
+    intAmount: 0
+    description: Unlock LOC_WAREHOUSE.
+  brokenPromiseConsequences:
+    fearDelta: 10
+    trustDelta: -30
+    reputationDelta: -10
+    lockRepeatableDeal: 1
+    description: 
+    effects: []
+  repeatable: 0

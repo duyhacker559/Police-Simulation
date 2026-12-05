@@ -800,67 +800,6 @@ public class Player : NetworkBehaviour, IStunnable
     [Rpc(RpcSources.StateAuthority, RpcTargets.InputAuthority)]
     public void Rpc_InterrogationMessage(string text, bool end) { InteractionHUD.InterrogationMessage(text, end); }
 
-    public void RequestPresentEvidence(NetworkId npcId, string evidenceId, string text)
-    {
-        if (Object == null || !Object.IsValid) return;
-        if (Object.HasStateAuthority) HandlePresentEvidence(npcId, evidenceId, text);
-        else Rpc_PresentEvidence(npcId, evidenceId, text);
-    }
-
-    [Rpc(RpcSources.InputAuthority, RpcTargets.StateAuthority)]
-    private void Rpc_PresentEvidence(NetworkId npcId, string evidenceId, string text) { HandlePresentEvidence(npcId, evidenceId, text); }
-
-    private void HandlePresentEvidence(NetworkId npcId, string evidenceId, string text)
-    {
-        if (!Runner.TryFindObject(npcId, out NetworkObject no)) return;
-        Npc npc = no.GetComponent<Npc>();
-        if (npc != null && GameInterrogation.InterrogationController.Instance != null)
-            GameInterrogation.InterrogationController.Instance.SubmitChatTurn(this, npc, text, evidenceId);
-    }
-
-    public void RequestCloseInterrogation(NetworkId npcId)
-    {
-        if (Object == null || !Object.IsValid) return;
-        if (Object.HasStateAuthority) HandleCloseInterrogation(npcId);
-        else Rpc_CloseInterrogation(npcId);
-    }
-
-    [Rpc(RpcSources.InputAuthority, RpcTargets.StateAuthority)]
-    private void Rpc_CloseInterrogation(NetworkId npcId) { HandleCloseInterrogation(npcId); }
-
-    private void HandleCloseInterrogation(NetworkId npcId)
-    {
-        Npc npc = null;
-        if (Runner != null && Runner.TryFindObject(npcId, out NetworkObject no))
-            npc = no.GetComponent<Npc>();
-        if (GameInterrogation.InterrogationController.Instance != null)
-            GameInterrogation.InterrogationController.Instance.CloseSessionByPlayer(this, npc);
-    }
-
-    [Rpc(RpcSources.StateAuthority, RpcTargets.InputAuthority)]
-    public void Rpc_OpenLlmInterrogation(NetworkId npcId, string npcName, string historyPayload, string statementsPayload, string evidencePayload, string debugPayload)
-    {
-        InteractionHUD.OpenLlmInterrogation(npcId, npcName, historyPayload, statementsPayload, evidencePayload, debugPayload);
-    }
-
-    [Rpc(RpcSources.StateAuthority, RpcTargets.InputAuthority)]
-    public void Rpc_LlmInterrogationStatus(string statusText, bool isBusy)
-    {
-        InteractionHUD.SetLlmStatus(statusText, isBusy);
-    }
-
-    [Rpc(RpcSources.StateAuthority, RpcTargets.InputAuthority)]
-    public void Rpc_LlmInterrogationTurnResult(string npcReply, string statementsPayload, string evidencePayload, string debugPayload, bool isError)
-    {
-        InteractionHUD.ApplyLlmTurnResult(npcReply, statementsPayload, evidencePayload, debugPayload, isError);
-    }
-
-    [Rpc(RpcSources.StateAuthority, RpcTargets.InputAuthority)]
-    public void Rpc_SyncDemoEvidence(string evidencePayload)
-    {
-        InteractionHUD.SyncCollectedEvidence(evidencePayload);
-    }
-
     [Rpc(RpcSources.StateAuthority, RpcTargets.InputAuthority)]
     public void Rpc_Toast(string text) { InteractionHUD.ShowToast(text); }
 

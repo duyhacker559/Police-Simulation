@@ -1,0 +1,64 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a12df7fab4fd8044ca582dc91705f8b4, type: 3}
+  m_Name: E004_RelationshipPhoto
+  m_EditorClassIdentifier: 
+  id: E004
+  dataVersion: 1
+  displayTitle: Photo of Bodyguard & Woman
+  designerNotes: 
+  evidenceTitle: Photo of Bodyguard & Woman
+  evidenceType: 0
+  publicDescription: Candid photograph taken inside the office showing an intimate
+    moment between two people.
+  image: {fileID: 0}
+  mediaAsset: {fileID: 0}
+  usesPlaceholderMedia: 1
+  sourceLocationId: LOC_COMPANY_OFFICE
+  keywords:
+  - photo
+  - affair
+  - intimate
+  - bodyguard
+  relatedFacts:
+  - {fileID: 11400000, guid: 31fa87189ee36c34eb25380512ff58bd, type: 2}
+  analysisStages:
+  - stageId: STAGE_UNIDENTIFIED
+    publicTitle: Bodyguard and Unidentified Woman
+    publicObservation: The bodyguard is kissing an unidentified woman.
+    requiredDiscoveredFacts: []
+    analysisConditions:
+      anyOf: []
+  - stageId: STAGE_IDENTIFIED
+    publicTitle: Bodyguard and Boss's Wife
+    publicObservation: The woman in the intimate photo with the bodyguard is identified
+      as the boss's wife.
+    requiredDiscoveredFacts:
+    - {fileID: 11400000, guid: 31fa87189ee36c34eb25380512ff58bd, type: 2}
+    analysisConditions:
+      anyOf:
+      - allOf:
+        - type: 10
+          negate: 0
+          threshold: 0
+          evidence: {fileID: 0}
+          targetNPC: {fileID: 0}
+          requiredStageId: 
+          deal: {fileID: 0}
+          fact: {fileID: 11400000, guid: 31fa87189ee36c34eb25380512ff58bd, type: 2}
+          minimumDisclosureLevel: 1
+          requiredAbilityId: 
+          requiredObjectiveId: 
+          requiredLocationId: 
+          requiredInteractionId: 
+  leverage: []
+  internalMetadataNotes: Do not reveal the woman's identity before F010 is discovered.

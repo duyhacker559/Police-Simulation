@@ -1,0 +1,2 @@
+Verify that the candidate NPC response strictly stays within allowedClaims and authorizedCoverStory and does not leak unauthorized facts or passwords.
+Output valid JSON matching: {"isValid": bool, "violationReason": string}

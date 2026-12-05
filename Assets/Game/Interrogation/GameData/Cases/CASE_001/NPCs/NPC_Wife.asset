@@ -1,0 +1,398 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7425bb496367d04e8549e9bf173854a, type: 3}
+  m_Name: NPC_Wife
+  m_EditorClassIdentifier: 
+  id: NPC_WIFE
+  dataVersion: 1
+  displayTitle: Boss's Wife
+  designerNotes: 
+  displayName: Boss's Wife
+  occupation: Wife of the syndicate boss
+  portrait: {fileID: 0}
+  personalityDescription: Arrogant, evasive, terrified of public disgrace if affair
+    photo E004 leaks.
+  background: Knows her husband's office safe password and is having a secret affair
+    with his bodyguard.
+  motivation: Protect her personal reputation.
+  speechStyle: Haughty, sarcastic, condescending.
+  selfPronoun: I
+  playerPronoun: detective
+  maxResponseSentences: 3
+  traits: 0600000003000000
+  dialogueExamples:
+  - exampleId: WIFE_EX_1
+    strategy: 3
+    playerPrompt: "Ch\u1ECB c\xF3 bi\u1EBFt m\u1EADt kh\u1EA9u k\xE9t s\u1EAFt kh\xF4ng?"
+    npcResponse: "T\xF4i l\xE0 v\u1EE3 ch\u1EE7 t\u1ECBch, kh\xF4ng r\u1EA3nh \u0111\u1EC3
+      tr\u1EA3 l\u1EDDi nh\u1EEFng suy \u0111o\xE1n v\xF4 c\u0103n c\u1EE9 c\u1EE7a
+      c\u1EADu."
+    indexable: 1
+  personality:
+    toughness: 70
+    greed: 40
+  initialPsychology:
+    fear: 15
+    trust: 10
+  knowledge:
+  - knowledgeId: F007
+    caseId: CASE_001
+    fact: {fileID: 11400000, guid: dc300f35bd342984fb53bb04aa55f749, type: 2}
+    knowledgeType: 0
+    certainty: 1
+    personalBelief: 
+    disclosures:
+    - disclosureId: WIFE_F007_FULL
+      level: 3
+      useCanonicalContent: 1
+      content: 
+      searchAliases: []
+      conditions:
+        anyOf:
+        - allOf:
+          - type: 7
+            negate: 0
+            threshold: 0
+            evidence: {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
+            targetNPC: {fileID: 0}
+            requiredStageId: STAGE_IDENTIFIED
+            deal: {fileID: 0}
+            fact: {fileID: 0}
+            minimumDisclosureLevel: 1
+            requiredAbilityId: 
+            requiredObjectiveId: 
+            requiredLocationId: 
+            requiredInteractionId: 
+          - type: 6
+            negate: 0
+            threshold: 0
+            evidence: {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
+            targetNPC: {fileID: 0}
+            requiredStageId: 
+            deal: {fileID: 0}
+            fact: {fileID: 0}
+            minimumDisclosureLevel: 1
+            requiredAbilityId: 
+            requiredObjectiveId: 
+            requiredLocationId: 
+            requiredInteractionId: 
+    coverStory: 
+    coverStoryConditions:
+      anyOf: []
+    coverStoryContradictions: []
+  - knowledgeId: F009
+    caseId: CASE_001
+    fact: {fileID: 11400000, guid: 1a7a54d2f66ace246a4aa22f16b32eb6, type: 2}
+    knowledgeType: 0
+    certainty: 1
+    personalBelief: 
+    disclosures:
+    - disclosureId: WIFE_F009_FULL
+      level: 3
+      useCanonicalContent: 1
+      content: 
+      searchAliases: []
+      conditions:
+        anyOf:
+        - allOf:
+          - type: 7
+            negate: 0
+            threshold: 0
+            evidence: {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
+            targetNPC: {fileID: 0}
+            requiredStageId: STAGE_IDENTIFIED
+            deal: {fileID: 0}
+            fact: {fileID: 0}
+            minimumDisclosureLevel: 1
+            requiredAbilityId: 
+            requiredObjectiveId: 
+            requiredLocationId: 
+            requiredInteractionId: 
+          - type: 6
+            negate: 0
+            threshold: 0
+            evidence: {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
+            targetNPC: {fileID: 0}
+            requiredStageId: 
+            deal: {fileID: 0}
+            fact: {fileID: 0}
+            minimumDisclosureLevel: 1
+            requiredAbilityId: 
+            requiredObjectiveId: 
+            requiredLocationId: 
+            requiredInteractionId: 
+    coverStory: 
+    coverStoryConditions:
+      anyOf: []
+    coverStoryContradictions: []
+  - knowledgeId: F010
+    caseId: CASE_001
+    fact: {fileID: 11400000, guid: 31fa87189ee36c34eb25380512ff58bd, type: 2}
+    knowledgeType: 0
+    certainty: 1
+    personalBelief: 
+    disclosures:
+    - disclosureId: WIFE_F010_FULL
+      level: 3
+      useCanonicalContent: 1
+      content: 
+      searchAliases: []
+      conditions:
+        anyOf:
+        - allOf:
+          - type: 7
+            negate: 0
+            threshold: 0
+            evidence: {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
+            targetNPC: {fileID: 0}
+            requiredStageId: STAGE_IDENTIFIED
+            deal: {fileID: 0}
+            fact: {fileID: 0}
+            minimumDisclosureLevel: 1
+            requiredAbilityId: 
+            requiredObjectiveId: 
+            requiredLocationId: 
+            requiredInteractionId: 
+          - type: 6
+            negate: 0
+            threshold: 0
+            evidence: {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
+            targetNPC: {fileID: 0}
+            requiredStageId: 
+            deal: {fileID: 0}
+            fact: {fileID: 0}
+            minimumDisclosureLevel: 1
+            requiredAbilityId: 
+            requiredObjectiveId: 
+            requiredLocationId: 
+            requiredInteractionId: 
+    coverStory: He and I are merely acquaintances.
+    coverStoryConditions:
+      anyOf:
+      - allOf:
+        - type: 6
+          negate: 1
+          threshold: 0
+          evidence: {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
+          targetNPC: {fileID: 0}
+          requiredStageId: 
+          deal: {fileID: 0}
+          fact: {fileID: 0}
+          minimumDisclosureLevel: 1
+          requiredAbilityId: 
+          requiredObjectiveId: 
+          requiredLocationId: 
+          requiredInteractionId: 
+    coverStoryContradictions:
+    - {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
+  - knowledgeId: F011
+    caseId: CASE_001
+    fact: {fileID: 11400000, guid: dda2e086d168c6c4a8bea2486a1386df, type: 2}
+    knowledgeType: 0
+    certainty: 1
+    personalBelief: 
+    disclosures:
+    - disclosureId: WIFE_F011_PARTIAL
+      level: 2
+      useCanonicalContent: 0
+      content: I can give you the password if you guarantee my private life stays
+        out of the press.
+      searchAliases: []
+      conditions:
+        anyOf:
+        - allOf:
+          - type: 7
+            negate: 0
+            threshold: 0
+            evidence: {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
+            targetNPC: {fileID: 0}
+            requiredStageId: STAGE_IDENTIFIED
+            deal: {fileID: 0}
+            fact: {fileID: 0}
+            minimumDisclosureLevel: 1
+            requiredAbilityId: 
+            requiredObjectiveId: 
+            requiredLocationId: 
+            requiredInteractionId: 
+          - type: 6
+            negate: 0
+            threshold: 0
+            evidence: {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
+            targetNPC: {fileID: 0}
+            requiredStageId: 
+            deal: {fileID: 0}
+            fact: {fileID: 0}
+            minimumDisclosureLevel: 1
+            requiredAbilityId: 
+            requiredObjectiveId: 
+            requiredLocationId: 
+            requiredInteractionId: 
+    - disclosureId: WIFE_F011_FULL
+      level: 3
+      useCanonicalContent: 1
+      content: 
+      searchAliases: []
+      conditions:
+        anyOf:
+        - allOf:
+          - type: 7
+            negate: 0
+            threshold: 0
+            evidence: {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
+            targetNPC: {fileID: 0}
+            requiredStageId: STAGE_IDENTIFIED
+            deal: {fileID: 0}
+            fact: {fileID: 0}
+            minimumDisclosureLevel: 1
+            requiredAbilityId: 
+            requiredObjectiveId: 
+            requiredLocationId: 
+            requiredInteractionId: 
+          - type: 6
+            negate: 0
+            threshold: 0
+            evidence: {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
+            targetNPC: {fileID: 0}
+            requiredStageId: 
+            deal: {fileID: 0}
+            fact: {fileID: 0}
+            minimumDisclosureLevel: 1
+            requiredAbilityId: 
+            requiredObjectiveId: 
+            requiredLocationId: 
+            requiredInteractionId: 
+          - type: 9
+            negate: 0
+            threshold: 0
+            evidence: {fileID: 0}
+            targetNPC: {fileID: 0}
+            requiredStageId: 
+            deal: {fileID: 11400000, guid: 44e7822a3113ec449a4f4b037d023c2e, type: 2}
+            fact: {fileID: 0}
+            minimumDisclosureLevel: 1
+            requiredAbilityId: 
+            requiredObjectiveId: 
+            requiredLocationId: 
+            requiredInteractionId: 
+    coverStory: I have nothing to do with that safe.
+    coverStoryConditions:
+      anyOf:
+      - allOf:
+        - type: 6
+          negate: 1
+          threshold: 0
+          evidence: {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
+          targetNPC: {fileID: 0}
+          requiredStageId: 
+          deal: {fileID: 0}
+          fact: {fileID: 0}
+          minimumDisclosureLevel: 1
+          requiredAbilityId: 
+          requiredObjectiveId: 
+          requiredLocationId: 
+          requiredInteractionId: 
+    coverStoryContradictions: []
+  initiative: 0
+  preferredBenefits: 0400000003000000
+  availableDeals:
+  - {fileID: 11400000, guid: 44e7822a3113ec449a4f4b037d023c2e, type: 2}
+  vulnerabilities:
+  - vulnerabilityId: VUL_WIFE_AFFAIR
+    vulnerabilityType: 4
+    description: Fears public scandal over her affair with the bodyguard when shown
+      identified E004.
+    sensitivity: 0.9
+    relatedEvidence:
+    - {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
+    relatedKeywords:
+    - affair
+    - password
+    relatedDeals:
+    - {fileID: 11400000, guid: 44e7822a3113ec449a4f4b037d023c2e, type: 2}
+    fearImpactModifier: 1.5
+    trustImpactModifier: 1
+  behaviorSettings:
+    defaultStrategy: 3
+    fearResponseCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0.5
+        inSlope: 0
+        outSlope: 1
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1.5
+        inSlope: 1
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    trustResponseCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0.5
+        inSlope: 0
+        outSlope: 1
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1.5
+        inSlope: 1
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    baseStrategyWeights:
+    - strategy: 0
+      baseWeight: 1
+    - strategy: 1
+      baseWeight: 1
+    - strategy: 2
+      baseWeight: 0.8
+    - strategy: 3
+      baseWeight: 1.2
+    - strategy: 4
+      baseWeight: 0.9
+    - strategy: 5
+      baseWeight: 0.7
+    - strategy: 6
+      baseWeight: 0.6
+    - strategy: 7
+      baseWeight: 0.8
+    - strategy: 8
+      baseWeight: 0.7
+    - strategy: 9
+      baseWeight: 0.9
+    - strategy: 10
+      baseWeight: 1
+    - strategy: 11
+      baseWeight: 0.2
+    traitModifiers: []

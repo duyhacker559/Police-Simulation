@@ -24,11 +24,6 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
     public LayerMask obstacleMask;       // tường/vật cản chắn tầm nhìn
     public float interactRange = 2f;
 
-    [Header("LLM Interrogation (Optional)")]
-    public GameInterrogation.NpcInterrogationProfile interrogationProfile;
-    [Tooltip("Keep demo NPC stationary instead of wandering randomly.")]
-    public bool stationaryDemoNpc = false;
-
     [Header("On-top display (cấu trúc giống Player.onTopDisplay)")]
     [Tooltip("Con: NameTag (TMP), HealthBar (Slider), và canvas gợi ý 'Prompt' (Image fill; con 'Des' = mô tả, con 'Input' = tên phím). Bỏ trống = tự tìm object con tên 'onTopDisplay'.")]
     public Transform onTopDisplay;
@@ -169,9 +164,6 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
         }
         if (data == null) { Debug.LogError("[Npc] Unknown NpcID: " + NpcID); return; }
 
-        if (Object.HasStateAuthority && interrogationProfile != null && string.IsNullOrEmpty(NpcName.ToString()))
-            NpcName = interrogationProfile.displayName;
-
         if (!All.Contains(this)) All.Add(this);
         ApplySkin();
         // NPC được tương tác qua canvas trên đầu (PlayerInventory), không qua InteractionSystem chung.
@@ -184,8 +176,6 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
     {
         All.Remove(this);
         if (health != null) health.Damaged -= OnDamaged;
-        if (interrogationProfile != null && GameInterrogation.InterrogationController.Instance != null)
-            GameInterrogation.InterrogationController.Instance.OnNpcInterrupted(this, "Đối tượng không còn ở đây.");
         if (hasState) RemoveClues(runner);
     }
 
@@ -202,8 +192,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
         agent.speed = data.speed;
         if (Object.HasStateAuthority)
         {
-            if (stationaryDemoNpc && agent != null) agent.enabled = false;
-            else if (agent != null && agent.enabled && agent.isOnNavMesh) agent.Warp(transform.position);
+            if (agent != null && agent.enabled && agent.isOnNavMesh) agent.Warp(transform.position);
 
             if (!HostMigrationManager.IsResuming)
             {
@@ -243,8 +232,6 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
         {
             string n = NpcName.ToString();
             if (!string.IsNullOrEmpty(n)) return n;
-            if (interrogationProfile != null && !string.IsNullOrEmpty(interrogationProfile.displayName))
-                return interrogationProfile.displayName;
             return data != null ? data.displayName : "NPC";
         }
     }
@@ -411,7 +398,6 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
     private void TickIdle(float dt)
     {
         if (WeaponDrawn && stateTimer > 2f) WeaponDrawn = false;
-        if (stationaryDemoNpc) { Stop(); return; }
 
         // Tội phạm hay phá hoại có thể nhắm building
         if (IsCriminal && data.targetBuildings && data.weapon != null && vandalTimer <= 0f)
@@ -999,20 +985,6 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
 
     private void StartTalking(Player p)
     {
-        if (interrogationProfile != null && GameInterrogation.InterrogationController.Instance != null)
-        {
-            if (!GameInterrogation.InterrogationController.Instance.TryOpenSession(this, p, out string rejectReason))
-            {
-                if (p != null && !string.IsNullOrEmpty(rejectReason))
-                    p.Rpc_Toast(rejectReason);
-                return;
-            }
-            talker = p;
-            SetState(NpcState.Talking);
-            talker = p;
-            return;
-        }
-
         talker = p;
         SetState(NpcState.Talking);
         talker = p; // SetState từ state cũ không đụng talker mới
@@ -1047,33 +1019,13 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
         Player p = talker;
         talker = null;
 
-        if (interrogationProfile != null && GameInterrogation.InterrogationController.Instance != null)
-        {
-            if (State == NpcState.Talking) SetState(NpcState.Idle);
-            GameInterrogation.InterrogationController.Instance.OnNpcInterrupted(this, finalText);
-            return;
-        }
-
         if (p != null) Say(p, finalText, true);
-        if (State == NpcState.Talking) SetState(NpcState.Idle);
-    }
-
-    public void ForceEndTalkingFromController()
-    {
-        talker = null;
         if (State == NpcState.Talking) SetState(NpcState.Idle);
     }
 
     public void HandleInterrogationChoice(Player p, int choice)
     {
         if (State != NpcState.Talking || p != talker) return;
-
-        if (interrogationProfile != null)
-        {
-            if (choice != 0 && choice != 1 && choice != 2)
-                EndTalking("Kết thúc thẩm vấn.");
-            return;
-        }
 
         switch (choice)
         {
@@ -1121,12 +1073,6 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
     public void HandleInterrogationChat(Player p, string text)
     {
         if (State != NpcState.Talking || p != talker) return;
-
-        if (interrogationProfile != null && GameInterrogation.InterrogationController.Instance != null)
-        {
-            GameInterrogation.InterrogationController.Instance.SubmitChatTurn(p, this, text, null);
-            return;
-        }
 
         if (text == null) return;
         text = text.Trim();

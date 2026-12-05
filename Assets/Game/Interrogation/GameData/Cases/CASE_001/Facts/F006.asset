@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df8160ea6616dcc44b2753ed6fc3b133, type: 3}
+  m_Name: F006
+  m_EditorClassIdentifier: 
+  id: F006
+  dataVersion: 1
+  displayTitle: Company Office Address
+  designerNotes: 
+  factTitle: Company Office Address
+  category: 1
+  content: The ring's shell company operates out of the office address reported by
+    the dealer.
+  keywords:
+  - office
+  - company
+  - headquarters
+  searchAliases: []
+  importance: 0.85
+  indexable: 1
+  structuredValue:
+    valueType: 3
+    key: office_location_address
+    exactValue: 
+    requiredForCompletion: 1
+    isConfigured: 0

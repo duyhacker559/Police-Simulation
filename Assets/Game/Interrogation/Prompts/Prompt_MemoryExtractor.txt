@@ -1,0 +1,2 @@
+Summarize a completed interrogation turn into a concise memory snippet strictly grounded in the dialogue transcript.
+Output valid JSON matching: {"summary": string, "keywords": string[], "importance": float}

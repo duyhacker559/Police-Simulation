@@ -1,0 +1,180 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7425bb496367d04e8549e9bf173854a, type: 3}
+  m_Name: NPC_Informant
+  m_EditorClassIdentifier: 
+  id: NPC_INFORMANT
+  dataVersion: 1
+  displayTitle: Street Informant
+  designerNotes: 
+  displayName: Street Informant
+  occupation: Street user / opportunistic informant
+  portrait: {fileID: 0}
+  personalityDescription: Greedy, opportunistic, actively offers to sell intel for
+    cash.
+  background: Buys from the dealer and knows his identity, though he doesn't know
+    the warehouse location.
+  motivation: Make quick cash by selling tips.
+  speechStyle: Casual, transactional, always naming a price.
+  selfPronoun: I
+  playerPronoun: detective
+  maxResponseSentences: 3
+  traits: 0000000007000000
+  dialogueExamples:
+  - exampleId: INF_EX_1
+    strategy: 5
+    playerPrompt: "Ai l\xE0 ng\u01B0\u1EDDi b\xE1n h\xE0ng cho anh?"
+    npcResponse: "N\xF3i kh\xF4ng th\xEC kh\xF3 nh\u1EDB l\u1EAFm, c\xF3 ch\xFAt
+      chi ph\xED \u0111i l\u1EA1i th\xEC t\xF4i nh\u1EDB ra ngay."
+    indexable: 1
+  personality:
+    toughness: 20
+    greed: 95
+  initialPsychology:
+    fear: 20
+    trust: 15
+  knowledge:
+  - knowledgeId: F001
+    caseId: CASE_001
+    fact: {fileID: 11400000, guid: c769c06c2d817a84884dedef8ef42815, type: 2}
+    knowledgeType: 0
+    certainty: 1
+    personalBelief: 
+    disclosures:
+    - disclosureId: INF_F001_HINT
+      level: 1
+      useCanonicalContent: 0
+      content: I know the guy pushing around here, but a little cash helps jog my
+        memory.
+      searchAliases: []
+      conditions:
+        anyOf:
+        - allOf:
+          - type: 0
+            negate: 0
+            threshold: 0
+            evidence: {fileID: 0}
+            targetNPC: {fileID: 0}
+            requiredStageId: 
+            deal: {fileID: 0}
+            fact: {fileID: 0}
+            minimumDisclosureLevel: 1
+            requiredAbilityId: 
+            requiredObjectiveId: 
+            requiredLocationId: 
+            requiredInteractionId: 
+    - disclosureId: INF_F001_FULL
+      level: 3
+      useCanonicalContent: 1
+      content: 
+      searchAliases: []
+      conditions:
+        anyOf:
+        - allOf:
+          - type: 9
+            negate: 0
+            threshold: 0
+            evidence: {fileID: 0}
+            targetNPC: {fileID: 0}
+            requiredStageId: 
+            deal: {fileID: 11400000, guid: f8ca306c371e68f4882d450ec7cbe384, type: 2}
+            fact: {fileID: 0}
+            minimumDisclosureLevel: 1
+            requiredAbilityId: 
+            requiredObjectiveId: 
+            requiredLocationId: 
+            requiredInteractionId: 
+    coverStory: 
+    coverStoryConditions:
+      anyOf: []
+    coverStoryContradictions: []
+  initiative: 1
+  preferredBenefits: 00000000
+  availableDeals:
+  - {fileID: 11400000, guid: f8ca306c371e68f4882d450ec7cbe384, type: 2}
+  vulnerabilities: []
+  behaviorSettings:
+    defaultStrategy: 3
+    fearResponseCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0.5
+        inSlope: 0
+        outSlope: 1
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1.5
+        inSlope: 1
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    trustResponseCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0.5
+        inSlope: 0
+        outSlope: 1
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1.5
+        inSlope: 1
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    baseStrategyWeights:
+    - strategy: 0
+      baseWeight: 1
+    - strategy: 1
+      baseWeight: 1
+    - strategy: 2
+      baseWeight: 0.8
+    - strategy: 3
+      baseWeight: 1.2
+    - strategy: 4
+      baseWeight: 0.9
+    - strategy: 5
+      baseWeight: 0.7
+    - strategy: 6
+      baseWeight: 0.6
+    - strategy: 7
+      baseWeight: 0.8
+    - strategy: 8
+      baseWeight: 0.7
+    - strategy: 9
+      baseWeight: 0.9
+    - strategy: 10
+      baseWeight: 1
+    - strategy: 11
+      baseWeight: 0.2
+    traitModifiers: []

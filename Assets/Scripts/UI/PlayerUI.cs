@@ -68,12 +68,7 @@ public class PlayerUI : NetworkBehaviour
         "Demand surrender",
         "End conversation"
     };
-    [Header("LLM Interrogation UI (Optional)")]
-    [SerializeField] TMP_Text Interrogation_StatusText = null;
-    [SerializeField] TMP_Text Interrogation_StatementsText = null;
-    [SerializeField] TMP_Text Interrogation_DebugText = null;
     [SerializeField] UnityEngine.UI.Button Interrogation_CloseButton = null;
-    [SerializeField] List<UnityEngine.UI.Button> Interrogation_EvidenceButtons = new List<UnityEngine.UI.Button>();
 
     [Header("Sounds")]
     [SerializeField] public AudioSource audio_purchase;
@@ -223,34 +218,12 @@ public class PlayerUI : NetworkBehaviour
                 if (label != null) label.text = Interrogation_ButtonLabels[i];
             }
         }
-
-        for (int i = 0; i < Interrogation_EvidenceButtons.Count; i++)
-        {
-            var btn = Interrogation_EvidenceButtons[i];
-            if (btn == null) continue;
-            int idx = i;
-            btn.onClick.AddListener(() => PresentEvidenceByIndex(idx));
-            btn.gameObject.SetActive(false);
-        }
-    }
-
-    private void PresentEvidenceByIndex(int index)
-    {
-        if (index < 0 || index >= InteractionHUD.AvailableEvidence.Count) return;
-        string evId = InteractionHUD.AvailableEvidence[index].id;
-        string custom = Interrogation_Input != null ? Interrogation_Input.text : "";
-        if (InteractionHUD.PresentEvidence(evId, custom) && Interrogation_Input != null)
-        {
-            Interrogation_Input.SetTextWithoutNotify("");
-            Interrogation_Input.ActivateInputField();
-        }
     }
 
     /// <summary>Gửi nội dung ô chat tới NPC đang thẩm vấn.</summary>
     public void SendInterrogationChat()
     {
         if (Interrogation_Input == null) return;
-        if (InteractionHUD.IsLlmMode && InteractionHUD.IsLlmBusy) return;
 
         string text = Interrogation_Input.text;
         if (string.IsNullOrWhiteSpace(text)) return;
@@ -300,57 +273,6 @@ public class PlayerUI : NetworkBehaviour
         {
             _lastLog = log;
             Interrogation_Log.text = log;
-        }
-
-        bool llm = InteractionHUD.IsLlmMode;
-        bool busy = llm && InteractionHUD.IsLlmBusy;
-
-        if (Interrogation_SendButton != null)
-            Interrogation_SendButton.interactable = !busy;
-
-        for (int i = 0; i < Interrogation_Buttons.Count; i++)
-        {
-            var btn = Interrogation_Buttons[i];
-            if (btn == null) continue;
-            bool showBtn = !llm || i >= 3; // Ẩn choice cũ (0..2) ở phiên LLM, giữ nút Kết thúc (3+)
-            if (btn.gameObject.activeSelf != showBtn) btn.gameObject.SetActive(showBtn);
-        }
-
-        if (Interrogation_StatusText != null)
-        {
-            string status = llm ? InteractionHUD.LlmStatus : "";
-            if (Interrogation_StatusText.text != status) Interrogation_StatusText.text = status;
-        }
-
-        if (Interrogation_StatementsText != null)
-        {
-            string stmts = llm ? (string.IsNullOrEmpty(InteractionHUD.StatementLogText) ? "(Chưa có lời khai nào được ghi nhận)" : InteractionHUD.StatementLogText) : "";
-            if (Interrogation_StatementsText.text != stmts) Interrogation_StatementsText.text = stmts;
-        }
-
-        if (Interrogation_DebugText != null)
-        {
-            bool showDbg = llm && Debug.isDebugBuild;
-            if (Interrogation_DebugText.gameObject.activeSelf != showDbg)
-                Interrogation_DebugText.gameObject.SetActive(showDbg);
-            if (showDbg && Interrogation_DebugText.text != InteractionHUD.DebugSummary)
-                Interrogation_DebugText.text = InteractionHUD.DebugSummary;
-        }
-
-        for (int i = 0; i < Interrogation_EvidenceButtons.Count; i++)
-        {
-            var btn = Interrogation_EvidenceButtons[i];
-            if (btn == null) continue;
-            bool showEv = llm && i < InteractionHUD.AvailableEvidence.Count;
-            if (btn.gameObject.activeSelf != showEv) btn.gameObject.SetActive(showEv);
-            if (showEv)
-            {
-                btn.interactable = !busy;
-                var ev = InteractionHUD.AvailableEvidence[i];
-                TMP_Text label = btn.GetComponentInChildren<TMP_Text>(true);
-                string txt = $"Trình [{ev.id}]: {ev.displayName}";
-                if (label != null && label.text != txt) label.text = txt;
-            }
         }
     }
 

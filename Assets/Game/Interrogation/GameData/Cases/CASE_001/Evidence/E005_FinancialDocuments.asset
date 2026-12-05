@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a12df7fab4fd8044ca582dc91705f8b4, type: 3}
+  m_Name: E005_FinancialDocuments
+  m_EditorClassIdentifier: 
+  id: E005
+  dataVersion: 1
+  displayTitle: Financial Records from Safe
+  designerNotes: 
+  evidenceTitle: Financial Records from Safe
+  evidenceType: 2
+  publicDescription: Bundle of financial ledgers seized from the boss's private safe.
+  image: {fileID: 0}
+  mediaAsset: {fileID: 0}
+  usesPlaceholderMedia: 1
+  sourceLocationId: LOC_SAFE_ROOM
+  keywords:
+  - documents
+  - safe
+  - money laundering
+  relatedFacts:
+  - {fileID: 11400000, guid: 63c9e101c4435bd4dacaad7f96d47b59, type: 2}
+  analysisStages: []
+  leverage: []
+  internalMetadataNotes: "Ho\xE0n th\xE0nh nh\xE1nh \u0111i\u1EC1u tra t\xE0i ch\xEDnh
+    / r\u1EEDa ti\u1EC1n."

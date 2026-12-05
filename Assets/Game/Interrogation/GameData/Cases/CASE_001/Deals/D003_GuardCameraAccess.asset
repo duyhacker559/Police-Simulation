@@ -1,0 +1,127 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9ca2a361a16e7b54daf22615a853368e, type: 3}
+  m_Name: D003_GuardCameraAccess
+  m_EditorClassIdentifier: 
+  id: D003
+  dataVersion: 1
+  displayTitle: Warehouse Camera Access
+  designerNotes: 
+  dealTitle: Warehouse Camera Access
+  targetNPC: {fileID: 11400000, guid: d50e210bdc51ec54c8f2d9fcc23cc8f4, type: 2}
+  initiative: 0
+  benefitType: 0
+  triggerKeywords:
+  - camera
+  - money
+  - cash
+  - pay
+  - cctv
+  offerDescription: Pay the warehouse guard (or reach Trust >= 70) to unlock warehouse
+    CCTV access.
+  initialPrice: 300
+  minimumPrice: 200
+  maximumPrice: 400
+  allowCounterOffer: 1
+  triggerConditions:
+    anyOf:
+    - allOf:
+      - type: 0
+        negate: 0
+        threshold: 0
+        evidence: {fileID: 0}
+        targetNPC: {fileID: 0}
+        requiredStageId: 
+        deal: {fileID: 0}
+        fact: {fileID: 0}
+        minimumDisclosureLevel: 1
+        requiredAbilityId: 
+        requiredObjectiveId: 
+        requiredLocationId: 
+        requiredInteractionId: 
+  acceptanceConditions:
+    anyOf:
+    - allOf:
+      - type: 11
+        negate: 0
+        threshold: 300
+        evidence: {fileID: 0}
+        targetNPC: {fileID: 0}
+        requiredStageId: 
+        deal: {fileID: 0}
+        fact: {fileID: 0}
+        minimumDisclosureLevel: 1
+        requiredAbilityId: 
+        requiredObjectiveId: 
+        requiredLocationId: 
+        requiredInteractionId: 
+    - allOf:
+      - type: 3
+        negate: 0
+        threshold: 70
+        evidence: {fileID: 0}
+        targetNPC: {fileID: 0}
+        requiredStageId: 
+        deal: {fileID: 0}
+        fact: {fileID: 0}
+        minimumDisclosureLevel: 1
+        requiredAbilityId: 
+        requiredObjectiveId: 
+        requiredLocationId: 
+        requiredInteractionId: 
+  fulfillmentConditions:
+    anyOf:
+    - allOf:
+      - type: 11
+        negate: 0
+        threshold: 300
+        evidence: {fileID: 0}
+        targetNPC: {fileID: 0}
+        requiredStageId: 
+        deal: {fileID: 0}
+        fact: {fileID: 0}
+        minimumDisclosureLevel: 1
+        requiredAbilityId: 
+        requiredObjectiveId: 
+        requiredLocationId: 
+        requiredInteractionId: 
+    - allOf:
+      - type: 3
+        negate: 0
+        threshold: 70
+        evidence: {fileID: 0}
+        targetNPC: {fileID: 0}
+        requiredStageId: 
+        deal: {fileID: 0}
+        fact: {fileID: 0}
+        minimumDisclosureLevel: 1
+        requiredAbilityId: 
+        requiredObjectiveId: 
+        requiredLocationId: 
+        requiredInteractionId: 
+  authorizedFacts:
+  - {fileID: 11400000, guid: 1c31e06a5b1f9c94682a187ed5d9e54c, type: 2}
+  - {fileID: 11400000, guid: b6f144f930dc33c479c886956b42671a, type: 2}
+  rewards:
+  - effectType: 2
+    targetAsset: {fileID: 0}
+    targetId: INT_WAREHOUSE_CAMERA
+    intAmount: 0
+    description: Unlock warehouse CCTV extraction interaction.
+  brokenPromiseConsequences:
+    fearDelta: 10
+    trustDelta: -30
+    reputationDelta: -10
+    lockRepeatableDeal: 1
+    description: 
+    effects: []
+  repeatable: 0

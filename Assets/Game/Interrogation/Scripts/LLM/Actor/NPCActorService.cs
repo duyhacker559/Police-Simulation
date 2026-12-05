@@ -1,0 +1,178 @@
+using System;
+using System.Collections.Generic;
+using System.Threading;
+using System.Threading.Tasks;
+using UnityEngine;
+
+namespace Game.Interrogation
+{
+    /// <summary>
+    /// LLM Call 2: Generates the NPC's in-character English dialogue strictly bounded
+    /// by ActorContext (allowedClaims, authorizedCoverStory, validatedDealDirective).
+    /// </summary>
+    public sealed class NPCActorService
+    {
+        private const string DefaultSystemPrompt =
+            "You roleplay an NPC during a police interrogation.\n" +
+            "Express ONLY facts inside allowedClaims or authorizedCoverStory, in natural English matching the NPC's pronouns, speechStyle, emotion, and maxResponseSentences.\n" +
+            "Never invent suspects, evidence, locations, passwords, or deals. Output ONLY valid JSON: {\"npcReply\": string, \"citedClaimIds\": string[]}.";
+
+        [Serializable]
+        private class ActorPromptPayloadDto
+        {
+            public ActorPersonaInfo npc = null;
+            public ActorPsychologyInfo psychology = null;
+            public string strategy = string.Empty;
+            public string emotion = string.Empty;
+            public List<AllowedClaim> allowedClaims = null;
+            public string authorizedCoverStory = string.Empty;
+            public DealDirectiveDto dealDirective = null;
+            public List<string> relevantMemories = null;
+            public List<TurnDto> recentConversation = null;
+            public string playerMessage = string.Empty;
+        }
+
+        [Serializable]
+        private class DealDirectiveDto
+        {
+            public string dealId = string.Empty;
+            public string currentStatus = string.Empty;
+            public string directiveType = string.Empty;
+            public string offerSummary = string.Empty;
+            public int counterOfferPrice = -1;
+        }
+
+        [Serializable]
+        private class TurnDto
+        {
+            public int turnId = 0;
+            public string player = string.Empty;
+            public string npc = string.Empty;
+            public string strategy = string.Empty;
+        }
+
+        [Serializable]
+        private class ActorResponseDto
+        {
+            public string npcReply = string.Empty;
+            public string[] citedClaimIds = null;
+        }
+
+        private readonly ILlmChatClient _chatClient;
+        private readonly AISettingsSO _aiSettings;
+
+        public NPCActorService(ILlmChatClient chatClient, AISettingsSO aiSettings)
+        {
+            _chatClient = chatClient ?? throw new ArgumentNullException(nameof(chatClient));
+            _aiSettings = aiSettings;
+        }
+
+        public async Task<ActorResponse> GenerateReplyAsync(
+            ActorContext context,
+            CancellationToken cancellationToken = default)
+        {
+            if (context == null) throw new ArgumentNullException(nameof(context));
+
+            string systemPrompt = _aiSettings?.prompts?.npcActorPrompt != null &&
+                                  !string.IsNullOrWhiteSpace(_aiSettings.prompts.npcActorPrompt.text)
+                ? _aiSettings.prompts.npcActorPrompt.text
+                : DefaultSystemPrompt;
+
+            string userPrompt = SerializeContext(context);
+            float temperature = _aiSettings?.llm != null ? _aiSettings.llm.actorTemperature : 0.65f;
+            int maxTokens = _aiSettings?.llm != null ? _aiSettings.llm.maxOutputTokens : 256;
+
+            string raw = await _chatClient.CompleteJsonAsync(
+                systemPrompt,
+                userPrompt,
+                temperature,
+                maxTokens,
+                cancellationToken);
+
+            return ParseActorResponse(raw);
+        }
+
+        private static string SerializeContext(ActorContext context)
+        {
+            var payload = new ActorPromptPayloadDto
+            {
+                npc = context.npc,
+                psychology = context.psychology,
+                strategy = context.strategy.ToString(),
+                emotion = context.emotion ?? "guarded",
+                allowedClaims = context.allowedClaims ?? new List<AllowedClaim>(),
+                authorizedCoverStory = context.authorizedCoverStory ?? string.Empty,
+                relevantMemories = context.relevantMemories ?? new List<string>(),
+                recentConversation = new List<TurnDto>(),
+                playerMessage = context.playerMessage ?? string.Empty
+            };
+
+            if (context.validatedDealDirective != null)
+            {
+                payload.dealDirective = new DealDirectiveDto
+                {
+                    dealId = context.validatedDealDirective.dealId ?? string.Empty,
+                    currentStatus = context.validatedDealDirective.currentStatus.ToString(),
+                    directiveType = context.validatedDealDirective.directiveType ?? string.Empty,
+                    offerSummary = context.validatedDealDirective.offerSummary ?? string.Empty,
+                    counterOfferPrice = context.validatedDealDirective.counterOfferPrice ?? -1
+                };
+            }
+
+            if (context.recentConversation != null)
+            {
+                for (int i = 0; i < context.recentConversation.Count; i++)
+                {
+                    SessionTurnSummary t = context.recentConversation[i];
+                    if (t == null) continue;
+                    payload.recentConversation.Add(new TurnDto
+                    {
+                        turnId = t.TurnId,
+                        player = t.PlayerMessage ?? string.Empty,
+                        npc = t.NPCReply ?? string.Empty,
+                        strategy = t.StrategyUsed.ToString()
+                    });
+                }
+            }
+
+            return "ActorContext JSON:\n" + JsonUtility.ToJson(payload, true);
+        }
+
+        private static ActorResponse ParseActorResponse(string raw)
+        {
+            string json = LlmJsonUtility.ExtractJsonObject(raw);
+            if (string.IsNullOrWhiteSpace(json))
+            {
+                return new ActorResponse
+                {
+                    npcReply = string.Empty,
+                    citedClaimIds = Array.Empty<string>(),
+                    usedFallback = false,
+                    rawModelOutput = raw
+                };
+            }
+
+            try
+            {
+                var dto = JsonUtility.FromJson<ActorResponseDto>(json);
+                return new ActorResponse
+                {
+                    npcReply = dto != null && !string.IsNullOrWhiteSpace(dto.npcReply) ? dto.npcReply.Trim() : string.Empty,
+                    citedClaimIds = dto?.citedClaimIds ?? Array.Empty<string>(),
+                    usedFallback = false,
+                    rawModelOutput = raw
+                };
+            }
+            catch (Exception)
+            {
+                return new ActorResponse
+                {
+                    npcReply = string.Empty,
+                    citedClaimIds = Array.Empty<string>(),
+                    usedFallback = false,
+                    rawModelOutput = raw
+                };
+            }
+        }
+    }
+}

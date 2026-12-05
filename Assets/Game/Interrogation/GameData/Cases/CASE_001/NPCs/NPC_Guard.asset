@@ -1,0 +1,225 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7425bb496367d04e8549e9bf173854a, type: 3}
+  m_Name: NPC_Guard
+  m_EditorClassIdentifier: 
+  id: NPC_GUARD
+  dataVersion: 1
+  displayTitle: Warehouse Guard
+  designerNotes: 
+  displayName: Warehouse Guard
+  occupation: Night-shift warehouse security guard
+  portrait: {fileID: 0}
+  personalityDescription: Greedy, pragmatic, and receptive to flattery or cash.
+  background: Works the night shift at the warehouse. Not directly part of the syndicate,
+    but motivated by money.
+  motivation: Cash and practical self-interest.
+  speechStyle: Blunt, practical, talks straight about money.
+  selfPronoun: I
+  playerPronoun: detective
+  maxResponseSentences: 3
+  traits: 0000000001000000
+  dialogueExamples:
+  - exampleId: GUARD_EX_1
+    strategy: 3
+    playerPrompt: What shady business happens in this warehouse?
+    npcResponse: I just watch the front gate for a paycheck. Whatever goes on inside
+      isn't my business.
+    indexable: 1
+  personality:
+    toughness: 35
+    greed: 90
+  initialPsychology:
+    fear: 15
+    trust: 20
+  knowledge:
+  - knowledgeId: F003
+    caseId: CASE_001
+    fact: {fileID: 11400000, guid: 1c31e06a5b1f9c94682a187ed5d9e54c, type: 2}
+    knowledgeType: 0
+    certainty: 1
+    personalBelief: 
+    disclosures:
+    - disclosureId: GRD_F003_FULL
+      level: 3
+      useCanonicalContent: 1
+      content: 
+      searchAliases: []
+      conditions:
+        anyOf:
+        - allOf:
+          - type: 3
+            negate: 0
+            threshold: 10
+            evidence: {fileID: 0}
+            targetNPC: {fileID: 0}
+            requiredStageId: 
+            deal: {fileID: 0}
+            fact: {fileID: 0}
+            minimumDisclosureLevel: 1
+            requiredAbilityId: 
+            requiredObjectiveId: 
+            requiredLocationId: 
+            requiredInteractionId: 
+    coverStory: 
+    coverStoryConditions:
+      anyOf: []
+    coverStoryContradictions: []
+  - knowledgeId: F004
+    caseId: CASE_001
+    fact: {fileID: 11400000, guid: b6f144f930dc33c479c886956b42671a, type: 2}
+    knowledgeType: 1
+    certainty: 1
+    personalBelief: 
+    disclosures:
+    - disclosureId: GRD_F004_HINT
+      level: 1
+      useCanonicalContent: 0
+      content: Someone brought crates into the warehouse that night; the CCTV recorder
+        probably still has it.
+      searchAliases: []
+      conditions:
+        anyOf:
+        - allOf:
+          - type: 3
+            negate: 0
+            threshold: 10
+            evidence: {fileID: 0}
+            targetNPC: {fileID: 0}
+            requiredStageId: 
+            deal: {fileID: 0}
+            fact: {fileID: 0}
+            minimumDisclosureLevel: 1
+            requiredAbilityId: 
+            requiredObjectiveId: 
+            requiredLocationId: 
+            requiredInteractionId: 
+    - disclosureId: GRD_F004_FULL
+      level: 3
+      useCanonicalContent: 1
+      content: 
+      searchAliases: []
+      conditions:
+        anyOf:
+        - allOf:
+          - type: 9
+            negate: 0
+            threshold: 0
+            evidence: {fileID: 0}
+            targetNPC: {fileID: 0}
+            requiredStageId: 
+            deal: {fileID: 11400000, guid: 2b4f551eb55611043bfede052d4732c5, type: 2}
+            fact: {fileID: 0}
+            minimumDisclosureLevel: 1
+            requiredAbilityId: 
+            requiredObjectiveId: 
+            requiredLocationId: 
+            requiredInteractionId: 
+        - allOf:
+          - type: 3
+            negate: 0
+            threshold: 70
+            evidence: {fileID: 0}
+            targetNPC: {fileID: 0}
+            requiredStageId: 
+            deal: {fileID: 0}
+            fact: {fileID: 0}
+            minimumDisclosureLevel: 1
+            requiredAbilityId: 
+            requiredObjectiveId: 
+            requiredLocationId: 
+            requiredInteractionId: 
+    coverStory: 
+    coverStoryConditions:
+      anyOf: []
+    coverStoryContradictions: []
+  initiative: 0
+  preferredBenefits: 0000000003000000
+  availableDeals:
+  - {fileID: 11400000, guid: 2b4f551eb55611043bfede052d4732c5, type: 2}
+  vulnerabilities: []
+  behaviorSettings:
+    defaultStrategy: 3
+    fearResponseCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0.5
+        inSlope: 0
+        outSlope: 1
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1.5
+        inSlope: 1
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    trustResponseCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0.5
+        inSlope: 0
+        outSlope: 1
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1.5
+        inSlope: 1
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    baseStrategyWeights:
+    - strategy: 0
+      baseWeight: 1
+    - strategy: 1
+      baseWeight: 1
+    - strategy: 2
+      baseWeight: 0.8
+    - strategy: 3
+      baseWeight: 1.2
+    - strategy: 4
+      baseWeight: 0.9
+    - strategy: 5
+      baseWeight: 0.7
+    - strategy: 6
+      baseWeight: 0.6
+    - strategy: 7
+      baseWeight: 0.8
+    - strategy: 8
+      baseWeight: 0.7
+    - strategy: 9
+      baseWeight: 0.9
+    - strategy: 10
+      baseWeight: 1
+    - strategy: 11
+      baseWeight: 0.2
+    traitModifiers: []

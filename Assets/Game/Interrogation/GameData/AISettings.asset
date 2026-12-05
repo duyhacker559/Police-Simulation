@@ -1,0 +1,183 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b7929d8fa5d96c468b3ff78d56d4a6e, type: 3}
+  m_Name: AISettings
+  m_EditorClassIdentifier: 
+  id: AI_SETTINGS_DEFAULT
+  dataVersion: 1
+  displayTitle: 'Default AI Settings (LM Studio: Qwen 7B + BGE-M3)'
+  designerNotes: 
+  llm:
+    providerType: 0
+    baseUrl: http://localhost:1234/v1
+    chatModelId: Qwen 7B Instruct
+    intentTemperature: 0.1
+    actorTemperature: 0.65
+    contextBudgetTokens: 2048
+    maxOutputTokens: 256
+    timeoutSeconds: 30
+    maxRetries: 1
+  embedding:
+    providerType: 0
+    apiBaseUrl: http://localhost:1234/v1
+    embeddingModelId: BGE-M3
+    expectedDimension: 1024
+    batchSize: 16
+    enableCache: 1
+    cacheRelativeDirectory: InterrogationCache/Embeddings
+  rag:
+    semanticTopK: 20
+    keywordTopK: 20
+    rrfK: 60
+    semanticWeight: 0.6
+    keywordWeight: 0.4
+    maxCaseDocuments: 5
+    maxMemoryDocuments: 4
+    contextTokenBudget: 1500
+    indexVersion: 1
+  psychologyRules:
+  - intent: 0
+    baseFearDelta: 0
+    baseTrustDelta: 0
+    repeatActionMultiplier: 0.5
+    cooldownTurns: 0
+  - intent: 1
+    baseFearDelta: -5
+    baseTrustDelta: 10
+    repeatActionMultiplier: 0.5
+    cooldownTurns: 1
+  - intent: 2
+    baseFearDelta: 0
+    baseTrustDelta: 8
+    repeatActionMultiplier: 0.5
+    cooldownTurns: 1
+  - intent: 3
+    baseFearDelta: -10
+    baseTrustDelta: 8
+    repeatActionMultiplier: 0.5
+    cooldownTurns: 1
+  - intent: 4
+    baseFearDelta: 15
+    baseTrustDelta: -5
+    repeatActionMultiplier: 0.5
+    cooldownTurns: 0
+  - intent: 5
+    baseFearDelta: 8
+    baseTrustDelta: -8
+    repeatActionMultiplier: 0.5
+    cooldownTurns: 0
+  - intent: 6
+    baseFearDelta: 20
+    baseTrustDelta: 0
+    repeatActionMultiplier: 0.25
+    cooldownTurns: 0
+  - intent: 7
+    baseFearDelta: 15
+    baseTrustDelta: -5
+    repeatActionMultiplier: 0.5
+    cooldownTurns: 0
+  - intent: 8
+    baseFearDelta: -5
+    baseTrustDelta: 10
+    repeatActionMultiplier: 0.5
+    cooldownTurns: 1
+  - intent: 9
+    baseFearDelta: -10
+    baseTrustDelta: 25
+    repeatActionMultiplier: 0
+    cooldownTurns: 0
+  - intent: 10
+    baseFearDelta: 10
+    baseTrustDelta: -30
+    repeatActionMultiplier: 0
+    cooldownTurns: 0
+  defaultBehavior:
+    defaultStrategy: 3
+    fearResponseCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0.5
+        inSlope: 0
+        outSlope: 1
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1.5
+        inSlope: 1
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    trustResponseCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0.5
+        inSlope: 0
+        outSlope: 1
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1.5
+        inSlope: 1
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    baseStrategyWeights:
+    - strategy: 0
+      baseWeight: 1
+    - strategy: 1
+      baseWeight: 1
+    - strategy: 2
+      baseWeight: 0.8
+    - strategy: 3
+      baseWeight: 1.2
+    - strategy: 4
+      baseWeight: 0.9
+    - strategy: 5
+      baseWeight: 0.7
+    - strategy: 6
+      baseWeight: 0.6
+    - strategy: 7
+      baseWeight: 0.8
+    - strategy: 8
+      baseWeight: 0.7
+    - strategy: 9
+      baseWeight: 0.9
+    - strategy: 10
+      baseWeight: 1
+    - strategy: 11
+      baseWeight: 0.2
+    traitModifiers: []
+  prompts:
+    intentAnalyzerPrompt: {fileID: 4900000, guid: 056a70856aa1edf44b43488dcf2dff56, type: 3}
+    npcActorPrompt: {fileID: 4900000, guid: 872422de18156cb458af8e8d83db5bc7, type: 3}
+    responseValidatorPrompt: {fileID: 4900000, guid: 6c60f5663ed5fa646a7d7975a558dc65, type: 3}
+    memoryExtractorPrompt: {fileID: 4900000, guid: cc655a9b74a82a846bcf06c042c37052, type: 3}

@@ -1,0 +1,556 @@
+using System;
+using System.Collections.Generic;
+using System.Threading;
+using System.Threading.Tasks;
+
+namespace Game.Interrogation
+{
+    public sealed class InterrogationTurnResult
+    {
+        public string NPCId;
+        public int TurnId;
+        public IntentResult Intent;
+        public DirectorDecision Decision;
+        public AuthorizedContext AuthorizedContext;
+        public ActorContext ActorContext;
+        public ActorResponse Response;
+        public float AppliedFearDelta;
+        public float AppliedTrustDelta;
+        public NegotiationTurnResult NegotiationResult;
+        public ProgressionUpdateResult ProgressionResult;
+        public MemoryRecord RecordedMemory;
+        public List<TestimonyRecord> RecordedTestimonies = new List<TestimonyRecord>();
+    }
+
+    /// <summary>
+    /// Orchestrates one complete interrogation turn:
+    /// Call 1 (Intent) -> C# Psychology & Negotiation -> Hybrid RAG + DisclosureEngine ->
+    /// StrategyDirector -> ActorContextBuilder -> Call 2 (NPC Actor) -> ResponseGuard ->
+    /// Atomic commit (PlayerKnowledge, ProgressionEvaluator, MemoryRecord, TestimonyRecord).
+    /// Rolls back CaseState cleanly if an LLM call fails or is cancelled.
+    /// </summary>
+    public sealed class InterrogationTurnCoordinator
+    {
+        private readonly CaseDefinitionSO _caseDefinition;
+        private readonly AISettingsSO _aiSettings;
+        private readonly CaseDataRepository _repository;
+        private readonly IRAGService _ragService;
+        private readonly IDisclosureEngine _disclosureEngine;
+        private readonly IntentAnalyzer _intentAnalyzer;
+        private readonly NPCActorService _actorService;
+        private readonly PsychologyEngine _psychologyEngine;
+        private readonly NegotiationEngine _negotiationEngine;
+        private readonly StrategyDirector _strategyDirector;
+        private readonly ActorContextBuilder _contextBuilder;
+        private readonly ResponseGuard _responseGuard;
+        private readonly ProgressionEvaluator _progressionEvaluator;
+        private readonly CaseSaveRepository _snapshotSerializer = new CaseSaveRepository();
+        private readonly InMemoryVectorStore _memoryVectorStore;
+        private readonly IEmbeddingProvider _embeddingProvider;
+
+        private bool _isBusy;
+
+        public CaseDefinitionSO CaseDefinition => _caseDefinition;
+        public CaseDataRepository Repository => _repository;
+        public CaseState CaseState { get; private set; }
+        public Dictionary<string, InterrogationSessionState> Sessions { get; } = new Dictionary<string, InterrogationSessionState>();
+        public List<MemoryRecord> RuntimeMemories { get; } = new List<MemoryRecord>();
+        public List<TestimonyRecord> RuntimeTestimonies { get; } = new List<TestimonyRecord>();
+        public bool IsBusy => _isBusy;
+
+        public InterrogationTurnCoordinator(
+            CaseDefinitionSO caseDefinition,
+            AISettingsSO aiSettings,
+            IRAGService ragService,
+            IDisclosureEngine disclosureEngine,
+            ILlmChatClient chatClient,
+            InMemoryVectorStore memoryVectorStore = null,
+            IEmbeddingProvider embeddingProvider = null,
+            CaseState initialCaseState = null)
+        {
+            _caseDefinition = caseDefinition ?? throw new ArgumentNullException(nameof(caseDefinition));
+            _aiSettings = aiSettings;
+            _ragService = ragService ?? throw new ArgumentNullException(nameof(ragService));
+            _disclosureEngine = disclosureEngine ?? throw new ArgumentNullException(nameof(disclosureEngine));
+            if (chatClient == null) throw new ArgumentNullException(nameof(chatClient));
+
+            _repository = new CaseDataRepository(caseDefinition);
+            _intentAnalyzer = new IntentAnalyzer(chatClient, aiSettings);
+            _actorService = new NPCActorService(chatClient, aiSettings);
+            _psychologyEngine = new PsychologyEngine(aiSettings);
+            _negotiationEngine = new NegotiationEngine();
+            _strategyDirector = new StrategyDirector();
+            _contextBuilder = new ActorContextBuilder(aiSettings?.rag != null ? aiSettings.rag.contextTokenBudget : 1500);
+            _responseGuard = new ResponseGuard();
+            _progressionEvaluator = new ProgressionEvaluator();
+            _memoryVectorStore = memoryVectorStore;
+            _embeddingProvider = embeddingProvider;
+
+            CaseState = initialCaseState ?? CaseState.CreateFromCase(caseDefinition);
+        }
+
+        public InterrogationSessionState GetOrCreateSession(string npcId)
+        {
+            if (string.IsNullOrWhiteSpace(npcId)) throw new ArgumentException("NPC ID required.", nameof(npcId));
+
+            if (!Sessions.TryGetValue(npcId, out InterrogationSessionState session))
+            {
+                session = new InterrogationSessionState
+                {
+                    SessionId = $"SESSION_{CaseState.SaveGameId}_{npcId}",
+                    CaseId = CaseState.CaseId,
+                    SaveGameId = CaseState.SaveGameId,
+                    NPCId = npcId,
+                    IsActive = true
+                };
+                Sessions[npcId] = session;
+            }
+
+            return session;
+        }
+
+        public async Task<InterrogationTurnResult> ExecuteTurnAsync(
+            string npcId,
+            string playerMessage,
+            string activeEvidenceId = null,
+            int? proposedDealPrice = null,
+            CancellationToken cancellationToken = default)
+        {
+            if (_isBusy)
+            {
+                throw new InvalidOperationException("Another interrogation turn is already in progress.");
+            }
+
+            NPCProfileSO profile = _repository.GetNPC(npcId);
+            if (profile == null)
+            {
+                throw new ArgumentException($"Unknown NPC '{npcId}' in case '{_caseDefinition.Id}'.", nameof(npcId));
+            }
+
+            _isBusy = true;
+            string preTurnSnapshot = _snapshotSerializer.SerializeToJson(CaseState, RuntimeMemories, RuntimeTestimonies);
+
+            try
+            {
+                InterrogationSessionState session = GetOrCreateSession(npcId);
+                NPCState npcState = CaseState.GetOrCreateNPCState(profile);
+
+                // Step 1: Call 1 Intent Analyzer
+                var intentRequest = new IntentRequest
+                {
+                    caseId = CaseState.CaseId,
+                    npcId = npcId,
+                    playerMessage = playerMessage ?? string.Empty,
+                    availableKeywords = CollectKnownKeywords(profile),
+                    activeEvidenceId = activeEvidenceId,
+                    recentTurns = new List<SessionTurnSummary>(session.RecentTurns)
+                };
+
+                IntentResult intentResult = await _intentAnalyzer.AnalyzeAsync(intentRequest, cancellationToken);
+                cancellationToken.ThrowIfCancellationRequested();
+
+                // Normalize explicit UI evidence presentation and price input
+                EvidenceSO presentedEvidence = null;
+                bool isNewlyPresentedEvidence = false;
+                if (!string.IsNullOrWhiteSpace(activeEvidenceId))
+                {
+                    presentedEvidence = _repository.GetEvidence(activeEvidenceId);
+                    if (presentedEvidence != null && CaseState.HasEvidence(activeEvidenceId))
+                    {
+                        isNewlyPresentedEvidence = !CaseState.IsEvidencePresentedTo(activeEvidenceId, npcId);
+                        if (isNewlyPresentedEvidence)
+                        {
+                            CaseState.PresentEvidenceToNPC(activeEvidenceId, npcId);
+                        }
+
+                        if (isNewlyPresentedEvidence &&
+                            (intentResult.intent == InterrogationIntent.AskInformation ||
+                             intentResult.intent == InterrogationIntent.Unknown))
+                        {
+                            intentResult.intent = InterrogationIntent.PresentRelevantEvidence;
+                        }
+                    }
+                }
+
+                int? effectiveProposedPrice = proposedDealPrice ?? intentResult.proposedPrice;
+
+                // Step 2: Deterministic Psychology
+                _psychologyEngine.ApplyTurnImpact(
+                    profile,
+                    npcState,
+                    intentResult.intent,
+                    presentedEvidence,
+                    isNewlyPresentedEvidence,
+                    out float appliedFearDelta,
+                    out float appliedTrustDelta);
+
+                // Step 3: Deterministic Negotiation
+                var ruleContext = new RuleContext(CaseState, npcState, session);
+                NegotiationTurnResult negotiationResult = EvaluateNegotiation(
+                    profile,
+                    npcState,
+                    ruleContext,
+                    intentResult,
+                    playerMessage,
+                    effectiveProposedPrice);
+
+                // Step 4: Hybrid RAG + DisclosureEngine
+                var ragQuery = new RetrievalQuery
+                {
+                    caseId = CaseState.CaseId,
+                    saveGameId = CaseState.SaveGameId,
+                    npcId = npcId,
+                    queryText = playerMessage ?? string.Empty,
+                    keywordHints = intentResult.matchedKeywords ?? Array.Empty<string>(),
+                    includeMemories = true
+                };
+
+                IReadOnlyList<RetrievalCandidate> candidates = await _ragService.RetrieveAsync(ragQuery, cancellationToken);
+                AuthorizedContext authorizedContext = _disclosureEngine.Authorize(candidates, ruleContext);
+
+                // Step 5: Utility StrategyDirector + Strictly Filtered ActorContext
+                DirectorDecision decision = _strategyDirector.Decide(
+                    profile,
+                    npcState,
+                    intentResult,
+                    authorizedContext,
+                    negotiationResult?.Directive,
+                    _aiSettings?.defaultBehavior);
+
+                ActorContext actorContext = _contextBuilder.Build(
+                    profile,
+                    npcState,
+                    authorizedContext,
+                    decision,
+                    session,
+                    playerMessage);
+
+                // Step 6: Call 2 NPC Actor + Deterministic ResponseGuard
+                ActorResponse rawResponse = await _actorService.GenerateReplyAsync(actorContext, cancellationToken);
+                cancellationToken.ThrowIfCancellationRequested();
+
+                ActorResponse cleanResponse = _responseGuard.ValidateAndSanitize(
+                    rawResponse,
+                    actorContext,
+                    decision,
+                    _repository,
+                    CaseState);
+
+                // Step 7: Atomic Commit (only reached after Call 1 + Call 2 succeed)
+                int nextTurnId = session.TurnNumber + 1;
+                session.TurnNumber = nextTurnId;
+                npcState.InteractionCount++;
+                npcState.PreviousDialogueStrategy = decision.selectedStrategy;
+                npcState.CurrentBehaviorState = decision.selectedStrategy.ToString();
+
+                CommitDisclosedClaims(authorizedContext, npcState);
+                ProgressionUpdateResult progressionResult = _progressionEvaluator.Evaluate(_caseDefinition, CaseState, npcState);
+
+                session.RecentTurns.Add(new SessionTurnSummary
+                {
+                    TurnId = nextTurnId,
+                    PlayerMessage = playerMessage ?? string.Empty,
+                    NPCReply = cleanResponse.npcReply,
+                    StrategyUsed = decision.selectedStrategy
+                });
+                if (session.RecentTurns.Count > 10)
+                {
+                    session.RecentTurns.RemoveAt(0);
+                }
+
+                MemoryRecord memory = BuildMemoryRecord(npcId, nextTurnId, playerMessage, cleanResponse, authorizedContext, activeEvidenceId, negotiationResult);
+                RuntimeMemories.Add(memory);
+                await TryIndexDynamicMemoryAsync(memory, cancellationToken);
+
+                List<TestimonyRecord> testimonies = BuildTestimonyRecords(npcId, nextTurnId, cleanResponse, authorizedContext, decision);
+                RuntimeTestimonies.AddRange(testimonies);
+
+                return new InterrogationTurnResult
+                {
+                    NPCId = npcId,
+                    TurnId = nextTurnId,
+                    Intent = intentResult,
+                    Decision = decision,
+                    AuthorizedContext = authorizedContext,
+                    ActorContext = actorContext,
+                    Response = cleanResponse,
+                    AppliedFearDelta = appliedFearDelta,
+                    AppliedTrustDelta = appliedTrustDelta,
+                    NegotiationResult = negotiationResult,
+                    ProgressionResult = progressionResult,
+                    RecordedMemory = memory,
+                    RecordedTestimonies = testimonies
+                };
+            }
+            catch (Exception)
+            {
+                if (_snapshotSerializer.TryDeserializeFromJson(
+                        preTurnSnapshot,
+                        out CaseState restoredCase,
+                        out _,
+                        out _))
+                {
+                    CaseState = restoredCase;
+                }
+                throw;
+            }
+            finally
+            {
+                _isBusy = false;
+            }
+        }
+
+        public void LoadState(
+            CaseState loadedState,
+            IReadOnlyList<MemoryRecord> loadedMemories = null,
+            IReadOnlyList<TestimonyRecord> loadedTestimonies = null)
+        {
+            CaseState = loadedState ?? throw new ArgumentNullException(nameof(loadedState));
+            Sessions.Clear();
+            RuntimeMemories.Clear();
+            RuntimeTestimonies.Clear();
+
+            if (loadedMemories != null)
+            {
+                RuntimeMemories.AddRange(loadedMemories);
+            }
+            if (loadedTestimonies != null)
+            {
+                RuntimeTestimonies.AddRange(loadedTestimonies);
+            }
+
+            if (_memoryVectorStore != null)
+            {
+                _memoryVectorStore.ClearDynamicMemories(CaseState.SaveGameId);
+            }
+        }
+
+        private NegotiationTurnResult EvaluateNegotiation(
+            NPCProfileSO profile,
+            NPCState npcState,
+            RuleContext ruleContext,
+            IntentResult intentResult,
+            string playerMessage,
+            int? proposedPrice)
+        {
+            if (intentResult.intent == InterrogationIntent.BreakPromise)
+            {
+                DealSO deal = _negotiationEngine.FindPlayerTargetDeal(
+                    profile,
+                    CaseState,
+                    intentResult.targetDealId,
+                    intentResult.matchedKeywords,
+                    playerMessage);
+                if (deal != null)
+                {
+                    _negotiationEngine.ApplyBrokenPromise(deal, CaseState, npcState);
+                    CaseState.DealStates.TryGetValue(deal.Id, out DealState ds);
+                    return new NegotiationTurnResult
+                    {
+                        Deal = deal,
+                        StatusChanged = true,
+                        Directive = new ActorDealDirective
+                        {
+                            dealId = deal.Id,
+                            currentStatus = ds != null ? ds.Status : DealStatus.BrokenPromise,
+                            directiveType = "broken_promise",
+                            offerSummary = deal.offerDescription
+                        }
+                    };
+                }
+            }
+
+            bool isPlayerDealIntent =
+                intentResult.intent == InterrogationIntent.OfferRelevantBenefit ||
+                intentResult.intent == InterrogationIntent.FulfillPromise ||
+                !string.IsNullOrWhiteSpace(intentResult.targetDealId) ||
+                proposedPrice.HasValue;
+
+            if (isPlayerDealIntent)
+            {
+                DealSO deal = _negotiationEngine.FindPlayerTargetDeal(
+                    profile,
+                    CaseState,
+                    intentResult.targetDealId,
+                    intentResult.matchedKeywords,
+                    playerMessage);
+                if (deal != null)
+                {
+                    return _negotiationEngine.ProcessDealAction(deal, CaseState, npcState, ruleContext, proposedPrice);
+                }
+            }
+
+            DealSO npcOffer = _negotiationEngine.FindNpcInitiatedOffer(
+                profile,
+                CaseState,
+                ruleContext,
+                intentResult.matchedKeywords,
+                playerMessage);
+            if (npcOffer != null)
+            {
+                ActorDealDirective directive = _negotiationEngine.ProposeDeal(npcOffer, CaseState, npcState);
+                if (directive != null)
+                {
+                    return new NegotiationTurnResult
+                    {
+                        Deal = npcOffer,
+                        StatusChanged = true,
+                        Directive = directive
+                    };
+                }
+            }
+
+            return null;
+        }
+
+        private void CommitDisclosedClaims(AuthorizedContext authorizedContext, NPCState npcState)
+        {
+            if (authorizedContext?.allowedClaims == null) return;
+
+            for (int i = 0; i < authorizedContext.allowedClaims.Count; i++)
+            {
+                AllowedClaim claim = authorizedContext.allowedClaims[i];
+                if (claim == null || string.IsNullOrWhiteSpace(claim.factId)) continue;
+                if (claim.disclosureLevel == DisclosureLevel.None) continue;
+
+                npcState.RecordDisclosedFact(claim.factId, claim.disclosureLevel);
+                CaseState.PlayerKnowledge.DiscoverFact(claim.factId, claim.disclosureLevel);
+            }
+        }
+
+        private MemoryRecord BuildMemoryRecord(
+            string npcId,
+            int turnId,
+            string playerMessage,
+            ActorResponse response,
+            AuthorizedContext authorizedContext,
+            string activeEvidenceId,
+            NegotiationTurnResult negotiationResult)
+        {
+            var record = new MemoryRecord
+            {
+                MemoryId = $"MEM_{CaseState.SaveGameId}_{npcId}_{turnId}",
+                SaveGameId = CaseState.SaveGameId,
+                CaseId = CaseState.CaseId,
+                NPCId = npcId,
+                TurnId = turnId,
+                MemoryType = MemoryType.ConversationTurn,
+                Content = $"Detective: \"{playerMessage}\" | {npcId}: \"{response.npcReply}\"",
+                Importance = authorizedContext?.allowedClaims != null && authorizedContext.allowedClaims.Count > 0 ? 0.8f : 0.4f,
+                TruthStatus = TruthStatus.Canonical,
+                Provenance = response.usedFallback ? "FallbackGuard" : "NPCActorService"
+            };
+
+            if (!string.IsNullOrWhiteSpace(activeEvidenceId))
+            {
+                record.RelatedEvidenceIds.Add(activeEvidenceId);
+            }
+            if (negotiationResult?.Deal != null)
+            {
+                record.RelatedDealIds.Add(negotiationResult.Deal.Id);
+            }
+            if (authorizedContext?.allowedClaims != null)
+            {
+                for (int i = 0; i < authorizedContext.allowedClaims.Count; i++)
+                {
+                    string fid = authorizedContext.allowedClaims[i]?.factId;
+                    if (!string.IsNullOrWhiteSpace(fid) && !record.RelatedFactIds.Contains(fid))
+                    {
+                        record.RelatedFactIds.Add(fid);
+                    }
+                }
+            }
+
+            return record;
+        }
+
+        private static List<TestimonyRecord> BuildTestimonyRecords(
+            string npcId,
+            int turnId,
+            ActorResponse response,
+            AuthorizedContext authorizedContext,
+            DirectorDecision decision)
+        {
+            var list = new List<TestimonyRecord>();
+            if (response == null || string.IsNullOrWhiteSpace(response.npcReply)) return list;
+
+            var relatedFacts = new List<string>();
+            if (authorizedContext?.allowedClaims != null)
+            {
+                for (int i = 0; i < authorizedContext.allowedClaims.Count; i++)
+                {
+                    string fid = authorizedContext.allowedClaims[i]?.factId;
+                    if (!string.IsNullOrWhiteSpace(fid) && !relatedFacts.Contains(fid))
+                    {
+                        relatedFacts.Add(fid);
+                    }
+                }
+            }
+
+            if (relatedFacts.Count > 0 || !string.IsNullOrWhiteSpace(decision?.authorizedCoverStory))
+            {
+                list.Add(new TestimonyRecord
+                {
+                    TestimonyId = $"TEST_{npcId}_{turnId}",
+                    NPCId = npcId,
+                    TurnId = turnId,
+                    ClaimText = response.npcReply,
+                    RelatedFactIds = relatedFacts,
+                    InternalTruthStatus = !string.IsNullOrWhiteSpace(decision?.authorizedCoverStory) && relatedFacts.Count == 0
+                        ? TruthStatus.CoverStory
+                        : TruthStatus.Canonical,
+                    PlayerVerificationStatus = VerificationStatus.Unverified
+                });
+            }
+
+            return list;
+        }
+
+        private async Task TryIndexDynamicMemoryAsync(MemoryRecord memory, CancellationToken cancellationToken)
+        {
+            if (_memoryVectorStore == null || memory == null) return;
+
+            try
+            {
+                float[] vector = null;
+                if (_embeddingProvider != null && !string.IsNullOrWhiteSpace(memory.Content))
+                {
+                    float[] raw = await _embeddingProvider.EmbedAsync(memory.Content, cancellationToken);
+                    if (raw != null && raw.Length > 0)
+                    {
+                        vector = VectorMath.NormalizeL2(raw);
+                    }
+                }
+
+                _memoryVectorStore.UpsertMemory(memory, vector);
+            }
+            catch (Exception)
+            {
+                // Upsert keyword-only document even if embedding server is temporarily offline
+                _memoryVectorStore.UpsertMemory(memory, null);
+            }
+        }
+
+        private static string[] CollectKnownKeywords(NPCProfileSO profile)
+        {
+            var keywords = new List<string>();
+            if (profile?.knowledge == null) return Array.Empty<string>();
+
+            for (int i = 0; i < profile.knowledge.Count; i++)
+            {
+                CaseFactSO fact = profile.knowledge[i]?.fact;
+                if (fact?.keywords == null) continue;
+                for (int k = 0; k < fact.keywords.Count; k++)
+                {
+                    string kw = fact.keywords[k];
+                    if (!string.IsNullOrWhiteSpace(kw) && !keywords.Contains(kw))
+                    {
+                        keywords.Add(kw);
+                    }
+                }
+            }
+
+            return keywords.ToArray();
+        }
+    }
+}

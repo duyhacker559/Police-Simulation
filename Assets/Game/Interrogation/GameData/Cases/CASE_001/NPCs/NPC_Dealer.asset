@@ -1,0 +1,294 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d7425bb496367d04e8549e9bf173854a, type: 3}
+  m_Name: NPC_Dealer
+  m_EditorClassIdentifier: 
+  id: NPC_DEALER
+  dataVersion: 1
+  displayTitle: Dealer
+  designerNotes: 
+  displayName: Dealer
+  occupation: Street drug distributor
+  portrait: {fileID: 0}
+  personalityDescription: Evasive, manipulative, reacts when confronted with seized
+    drugs and offered sentence reduction.
+  background: Picks up product from the warehouse, recognizes the bodyguard on CCTV,
+    and knows the shell office address.
+  motivation: Avoid a heavy prison sentence.
+  speechStyle: Defensive, evasive, calculating.
+  selfPronoun: I
+  playerPronoun: officer
+  maxResponseSentences: 3
+  traits: 0300000008000000
+  dialogueExamples:
+  - exampleId: DEALER_EX_1
+    strategy: 2
+    playerPrompt: "Nh\xE0 kho l\u1EA5y h\xE0ng n\u1EB1m \u1EDF \u0111\xE2u?"
+    npcResponse: "Kho n\xE0o c\u01A1? T\xF4i ch\u1EC9 ki\u1EBFm \u0103n qua ng\xE0y
+      ch\u1EE9 bi\u1EBFt nh\xE0 kho n\xE0o \u0111\xE2u."
+    indexable: 1
+  personality:
+    toughness: 55
+    greed: 65
+  initialPsychology:
+    fear: 25
+    trust: 10
+  knowledge:
+  - knowledgeId: F002
+    caseId: CASE_001
+    fact: {fileID: 11400000, guid: 612f7f112b9fe5247bc3bb74f5c34a20, type: 2}
+    knowledgeType: 0
+    certainty: 1
+    personalBelief: 
+    disclosures:
+    - disclosureId: DLR_F002_HINT
+      level: 1
+      useCanonicalContent: 0
+      content: There's a drop-off spot on the edge of town, but I need a sentence
+        reduction guarantee first.
+      searchAliases: []
+      conditions:
+        anyOf:
+        - allOf:
+          - type: 6
+            negate: 0
+            threshold: 0
+            evidence: {fileID: 11400000, guid: b2d6da86fa509b247835af8fd111279e, type: 2}
+            targetNPC: {fileID: 0}
+            requiredStageId: 
+            deal: {fileID: 0}
+            fact: {fileID: 0}
+            minimumDisclosureLevel: 1
+            requiredAbilityId: 
+            requiredObjectiveId: 
+            requiredLocationId: 
+            requiredInteractionId: 
+    - disclosureId: DLR_F002_FULL
+      level: 3
+      useCanonicalContent: 1
+      content: 
+      searchAliases: []
+      conditions:
+        anyOf:
+        - allOf:
+          - type: 6
+            negate: 0
+            threshold: 0
+            evidence: {fileID: 11400000, guid: b2d6da86fa509b247835af8fd111279e, type: 2}
+            targetNPC: {fileID: 0}
+            requiredStageId: 
+            deal: {fileID: 0}
+            fact: {fileID: 0}
+            minimumDisclosureLevel: 1
+            requiredAbilityId: 
+            requiredObjectiveId: 
+            requiredLocationId: 
+            requiredInteractionId: 
+          - type: 9
+            negate: 0
+            threshold: 0
+            evidence: {fileID: 0}
+            targetNPC: {fileID: 0}
+            requiredStageId: 
+            deal: {fileID: 11400000, guid: a2010036cafe087489cfb721308369f4, type: 2}
+            fact: {fileID: 0}
+            minimumDisclosureLevel: 1
+            requiredAbilityId: 
+            requiredObjectiveId: 
+            requiredLocationId: 
+            requiredInteractionId: 
+    coverStory: I don't know anything about any warehouse.
+    coverStoryConditions:
+      anyOf:
+      - allOf:
+        - type: 9
+          negate: 1
+          threshold: 0
+          evidence: {fileID: 0}
+          targetNPC: {fileID: 0}
+          requiredStageId: 
+          deal: {fileID: 11400000, guid: a2010036cafe087489cfb721308369f4, type: 2}
+          fact: {fileID: 0}
+          minimumDisclosureLevel: 1
+          requiredAbilityId: 
+          requiredObjectiveId: 
+          requiredLocationId: 
+          requiredInteractionId: 
+    coverStoryContradictions:
+    - {fileID: 11400000, guid: b2d6da86fa509b247835af8fd111279e, type: 2}
+  - knowledgeId: F005
+    caseId: CASE_001
+    fact: {fileID: 11400000, guid: 05cc426c237c86a4daeffcaec2f058c8, type: 2}
+    knowledgeType: 1
+    certainty: 1
+    personalBelief: 
+    disclosures:
+    - disclosureId: DLR_F005_FULL
+      level: 3
+      useCanonicalContent: 1
+      content: 
+      searchAliases: []
+      conditions:
+        anyOf:
+        - allOf:
+          - type: 6
+            negate: 0
+            threshold: 0
+            evidence: {fileID: 11400000, guid: 9dee19fdb46fc0248b618b1773d226b2, type: 2}
+            targetNPC: {fileID: 0}
+            requiredStageId: 
+            deal: {fileID: 0}
+            fact: {fileID: 0}
+            minimumDisclosureLevel: 1
+            requiredAbilityId: 
+            requiredObjectiveId: 
+            requiredLocationId: 
+            requiredInteractionId: 
+    coverStory: 
+    coverStoryConditions:
+      anyOf: []
+    coverStoryContradictions: []
+  - knowledgeId: F006
+    caseId: CASE_001
+    fact: {fileID: 11400000, guid: eff803b506b3c4a4990ef94e2e938935, type: 2}
+    knowledgeType: 0
+    certainty: 1
+    personalBelief: 
+    disclosures:
+    - disclosureId: DLR_F006_PARTIAL
+      level: 2
+      useCanonicalContent: 0
+      content: That bodyguard frequently comes and goes from a shell company office
+        downtown.
+      searchAliases: []
+      conditions:
+        anyOf:
+        - allOf:
+          - type: 6
+            negate: 0
+            threshold: 0
+            evidence: {fileID: 11400000, guid: 9dee19fdb46fc0248b618b1773d226b2, type: 2}
+            targetNPC: {fileID: 0}
+            requiredStageId: 
+            deal: {fileID: 0}
+            fact: {fileID: 0}
+            minimumDisclosureLevel: 1
+            requiredAbilityId: 
+            requiredObjectiveId: 
+            requiredLocationId: 
+            requiredInteractionId: 
+    - disclosureId: DLR_F006_FULL
+      level: 3
+      useCanonicalContent: 1
+      content: 
+      searchAliases: []
+      conditions:
+        anyOf:
+        - allOf:
+          - type: 6
+            negate: 0
+            threshold: 0
+            evidence: {fileID: 11400000, guid: 9dee19fdb46fc0248b618b1773d226b2, type: 2}
+            targetNPC: {fileID: 0}
+            requiredStageId: 
+            deal: {fileID: 0}
+            fact: {fileID: 0}
+            minimumDisclosureLevel: 1
+            requiredAbilityId: 
+            requiredObjectiveId: 
+            requiredLocationId: 
+            requiredInteractionId: 
+    coverStory: 
+    coverStoryConditions:
+      anyOf: []
+    coverStoryContradictions: []
+  initiative: 0
+  preferredBenefits: 02000000
+  availableDeals:
+  - {fileID: 11400000, guid: a2010036cafe087489cfb721308369f4, type: 2}
+  vulnerabilities: []
+  behaviorSettings:
+    defaultStrategy: 3
+    fearResponseCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0.5
+        inSlope: 0
+        outSlope: 1
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1.5
+        inSlope: 1
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    trustResponseCurve:
+      serializedVersion: 2
+      m_Curve:
+      - serializedVersion: 3
+        time: 0
+        value: 0.5
+        inSlope: 0
+        outSlope: 1
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      - serializedVersion: 3
+        time: 1
+        value: 1.5
+        inSlope: 1
+        outSlope: 0
+        tangentMode: 0
+        weightedMode: 0
+        inWeight: 0
+        outWeight: 0
+      m_PreInfinity: 2
+      m_PostInfinity: 2
+      m_RotationOrder: 4
+    baseStrategyWeights:
+    - strategy: 0
+      baseWeight: 1
+    - strategy: 1
+      baseWeight: 1
+    - strategy: 2
+      baseWeight: 0.8
+    - strategy: 3
+      baseWeight: 1.2
+    - strategy: 4
+      baseWeight: 0.9
+    - strategy: 5
+      baseWeight: 0.7
+    - strategy: 6
+      baseWeight: 0.6
+    - strategy: 7
+      baseWeight: 0.8
+    - strategy: 8
+      baseWeight: 0.7
+    - strategy: 9
+      baseWeight: 0.9
+    - strategy: 10
+      baseWeight: 1
+    - strategy: 11
+      baseWeight: 0.2
+    traitModifiers: []
