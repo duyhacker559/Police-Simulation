@@ -1106,8 +1106,9 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
             {
                 // Bắt nhầm người vô tội (bị ép đầu hàng) → trừ uy tín
                 ReputationSystem.Add(-data.wrongArrestPenalty, "Wrongful arrest of " + DisplayName, by);
-                by.Rpc_Toast($"{DisplayName} was innocent! -{data.wrongArrestPenalty} reputation.");
-                Runner.Despawn(Object);
+                by.Rpc_Toast($"{DisplayName} was innocent! -{data.wrongArrestPenalty} reputation. They were let go.");
+                ReleaseDetained(null);   // không despawn: thả NPC ra (hết bị ép) để không bị trừ uy tín lặp lại
+                Flee(by.transform.position);
             }
             else
             {
