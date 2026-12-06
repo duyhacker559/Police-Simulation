@@ -47,7 +47,7 @@ namespace Game.Interrogation
         public int SelectedNpcIndex => _selectedNpcIndex;
         public NPCProfileSO SelectedNPC => _selectedNpcIndex >= 0 && _selectedNpcIndex < _npcs.Count ? _npcs[_selectedNpcIndex] : null;
         public string SaveGameId => _saveGameId;
-        public string IndexStatus { get; private set; } = "Not initialized";
+        public string IndexStatus = "Not initialized";
         public string LastNote { get; private set; } = string.Empty;
         public bool IsBusy { get; private set; }
 
