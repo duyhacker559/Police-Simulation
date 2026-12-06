@@ -125,7 +125,7 @@ ScriptedImporter:
   animatedSpriteImportData:
   - name: NPC1
     originalName: 
-    pivot: {x: 0.51449275, y: -0.11538462}
+    pivot: {x: 0.51449275, y: -0.107142866}
     alignment: 9
     border: {x: 0, y: 0, z: 0, w: 0}
     customData: 
@@ -134,7 +134,7 @@ ScriptedImporter:
       x: 4
       y: 4
       width: 138
-      height: 26
+      height: 28
     spriteID: 695b26dcec8b3464ebb6e8daa71a0a87
     spriteBone: []
     spriteOutline: []
@@ -160,7 +160,7 @@ ScriptedImporter:
         x: 9
         y: 3
         width: 138
-        height: 26
+        height: 28
       spriteId: 695b26dcec8b3464ebb6e8daa71a0a87
     linkedCells: []
     parentIndex: -1

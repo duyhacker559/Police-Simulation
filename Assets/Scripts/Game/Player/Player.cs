@@ -214,6 +214,8 @@ public class Player : NetworkBehaviour, IStunnable, IPromptSource
 
     [SerializeField] private float lookAheadDistance = 2.5f; // Độ lệch tối đa về phía chuột
     [SerializeField] private float lookSmooth = 8f;        // Tốc độ dịch chuyển offset chuột
+    [Tooltip("Khi mở inventory / shop / thẩm vấn: camera không bám chuột nữa. Bật = từ từ về giữa người chơi, tắt = giữ nguyên độ lệch hiện tại")]
+    [SerializeField] private bool recenterLookWhenMenuOpen = false;
 
     private Vector2 currentLookOffset = Vector2.zero;
 
@@ -671,8 +673,17 @@ public class Player : NetworkBehaviour, IStunnable, IPromptSource
         Vector3 mouseWorld = cam.ScreenToWorldPoint(Input.mousePosition);
         Vector2 toMouse = (Vector2)mouseWorld - pos;
 
-        Vector2 desiredOffset = Vector2.ClampMagnitude(toMouse * 0.35f, lookAheadDistance);
-        currentLookOffset = Vector2.Lerp(currentLookOffset, desiredOffset, 1f - Mathf.Exp(-lookSmooth * dt));
+        // Menu đang mở: chuột dùng để thao tác UI nên camera không được trượt theo chuột (vẫn bám người chơi)
+        bool menuOpen = PlayerUI.inInventory || PlayerUI.inShop || InteractionHUD.InterrogationOpen;
+        if (!menuOpen)
+        {
+            Vector2 desiredOffset = Vector2.ClampMagnitude(toMouse * 0.35f, lookAheadDistance);
+            currentLookOffset = Vector2.Lerp(currentLookOffset, desiredOffset, 1f - Mathf.Exp(-lookSmooth * dt));
+        }
+        else if (recenterLookWhenMenuOpen)
+        {
+            currentLookOffset = Vector2.Lerp(currentLookOffset, Vector2.zero, 1f - Mathf.Exp(-lookSmooth * dt));
+        }
 
         Vector3 targetCamPos = new Vector3(pos.x + currentLookOffset.x, pos.y + currentLookOffset.y, -10f);
         cam.transform.position = Vector3.Lerp(cam.transform.position, targetCamPos, 1f - Mathf.Exp(-10f * dt));
