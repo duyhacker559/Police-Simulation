@@ -14,12 +14,19 @@ public class DailyTaskEditor : Editor
     private static readonly Color EnemyColor = new Color(0.90f, 0.35f, 0.35f);
     private static readonly Color ItemColor  = new Color(0.35f, 0.70f, 0.95f);
     private static readonly Color NpcColor   = new Color(0.95f, 0.75f, 0.25f);
+    private static readonly Color MinorColor = new Color(0.35f, 0.80f, 0.70f);
 
     private void OnEnable() { _tasks = serializedObject.FindProperty("tasks"); }
 
     private static Color ColorOf(DailyTaskType t)
     {
-        switch (t) { case DailyTaskType.Enemy: return EnemyColor; case DailyTaskType.Item: return ItemColor; default: return NpcColor; }
+        switch (t)
+        {
+            case DailyTaskType.Enemy:     return EnemyColor;
+            case DailyTaskType.Item:      return ItemColor;
+            case DailyTaskType.MinorCase: return MinorColor;
+            default:                      return NpcColor;
+        }
     }
 
     public override void OnInspectorGUI()
@@ -46,7 +53,10 @@ public class DailyTaskEditor : Editor
 
             // Header: foldout + nút điều khiển
             EditorGUILayout.BeginHorizontal();
-            string title = $"{DailyTask.FormatTime(time.floatValue)}  ·  {tt}" + (string.IsNullOrEmpty(tag.stringValue) ? "" : "  ·  " + tag.stringValue);
+            string typeLabel = tt == DailyTaskType.MinorCase
+                ? $"MinorCase/{MinorCaseEditor.SubTypeOf(t.FindPropertyRelative("minorCase"))}"
+                : tt.ToString();
+            string title = $"{DailyTask.FormatTime(time.floatValue)}  ·  {typeLabel}" + (string.IsNullOrEmpty(tag.stringValue) ? "" : "  ·  " + tag.stringValue);
             t.isExpanded = EditorGUILayout.Foldout(t.isExpanded, title, true, EditorStyles.foldoutHeader);
             GUI.enabled = i > 0;
             if (GUILayout.Button("▲", GUILayout.Width(24))) moveUp = i;
@@ -93,6 +103,10 @@ public class DailyTaskEditor : Editor
                         EditorGUILayout.PropertyField(t.FindPropertyRelative("amount"));
                         EditorGUILayout.PropertyField(t.FindPropertyRelative("npcZone"), new GUIContent("NPC Zone (-1 = random)"));
                         break;
+
+                    case DailyTaskType.MinorCase:
+                        MinorCaseEditor.Draw(t.FindPropertyRelative("minorCase"));
+                        break;
                 }
                 EditorGUI.indentLevel--;
             }
@@ -110,6 +124,7 @@ public class DailyTaskEditor : Editor
             if (GUILayout.Button("+ Enemy")) AddTask(DailyTaskType.Enemy);
             if (GUILayout.Button("+ Item")) AddTask(DailyTaskType.Item);
             if (GUILayout.Button("+ SpawnNPC")) AddTask(DailyTaskType.SpawnNPC);
+            if (GUILayout.Button("+ MinorCase")) AddTask(DailyTaskType.MinorCase);
         }
         if (GUILayout.Button("Sort by time"))
         {
@@ -139,6 +154,7 @@ public class DailyTaskEditor : Editor
         t.FindPropertyRelative("crime").objectReferenceValue = null;
         t.FindPropertyRelative("amount").intValue = 1;
         t.FindPropertyRelative("npcZone").intValue = -1;
+        MinorCaseEditor.Reset(t.FindPropertyRelative("minorCase"));
         t.isExpanded = true;
     }
 }

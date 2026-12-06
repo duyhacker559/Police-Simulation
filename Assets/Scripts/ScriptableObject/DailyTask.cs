@@ -6,7 +6,8 @@ public enum DailyTaskType
 {
     Enemy,      // spawn enemy theo EnemyPackage (giống Gen cũ)
     Item,       // spawn item theo ItemPackage (giống Gen cũ)
-    SpawnNPC    // spawn NPC tội phạm + kịch bản tội (CriminalPackage)
+    SpawnNPC,   // spawn NPC tội phạm + kịch bản tội (CriminalPackage)
+    MinorCase   // vụ án nhỏ: chọn subType (MinorCaseSubType), data riêng theo subType nằm trong minorCase
 }
 
 /// <summary>
@@ -44,6 +45,9 @@ public class DailyTask : ScriptableObject
 
         [Tooltip("Chỉ số zone trong NpcSpawner.zones nơi NPC xuất hiện (-1 = ngẫu nhiên)")]
         public int npcZone = -1;
+
+        // ── MinorCase ────────────────────────────────────────────────
+        public MinorCaseData minorCase = new MinorCaseData();
     }
 
     public List<Task> tasks = new List<Task>();

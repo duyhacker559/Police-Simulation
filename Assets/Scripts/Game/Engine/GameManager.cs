@@ -81,6 +81,9 @@ public class GameManager : NetworkBehaviour
     [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
     private void Rpc_GameOver() { ShowGameOver(); }
 
+    /// <summary>Npc vừa được SpawnNpc tạo gần nhất (host). Dùng ngay sau khi gọi SpawnNpc để lấy tham chiếu.</summary>
+    public static Npc LastSpawnedNpc;
+
     /// <summary>Trả về true nếu Runner.Spawn thực sự tạo được NPC.</summary>
     public static bool SpawnNpc(string id, Vector3 pos, bool? criminal = null, List<string> evidenceIds = null, CriminalPackage package = null)
     {
@@ -156,7 +159,7 @@ public class GameManager : NetworkBehaviour
             (runner, networkObject) =>
             {
                 Npc npc = networkObject.GetComponent<Npc>();
-                if (npc != null) npc.InitOnSpawn(id, criminal, evidenceIds, package);
+                if (npc != null) { LastSpawnedNpc = npc; npc.InitOnSpawn(id, criminal, evidenceIds, package); }
             });
 
         if (spawnedNpc == null) Debug.LogError($"[GameManager] Runner.Spawn trả về null cho NPC '{id}' (prefab đã có trong Network Prefab Table chưa?).");

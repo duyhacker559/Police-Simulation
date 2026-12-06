@@ -373,6 +373,37 @@ public class NpcSpawner : MonoBehaviour
         return ok;
     }
 
+    /// <summary>
+    /// Host (MinorCaseSystem): spawn một NPC tội phạm và TRẢ VỀ tham chiếu Npc (null nếu thất bại). Khác SpawnCriminal:
+    /// `near` có giá trị → NPC xuất hiện quanh điểm đó (nhóm ẩu đả đứng gần nhau). Nhớ truyền `pkg` khác null,
+    /// nếu không NPC dùng CriminalSystem.defaultPackage (có thể rải đầu mối).
+    /// </summary>
+    public Npc SpawnWanted(NpcData data, int zone, CriminalPackage pkg, Vector2? near = null)
+    {
+        var gm = GameManager.Instance;
+        if (gm == null || gm.Runner == null || !gm.Runner.IsServer || HostMigrationManager.IsResuming) return null;
+        if (zones.Count == 0) { Debug.LogWarning("[NpcSpawner] SpawnWanted: chưa có zone nào."); return null; }
+
+        if (data == null) data = PickData(DayNightCycle2D.LoopCount);
+        if (data == null) { Debug.LogWarning("[NpcSpawner] SpawnWanted: không có NpcData nào để spawn."); return null; }
+
+        int zoneIndex = (zone >= 0 && zone < zones.Count && zones[zone] != null) ? zone : Random.Range(0, zones.Count);
+        BoxCollider2D box = zones[zoneIndex];
+        if (box == null) return null;
+
+        Vector2 p = near.HasValue
+            ? near.Value + Random.insideUnitCircle * 1.5f
+            : DayNightCycle2D.GetRandomPositionInBarrier(box, new Vector2(0.2f, 0.2f));
+        if (NavMesh.SamplePosition(new Vector3(p.x, p.y, 0f), out NavMeshHit hit, 3f, NavMesh.AllAreas))
+            p = hit.position;
+
+        GameManager.LastSpawnedNpc = null;
+        _pendingZone = zoneIndex;
+        bool ok = GameManager.SpawnNpc(data.ID, p, true, null, pkg);
+        _pendingZone = -1;
+        return ok ? GameManager.LastSpawnedNpc : null;
+    }
+
     /// <summary>Chọn NpcData theo weight ở `loop`: loop cao → weight của loại khó (weightPerLoop lớn) tăng theo.</summary>
     public NpcData PickData(int loop)
     {

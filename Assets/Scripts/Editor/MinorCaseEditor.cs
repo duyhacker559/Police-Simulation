@@ -1,0 +1,164 @@
+#if UNITY_EDITOR
+using UnityEditor;
+using UnityEngine;
+
+/// <summary>
+/// Editor riêng cho Minor Case (DailyTask.Task.minorCase), được DailyTaskEditor gọi khi task có type = MinorCase.
+/// Hiện: chọn SubType → khung mô tả → field chung (tên, thông báo, giờ, thưởng/phạt) → field RIÊNG của subType → cảnh báo thiếu dữ liệu.
+/// Thêm subType mới: thêm case vào DrawSubTypeFields / Describe / ColorOf / Validate (và MinorCaseSubType, DayNightCycle2D.RunMinorCase, MinorCaseSystem).
+/// </summary>
+public static class MinorCaseEditor
+{
+    private static readonly Color PursuitColor    = new Color(0.95f, 0.55f, 0.35f);
+    private static readonly Color ContrabandColor = new Color(0.55f, 0.85f, 0.55f);
+    private static readonly Color BrawlColor      = new Color(0.90f, 0.40f, 0.60f);
+
+    public static Color ColorOf(MinorCaseSubType t)
+    {
+        switch (t)
+        {
+            case MinorCaseSubType.Pursuit:    return PursuitColor;
+            case MinorCaseSubType.Contraband: return ContrabandColor;
+            default:                          return BrawlColor;
+        }
+    }
+
+    /// <summary>Subtype hiện tại của một property minorCase (dùng cho tiêu đề thẻ task).</summary>
+    public static MinorCaseSubType SubTypeOf(SerializedProperty minorCase)
+    {
+        return (MinorCaseSubType)minorCase.FindPropertyRelative("subType").enumValueIndex;
+    }
+
+    private static string Describe(MinorCaseSubType t)
+    {
+        switch (t)
+        {
+            case MinorCaseSubType.Pursuit:
+                return "Truy bắt: spawn một hoặc nhiều NPC tội phạm bỏ chạy. Xong khi TẤT CẢ đã được bắt và nộp ở đồn cảnh sát. Hết giờ: số còn lại trốn thoát.";
+            case MinorCaseSubType.Contraband:
+                return "Tịch thu hàng cấm: rải hàng cấm trong ItemZone của zone group. Xong khi đội nhặt (tịch thu) đủ số lượng. Hết giờ: hàng bị tẩu tán.";
+            default:
+                return "Ẩu đả: spawn nhóm NPC đứng gần nhau và đánh nhau liên tục. Xong khi TẤT CẢ đã bị khống chế (bắt / hạ gục / đang bị mang). Hết giờ: nhóm giải tán.";
+        }
+    }
+
+    private static string AmountLabel(MinorCaseSubType t)
+    {
+        switch (t)
+        {
+            case MinorCaseSubType.Pursuit:    return "Suspects";
+            case MinorCaseSubType.Contraband: return "Contraband Amount";
+            default:                          return "Brawlers (min 2)";
+        }
+    }
+
+    /// <summary>Vẽ toàn bộ nội dung Minor Case. `mc` = property của Task.minorCase.</summary>
+    public static void Draw(SerializedProperty mc)
+    {
+        SerializedProperty subType = mc.FindPropertyRelative("subType");
+        MinorCaseSubType st = (MinorCaseSubType)subType.enumValueIndex;
+
+        // Khung màu theo subType
+        Color old = GUI.backgroundColor;
+        GUI.backgroundColor = ColorOf(st);
+        EditorGUILayout.BeginVertical("box");
+        GUI.backgroundColor = old;
+
+        EditorGUILayout.LabelField("Minor Case", EditorStyles.boldLabel);
+        EditorGUILayout.PropertyField(subType, new GUIContent("Sub Type"));
+        st = (MinorCaseSubType)subType.enumValueIndex;
+        EditorGUILayout.HelpBox(Describe(st), MessageType.None);
+
+        EditorGUILayout.Space(2);
+        EditorGUILayout.LabelField("Chung", EditorStyles.miniBoldLabel);
+        EditorGUILayout.PropertyField(mc.FindPropertyRelative("caseName"), new GUIContent("Case Name"));
+        EditorGUILayout.PropertyField(mc.FindPropertyRelative("announcement"), new GUIContent("Announcement"));
+        EditorGUILayout.PropertyField(mc.FindPropertyRelative("mapMarker"), new GUIContent("Minimap Marker"));
+        EditorGUILayout.PropertyField(mc.FindPropertyRelative("timeLimitHours"), new GUIContent("Time Limit (game hours, 0 = none)"));
+        EditorGUILayout.PropertyField(mc.FindPropertyRelative("rewardReputation"), new GUIContent("Reward Reputation"));
+        EditorGUILayout.PropertyField(mc.FindPropertyRelative("failReputationPenalty"), new GUIContent("Fail Penalty (on timeout)"));
+
+        EditorGUILayout.Space(2);
+        EditorGUILayout.LabelField(st + " data", EditorStyles.miniBoldLabel);
+        DrawSubTypeFields(mc, st);
+
+        Validate(mc, st);
+
+        EditorGUILayout.EndVertical();
+    }
+
+    private static void DrawSubTypeFields(SerializedProperty mc, MinorCaseSubType st)
+    {
+        EditorGUILayout.PropertyField(mc.FindPropertyRelative("amount"), new GUIContent(AmountLabel(st)));
+
+        switch (st)
+        {
+            case MinorCaseSubType.Pursuit:
+                EditorGUILayout.PropertyField(mc.FindPropertyRelative("npcData"), new GUIContent("NPC Data (trống = random)"));
+                EditorGUILayout.PropertyField(mc.FindPropertyRelative("npcZone"), new GUIContent("NPC Zone (-1 = random)"));
+                EditorGUILayout.PropertyField(mc.FindPropertyRelative("keepRunning"), new GUIContent("Keep Running"));
+                break;
+
+            case MinorCaseSubType.Contraband:
+                EditorGUILayout.PropertyField(mc.FindPropertyRelative("contrabandItem"), new GUIContent("Contraband Item"));
+                EditorGUILayout.PropertyField(mc.FindPropertyRelative("zoneGroup"), new GUIContent("Zone Group (ItemZone)"));
+                break;
+
+            case MinorCaseSubType.Brawl:
+                EditorGUILayout.PropertyField(mc.FindPropertyRelative("npcData"), new GUIContent("NPC Data (trống = random)"));
+                EditorGUILayout.PropertyField(mc.FindPropertyRelative("npcZone"), new GUIContent("NPC Zone (-1 = random)"));
+                break;
+        }
+    }
+
+    private static void Validate(SerializedProperty mc, MinorCaseSubType st)
+    {
+        switch (st)
+        {
+            case MinorCaseSubType.Contraband:
+                SerializedProperty item = mc.FindPropertyRelative("contrabandItem");
+                if (item.objectReferenceValue == null)
+                {
+                    EditorGUILayout.HelpBox("Chưa gán Contraband Item — vụ án sẽ không spawn gì.", MessageType.Warning);
+                }
+                else if (item.objectReferenceValue is Item it)
+                {
+                    if (it.haveLifeTime)
+                        EditorGUILayout.HelpBox("Item đang bật Have Life Time — hàng cấm sẽ biến mất sau một lúc và vụ án tính là thất bại. Nên tắt.", MessageType.Warning);
+                    if (it._itemType != ItemType.Evidence)
+                        EditorGUILayout.HelpBox("Item này không có Item Type = Evidence (vẫn dùng được, nhưng nên dùng Evidence).", MessageType.Info);
+                }
+                break;
+
+            case MinorCaseSubType.Brawl:
+                SerializedProperty npc = mc.FindPropertyRelative("npcData");
+                if (npc.objectReferenceValue is NpcData nd && nd.weapon == null)
+                    EditorGUILayout.HelpBox("NPC Data này không có weapon — NPC sẽ lao vào nhau nhưng không gây sát thương.", MessageType.Warning);
+                else if (npc.objectReferenceValue == null)
+                    EditorGUILayout.HelpBox("Trống → NPC random theo weight; loại không có weapon sẽ không gây sát thương trong ẩu đả.", MessageType.Info);
+                break;
+        }
+    }
+
+    /// <summary>
+    /// Đặt lại mọi field về mặc định. Phần tử mới thêm vào list nhân bản phần tử trước (hành vi của Unity),
+    /// nên DailyTaskEditor.AddTask gọi hàm này để task mới không dính dữ liệu của task cũ.
+    /// </summary>
+    public static void Reset(SerializedProperty mc)
+    {
+        mc.FindPropertyRelative("subType").enumValueIndex = (int)MinorCaseSubType.Pursuit;
+        mc.FindPropertyRelative("caseName").stringValue = "";
+        mc.FindPropertyRelative("announcement").stringValue = "";
+        mc.FindPropertyRelative("mapMarker").enumValueIndex = (int)MapMarkerMode.Entity;
+        mc.FindPropertyRelative("timeLimitHours").floatValue = 0f;
+        mc.FindPropertyRelative("rewardReputation").intValue = 10;
+        mc.FindPropertyRelative("failReputationPenalty").intValue = 5;
+        mc.FindPropertyRelative("amount").intValue = 1;
+        mc.FindPropertyRelative("npcZone").intValue = -1;
+        mc.FindPropertyRelative("npcData").objectReferenceValue = null;
+        mc.FindPropertyRelative("keepRunning").boolValue = true;
+        mc.FindPropertyRelative("contrabandItem").objectReferenceValue = null;
+        mc.FindPropertyRelative("zoneGroup").intValue = 0;
+    }
+}
+#endif

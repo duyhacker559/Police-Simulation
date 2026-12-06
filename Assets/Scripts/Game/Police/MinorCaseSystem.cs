@@ -1,0 +1,496 @@
+using Fusion;
+using System.Collections.Generic;
+using UnityEngine;
+
+/// <summary>
+/// Theo dõi các vụ án nhỏ (DailyTask type = MinorCase) đang chạy. Chỉ host làm việc; các máy khác chỉ nhận thông báo / uy tín như thường.
+/// DayNightCycle2D gọi Start* khi tới giờ của task và gọi Tick mỗi frame.
+///
+///  Pursuit    — spawn `amount` NPC tội phạm; xong khi TẤT CẢ đã được nộp ở đồn (Npc.Arrested). Hết giờ: số còn lại trốn thoát (despawn).
+///  Contraband — hàng cấm do DayNightCycle2D rải; xong khi nhặt (tịch thu) đủ (PlayerInventory gọi OnItemCollected). Hết giờ: hàng bị tẩu tán (despawn).
+///  Brawl      — spawn nhóm NPC gần nhau, liên tục lao vào đánh nhau; xong khi TẤT CẢ đã bị khống chế (Surrender / Down / bị mang / đã nộp).
+///               Hết giờ: nhóm giải tán (bỏ cờ tội phạm).
+///
+/// Minimap: theo MinorCaseData.mapMarker, mục tiêu được đánh dấu qua MapMarkers (Entity = bám theo từng mục tiêu,
+/// Location = một điểm ở trung tâm). Pursuit còn có marker "Destination" tại đồn cảnh sát khi có nghi phạm đang bị giữ.
+///
+/// Lưu ý: trạng thái nằm trong bộ nhớ host — host migration sẽ làm mất các vụ án đang dở.
+/// </summary>
+public static class MinorCaseSystem
+{
+    private class Case
+    {
+        public MinorCaseData data;
+        public string title;
+        public float hoursLeft = -1f;                          // < 0 = không giới hạn
+        public readonly List<Npc> npcs = new List<Npc>();      // Pursuit / Brawl: những NPC còn chưa xong
+        public readonly List<NetworkId> items = new List<NetworkId>();   // Contraband: hàng chưa bị nhặt
+        public int total, done, lost;
+
+        // Minimap (id từ MapMarkers, 0 = không có)
+        public readonly Dictionary<Npc, int> npcMarkers = new Dictionary<Npc, int>();
+        public readonly Dictionary<NetworkId, int> itemMarkers = new Dictionary<NetworkId, int>();
+        public int areaMarker;   // mapMarker = Location
+        public int destMarker;   // Pursuit: nơi cần đến (đồn cảnh sát)
+    }
+
+    private static readonly List<Case> cases = new List<Case>();
+    private static bool subscribed;
+    private static float checkTimer;
+    private const float CheckInterval = 1f;
+
+    /// <summary>Gói tội phạm rỗng dùng cho NPC của vụ án nhỏ: không rải đầu mối, không đồng hồ riêng (đồng hồ là của vụ án).</summary>
+    private static CriminalPackage _plainPackage;
+    private static CriminalPackage PlainPackage
+    {
+        get
+        {
+            if (_plainPackage == null)
+            {
+                _plainPackage = ScriptableObject.CreateInstance<CriminalPackage>();
+                _plainPackage.hideFlags = HideFlags.HideAndDontSave;
+                _plainPackage.caseName = "Minor case";
+                _plainPackage.timeLimitHours = 0f;
+            }
+            return _plainPackage;
+        }
+    }
+
+    public static int ActiveCount => cases.Count;
+
+    private static bool IsHost
+    {
+        get
+        {
+            var gm = GameManager.Instance;
+            return gm != null && gm.Runner != null && gm.Runner.IsServer && !HostMigrationManager.IsResuming;
+        }
+    }
+
+    /// <summary>Xoá mọi vụ án đang chạy (gọi khi bắt đầu phiên mới).</summary>
+    public static void Reset()
+    {
+        cases.Clear();
+        checkTimer = 0f;
+        MapMarkers.ClearAll();
+    }
+
+    // ── Bắt đầu vụ án ───────────────────────────────────────────────────
+
+    public static void StartPursuit(MinorCaseData mc)
+    {
+        if (!IsHost || mc == null) return;
+        NpcSpawner spawner = NpcSpawner.Instance;
+        if (spawner == null) { Debug.LogWarning("[MinorCase] Pursuit nhưng scene thiếu NpcSpawner."); return; }
+
+        Case c = NewCase(mc);
+        for (int i = 0; i < Mathf.Max(1, mc.amount); i++)
+        {
+            Npc npc = spawner.SpawnWanted(mc.npcData, mc.npcZone, PlainPackage);
+            if (npc == null) continue;
+            c.npcs.Add(npc);
+            FleeFromPlayers(npc);
+        }
+
+        if (c.npcs.Count == 0) { Debug.LogWarning($"[MinorCase] '{c.title}' (Pursuit): không spawn được NPC nào."); return; }
+        c.total = c.npcs.Count;
+        AddNpcMarkers(c, MapMarkerStyle.Suspect);
+        Begin(c, $"New case: {c.title}. {c.total} suspect(s) on the run — arrest them and take them to the police station.");
+    }
+
+    public static void StartBrawl(MinorCaseData mc)
+    {
+        if (!IsHost || mc == null) return;
+        NpcSpawner spawner = NpcSpawner.Instance;
+        if (spawner == null) { Debug.LogWarning("[MinorCase] Brawl nhưng scene thiếu NpcSpawner."); return; }
+
+        Case c = NewCase(mc);
+        Vector2? anchor = null;
+        for (int i = 0; i < Mathf.Max(2, mc.amount); i++)
+        {
+            Npc npc = spawner.SpawnWanted(mc.npcData, mc.npcZone, PlainPackage, anchor);
+            if (npc == null) continue;
+            c.npcs.Add(npc);
+            if (anchor == null) anchor = npc.transform.position;   // những NPC sau đứng quanh NPC đầu tiên
+        }
+
+        if (c.npcs.Count < 2)
+        {
+            Debug.LogWarning($"[MinorCase] '{c.title}' (Brawl): chỉ spawn được {c.npcs.Count} NPC, cần tối thiểu 2.");
+            foreach (Npc n in c.npcs) if (n != null) n.ClearCriminal();
+            return;
+        }
+        c.total = c.npcs.Count;
+        AddNpcMarkers(c, MapMarkerStyle.Danger);
+        Begin(c, $"New case: {c.title}. {c.total} people are brawling — break it up.");
+        // Đòn đánh đầu tiên được gán ở lần Tick kế tiếp (NPC cần một nhịp để khởi tạo xong)
+    }
+
+    /// <summary>`items` = NetworkId của các ItemObject hàng cấm đã spawn (DayNightCycle2D rải).</summary>
+    public static void StartContraband(MinorCaseData mc, List<NetworkId> items)
+    {
+        if (!IsHost || mc == null) return;
+        if (items == null || items.Count == 0) { Debug.LogWarning($"[MinorCase] '{mc.CaseTitle}' (Contraband): không có món hàng cấm nào được spawn."); return; }
+
+        Case c = NewCase(mc);
+        c.items.AddRange(items);
+        c.total = c.items.Count;
+        AddItemMarkers(c);
+        Begin(c, $"New case: {c.title}. Find and confiscate {c.total} piece(s) of contraband.");
+    }
+
+    private static Case NewCase(MinorCaseData mc)
+    {
+        return new Case
+        {
+            data = mc,
+            title = mc.CaseTitle,
+            hoursLeft = mc.timeLimitHours > 0f ? mc.timeLimitHours : -1f
+        };
+    }
+
+    private static void Begin(Case c, string defaultAnnouncement)
+    {
+        EnsureSubscribed();
+        cases.Add(c);
+
+        string text = string.IsNullOrWhiteSpace(c.data.announcement) ? defaultAnnouncement : c.data.announcement;
+        if (c.hoursLeft > 0f) text += $" Time limit: {c.hoursLeft:0.#} hours.";
+        Notify(text);
+    }
+
+    // ── Sự kiện từ ngoài ────────────────────────────────────────────────
+
+    private static void EnsureSubscribed()
+    {
+        if (subscribed) return;
+        subscribed = true;
+        Npc.Arrested += OnArrested;
+    }
+
+    private static void OnArrested(Npc npc, Player by)
+    {
+        if (!IsHost || npc == null) return;
+        for (int i = cases.Count - 1; i >= 0; i--)
+        {
+            Case c = cases[i];
+            if (c.data.subType != MinorCaseSubType.Pursuit) continue;
+            if (!c.npcs.Remove(npc)) continue;
+
+            RemoveNpcMarker(c, npc);
+            c.done++;
+            if (by != null && c.npcs.Count > 0)
+                by.Rpc_Toast($"{c.title}: {c.done}/{c.total} suspects arrested.");
+            CheckFinished(c);
+            return;
+        }
+    }
+
+    /// <summary>PlayerInventory gọi (host) ngay khi một người chơi nhặt một item. Nếu là hàng cấm của vụ án thì tính là đã tịch thu.</summary>
+    public static void OnItemCollected(NetworkId itemObject, Player by)
+    {
+        if (!IsHost) return;
+        for (int i = cases.Count - 1; i >= 0; i--)
+        {
+            Case c = cases[i];
+            if (c.data.subType != MinorCaseSubType.Contraband) continue;
+            if (!c.items.Remove(itemObject)) continue;
+
+            RemoveItemMarker(c, itemObject);
+            c.done++;
+            if (by != null && c.items.Count > 0)
+                by.Rpc_Toast($"{c.title}: contraband confiscated {c.done}/{c.total}.");
+            CheckFinished(c);
+            return;
+        }
+    }
+
+    // ── Vòng lặp (host) ─────────────────────────────────────────────────
+
+    /// <summary>DayNightCycle2D gọi mỗi frame. Đếm giờ trong game; mỗi giây kiểm tra tiến độ / điều khiển hành vi NPC.</summary>
+    public static void Tick(float dt)
+    {
+        if (cases.Count == 0 || !IsHost) return;
+
+        float gameHours = dt * DayNightCycle2D.timeScale * 24f / Mathf.Max(1f, DayNightCycle2D.DayDuration);
+        for (int i = cases.Count - 1; i >= 0; i--)
+        {
+            Case c = cases[i];
+            if (c.hoursLeft >= 0f)
+            {
+                c.hoursLeft -= gameHours;
+                if (c.hoursLeft <= 0f) { Fail(c); continue; }
+            }
+        }
+
+        checkTimer -= dt;
+        if (checkTimer > 0f) return;
+        checkTimer = CheckInterval;
+
+        for (int i = cases.Count - 1; i >= 0; i--)
+        {
+            Case c = cases[i];
+            switch (c.data.subType)
+            {
+                case MinorCaseSubType.Pursuit:    UpdatePursuit(c); break;
+                case MinorCaseSubType.Brawl:      UpdateBrawl(c); break;
+                case MinorCaseSubType.Contraband: UpdateContraband(c); break;
+            }
+        }
+    }
+
+    private static void UpdatePursuit(Case c)
+    {
+        // NPC biến mất mà không qua Arrested (admin xoá, trốn thoát...) = mất dấu nghi phạm
+        for (int i = c.npcs.Count - 1; i >= 0; i--)
+            if (!IsAlive(c.npcs[i])) { RemoveNpcMarker(c, c.npcs[i]); c.npcs.RemoveAt(i); c.lost++; }
+
+        UpdateDestinationMarker(c);
+
+        if (c.data.keepRunning)
+        {
+            foreach (Npc npc in c.npcs)
+                if (npc.State == NpcState.Idle && !npc.CarrierId.IsValid) FleeFromPlayers(npc);
+        }
+
+        CheckFinished(c);
+    }
+
+    private static void UpdateBrawl(Case c)
+    {
+        // NPC đã bị khống chế / biến mất thì ra khỏi danh sách
+        for (int i = c.npcs.Count - 1; i >= 0; i--)
+        {
+            Npc n = c.npcs[i];
+            if (!IsAlive(n)) { RemoveNpcMarker(c, n); c.npcs.RemoveAt(i); c.done++; continue; }
+            if (n.State == NpcState.Surrender || n.State == NpcState.Down || n.CarrierId.IsValid) { RemoveNpcMarker(c, n); c.npcs.RemoveAt(i); c.done++; }
+        }
+
+        // Những người còn đứng được (chưa bị khống chế) lao vào đánh người gần nhất trong nhóm
+        foreach (Npc npc in c.npcs)
+        {
+            if (npc.State != NpcState.Idle) continue;
+            Npc target = NearestOther(npc, c.npcs);
+            if (target != null) npc.StartBrawl(target);
+        }
+
+        CheckFinished(c);
+    }
+
+    private static void UpdateContraband(Case c)
+    {
+        // Hàng cấm biến mất mà không qua OnItemCollected (hết lifeTime, admin xoá...) = thất lạc
+        NetworkRunner runner = GameManager.Instance.Runner;
+        for (int i = c.items.Count - 1; i >= 0; i--)
+            if (!runner.TryFindObject(c.items[i], out NetworkObject _)) { RemoveItemMarker(c, c.items[i]); c.items.RemoveAt(i); c.lost++; }
+
+        CheckFinished(c);
+    }
+
+    // ── Kết thúc ────────────────────────────────────────────────────────
+
+    private static void CheckFinished(Case c)
+    {
+        if (!cases.Contains(c)) return;
+
+        int remaining = c.data.subType == MinorCaseSubType.Contraband ? c.items.Count : c.npcs.Count;
+        if (remaining > 0) return;
+
+        if (c.lost > 0) Fail(c); else Succeed(c);
+    }
+
+    private static void Succeed(Case c)
+    {
+        cases.Remove(c);
+        RemoveAllMarkers(c);
+        int rep = c.data.rewardReputation;
+        if (rep != 0) ReputationSystem.Add(rep, "Case solved: " + c.title);
+        Notify(rep != 0 ? $"Case solved: {c.title}. +{rep} reputation." : $"Case solved: {c.title}.");
+    }
+
+    private static void Fail(Case c)
+    {
+        cases.Remove(c);
+        RemoveAllMarkers(c);
+        CleanUp(c);
+
+        int penalty = c.data.failReputationPenalty;
+        if (penalty > 0) ReputationSystem.Add(-penalty, "Case unsolved: " + c.title);
+        Notify(penalty > 0 ? $"Case unsolved: {c.title}. -{penalty} reputation." : $"Case unsolved: {c.title}.");
+    }
+
+    /// <summary>Hết giờ / thất bại: những gì còn lại của vụ án biến mất hoặc trở lại bình thường.</summary>
+    private static void CleanUp(Case c)
+    {
+        NetworkRunner runner = GameManager.Instance.Runner;
+
+        switch (c.data.subType)
+        {
+            case MinorCaseSubType.Pursuit:
+                // Nghi phạm còn lại trốn thoát
+                foreach (Npc n in c.npcs)
+                    if (IsAlive(n)) runner.Despawn(n.Object);
+                break;
+
+            case MinorCaseSubType.Contraband:
+                // Hàng chưa tịch thu bị tẩu tán
+                foreach (NetworkId id in c.items)
+                    if (runner.TryFindObject(id, out NetworkObject no)) runner.Despawn(no);
+                break;
+
+            case MinorCaseSubType.Brawl:
+                // Nhóm giải tán: không còn là tội phạm
+                foreach (Npc n in c.npcs)
+                    if (IsAlive(n)) n.ClearCriminal();
+                break;
+        }
+        c.npcs.Clear();
+        c.items.Clear();
+    }
+
+    // ── Minimap (MapMarkers) ────────────────────────────────────────────
+
+    /// <summary>Pursuit / Brawl: đánh dấu các NPC của vụ án theo mapMarker (Entity = từng NPC, Location = một điểm ở trung tâm).</summary>
+    private static void AddNpcMarkers(Case c, MapMarkerStyle style)
+    {
+        switch (c.data.mapMarker)
+        {
+            case MapMarkerMode.Entity:
+                foreach (Npc n in c.npcs)
+                {
+                    int id = MapMarkers.AddEntity(n.Object, style);
+                    if (id != 0) c.npcMarkers[n] = id;
+                }
+                break;
+
+            case MapMarkerMode.Location:
+                Vector2 sum = Vector2.zero;
+                foreach (Npc n in c.npcs) sum += (Vector2)n.transform.position;
+                c.areaMarker = MapMarkers.AddLocation(sum / Mathf.Max(1, c.npcs.Count), style);
+                break;
+        }
+    }
+
+    /// <summary>Contraband: đánh dấu các món hàng cấm theo mapMarker.</summary>
+    private static void AddItemMarkers(Case c)
+    {
+        NetworkRunner runner = GameManager.Instance.Runner;
+
+        switch (c.data.mapMarker)
+        {
+            case MapMarkerMode.Entity:
+                foreach (NetworkId itemId in c.items)
+                {
+                    if (!runner.TryFindObject(itemId, out NetworkObject no)) continue;
+                    int id = MapMarkers.AddEntity(no, MapMarkerStyle.Item);
+                    if (id != 0) c.itemMarkers[itemId] = id;
+                }
+                break;
+
+            case MapMarkerMode.Location:
+                Vector2 sum = Vector2.zero;
+                int count = 0;
+                foreach (NetworkId itemId in c.items)
+                {
+                    if (!runner.TryFindObject(itemId, out NetworkObject no)) continue;
+                    sum += (Vector2)no.transform.position;
+                    count++;
+                }
+                if (count > 0) c.areaMarker = MapMarkers.AddLocation(sum / count, MapMarkerStyle.Item);
+                break;
+        }
+    }
+
+    /// <summary>Pursuit: có nghi phạm đang bị giữ / bị mang → hiện "nơi cần đến" ở đồn cảnh sát; hết thì bỏ.</summary>
+    private static void UpdateDestinationMarker(Case c)
+    {
+        if (c.data.mapMarker == MapMarkerMode.None) return;
+
+        bool anyHeld = false;
+        foreach (Npc n in c.npcs)
+            if (n.State == NpcState.Surrender || n.CarrierId.IsValid) { anyHeld = true; break; }
+
+        if (anyHeld && c.destMarker == 0)
+        {
+            DropOffZone station = DropOffZone.FindByType(DropOffZone.ZoneType.PoliceStation);
+            if (station != null) c.destMarker = MapMarkers.AddLocation(station.transform.position, MapMarkerStyle.Destination);
+        }
+        else if (!anyHeld && c.destMarker != 0)
+        {
+            MapMarkers.Remove(c.destMarker);
+            c.destMarker = 0;
+        }
+    }
+
+    private static void RemoveNpcMarker(Case c, Npc npc)
+    {
+        if (npc != null && c.npcMarkers.TryGetValue(npc, out int id))
+        {
+            MapMarkers.Remove(id);
+            c.npcMarkers.Remove(npc);
+        }
+    }
+
+    private static void RemoveItemMarker(Case c, NetworkId item)
+    {
+        if (c.itemMarkers.TryGetValue(item, out int id))
+        {
+            MapMarkers.Remove(id);
+            c.itemMarkers.Remove(item);
+        }
+    }
+
+    private static void RemoveAllMarkers(Case c)
+    {
+        foreach (int id in c.npcMarkers.Values) MapMarkers.Remove(id);
+        foreach (int id in c.itemMarkers.Values) MapMarkers.Remove(id);
+        if (c.areaMarker != 0) MapMarkers.Remove(c.areaMarker);
+        if (c.destMarker != 0) MapMarkers.Remove(c.destMarker);
+        c.npcMarkers.Clear();
+        c.itemMarkers.Clear();
+        c.areaMarker = c.destMarker = 0;
+    }
+
+    // ── Tiện ích ────────────────────────────────────────────────────────
+
+    private static bool IsAlive(Npc n) => n != null && n.Object != null && n.Object.IsValid;
+
+    private static void Notify(string text)
+    {
+        if (GameManager.Instance != null) GameManager.Instance.NotifyAll(text);
+    }
+
+    private static Npc NearestOther(Npc self, List<Npc> group)
+    {
+        Npc best = null;
+        float bestSqr = float.MaxValue;
+        foreach (Npc other in group)
+        {
+            if (other == null || other == self || !IsAlive(other)) continue;
+            if (other.State == NpcState.Surrender || other.State == NpcState.Down || other.CarrierId.IsValid) continue;
+            float d = ((Vector2)other.transform.position - (Vector2)self.transform.position).sqrMagnitude;
+            if (d < bestSqr) { bestSqr = d; best = other; }
+        }
+        return best;
+    }
+
+    /// <summary>Cho NPC bỏ chạy khỏi người chơi còn đứng được gần nhất (không có người chơi thì chạy khỏi chính vị trí của mình).</summary>
+    private static void FleeFromPlayers(Npc npc)
+    {
+        if (!IsAlive(npc)) return;
+        Vector2 from = npc.transform.position;
+        float bestSqr = float.MaxValue;
+
+        if (Game.g_players != null)
+        {
+            foreach (Transform t in Game.g_players.transform)
+            {
+                Player p = t.GetComponent<Player>();
+                if (p == null || p.fallen) continue;
+                float d = ((Vector2)p.transform.position - (Vector2)npc.transform.position).sqrMagnitude;
+                if (d < bestSqr) { bestSqr = d; from = p.transform.position; }
+            }
+        }
+        npc.Flee(from);
+    }
+}

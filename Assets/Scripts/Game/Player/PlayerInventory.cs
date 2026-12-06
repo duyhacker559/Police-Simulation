@@ -604,6 +604,9 @@ public class PlayerInventory : NetworkBehaviour
                         }
                         if (toast != null) player.Rpc_Toast(toast);
 
+                        // Minor Case (Contraband): nhặt hàng cấm = tịch thu, cộng vào tiến độ vụ án
+                        MinorCaseSystem.OnItemCollected(item.GetComponent<NetworkObject>().Id, player);
+
                         string json = new ItemInstanceSender(itemData).ToJson();
                         AddItem(itemData);
                         Runner.Despawn(item.gameObject.GetComponent<NetworkObject>());

@@ -200,7 +200,60 @@ public class DayNightCycle2D : NetworkBehaviour
             case DailyTaskType.SpawnNPC:
                 SpawnCriminalNpcs(task);
                 break;
+
+            case DailyTaskType.MinorCase:
+                RunMinorCase(task.minorCase);
+                break;
         }
+    }
+
+    // ── Minor Case (host) ────────────────────────────────────────────────
+    // Theo dõi tiến độ / hoàn thành / hết giờ do MinorCaseSystem lo; ở đây chỉ khởi động theo subType.
+
+    private void RunMinorCase(MinorCaseData mc)
+    {
+        if (mc == null) return;
+
+        switch (mc.subType)
+        {
+            case MinorCaseSubType.Pursuit:
+                MinorCaseSystem.StartPursuit(mc);
+                break;
+
+            case MinorCaseSubType.Contraband:
+                StartContraband(mc);
+                break;
+
+            case MinorCaseSubType.Brawl:
+                MinorCaseSystem.StartBrawl(mc);
+                break;
+        }
+    }
+
+    /// <summary>Contraband: rải `amount` món hàng cấm ngẫu nhiên trong ItemZone của zone group rồi giao cho MinorCaseSystem theo dõi.</summary>
+    private void StartContraband(MinorCaseData mc)
+    {
+        if (mc.contrabandItem == null) { Debug.LogWarning($"[DayNightCycle2D] Minor Case '{mc.CaseTitle}' (Contraband) chưa gán Contraband Item."); return; }
+        if (!ValidZoneGroup(mc.zoneGroup)) return;
+
+        List<Transform> zones = zoneGroups[mc.zoneGroup].ItemZone;
+        if (zones == null || zones.Count == 0) { Debug.LogWarning($"[DayNightCycle2D] zoneGroup {mc.zoneGroup} chưa có ItemZone."); return; }
+
+        string info = mc.CaseTitle;
+        if (info.Length > 60) info = info.Substring(0, 60);   // cùng giới hạn với CriminalSystem.SpawnClues
+
+        var spawned = new List<NetworkId>();
+        for (int i = 0; i < Mathf.Max(1, mc.amount); i++)
+        {
+            BoxCollider2D box = zones[UnityEngine.Random.Range(0, zones.Count)].GetComponent<BoxCollider2D>();
+            if (box == null) continue;
+
+            var inst = new ItemInstance(mc.contrabandItem, 0, 1) { caseInfo = info };
+            NetworkObject obj = GameManager.SpawnClueItem(inst, GetRandomPositionInBarrier(box, new Vector2(0.1f, 0.1f)));
+            if (obj != null) spawned.Add(obj.Id);
+        }
+
+        MinorCaseSystem.StartContraband(mc, spawned);
     }
 
     private bool ValidZoneGroup(int zoneGroup)
@@ -281,6 +334,7 @@ public class DayNightCycle2D : NetworkBehaviour
         {
             currentDay = 1;
             LoopCount  = 1;
+            MinorCaseSystem.Reset();
             hour       = 0;
             minute     = 0;
         }
@@ -292,6 +346,7 @@ public class DayNightCycle2D : NetworkBehaviour
 
         timeOfDay  += (24f / dayDuration) * Time.deltaTime * timeScale;
         DayDuration = dayDuration;
+        MinorCaseSystem.Tick(Time.deltaTime);   // host: đếm giờ + kiểm tra tiến độ các vụ án nhỏ
         int cycle = CycleLength;
         int newLoop = (Mathf.Max(1, currentDay) - 1) / cycle + 1;
         if (newLoop != LoopCount)

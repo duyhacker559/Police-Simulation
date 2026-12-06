@@ -20,6 +20,9 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
 {
     public static readonly List<Npc> All = new List<Npc>();
 
+    /// <summary>Host: bắn khi một tội phạm được nộp ở đồn cảnh sát (trước khi NPC bị despawn). MinorCaseSystem dùng để đếm tiến độ.</summary>
+    public static event System.Action<Npc, Player> Arrested;
+
     public NpcData data;
     public LayerMask obstacleMask;       // tường/vật cản chắn tầm nhìn
 
@@ -810,6 +813,19 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
         WeaponDrawn = data.weapon != null;
     }
 
+    /// <summary>Host (MinorCaseSystem): NPC lao vào đánh `opponent` (ẩu đả NPC với NPC). Bỏ qua nếu NPC đang Surrender / Down / bị mang.</summary>
+    public void StartBrawl(Npc opponent)
+    {
+        if (!Object.HasStateAuthority || data == null || opponent == null || opponent == this) return;
+        if (State == NpcState.Down || State == NpcState.Surrender || CarrierId.IsValid) return;
+
+        HealthSystem target = opponent.GetComponent<HealthSystem>();
+        if (target == null || target.CurrentHealth <= 0f) return;
+
+        if (State == NpcState.Talking) EndTalking("");
+        StartAggro(target);
+    }
+
     public void Flee(Vector2 from)
     {
         if (!Object.HasStateAuthority) return;
@@ -1231,6 +1247,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
             {
                 ReputationSystem.Add(data.arrestReputation, "Arrested " + DisplayName, by);
                 by.Rpc_Toast($"{DisplayName} arrested. +{data.arrestReputation} reputation.");
+                Arrested?.Invoke(this, by);
                 Runner.Despawn(Object);
             }
             else if (ForcedSurrender)
