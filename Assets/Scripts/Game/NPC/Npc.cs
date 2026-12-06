@@ -16,12 +16,30 @@ public enum NpcState { Idle, Talking, Fleeing, Aggro, Surrender, Down }
 /// Con (tuỳ chọn, tìm theo tên): "Model" (có "LegL","LegR"), "Main" (tay) chứa "Item".
 /// </summary>
 [RequireComponent(typeof(NavMeshAgent), typeof(HealthSystem), typeof(Rigidbody2D))]
-public class Npc : NetworkBehaviour, IInteractable, IStunnable
+public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
 {
     public static readonly List<Npc> All = new List<Npc>();
 
+    /// <summary>Host: bắn khi một tội phạm được nộp ở đồn cảnh sát (trước khi NPC bị despawn). MinorCaseSystem dùng để đếm tiến độ.</summary>
+    public static event System.Action<Npc, Player> Arrested;
+
     public NpcData data;
     public LayerMask obstacleMask;       // tường/vật cản chắn tầm nhìn
+
+    [Tooltip("Số càng lớn → chân bước càng chậm so với tốc độ di chuyển (trước đây nằm trong NpcData)")]
+    public float feetStep = 2f;
+
+    [Header("Đi dạo (chọn hướng ngẫu nhiên + CircleCast tới barrier)")]
+    [Tooltip("Layer barrier chặn đường đi dạo. Trống = dùng obstacleMask")]
+    public LayerMask wanderBarrierMask;
+    [Tooltip("Bán kính CircleCast ≈ nửa bề rộng NPC")]
+    public float wanderProbeRadius = 0.35f;
+    [Tooltip("Quãng đi dạo tối thiểu (hướng bị barrier chặn gần hơn mức này thì bỏ, chọn hướng khác)")]
+    public float wanderMinDistance = 3f;
+    [Tooltip("Số hướng ngẫu nhiên thử mỗi lần chọn điểm; chọn điểm xa NPC khác nhất")]
+    [Min(1)] public int wanderAttempts = 8;
+    [Tooltip("Điểm cách mọi NPC khác (và điểm đến của họ) từ mức này trở lên thì nhận luôn")]
+    public float wanderSpacing = 4f;
     public float interactRange = 2f;
 
     [Header("On-top display (cấu trúc giống Player.onTopDisplay)")]
@@ -33,13 +51,17 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
     public float chatHoldTime = 0f;
     [Tooltip("Giữ phím bao lâu (giây) để nhấc / thả NPC")]
     public float carryHoldTime = 0.8f;
+    [Tooltip("Phím ép NPC đầu hàng (bắt giữ) — khác interactKey vì NPC Idle đã dùng interactKey để chat")]
+    public KeyCode detainKey = KeyCode.Q;
+    [Tooltip("Giữ phím bao lâu (giây) để ép NPC đầu hàng")]
+    public float detainHoldTime = 1.2f;
     public float handRadius = 0.5f;
 
     [Header("Rig dùng chung (1 prefab cho mọi NpcData — skin theo NpcData, giống Player)")]
     [Tooltip("Animator Body + tay (Override Controller) + ItemR/ItemL. Có component này và Animator Body thì NPC dùng Animator thay cho chân/tay code cũ. Trống = tự tìm trong con")]
     [SerializeField] private CharacterAnimDriver rig;
     [Tooltip("Slot skin (SpriteRenderer). Trống = tự tìm theo tên Head / Hair / Body")]
-    [SerializeField] private Transform skinHead;
+    [SerializeField] private Transform skinHead;   // chỉ để tắt Head sprite (body đã có đầu)
     [SerializeField] private Transform skinHair;
     [SerializeField] private Transform skinBody;
     [SerializeField] private Transform skinLegL;
@@ -67,10 +89,17 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
     [Networked] public float Bravery { get; set; }
     [Networked] public int Guilt { get; set; }          // điểm đầu mối đã thu thập (đủ detectThreshold là bị phát hiện)
     [Networked] public NetworkString<_32> NpcName { get; set; }   // tên 2 chữ duy nhất, vd "Lee Brown"
+    // Ngoại hình (host gán trong NpcSpawner.AssignIdentity, replicate để mọi máy vẽ giống nhau). -1 = giữ sprite prefab
+    [Networked] public int Gender { get; set; }        // NpcGender
+    [Networked] public int OutfitIndex { get; set; }   // NpcGenderProfile.outfits (body + tay)
+    [Networked] public int LegIndex { get; set; }
+    [Networked] public int HairIndex { get; set; }
     [Networked] public int Ammo { get; set; }
     [Networked] public NetworkBool WeaponDrawn { get; set; }
     [Networked] public Vector2 AimPos { get; set; }
     [Networked] public NetworkId CarrierId { get; set; }
+    /// <summary>true = NPC đang đầu hàng do người chơi ÉP (không tự đầu hàng). Hết đầu hàng khi bị thả ngoài vùng drop off.</summary>
+    [Networked] public NetworkBool ForcedSurrender { get; set; }
     [Networked] public NetworkBool CarriedFacingRight { get; set; }   // người mang đang nhìn sang phải (để mọi máy lật NPC đúng hướng)
     [Networked] public NetworkBool IsStunned { get; set; }   // để mọi máy phát anim Stunned
 
@@ -163,7 +192,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
     }
 
     /// <summary>Host gọi trong onBeforeSpawned (GameManager.SpawnNpc).</summary>
-    public void InitOnSpawn(string id, bool? criminal, List<string> evidence)
+    public void InitOnSpawn(string id, bool? criminal, List<string> evidence, CriminalPackage package = null)
     {
         NpcID = id;
         NpcData d = Game.GetNpcData(id);
@@ -182,7 +211,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
         if (criminal == true)
         {
             pendingCriminal = true;     // xử lý ở tick đầu tiên, khi object đã spawn xong
-            pendingPackage = CriminalSystem.Instance != null ? CriminalSystem.Instance.defaultPackage : null;
+            pendingPackage = package != null ? package : (CriminalSystem.Instance != null ? CriminalSystem.Instance.defaultPackage : null);
         }
     }
 
@@ -195,8 +224,11 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
         if (data == null) { Debug.LogError("[Npc] Unknown NpcID: " + NpcID); return; }
 
         if (!All.Contains(this)) All.Add(this);
+        PromptSystem.Register(this);
+        _detainPrompt = new DetainPrompt(this);
+        PromptSystem.Register(_detainPrompt);
         ApplySkin();
-        // NPC được tương tác qua canvas trên đầu (PlayerInventory), không qua InteractionSystem chung.
+        // Gợi ý tương tác do PromptSystem lo (vòng sáng dưới chân + dòng phím trên PromptHUD), không qua InteractionSystem chung.
         BuildWeaponModel();
 
         if (Object.HasStateAuthority) health.Damaged += OnDamaged;
@@ -205,6 +237,8 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
     public override void Despawned(NetworkRunner runner, bool hasState)
     {
         All.Remove(this);
+        PromptSystem.Unregister(this);
+        if (_detainPrompt != null) { PromptSystem.Unregister(_detainPrompt); _detainPrompt = null; }
         if (health != null) health.Damaged -= OnDamaged;
         if (hasState) RemoveClues(runner);
     }
@@ -212,6 +246,8 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
     private void OnDestroy()
     {
         All.Remove(this);
+        PromptSystem.Unregister(this);
+        if (_detainPrompt != null) { PromptSystem.Unregister(_detainPrompt); _detainPrompt = null; }
     }
 
     private void Start()
@@ -273,6 +309,12 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
     {
         if (!Object.HasStateAuthority || data == null) return;
 
+        // Giới hạn thời gian tìm ra tội phạm (giờ trong game)
+        deadlinePkg = pkg;
+        deadlineLeft = pkg != null && pkg.timeLimitHours > 0f ? pkg.timeLimitHours : -1f;
+        if (deadlineLeft > 0f)
+            GameManager.Instance.NotifyAll($"New case: {pkg.CaseName}. Find the suspect within {pkg.timeLimitHours:0.#} hours.");
+
         RemoveClues(Runner);
         IsCriminal = true;
         Guilt = 0;
@@ -290,6 +332,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
     public void ClearCriminal()
     {
         if (!Object.HasStateAuthority) return;
+        deadlineLeft = -1f; deadlinePkg = null;
         RemoveClues(Runner);
         IsCriminal = false;
         Guilt = 0;
@@ -306,6 +349,47 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
     public void AddClue(ClueData clue, NetworkId worldObject)
     {
         if (clue != null) clues.Add(new ClueState { data = clue, worldObject = worldObject });
+    }
+
+    /// <summary>
+    /// Host: người chơi nhặt một item đầu mối (ItemObject). Tìm NPC đang giữ đầu mối đó và cộng điểm. Trả về true nếu khớp.
+    /// Chỉ tính một lần: PlayerInventory đánh dấu ItemInstance.clueClaimed nên nhặt lại / bán rồi mua lại không cộng nữa.
+    /// </summary>
+    public static bool ClaimClueItem(NetworkId itemObject, Player by)
+    {
+        for (int i = 0; i < All.Count; i++)
+        {
+            Npc npc = All[i];
+            if (npc == null || npc.Object == null || !npc.Object.IsValid || !npc.Object.HasStateAuthority) continue;
+            if (npc.clues.Exists(x => x.worldObject == itemObject))
+            {
+                npc.CollectClue(itemObject, by);
+                return true;
+            }
+        }
+        return false;
+    }
+
+    // Đồng hồ giới hạn thời gian (host): giờ trong game còn lại, < 0 = không có
+    private float deadlineLeft = -1f;
+    private CriminalPackage deadlinePkg;
+
+    private void TickDeadline(float dt)
+    {
+        if (deadlineLeft < 0f || !IsCriminal || CarrierId.IsValid) return;   // đang bị mang đi: tạm dừng
+
+        deadlineLeft -= dt * DayNightCycle2D.timeScale * 24f / Mathf.Max(1f, DayNightCycle2D.DayDuration);
+        if (deadlineLeft > 0f) return;
+
+        deadlineLeft = -1f;
+        CriminalPackage pkg = deadlinePkg;
+        int penalty = pkg != null ? pkg.failReputationPenalty : 0;
+        string caseName = pkg != null ? pkg.CaseName : "case";
+
+        if (penalty > 0) ReputationSystem.Add(-penalty, "Case unsolved: " + caseName);
+        GameManager.Instance.NotifyAll($"Case unsolved: {caseName}. The suspect got away. -{penalty} reputation.");
+
+        if (pkg == null || pkg.escapeOnTimeout) Runner.Despawn(Object);   // Despawned → RemoveClues: đầu mối còn trên đất biến mất
     }
 
     /// <summary>ClueObject gọi khi người chơi nhặt đầu mối ngoài thế giới.</summary>
@@ -340,6 +424,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
     private void OnDetected(Player by)
     {
         detected = true;
+        if (deadlinePkg != null && deadlinePkg.deadlineEnd == CriminalPackage.DeadlineEnd.Detected) deadlineLeft = -1f;   // đã tìm ra
         RemoveClues(Runner);
 
         if (State == NpcState.Down || State == NpcState.Surrender) return;
@@ -377,6 +462,8 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
         }
 
         float dt = Runner.DeltaTime;
+        TickDeadline(dt);
+        if (Object == null || !Object.IsValid) return;   // vừa trốn thoát (despawn)
         stunTimer -= dt;
         IsStunned = stunTimer > 0f;
         attackTimer -= dt;
@@ -624,6 +711,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
         }
 
         State = s;
+        if (s != NpcState.Surrender || !_forcing) ForcedSurrender = false;   // tự đầu hàng / đổi state khác → không còn là 'bị ép'
         stateTimer = 0f;
         hasDest = false;
         lostTimer = 0f;
@@ -725,6 +813,19 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
         WeaponDrawn = data.weapon != null;
     }
 
+    /// <summary>Host (MinorCaseSystem): NPC lao vào đánh `opponent` (ẩu đả NPC với NPC). Bỏ qua nếu NPC đang Surrender / Down / bị mang.</summary>
+    public void StartBrawl(Npc opponent)
+    {
+        if (!Object.HasStateAuthority || data == null || opponent == null || opponent == this) return;
+        if (State == NpcState.Down || State == NpcState.Surrender || CarrierId.IsValid) return;
+
+        HealthSystem target = opponent.GetComponent<HealthSystem>();
+        if (target == null || target.CurrentHealth <= 0f) return;
+
+        if (State == NpcState.Talking) EndTalking("");
+        StartAggro(target);
+    }
+
     public void Flee(Vector2 from)
     {
         if (!Object.HasStateAuthority) return;
@@ -813,24 +914,60 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
             transform);
     }
 
-    // ── Skin theo NpcData (giống Player.ApplyClass): sprite null = giữ nguyên của prefab ──
+    // ── Skin theo giới tính + outfit (NpcGenderProfile). NpcData chỉ còn là thuộc tính. Sprite null = giữ của prefab ──
     private void ApplySkin()
     {
         if (data == null) return;
-        SetSprite(data.headSprite, skinHead != null ? skinHead : FindChild("Head"));
-        SetSprite(data.hairSprite, skinHair != null ? skinHair : FindChild("Hair"));
-        SetSprite(data.bodySprite, skinBody != null ? skinBody : FindChild("Body"));
-        SetSprite(data.legSprite, skinLegL != null ? skinLegL : legL);
-        SetSprite(data.legSprite, skinLegR != null ? skinLegR : legR);
+
+        // Body đã có đầu → tắt Head sprite của prefab
+        Transform head = skinHead != null ? skinHead : FindChild("Head");
+        if (head != null) { var hsr = head.GetComponent<SpriteRenderer>(); if (hsr != null) hsr.enabled = false; }
+
+        NpcGender g = (NpcGender)(byte)Mathf.Clamp(Gender, 0, 255);
+        NpcGenderProfile profile = NpcSpawner.Instance != null ? NpcSpawner.Instance.GetProfile(g) : Game.GetGenderProfile(g);
+        NpcOutfit outfit = profile != null ? profile.GetOutfit(OutfitIndex) : null;
+
+        ApplyHair(profile);
+
+        // Body + tay luôn cùng một outfit
+        SetSprite(outfit != null ? outfit.bodySprite : null, skinBody != null ? skinBody : FindChild("Body"));
+        Sprite hand = outfit != null ? outfit.handSprite : null;
         if (skinHandL != null || skinHandR != null)
         {
-            SetSprite(data.handSprite, skinHandL);
-            SetSprite(data.handSprite, skinHandR);
+            SetSprite(hand, skinHandL);
+            SetSprite(hand, skinHandR);
         }
-        else SetSprite(data.handSprite, mainHand);
+        else SetSprite(hand, mainHand);
 
-        // Controller Body theo data (giống PlayerClass.animatorController); trống = giữ controller của prefab
-        if (rig != null && data.animatorController != null) rig.SetBodyController(data.animatorController);
+        Sprite leg = profile != null ? profile.GetLeg(LegIndex) : null;
+        SetSprite(leg, skinLegL != null ? skinLegL : legL);
+        SetSprite(leg, skinLegR != null ? skinLegR : legR);
+
+        // Controller Body theo outfit; outfit không có = giữ controller của prefab
+        if (rig != null && outfit != null && outfit.animatorController != null) rig.SetBodyController(outfit.animatorController);
+    }
+
+    private void ApplyHair(NpcGenderProfile profile)
+    {
+        Transform hair = skinHair != null ? skinHair : FindChild("Hair");
+        if (hair == null) { Debug.LogWarning("[Npc] Prefab NPC không có object con tên 'Hair' (hoặc chưa gán skinHair) — NPC sẽ không có tóc.", this); return; }
+
+        Sprite sprite = profile != null ? profile.GetHair(HairIndex) : null;
+        if (sprite == null)
+        {
+            if (profile == null) Debug.LogWarning("[Npc] Không tìm thấy NpcGenderProfile cho Gender=" + Gender + " — kiểm tra ô male/female trên NpcSpawner.", this);
+            else if (profile.hairs.Count == 0) Debug.LogWarning("[Npc] NpcGenderProfile '" + profile.name + "' chưa có sprite tóc (hairs trống) — bấm Import trên profile.", this);
+            return;
+        }
+
+        SpriteRenderer sr = hair.GetComponent<SpriteRenderer>();
+        if (sr == null) sr = hair.GetComponentInChildren<SpriteRenderer>(true);
+        if (sr == null) { Debug.LogWarning("[Npc] 'Hair' không có SpriteRenderer.", this); return; }
+
+        sr.sprite = sprite;
+        sr.enabled = true;                              // prefab có thể để tắt vì trước đây chưa có sprite
+        sr.gameObject.SetActive(true);
+        for (Transform t = sr.transform.parent; t != null && t != transform; t = t.parent) t.gameObject.SetActive(true);
     }
 
     private static void SetSprite(Sprite s, Transform t)
@@ -876,43 +1013,67 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
         rb.linearVelocity = (next - rb.position).normalized * speed;
     }
 
-    /// <summary>Điểm đến khi đi dạo: node gần trong bán kính wander (hoặc node gần nhất), không có node thì điểm ngẫu nhiên.</summary>
+    /// <summary>
+    /// Điểm đến khi đi dạo: chọn hướng ngẫu nhiên, CircleCast (bán kính wanderProbeRadius) theo hướng đó tới tối đa
+    /// wanderRadius; chạm barrier thì dừng ngay trước barrier. Lấy vài ứng viên rồi chọn điểm xa các NPC khác nhất
+    /// để NPC tản ra thay vì dồn về cùng một node. Node của spawner chỉ còn dùng cho chạy trốn.
+    /// </summary>
     private bool PickWanderDestination(out Vector2 result)
     {
         NpcSpawner spawner = NpcSpawner.Instance;
-        Transform skip = lastNode;
+        LayerMask mask = wanderBarrierMask.value != 0 ? wanderBarrierMask : obstacleMask;
+        float maxDist = Mathf.Max(1f, data.wanderRadius);
+        float minDist = Mathf.Min(wanderMinDistance, maxDist);
 
-        // Thử nhiều ứng viên; chỉ nhận điểm nằm trên NavMesh, đủ xa và THỰC SỰ đi tới được
-        for (int attempt = 0; attempt < 8; attempt++)
+        bool found = false;
+        Vector2 best = rb.position;
+        float bestScore = float.MinValue;
+
+        for (int attempt = 0; attempt < wanderAttempts; attempt++)
         {
-            Vector2 cand;
-            bool ok;
+            Vector2 dir = Random.insideUnitCircle.normalized;
+            if (dir.sqrMagnitude < 0.01f) continue;
 
-            if (spawner != null && spawner.HasNodes && attempt < 5)
-            {
-                Transform node = spawner.PickWanderNode(rb.position, data.wanderRadius, skip, ZoneIndex);
-                if (node == null) { skip = null; continue; }
-                skip = node;                                      // ứng viên bị loại sẽ không bị chọn lại
-                ok = SnapToNavMesh(node.position, out cand);
-                if (ok && IsReachable(rb.position, cand)) { lastNode = node; result = cand; return true; }
-                continue;
-            }
+            float dist = Random.Range(minDist, maxDist);
+            RaycastHit2D hit = Physics2D.CircleCast(rb.position, wanderProbeRadius, dir, dist, mask);
+            if (hit.collider != null) dist = Mathf.Max(0f, hit.distance - 0.05f);   // dừng sát barrier
+            if (dist < minDist) continue;                                         // hướng bị chặn quá gần → thử hướng khác
 
-            if (spawner != null && spawner.TryGetZonePoint(ZoneIndex, out Vector2 zonePoint))
-                ok = SnapToNavMesh(zonePoint, out cand);
-            else
-            {
-                // Điểm ngẫu nhiên trong vòng bán kính wander, tránh điểm quá gần chỗ đang đứng
-                float r = Random.Range(data.wanderRadius * 0.4f, Mathf.Max(1f, data.wanderRadius));
-                Vector2 p = rb.position + Random.insideUnitCircle.normalized * r;
-                ok = SnapToNavMesh(p, out cand);
-            }
+            Vector2 p = rb.position + dir * dist;
+            if (!SnapToNavMesh(p, out Vector2 cand)) continue;
+            if (Vector2.Distance(rb.position, cand) < minDist * 0.5f) continue;
+            if (spawner != null && !spawner.IsNearZone(cand, ZoneIndex, spawner.zoneWanderMargin)) continue;
+            if (!IsReachable(rb.position, cand)) continue;
 
-            if (ok && Vector2.Distance(rb.position, cand) > 1f && IsReachable(rb.position, cand)) { result = cand; return true; }
+            // Điểm càng xa NPC khác (vị trí + điểm đến của họ) càng tốt
+            float score = NearestOtherNpcDistance(cand);
+            if (score > bestScore) { bestScore = score; best = cand; found = true; }
+            if (score >= wanderSpacing) break;                                    // đã đủ thưa, không cần thử tiếp
         }
+
+        if (found) { result = best; return true; }
+
+        // Không hướng nào dùng được (kẹt giữa các barrier): điểm ngẫu nhiên trong zone
+        if (spawner != null && spawner.TryGetZonePoint(ZoneIndex, out Vector2 zonePoint) &&
+            SnapToNavMesh(zonePoint, out Vector2 zc) && Vector2.Distance(rb.position, zc) > 1f && IsReachable(rb.position, zc))
+        { result = zc; return true; }
 
         result = rb.position;
         return false;
+    }
+
+    private float NearestOtherNpcDistance(Vector2 p)
+    {
+        float best = float.MaxValue;
+        for (int i = 0; i < All.Count; i++)
+        {
+            Npc n = All[i];
+            if (n == null || n == this) continue;
+            float d = Vector2.Distance(p, n.rb != null ? n.rb.position : (Vector2)n.transform.position);
+            if (d < best) best = d;
+            if (n.hasDest) { d = Vector2.Distance(p, n.dest); if (d < best) best = d; }
+        }
+        return best;
     }
 
     private NavMeshPath _wanderPath;
@@ -974,7 +1135,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
         {
             // Người mang đang lái xe → NPC ngồi ghế khách, quay theo hướng xe
             CarriedFacingRight = veh.FacingRight;
-            p = veh.PassengerPosition;
+            p = veh.PassengerTickPosition;   // logic tick (host)
         }
         else
         {
@@ -1012,7 +1173,70 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
         {
             DropOffZone zone = DropOffZone.Find(rb.position);
             if (zone != null) Deliver(zone.zone, p);
+            else if (State == NpcState.Surrender && ForcedSurrender) ReleaseDetained(p);   // thả ngoài vùng drop off → hết bị ép
         }
+    }
+
+    // ── Bắt giữ (ép đầu hàng) ──
+    private bool _forcing;
+    private DetainPrompt _detainPrompt;
+
+    /// <summary>Host: ép NPC (Idle / Fleeing) vào trạng thái đầu hàng. Sau đó nhấc bằng prompt Carry như bình thường.</summary>
+    public void Detain(Player by)
+    {
+        if (!Object.HasStateAuthority || !CanDetain(by)) return;
+        if (State == NpcState.Talking) EndTalking("");
+        _forcing = true;
+        SetState(NpcState.Surrender);
+        _forcing = false;
+        ForcedSurrender = true;
+        if (by != null) by.Rpc_Toast($"{DisplayName} detained. Carry them to the police station.");
+    }
+
+    public bool CanDetain(Player p)
+    {
+        if (data == null || p == null || p.fallen || CarrierId.IsValid) return false;
+        if (State == NpcState.Aggro) return IsStunned;   // đang tấn công: chỉ ép được khi bị choáng
+        return State == NpcState.Idle || State == NpcState.Fleeing;
+    }
+
+    // Host: thả ngoài vùng drop off → NPC không còn đầu hàng, bỏ chạy khỏi người chơi
+    private void ReleaseDetained(Player by)
+    {
+        SetState(NpcState.Idle);   // ForcedSurrender tự về false trong SetState
+        if (by != null)
+        {
+            by.Rpc_Toast($"{DisplayName} was released.");
+            Flee(by.transform.position);
+        }
+    }
+
+    /// <summary>Prompt "Detain" riêng của NPC (cùng PromptGroup "npc" để vòng sáng chỉ chọn NPC gần nhất).</summary>
+    private class DetainPrompt : IPromptSource
+    {
+        private readonly Npc _n;
+        public DetainPrompt(Npc n) { _n = n; }
+        private bool Dead => _n == null;
+
+        public Transform PromptPoint => Dead ? null : _n.InteractPoint;
+        public float PromptRange => Dead ? 0f : _n.interactRange;
+        public string PromptGroup => "npc";
+
+        public bool TryGetPrompt(Player player, out PromptInfo info)
+        {
+            info = default;
+            if (Dead || !_n.CanDetain(player)) return false;
+            info = new PromptInfo { key = _n.detainKey, text = "Detain " + _n.DisplayName, holdTime = _n.detainHoldTime };
+            return true;
+        }
+
+        public void OnPromptTriggered(Player player)
+        {
+            if (!Dead && player != null) player.RequestInteract(_n.InteractId, InteractAction.Detain);
+        }
+
+        public void OnPromptNear(bool near) { }
+        public void OnPromptHighlight(bool on) { if (!Dead) _n.OnPromptHighlight(on); }
     }
 
     private void Deliver(DropOffZone.ZoneType zone, Player by)
@@ -1023,7 +1247,16 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
             {
                 ReputationSystem.Add(data.arrestReputation, "Arrested " + DisplayName, by);
                 by.Rpc_Toast($"{DisplayName} arrested. +{data.arrestReputation} reputation.");
+                Arrested?.Invoke(this, by);
                 Runner.Despawn(Object);
+            }
+            else if (ForcedSurrender)
+            {
+                // Bắt nhầm người vô tội (bị ép đầu hàng) → trừ uy tín
+                ReputationSystem.Add(-data.wrongArrestPenalty, "Wrongful arrest of " + DisplayName, by);
+                by.Rpc_Toast($"{DisplayName} was innocent! -{data.wrongArrestPenalty} reputation. They were let go.");
+                ReleaseDetained(null);   // không despawn: thả NPC ra (hết bị ép) để không bị trừ uy tín lặp lại
+                Flee(by.transform.position);
             }
             else
             {
@@ -1293,6 +1526,8 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
         if (action == InteractAction.Primary)
             return State == NpcState.Idle && !CarrierId.IsValid;
 
+        if (action == InteractAction.Detain) return CanDetain(player);
+
         // Carry: chỉ Surrender/Down; đang bị mang thì chỉ người mang mới thả được
         bool carryable = State == NpcState.Surrender || State == NpcState.Down;
         if (!carryable) return false;
@@ -1302,8 +1537,39 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
         return !player.IsCarrying;
     }
 
-    // NPC không dùng gợi ý HUD chung: gợi ý nằm ở canvas trên đầu NPC (xem PromptKind)
+    // NPC không dùng gợi ý của InteractionSystem chung: gợi ý do PromptSystem lo (xem IPromptSource bên dưới)
     public string GetPrompt(Player player) => null;
+
+    // ── IPromptSource (PromptSystem) ──
+    private PromptGlow _glow;
+
+    public Transform PromptPoint => InteractPoint;
+    public float PromptRange => interactRange;
+
+    public bool TryGetPrompt(Player player, out PromptInfo info)
+    {
+        PromptKind k = GetPromptKind(player);
+        info = new PromptInfo { key = KeyFor(k), text = PromptText(k), holdTime = HoldTimeFor(k) };
+        return k != PromptKind.None;
+    }
+
+    public void OnPromptTriggered(Player player)
+    {
+        PromptKind k = GetPromptKind(player);
+        if (k == PromptKind.None) return;
+        player.RequestInteract(InteractId, ActionFor(k));
+    }
+
+    public string PromptGroup => "npc";
+
+    public void OnPromptNear(bool near) { }   // tên NPC đã hiện sẵn trên đầu (onTopDisplay)
+
+    // Vòng sáng chỉ bật cho NPC gần nhất trong tất cả NPC đang ở gần
+    public void OnPromptHighlight(bool on)
+    {
+        if (_glow == null) _glow = PromptGlow.Ensure(gameObject);
+        _glow.SetVisible(on);
+    }
 
     // ── Gợi ý trên đầu NPC (giống "Revive" của fallen player) ──
     public enum PromptKind { None, Chat, Carry, Drop }
@@ -1398,6 +1664,8 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
             return;
         }
 
+        if (action == InteractAction.Detain) { Detain(player); return; }
+
         if (CarrierId.IsValid)
         {
             if (carrierPlayer == player) Drop(player, true);
@@ -1418,7 +1686,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
     {
         float speed = visualVel.magnitude;
         float dirSign = (visualVel.x >= 0f) == facingRight ? 1f : -1f;   // +1 đi về phía nhìn, -1 đi lùi
-        float walkDir = dirSign * (speed / Mathf.Max(data.feetStep, 0.01f));
+        float walkDir = dirSign * (speed / Mathf.Max(feetStep, 0.01f));
         bool running = State == NpcState.Fleeing || (State == NpcState.Aggro && moving);
 
         rig.SetBody(moving, speed, walkDir, Lying, running, IsStunned, State == NpcState.Talking);
@@ -1473,7 +1741,8 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
 
         // Nằm xuống giống player khi Surrender/Down
         bool useRig = UseRig;
-        bool moving = visualVel.magnitude > 0.2f;
+        // Đang bị mang (kể cả ngồi trên xe): không phát animation đi bộ / tiếng bước chân
+        bool moving = !CarrierId.IsValid && visualVel.magnitude > 0.2f;
 
         if (Lying)
         {
@@ -1514,8 +1783,10 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
 
         bool armed = WeaponDrawn && data.weapon != null;
 
-        // Hướng nhìn: về phía mục tiêu khi cầm vũ khí, ngược lại theo hướng đi (đứng yên thì giữ hướng cũ)
-        if (armed) facingRight = AimPos.x >= pos.x;
+        // Hướng nhìn: về phía mục tiêu khi cầm vũ khí; đang chat thì luôn nhìn người chơi (AimPos = vị trí người đang chat,
+        // host cập nhật mỗi tick nên mọi máy giống nhau); ngược lại theo hướng đi (đứng yên thì giữ hướng cũ)
+        bool talking = State == NpcState.Talking;
+        if (armed || talking) facingRight = AimPos.x >= pos.x;
         else if (Mathf.Abs(visualVel.x) > 0.05f) facingRight = visualVel.x > 0f;
 
         Vector3 scale = model.localScale;
@@ -1524,11 +1795,10 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable
 
         if (useRig) DriveRig(moving, armed);
 
-        // Main hand luôn bám theo một hướng như tay của Player: nhắm về AimPos khi rút vũ khí,
-        // ngược lại theo hướng đi / hướng nhìn. Chỉ vũ khí (Item) mới ẩn khi không bị đe doạ.
+        // Tay chỉ xoay (nhắm về AimPos) khi rút vũ khí lúc aggro. Idle / đi / chạy / chat: tay ở tư thế gốc
+        // (hướng theo mặt nhìn, KHÔNG xoay theo hướng đi) — hết aggro tay tự nội suy về tư thế gốc.
         Vector2 dir;
         if (armed) dir = AimPos - pos;
-        else if (visualVel.sqrMagnitude > 0.04f) dir = visualVel;
         else dir = facingRight ? Vector2.right : Vector2.left;
         if (dir.sqrMagnitude > 0.0001f) handDir = dir.normalized;
 

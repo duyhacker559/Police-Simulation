@@ -2,8 +2,8 @@
 using UnityEngine;
 
 /// <summary>
-/// Dữ liệu một loại NPC (giống PlayerClass + EnemyData). Đặt asset ở Resources/Add/Npc,
-/// prefab model ở Resources/Add/NpcModel (tên prefab = NpcModel.name).
+/// Thông số AI của một loại NPC (độ khó + hành vi), dùng cho NPC generation (NpcSpawner). Đặt asset ở Resources/Add/Npc.
+/// KHÔNG chứa ngoại hình: giới tính / tên / trang phục do NpcGenderProfile quyết định, prefab dùng chung là GameManager.npcPrefab.
 /// </summary>
 /// 
 
@@ -22,20 +22,26 @@ public class NpcData : ScriptableObject
     [Header("Info")]
     public string ID;                    // tự gán = tên asset
     public string displayName = "Citizen";
-    [Tooltip("TRỐNG = dùng prefab chung (GameManager.npcPrefab), chỉ đổi skin theo data. Chỉ gán khi NPC này cần prefab riêng.")]
-    public GameObject NpcModel;
     [HideInInspector] public string path = "";
 
-    [Header("Appearance (giống PlayerClass: để trống = giữ sprite của prefab)")]
-    public Sprite headSprite;
-    public Sprite hairSprite;
-    public Sprite bodySprite;
-    public Sprite legSprite;        // dùng cho cả chân trái và phải
-    public Sprite handSprite;
-    [Tooltip("AnimatorController Body riêng cho loại NPC này (giống PlayerClass.animatorController). Trống = giữ controller của prefab")]
-    public RuntimeAnimatorController animatorController;
-    [Tooltip("Số càng lớn → chân bước càng chậm so với tốc độ di chuyển (giống PlayerClass.feetStep)")]
-    public float feetStep = 2f;
+    [Header("Generation weight (tăng theo loop của DayNightCycle2D)")]
+    [Tooltip("Weight ở loop 1")]
+    [Min(0)] public float baseWeight = 10f;
+    [Tooltip("Weight CỘNG THÊM mỗi khi kết thúc một vòng kịch bản daySpawn (loop +1). Loại khó: baseWeight thấp, weightPerLoop cao. Âm = ít xuất hiện dần")]
+    public float weightPerLoop = 0f;
+    [Tooltip("Chỉ spawn từ loop này trở đi")]
+    [Min(1)] public int minLoop = 1;
+    [Tooltip("Trần weight (0 = không giới hạn)")]
+    [Min(0)] public float maxWeight = 0f;
+
+    /// <summary>Weight tại loop `loop` (1-based). 0 nếu chưa mở khoá.</summary>
+    public float GetWeight(int loop)
+    {
+        if (loop < minLoop) return 0f;
+        float w = baseWeight + weightPerLoop * Mathf.Max(0, loop - 1);
+        if (maxWeight > 0f) w = Mathf.Min(w, maxWeight);
+        return Mathf.Max(0f, w);
+    }
 
     [Header("Stats")]
     public float health = 80f;
@@ -93,6 +99,7 @@ public class NpcData : ScriptableObject
     public int downPenalty = 10;         // dân thường bị hạ gục
     public int rescueReputation = 8;     // đưa dân thường bị down tới bệnh xá
     public int arrestReputation = 15;    // đưa tội phạm tới đồn
+    public int wrongArrestPenalty = 10;  // đưa người vô tội bị ép đầu hàng tới đồn (bắt nhầm)
     public int dangerReputation = 10;    // hạ gục tội phạm nguy hiểm (isDangerous)
 
     [Header("Loot khi bị Down")]

@@ -8,7 +8,7 @@ using UnityEngine;
 /// Prefab cần: NetworkObject + ClueObject; con "Model" (tự tạo nếu thiếu); con "Canvas" tuỳ chọn:
 /// "Name" (TMP) và "Image/Input" (TMP, hiện tên phím) — cùng cấu trúc với item.
 /// </summary>
-public class ClueObject : NetworkBehaviour
+public class ClueObject : NetworkBehaviour, IPromptSource
 {
     public float interactRange = 2f;
     public KeyCode inputKey = KeyCode.G;
@@ -46,6 +46,7 @@ public class ClueObject : NetworkBehaviour
         data = ClueData.Find(id);
         if (data == null) Debug.LogError("[ClueObject] Unknown clue: " + id + " (asset phải nằm trong Resources/Add/Clue hoặc Add/ClueData)");
 
+        PromptSystem.Register(this);
         BuildModel();
 
         Transform canvas = transform.Find("Canvas");
@@ -56,6 +57,9 @@ public class ClueObject : NetworkBehaviour
             canvas.gameObject.SetActive(false);
         }
     }
+
+    public override void Despawned(NetworkRunner runner, bool hasState) { PromptSystem.Unregister(this); }
+    private void OnDestroy() { PromptSystem.Unregister(this); }
 
     private void BuildModel()
     {
@@ -76,17 +80,39 @@ public class ClueObject : NetworkBehaviour
 
     public string Label => data != null ? data.clueName : "Clue";
 
-    /// <summary>Local: bật/tắt canvas gợi ý và hiện tên phím (PlayerInventory gọi).</summary>
-    public void ShowPrompt(bool on)
+    // ── IPromptSource (PromptSystem) ────────────────────────────────────────
+    private PromptGlow _glow;
+
+    public Transform PromptPoint => transform;
+    public float PromptRange => interactRange;
+    public string PromptGroup => "clue";
+
+    public bool TryGetPrompt(Player player, out PromptInfo info)
+    {
+        info = new PromptInfo { key = inputKey, text = "Collect " + Label, holdTime = 0f };
+        return true;
+    }
+
+    public void OnPromptTriggered(Player player)
+    {
+        PlayerInventory inv = player != null ? player.GetComponent<PlayerInventory>() : null;
+        if (inv != null) inv.CollectClue(this);
+    }
+
+    // Ở gần: hiện TÊN đầu mối (con "Name" của Canvas). Ô "Image/Input" (hint phím cũ) luôn ẩn: phím nay nằm ở PromptHUD.
+    public void OnPromptNear(bool near)
     {
         Transform canvas = transform.Find("Canvas");
         if (canvas == null) return;
-        canvas.gameObject.SetActive(on);
-        if (!on) return;
+        canvas.gameObject.SetActive(near);
+        Transform hint = canvas.Find("Image");
+        if (hint != null && hint.gameObject.activeSelf) hint.gameObject.SetActive(false);
+    }
 
-        Transform input = canvas.Find("Image") != null ? canvas.Find("Image").Find("Input") : null;
-        if (input != null && input.GetComponent<TMP_Text>() != null) input.GetComponent<TMP_Text>().SetText(inputKey.ToString());
-        canvas.localPosition = new Vector3(0, 0.6f + 0.05f * Mathf.Cos(Time.time * 2), 0);
+    public void OnPromptHighlight(bool on)
+    {
+        if (_glow == null) _glow = PromptGlow.Ensure(gameObject);
+        _glow.SetVisible(on);
     }
 
     /// <summary>Host: người chơi nhặt đầu mối. Cộng điểm cho NPC chủ, rồi despawn.</summary>

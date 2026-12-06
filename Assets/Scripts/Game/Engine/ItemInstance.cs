@@ -26,6 +26,11 @@ public class ItemInstanceSender
     // Modify
     public List<string> attachments;
 
+    // Vật chứng vụ án (đầu mối dạng item)
+    public string clueId = "";
+    public string caseInfo = "";
+    public bool clueClaimed = false;
+
     public ItemInstanceSender(int amount, int holder, int storage, string itemRef, int ammo, bool reloading, List<string> attachments)
     {
         this.amount = amount;
@@ -53,6 +58,9 @@ public class ItemInstanceSender
         this.ammo = item.ammo;
         this.reloading = item.reloading;
         this.attachments = item.attachments;
+        this.clueId = item.clueId ?? "";
+        this.caseInfo = item.caseInfo ?? "";
+        this.clueClaimed = item.clueClaimed;
     }
 
     public ItemInstanceSender(int id, ItemInstance item)
@@ -71,6 +79,9 @@ public class ItemInstanceSender
         this.ammo = item.ammo;
         this.reloading = item.reloading;
         this.attachments = item.attachments;
+        this.clueId = item.clueId ?? "";
+        this.caseInfo = item.caseInfo ?? "";
+        this.clueClaimed = item.clueClaimed;
     }
 
     public string ToJson()
@@ -100,6 +111,15 @@ public class ItemInstance
     // Modify
     public List<string> attachments;
 
+    // Vật chứng vụ án: clueId != "" = item này là đầu mối của một vụ án (ClueData.ID).
+    // clueClaimed = đã cộng điểm đầu mối cho NPC rồi → nhặt lại / mua bán không cộng thêm (chỉ tính một lần).
+    public string clueId = "";
+    public string caseInfo = "";
+    public bool clueClaimed = false;
+
+    /// <summary>Item này là vật chứng của một vụ án.</summary>
+    public bool IsCaseEvidence => !string.IsNullOrEmpty(clueId);
+
     /// <summary>Stack được (consumable / quest item): amount = số lượng.</summary>
     public bool IsStackable =>
         itemRef != null && (itemRef.isConsumable || itemRef._itemType == ItemType.QuestItem);
@@ -123,6 +143,9 @@ public class ItemInstance
         this.itemRef = other.itemRef;
         this.ammo = other.ammo;
         this.reloading = other.reloading;
+        this.clueId = other.clueId;
+        this.caseInfo = other.caseInfo;
+        this.clueClaimed = other.clueClaimed;
 
         if (other.attachments != null) this.attachments = new List<string>(other.attachments);
     }
@@ -142,6 +165,9 @@ public class ItemInstance
         this.itemRef = other.itemRef;
         this.ammo = other.ammo;
         this.reloading = other.reloading;
+        this.clueId = other.clueId;
+        this.caseInfo = other.caseInfo;
+        this.clueClaimed = other.clueClaimed;
 
 
         if (other.attachments != null) this.attachments = new List<string>(other.attachments);
@@ -162,6 +188,9 @@ public class ItemInstance
         this.itemRef = Game.GetItemDataFromName(other.itemRef);
         this.ammo = other.ammo;
         this.reloading = other.reloading;
+        this.clueId = other.clueId ?? "";
+        this.caseInfo = other.caseInfo ?? "";
+        this.clueClaimed = other.clueClaimed;
         this.attachments = new List<string>(other.attachments);
     }
 

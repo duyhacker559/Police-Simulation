@@ -91,6 +91,19 @@ public class CriminalSystem : MonoBehaviour
                     ? NpcSpawner.Instance.PickClueNode(npc.ZoneIndex, usedNodes)
                     : null;
 
+                // Đầu mối dạng ITEM (ClueData.item): spawn ItemObject mang dữ liệu vụ án, nhặt như mọi item
+                if (entry.clue.item != null && node != null)
+                {
+                    usedNodes.Add(node);
+                    string info = pkg.CaseName;
+                    if (info.Length > 60) info = info.Substring(0, 60);
+
+                    var inst = new ItemInstance(entry.clue.item, 0, 1) { clueId = entry.clue.ID, caseInfo = info };
+                    NetworkObject itemObj = GameManager.SpawnClueItem(inst, new Vector3(node.position.x, node.position.y, 0f));
+                    npc.AddClue(entry.clue, itemObj != null ? itemObj.Id : default);
+                    continue;
+                }
+
                 // Không có node / prefab: đầu mối vẫn lấy được qua chat
                 if (node == null || cluePrefab == null)
                 {

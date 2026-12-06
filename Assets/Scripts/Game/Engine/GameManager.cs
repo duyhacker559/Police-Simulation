@@ -15,7 +15,7 @@ public class GameManager : NetworkBehaviour
     public GameObject damageIndicator;
     public GameObject healIndicator;
 
-    [Tooltip("Prefab NPC dùng chung cho mọi NpcData (phải nằm trong Network Prefab Table). NpcData.NpcModel trống thì dùng prefab này, chỉ đổi skin.")]
+    [Tooltip("Prefab NPC dùng chung cho mọi NpcData (phải nằm trong Network Prefab Table). Mọi NPC dùng prefab này; ngoại hình theo NpcGenderProfile.")]
     public GameObject npcPrefab;
 
     public static int item_Index = 0;
@@ -81,10 +81,13 @@ public class GameManager : NetworkBehaviour
     [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
     private void Rpc_GameOver() { ShowGameOver(); }
 
+    /// <summary>Npc vừa được SpawnNpc tạo gần nhất (host). Dùng ngay sau khi gọi SpawnNpc để lấy tham chiếu.</summary>
+    public static Npc LastSpawnedNpc;
+
     /// <summary>Trả về true nếu Runner.Spawn thực sự tạo được NPC.</summary>
-    public static bool SpawnNpc(string id, Vector3 pos, bool? criminal = null, List<string> evidenceIds = null)
+    public static bool SpawnNpc(string id, Vector3 pos, bool? criminal = null, List<string> evidenceIds = null, CriminalPackage package = null)
     {
-        return Instance != null && Instance.SpawnNpcInternal(id, pos, criminal, evidenceIds);
+        return Instance != null && Instance.SpawnNpcInternal(id, pos, criminal, evidenceIds, package);
     }
 
     // -------------------------------------------------------------------------
@@ -126,19 +129,19 @@ public class GameManager : NetworkBehaviour
         return spawned.GetComponent<Vehicle>();
     }
 
-    private bool SpawnNpcInternal(string id, Vector3 pos, bool? criminal, List<string> evidenceIds)
+    private bool SpawnNpcInternal(string id, Vector3 pos, bool? criminal, List<string> evidenceIds, CriminalPackage package = null)
     {
         if (Runner == null || !Runner.IsServer) { Debug.LogWarning("[GameManager] SpawnNpc: chỉ host mới spawn được."); return false; }
 
         NpcData dat = Game.GetNpcData(id);
         if (dat == null) { Debug.LogError($"[GameManager] SpawnNpc: không có NpcData '{id}' (asset phải nằm trong Resources/Add/Npc)."); return false; }
 
-        // NpcData.NpcModel (nếu có) = prefab riêng; trống = prefab chung, skin đổi theo NpcData
-        GameObject prefab = dat.NpcModel;
+        // Một prefab chung cho mọi NPC; ngoại hình do NpcGenderProfile (NpcSpawner.AssignIdentity) quyết định
+        GameObject prefab = npcPrefab;
 
         if (prefab == null)
         {
-            Debug.LogError($"[GameManager] Could not load NPC prefab at path: {dat.path}");
+            Debug.LogError("[GameManager] Chưa gán npcPrefab (prefab NPC dùng chung) trên GameManager.");
             return false;
         }
 
@@ -156,7 +159,7 @@ public class GameManager : NetworkBehaviour
             (runner, networkObject) =>
             {
                 Npc npc = networkObject.GetComponent<Npc>();
-                if (npc != null) npc.InitOnSpawn(id, criminal, evidenceIds);
+                if (npc != null) { LastSpawnedNpc = npc; npc.InitOnSpawn(id, criminal, evidenceIds, package); }
             });
 
         if (spawnedNpc == null) Debug.LogError($"[GameManager] Runner.Spawn trả về null cho NPC '{id}' (prefab đã có trong Network Prefab Table chưa?).");
@@ -434,10 +437,10 @@ public class GameManager : NetworkBehaviour
             Instance.SpawnItemInternal(dat, pos, rot);
     }
 
-    private void SpawnItemInternal(ItemInstance dat, Vector3 pos, Quaternion rot)
+    private NetworkObject SpawnItemInternal(ItemInstance dat, Vector3 pos, Quaternion rot)
     {
-        if (dat == null) return;
-        if (!Runner.IsServer) return;
+        if (dat == null) return null;
+        if (!Runner.IsServer) return null;
 
         // Ô UI (holder/storage) là dữ liệu riêng của từng máy, không gửi theo item
         ItemInstance copy = new ItemInstance(dat);
@@ -454,10 +457,10 @@ public class GameManager : NetworkBehaviour
         if (prefab == null)
         {
             Debug.LogError("[GameManager] Could not load 'ItemObject' prefab from Resources.");
-            return;
+            return null;
         }
 
-        Runner.Spawn(
+        return Runner.Spawn(
             prefab,
             pos,
             rot,
@@ -469,6 +472,12 @@ public class GameManager : NetworkBehaviour
                     itemObject.InitNetworkData(capturedJson, capturedIndex, pos);
             }
         );
+    }
+
+    /// <summary>Host: spawn item đầu mối (vật chứng vụ án) và trả về NetworkObject để Npc theo dõi / xoá khi bị phát hiện.</summary>
+    public static NetworkObject SpawnClueItem(ItemInstance dat, Vector3 pos)
+    {
+        return Instance != null ? Instance.SpawnItemInternal(dat, pos, Quaternion.identity) : null;
     }
 
     // RequestSpawnItem: any peer can call this; execution is guarded to server only.

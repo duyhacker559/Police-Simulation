@@ -17,23 +17,7 @@ public class PlayerInventory : NetworkBehaviour
     [SerializeField] public List<ItemInstance> Armor;
     [SerializeField] public List<string> currentWearing;
 
-    private Transform nearestItem = null;
-    private Transform nearestFallen = null;
-    private ClueObject nearestClue = null;               // đầu mối gần nhất (nhặt như item)
-    private Npc nearestNpc = null;                       // NPC gần nhất có thể chat / nhấc / thả
-    private Npc.PromptKind npcKind = Npc.PromptKind.None;
-    private float npcPower = 0f;                         // tiến độ giữ phím
-    private bool npcWaitRelease = false;                 // chặn lặp khi vẫn đang giữ phím sau khi thực thi
-    private Vehicle nearestVehicle = null;               // xe gần nhất có thể lái / ngồi / xuống
-    private Vehicle.PromptKind vehicleKind = Vehicle.PromptKind.None;
-    private float vehiclePower = 0f;
-    private bool vehicleWaitRelease = false;
-    private Transform nearestShop = null;
-    private Transform nearestBlackSmith = null;
 
-    private float revivePower = 0f;
-    private float shopPower = 0f;
-    private float blackSmithPower = 0f;
     private int shopOwner = 0;
     private int blackSmithOwner = 0;
 
@@ -338,6 +322,7 @@ public class PlayerInventory : NetworkBehaviour
     {
         ItemInstance item = GetItemInstanceFromID(id);
         if (item == null || !item.itemRef.isConsumable || item.amount <= 0) return;
+        if (item.itemRef.isPetrolCan) return;   // không tự tiêu hao: chỉ dùng qua Vehicle (Refuel)
 
         Rpc_UseItem(id, pos, look);
     }
@@ -403,6 +388,12 @@ public class PlayerInventory : NetworkBehaviour
     {
         if (item == null || !Items.Contains(item)) return;
 
+        if (item.itemRef.isPetrolCan)
+        {
+            // Bình xăng không tự dùng: nó chỉ mở prompt đổ xăng ở xe (Vehicle.RefuelPrompt) khi cầm trên tay
+            return;
+        }
+
         if (item.itemRef.isConsumable && item.amount > 0)
         {
             Vector2 fireDirection = (Camera.main.ScreenToWorldPoint(Input.mousePosition) - transform.position).normalized;
@@ -418,6 +409,125 @@ public class PlayerInventory : NetworkBehaviour
     private void Rpc_WIN()
     {
         PlayerUI.UI.transform.GetComponent<PlayerUI>().WIN_Game();
+    }
+
+    // ===================== Hành động do PromptSystem gọi =====================
+
+    public bool HasMedkit() { return CheckForMedkit() >= 0; }
+
+    /// <summary>Bình xăng đầu tiên còn trong túi (mọi máy đọc được), null nếu không có.</summary>
+    public ItemInstance FindPetrolCan()
+    {
+        foreach (ItemInstance it in Items)
+            if (it != null && it.itemRef != null && it.itemRef.isPetrolCan && it.amount > 0) return it;
+        return null;
+    }
+
+    /// <summary>Bình xăng ĐANG CẦM trên tay (null nếu tay không cầm bình xăng).</summary>
+    public ItemInstance HeldPetrolCan()
+    {
+        ItemInstance h = holdingItem;
+        return h != null && h.itemRef != null && h.itemRef.isPetrolCan && h.amount > 0 ? h : null;
+    }
+
+    /// <summary>CHỈ host: trừ 1 bình xăng, trả về Item đã trừ (null nếu không có). heldOnly = chỉ lấy bình đang cầm.</summary>
+    public Item ConsumePetrolCan(bool heldOnly = false)
+    {
+        ItemInstance can = heldOnly ? HeldPetrolCan() : FindPetrolCan();
+        if (can == null) return null;
+        Item data = can.itemRef;
+        can.amount--;
+        SyncItem(can);
+        return data;
+    }
+
+    /// <summary>Hồi sinh người chơi đã ngã (giữ đủ phím; cần Medkit).</summary>
+    public void TryRevive(Player target)
+    {
+        if (target == null || target == player || !target.fallen || player.fallen) return;
+        if (CheckForMedkit() >= 0) Rpc_RevivePlayer(target.Object.Id);
+    }
+
+    /// <summary>Nhặt đầu mối (ClueObject.OnPromptTriggered).</summary>
+    public void CollectClue(ClueObject clue)
+    {
+        if (clue == null || clue.Object == null || !clue.Object.IsValid || player.fallen) return;
+        PlayerUI.Instance.audio_grab.Play();
+        Rpc_CollectClue(clue.Object.Id);
+    }
+
+    // Chỉ số của con trực tiếp của `root` chứa `t` (Game.g_shops / g_blackSmiths dùng chỉ số con làm id); -1 nếu không nằm trong root
+    private static int ChildIndexUnder(Transform root, Transform t)
+    {
+        if (root == null || t == null) return -1;
+        for (int i = 0; i < root.childCount; i++)
+        {
+            Transform c = root.GetChild(i);
+            if (c == t || t.IsChildOf(c)) return i;
+        }
+        return -1;
+    }
+
+    /// <summary>Mở shop / giao diện bán (Shop.OnPromptTriggered).</summary>
+    public void UseShop(Shop shop)
+    {
+        if (shop == null || shop.data == null) return;
+        int index = ChildIndexUnder(Game.g_shops != null ? Game.g_shops.transform : null, shop.transform);
+        if (index < 0) return;
+
+        PlayerUI playerUI = PlayerUI.UI.transform.GetComponent<PlayerUI>();
+        shopOwner = index;
+        if (shop.data.canSell)
+        {
+            if (!playerUI.Iventory_UI.activeSelf)
+            {
+                usingShop = shop.gameObject;
+                playerUI.OpenSell();
+            }
+        }
+        else
+        {
+            if (!playerUI.Shop_UI.gameObject.activeSelf)
+            {
+                usingShop = shop.gameObject;
+                playerUI.OpenShop(index);
+            }
+        }
+    }
+
+    /// <summary>Thợ rèn: đổi tiền lấy uy tín / nâng máu / nâng cấp vũ khí (BlackSmith.OnPromptTriggered).</summary>
+    public void UseBlackSmith(BlackSmith blackSmith)
+    {
+        if (blackSmith == null || blackSmith.data == null) return;
+        int index = ChildIndexUnder(Game.g_blackSmiths != null ? Game.g_blackSmiths.transform : null, blackSmith.transform);
+        if (index < 0) return;
+        blackSmithOwner = index;
+
+        if (player.cash < blackSmith.data.cost) return;
+
+        if (blackSmith.data.canExchangeCashForRep)
+        {
+            PlayerUI.Instance.audio_boost.Play();
+            Rpc_ExchangeCashForRep(blackSmithOwner);
+        }
+        else if (blackSmith.data.addHP)
+        {
+            PlayerUI.Instance.audio_boost.Play();
+            Rpc_Upgrade(blackSmithOwner);
+        }
+        else if (holdingItem != null && holdingItem.itemRef && holdingItem.itemRef.canAttack)
+        {
+            PlayerUI.Instance.audio_upgrade.Play();
+            Rpc_Upgrade(blackSmithOwner);
+        }
+    }
+
+    /// <summary>Nhặt item đang ở gần (PromptSystem gọi qua ItemObject.OnPromptTriggered).</summary>
+    public void PickUpItem(ItemObject item)
+    {
+        if (item == null || player.fallen) return;
+        PlayerUI.Instance.audio_grab.Play();
+        Rpc_AddItem(item.name);
     }
 
     [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
@@ -483,6 +593,19 @@ public class PlayerInventory : NetworkBehaviour
                                 }
                             }
                         }
+
+                        // Vật chứng vụ án: lần nhặt ĐẦU TIÊN cộng điểm đầu mối cho NPC (như ClueObject); các lần sau (nhặt lại, mua bán) không cộng
+                        string toast = null;
+                        if (itemData.IsCaseEvidence && !itemData.clueClaimed)
+                        {
+                            itemData.clueClaimed = true;
+                            bool linked = Npc.ClaimClueItem(item.GetComponent<NetworkObject>().Id, player);
+                            toast = linked ? $"{itemData.itemRef.itemName} collected — it points to a suspect." : null;
+                        }
+                        if (toast != null) player.Rpc_Toast(toast);
+
+                        // Minor Case (Contraband): nhặt hàng cấm = tịch thu, cộng vào tiến độ vụ án
+                        MinorCaseSystem.OnItemCollected(item.GetComponent<NetworkObject>().Id, player);
 
                         string json = new ItemInstanceSender(itemData).ToJson();
                         AddItem(itemData);
@@ -555,49 +678,8 @@ public class PlayerInventory : NetworkBehaviour
 
     // ===================== Scan =====================
 
-    private Transform FindNearItem()
-    {
-        Transform nearest = null;
-        float nearestDis = pickUpRange;
-        float dis;
-        if (Game.items != null)
-        {
-            foreach (Transform item in Game.g_items.transform)
-            {
-                dis = (item.position - transform.position).sqrMagnitude;
-                if (dis < pickUpRange)
-                {
-                    if (nearest == null || (dis < nearestDis))
-                    {
-                        nearest = item;
-                        nearestDis = dis;
-                    }
-                }
-            }
-        }
-
-        return nearest;
-    }
-
     // ===================== NPC interaction (chat / carry / drop) =====================
     // Giống revive fallen player: canvas gợi ý nằm trên đầu NPC (onTopDisplay), giữ phím để thực thi.
-
-    private ClueObject FindNearClue()
-    {
-        if (Game.g_clues == null) return null;
-        ClueObject nearest = null;
-        float best = float.MaxValue;
-        foreach (Transform t in Game.g_clues.transform)
-        {
-            ClueObject c = t.GetComponent<ClueObject>();
-            if (c == null || c.Object == null || !c.Object.IsValid) continue;
-            float d = Vector2.Distance(transform.position, t.position);
-            if (d > c.interactRange || d >= best) continue;
-            nearest = c;
-            best = d;
-        }
-        return nearest;
-    }
 
     [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
     private void Rpc_CollectClue(NetworkId id)
@@ -605,161 +687,6 @@ public class PlayerInventory : NetworkBehaviour
         if (player.fallen || !Runner.TryFindObject(id, out NetworkObject no)) return;
         ClueObject clue = no.GetComponent<ClueObject>();
         if (clue != null) clue.Collect(player);
-    }
-
-    private Npc FindNearNpc()
-    {
-        Npc nearest = null;
-        float best = float.MaxValue;
-        foreach (Npc n in Npc.All)
-        {
-            if (n == null || n.Object == null || !n.Object.IsValid) continue;
-            float d = Vector2.Distance(transform.position, n.InteractPoint.position);
-            if (d > n.InteractRange || d >= best) continue;
-            if (n.GetPromptKind(player) == Npc.PromptKind.None) continue;
-            nearest = n;
-            best = d;
-        }
-        return nearest;
-    }
-
-    // ===================== Vehicle interaction (drive / ride / get off) =====================
-
-    private Vehicle FindNearVehicle()
-    {
-        Vehicle nearest = null;
-        float best = float.MaxValue;
-        foreach (Vehicle v in Vehicle.All)
-        {
-            if (v == null || v.Object == null || !v.Object.IsValid) continue;
-            float d = Vector2.Distance(transform.position, v.InteractPoint.position);
-            if (d > v.InteractRange || d >= best) continue;
-            if (v.GetPromptKind(player) == Vehicle.PromptKind.None) continue;
-            nearest = v;
-            best = d;
-        }
-        return nearest;
-    }
-
-    private void ClearVehiclePrompt()
-    {
-        if (nearestVehicle != null) nearestVehicle.HideAllPrompts();
-        nearestVehicle = null;
-        vehicleKind = Vehicle.PromptKind.None;
-        vehiclePower = 0f;
-    }
-
-    private void UpdateVehicleInteraction()
-    {
-        if (player.fallen) { ClearVehiclePrompt(); return; }
-
-        if (nearestVehicle == null || nearestVehicle.Object == null || !nearestVehicle.Object.IsValid)
-        { nearestVehicle = null; vehicleKind = Vehicle.PromptKind.None; vehiclePower = 0f; return; }
-
-        Vehicle.PromptKind kind = nearestVehicle.GetPromptKind(player);
-        if (kind != vehicleKind)
-        {
-            vehicleKind = kind;
-            vehiclePower = 0f;
-            nearestVehicle.ShowPrompt(kind);
-        }
-        if (kind == Vehicle.PromptKind.None) return;
-
-        KeyCode key = nearestVehicle.interactKey;
-        float hold = nearestVehicle.holdTime;
-        bool blocked = PlayerUI.isChatting || InteractionHUD.InterrogationOpen;
-
-        if (!Input.GetKey(key)) vehicleWaitRelease = false;
-
-        if (!blocked && !vehicleWaitRelease && (hold <= 0f ? Input.GetKeyDown(key) : Input.GetKey(key)))
-        {
-            vehiclePower += Time.deltaTime;
-            if (hold <= 0f || vehiclePower >= hold)
-            {
-                player.RequestInteract(nearestVehicle.InteractId, InteractAction.Primary);
-                vehiclePower = 0f;
-                vehicleWaitRelease = true;
-            }
-        }
-        else
-        {
-            vehiclePower = 0f;
-        }
-
-        nearestVehicle.SetPromptFill(hold > 0f ? vehiclePower / hold : 0f);
-    }
-
-    private void ClearNpcPrompt()
-    {
-        if (nearestNpc != null) nearestNpc.HideAllPrompts();
-        nearestNpc = null;
-        npcKind = Npc.PromptKind.None;
-        npcPower = 0f;
-    }
-
-    private void UpdateNpcInteraction()
-    {
-        if (player.fallen) { ClearNpcPrompt(); return; }
-
-        if (nearestNpc == null || nearestNpc.Object == null || !nearestNpc.Object.IsValid) { nearestNpc = null; npcKind = Npc.PromptKind.None; npcPower = 0f; return; }
-
-        Npc.PromptKind kind = nearestNpc.GetPromptKind(player);
-        if (kind != npcKind)
-        {
-            npcKind = kind;
-            npcPower = 0f;
-            nearestNpc.ShowPrompt(kind);
-        }
-        if (kind == Npc.PromptKind.None) return;
-
-        KeyCode key = nearestNpc.KeyFor(kind);
-        float hold = nearestNpc.HoldTimeFor(kind);
-        bool blocked = PlayerUI.isChatting || InteractionHUD.InterrogationOpen;
-
-        if (!Input.GetKey(key)) npcWaitRelease = false;
-
-        if (!blocked && !npcWaitRelease && (hold <= 0f ? Input.GetKeyDown(key) : Input.GetKey(key)))
-        {
-            npcPower += Time.deltaTime;
-            if (hold <= 0f || npcPower >= hold)
-            {
-                player.RequestInteract(nearestNpc.InteractId, nearestNpc.ActionFor(kind));
-                npcPower = 0f;
-                npcWaitRelease = true;
-            }
-        }
-        else
-        {
-            npcPower = 0f;
-        }
-
-        nearestNpc.SetPromptFill(kind, hold > 0f ? npcPower / hold : 0f);
-    }
-
-    private Transform FindFallenAlly()
-    {
-        Transform nearest = null;
-        float nearestDis = pickUpRange;
-        float dis;
-        if (Game.items != null)
-        {
-            foreach (Transform item in Game.g_players.transform)
-            {
-                dis = (item.position - transform.position).sqrMagnitude;
-                Player nearby = item.GetComponent<Player>();
-                // Không lọc theo tên: tên người chơi có thể trùng nhau, chỉ cần khác chính mình
-                if (nearby != null && nearby != player && dis < pickUpRange && nearby.fallen)
-                {
-                    if (nearest == null || (dis < nearestDis))
-                    {
-                        nearest = item;
-                        nearestDis = dis;
-                    }
-                }
-            }
-        }
-
-        return nearest;
     }
 
     private Transform FindNearShop()
@@ -778,32 +705,6 @@ public class PlayerInventory : NetworkBehaviour
                     if (nearest == null || (dis < nearestDis))
                     {
                         shopOwner = i;
-                        nearest = item;
-                        nearestDis = dis;
-                    }
-                }
-            }
-        }
-
-        return nearest;
-    }
-
-    private Transform FindNearBlackSmith()
-    {
-        Transform nearest = null;
-        float nearestDis = pickUpRange;
-        float dis;
-        if (Game.items != null)
-        {
-            for (int i = 0; i < Game.g_blackSmiths.transform.childCount; i++)
-            {
-                Transform item = Game.g_blackSmiths.transform.GetChild(i);
-                dis = (item.position - transform.position).sqrMagnitude;
-                if (dis < pickUpRange)
-                {
-                    if (nearest == null || (dis < nearestDis))
-                    {
-                        blackSmithOwner = i;
                         nearest = item;
                         nearestDis = dis;
                     }
@@ -970,232 +871,24 @@ public class PlayerInventory : NetworkBehaviour
                     PlayerUI.UI.transform.GetComponent<PlayerUI>().ToggleInventory();
                 }
 
-                if (Input.GetKeyDown(KeyCode.R))
-                {
-                    Reload();
-                }
+                // R (nạp đạn) do PromptSystem xử lý qua ReloadPrompt: phím hiện trên PromptHUD khi cầm súng còn đạn dự trữ
             }
 
             if (scanTimer > 0f)
             {
                 scanTimer -= scanTime;
 
-                if (nearestItem != null)
-                {
-                    GameObject canvas = nearestItem.transform.Find("Canvas").gameObject;
-                    canvas.SetActive(false);
-                }
-
-                nearestItem = FindNearItem();
-
-                if (nearestClue != null) nearestClue.ShowPrompt(false);
-                nearestClue = FindNearClue();
-
-                if (nearestFallen != null)
-                {
-                    Player fallenPlayer = nearestFallen.GetComponent<Player>();
-                    GameObject canvas = fallenPlayer.onTopDisplay.Find("Revive").gameObject;
-                    canvas.SetActive(false);
-                }
-
-                nearestFallen = FindFallenAlly();
-
-                Vehicle newVehicle = FindNearVehicle();
-                if (newVehicle != nearestVehicle)
-                {
-                    ClearVehiclePrompt();
-                    nearestVehicle = newVehicle;
-                }
-
-                Npc newNpc = FindNearNpc();
-                if (newNpc != nearestNpc)
-                {
-                    ClearNpcPrompt();
-                    nearestNpc = newNpc;
-                }
-
-                if (nearestShop != null)
-                {
-                    GameObject canvas = nearestShop.transform.Find("Canvas").Find("Interact").gameObject;
-                    canvas.SetActive(false);
-                }
-
-                nearestShop = FindNearShop();
-
-                if (nearestShop == null)
+                // Đi ra xa shop thì đóng giao diện shop / bán (việc mở shop do PromptSystem → UseShop lo)
+                if (FindNearShop() == null)
                 {
                     PlayerUI.UI.transform.GetComponent<PlayerUI>().CloseShop();
                     PlayerUI.UI.transform.GetComponent<PlayerUI>().HideSell();
                 }
-
-                if (nearestBlackSmith != null)
-                {
-                    GameObject canvas = nearestBlackSmith.transform.Find("Canvas").Find("Interact").gameObject;
-                    canvas.SetActive(false);
-                }
-                nearestBlackSmith = FindNearBlackSmith();
             }
 
-            if (nearestItem != null)
-            {
-                ItemObject item = nearestItem.GetComponent<ItemObject>();
-                GameObject canvas = nearestItem.transform.Find("Canvas").gameObject;
-                canvas.SetActive(true);
-                canvas.transform.Find("Image").Find("Input").GetComponent<TextMeshProUGUI>().SetText(item.Data.itemRef.inputKey.ToString());
-                canvas.transform.localPosition = new Vector3(0, 0.6f + 0.05f * Mathf.Cos(Time.time * 2), 0);
-
-                if (!PlayerUI.isChatting && Input.GetKeyDown(item.Data.itemRef.inputKey))
-                {
-                    PlayerUI.Instance.audio_grab.Play();
-                    Rpc_AddItem(nearestItem.name);
-                    nearestItem = null;
-                }
-            }
-
-            if (nearestClue != null && (nearestClue.Object == null || !nearestClue.Object.IsValid)) nearestClue = null;
-            if (nearestClue != null && !player.fallen)
-            {
-                nearestClue.ShowPrompt(true);
-                if (!PlayerUI.isChatting && !InteractionHUD.InterrogationOpen && Input.GetKeyDown(nearestClue.inputKey))
-                {
-                    PlayerUI.Instance.audio_grab.Play();
-                    Rpc_CollectClue(nearestClue.Object.Id);
-                    nearestClue = null;
-                }
-            }
-
-            UpdateNpcInteraction();
-            UpdateVehicleInteraction();
-
-            if (nearestFallen != null)
-            {
-                try
-                {
-                    Player player = nearestFallen.GetComponent<Player>();
-                    GameObject canvas = player.onTopDisplay.Find("Revive").gameObject;
-                    canvas.SetActive(true);
-
-                    if (!PlayerUI.isChatting && Input.GetKey(KeyCode.E))
-                    {
-                        revivePower += Time.deltaTime;
-                        if (revivePower >= 5f)
-                        {
-                            int itemIndex = CheckForMedkit();
-                            if (itemIndex >= 0)
-                            {
-                                Rpc_RevivePlayer(player.Object.Id);
-                            }
-                            revivePower = 0f;
-                            canvas.SetActive(false);
-                            nearestFallen = null;
-                        }
-                    }
-                    else
-                    {
-                        revivePower = 0f;
-                    }
-
-                    canvas.GetComponent<Image>().fillAmount = Mathf.Clamp01(revivePower / 5f);
-                }
-                catch (System.Exception e)
-                {
-                    Debug.LogException(e);
-                }
-            }
-
-            if (nearestShop != null)
-            {
-                GameObject canvas = nearestShop.transform.Find("Canvas").Find("Interact").gameObject;
-                canvas.SetActive(true);
-
-                if (!PlayerUI.isChatting && Input.GetKey(KeyCode.E))
-                {
-                    shopPower += Time.deltaTime;
-                    if (shopPower >= 1f)
-                    {
-                        PlayerUI playerUI = PlayerUI.UI.transform.GetComponent<PlayerUI>();
-                        Shop shop = Game.g_shops.transform.GetChild(shopOwner).GetComponent<Shop>();
-                        if (shop.data.canSell)
-                        {
-                            if (!playerUI.Iventory_UI.activeSelf)
-                            {
-                                usingShop = nearestShop.gameObject;
-                                playerUI.OpenSell();
-                            }
-                        }
-                        else
-                        {
-                            if (!playerUI.Shop_UI.gameObject.activeSelf)
-                            {
-                                usingShop = nearestShop.gameObject;
-                                playerUI.OpenShop(shopOwner);
-                            }
-                        }
-
-                        shopPower = 0f;
-                        nearestShop = null;
-                    }
-                }
-                else
-                {
-                    shopPower = 0f;
-                }
-
-                canvas.GetComponent<Image>().fillAmount = Mathf.Clamp01(shopPower / 1f);
-            }
-
-            if (nearestBlackSmith != null)
-            {
-                GameObject canvas = nearestBlackSmith.transform.Find("Canvas").Find("Interact").gameObject;
-                canvas.SetActive(true);
-
-                if (!PlayerUI.isChatting && Input.GetKey(KeyCode.E))
-                {
-                    blackSmithPower += Time.deltaTime;
-                    if (blackSmithPower >= 1f)
-                    {
-
-                        BlackSmith blackSmith = nearestBlackSmith.GetComponent<BlackSmith>();
-
-                        if (blackSmith != null)
-                        {
-                            if (player.cash >= blackSmith.data.cost)
-                            {
-                                if (blackSmith.data.canExchangeCashForRep)
-                                {
-                                    PlayerUI.Instance.audio_boost.Play();
-                                    Rpc_ExchangeCashForRep(blackSmithOwner);
-                                }
-                                else if (blackSmith.data.addHP)
-                                {
-                                    PlayerUI.Instance.audio_boost.Play();
-                                    Rpc_Upgrade(blackSmithOwner);
-                                }
-                                else
-                                {
-                                    if (holdingItem != null && holdingItem.itemRef)
-                                    {
-                                        if (holdingItem.itemRef.canAttack)
-                                        {
-                                            PlayerUI.Instance.audio_upgrade.Play();
-                                            Rpc_Upgrade(blackSmithOwner);
-                                        }
-                                    }
-                                }
-                            }
-                        }
-
-                        blackSmithPower = 0f;
-                        nearestBlackSmith = null;
-                    }
-                }
-                else
-                {
-                    blackSmithPower = 0f;
-                }
-
-                canvas.GetComponent<Image>().fillAmount = Mathf.Clamp01(blackSmithPower / 1f);
-            }
+            // Item / NPC / xe / clue / người ngã / shop / blacksmith / building...: vòng sáng + dòng phím trên PromptHUD + xử lý bấm / giữ phím đều do PromptSystem lo
+            EnsureReloadPrompt();
+            PromptSystem.Tick(player);
         }
 
         timer += Time.deltaTime;
@@ -1522,6 +1215,15 @@ public class PlayerInventory : NetworkBehaviour
 
     public void Attack()
     {
+        // Item không phải vũ khí tấn công: click = đặt (Building) / đổ xăng (Petrol Can) / dùng (Consumable)
+        ItemInstance held = holdingItem;
+        if (held != null && held.itemRef != null && held.itemRef.IsClickUse && held.amount > 0)
+        {
+            if (held.itemRef._itemType == ItemType.Building) DropItem(held, 1);   // Building: đặt = thả đúng item đó xuống tại vị trí người chơi
+            else UseItem(held);   // consumable → dùng; Petrol Can / quest item → không làm gì (Petrol Can chỉ mở prompt ở xe)
+            return;
+        }
+
         if (CanAttack())
         {
             Vector2 fireDirection = (Camera.main.ScreenToWorldPoint(Input.mousePosition) - transform.position).normalized;
@@ -1595,6 +1297,29 @@ public class PlayerInventory : NetworkBehaviour
         }
     }
 
+    // ── Prompt "R – Reload" (PromptHUD): hiện khi vũ khí đang cầm có thể nạp ──
+    public bool CanReloadNow() { return CanStartReload(); }
+    public string ReloadText()
+    {
+        return holdingItem != null && holdingItem.itemRef
+            ? $"Reload ({holdingItem.ammo}/{holdingItem.itemRef.clipSize} · {holdingItem.amount})"
+            : "Reload";
+    }
+
+    private ReloadPrompt _reloadPrompt;
+
+    private void EnsureReloadPrompt()
+    {
+        if (_reloadPrompt != null || !Object.HasInputAuthority) return;
+        _reloadPrompt = new ReloadPrompt(this, player);
+        PromptSystem.Register(_reloadPrompt);
+    }
+
+    private void OnDisable()
+    {
+        if (_reloadPrompt != null) { PromptSystem.Unregister(_reloadPrompt); _reloadPrompt = null; }
+    }
+
     public void Reload()
     {
         if (CanStartReload())
@@ -1602,4 +1327,28 @@ public class PlayerInventory : NetworkBehaviour
             Rpc_RequestReload();
         }
     }
+}
+
+/// <summary>Prompt cá nhân "R – Reload": gắn vào chính người chơi local, luôn "ở gần" (range lớn), không vòng sáng.</summary>
+public class ReloadPrompt : IPromptSource
+{
+    private readonly PlayerInventory _inv;
+    private readonly Player _player;
+    public ReloadPrompt(PlayerInventory inv, Player player) { _inv = inv; _player = player; }
+
+    public Transform PromptPoint => _player != null ? _player.transform : null;
+    public float PromptRange => 1000f;
+    public string PromptGroup => "reload";
+
+    public bool TryGetPrompt(Player player, out PromptInfo info)
+    {
+        info = default;
+        if (_inv == null || !_inv.CanReloadNow()) return false;
+        info = new PromptInfo { key = KeyCode.R, text = _inv.ReloadText(), holdTime = 0f };
+        return true;
+    }
+
+    public void OnPromptTriggered(Player player) { if (_inv != null) _inv.Reload(); }
+    public void OnPromptNear(bool near) { }
+    public void OnPromptHighlight(bool on) { }
 }

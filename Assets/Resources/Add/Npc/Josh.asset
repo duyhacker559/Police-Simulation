@@ -12,15 +12,14 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ca46334995a3b404283aa87710d221f7, type: 3}
   m_Name: Josh
   m_EditorClassIdentifier: 
-  ID: Jeff
-  displayName: Jeff
+  ID: Josh
+  displayName: Josh
   NpcModel: {fileID: 5316107548548077316, guid: abbcc7264c216754380f1bdd02861655, type: 3}
   path: Add/NpcModel/NPC
-  headSprite: {fileID: 0}
-  hairSprite: {fileID: 6962558095822825713, guid: 1eaf4cc0b04160f42984b7b4d1bdd8c2, type: 3}
-  bodySprite: {fileID: -5895984078913229833, guid: 1eaf4cc0b04160f42984b7b4d1bdd8c2, type: 3}
-  legSprite: {fileID: 3962419890035513126, guid: 1eaf4cc0b04160f42984b7b4d1bdd8c2, type: 3}
-  handSprite: {fileID: -362173430233548720, guid: 1eaf4cc0b04160f42984b7b4d1bdd8c2, type: 3}
+  baseWeight: 10
+  weightPerLoop: 0
+  minLoop: 1
+  maxWeight: 0
   animatorController: {fileID: 9100000, guid: 2082c1450a2225a4b94c4b423f17e320, type: 2}
   feetStep: 2
   health: 150
@@ -64,6 +63,7 @@ MonoBehaviour:
   downPenalty: 10
   rescueReputation: 8
   arrestReputation: 15
+  wrongArrestPenalty: 10
   dangerReputation: 10
   dropLootOnDown: 1
   Loot:

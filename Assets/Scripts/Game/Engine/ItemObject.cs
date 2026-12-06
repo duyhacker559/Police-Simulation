@@ -3,7 +3,7 @@ using UnityEngine;
 using Fusion;
 using System.Collections.Generic;
 
-public class ItemObject : NetworkBehaviour
+public class ItemObject : NetworkBehaviour, IPromptSource
 {
     public ItemInstance Data;
 
@@ -12,6 +12,8 @@ public class ItemObject : NetworkBehaviour
     [Networked] public Vector3 SpawnPosition { get; set; }
 
     [SerializeField] private Transform inputText;
+    [Tooltip("Bán kính 'ở gần' để hiện vòng sáng / tên / gợi ý nhặt. Nên nhỏ hơn PlayerInventory.pickUpRange (host kiểm tra lại khoảng cách khi nhặt)")]
+    [SerializeField] private float promptRange = 1.5f;
 
     private Transform target;
     private float Timer = 0f;
@@ -72,7 +74,8 @@ public class ItemObject : NetworkBehaviour
         {
             GameObject newModel = Instantiate(Data.itemRef.model, model);
 
-            newModel.transform.localPosition = Vector3.zero;
+            // Item.worldModelOffset: dịch model khi render trên ItemObject (cần cho item Building có pivot lệch)
+            newModel.transform.localPosition = (Vector3)Data.itemRef.worldModelOffset;
 
             model = newModel.transform;
 
@@ -140,11 +143,57 @@ public class ItemObject : NetworkBehaviour
 
         transform.gameObject.name = $"{itemID}";
 
+        PromptSystem.Register(this);
+
         // Log tạm để so sánh host và client, xóa sau khi đã chạy đúng
         Debug.Log($"[ItemObject] server={Runner.IsServer} id={itemID} item={Data.itemRef.itemName} pos={transform.position}");
 
         // Chỉ kiểm tra vài item (cùng ID trên host và client) để Console không bị ngập
         if (itemID % 16 == 0) StartCoroutine(LogVisibility(itemID));
+    }
+
+    public override void Despawned(NetworkRunner runner, bool hasState) { PromptSystem.Unregister(this); }
+    private void OnDestroy() { PromptSystem.Unregister(this); }
+
+    // ── IPromptSource (PromptSystem) ────────────────────────────────────────
+    private PromptGlow _glow;
+    private Transform _nameCanvas;
+
+    public Transform PromptPoint => transform;
+    public float PromptRange => promptRange;
+
+    public bool TryGetPrompt(Player player, out PromptInfo info)
+    {
+        info = default;
+        if (Data == null || Data.itemRef == null) return false;
+        info = new PromptInfo { key = Data.itemRef.inputKey, text = "Pick up " + Data.itemRef.itemName, holdTime = 0f };
+        return true;
+    }
+
+    public void OnPromptTriggered(Player player)
+    {
+        PlayerInventory inv = player != null ? player.GetComponent<PlayerInventory>() : null;
+        if (inv != null) inv.PickUpItem(this);
+    }
+
+    public string PromptGroup => "item";
+
+    // Vòng sáng chỉ bật cho item gần nhất trong các item đang ở gần
+    public void OnPromptHighlight(bool on)
+    {
+        if (_glow == null) _glow = PromptGlow.Ensure(gameObject);
+        _glow.SetVisible(on);
+    }
+
+    // Ở gần (mọi item trong tầm): hiện TÊN item. Ô "Image/Input" (hint phím cũ trên đầu item) luôn ẩn: phím nay nằm ở PromptHUD.
+    public void OnPromptNear(bool near)
+    {
+        if (_nameCanvas == null) _nameCanvas = transform.Find("Canvas");
+        if (_nameCanvas == null) return;
+
+        _nameCanvas.gameObject.SetActive(near);
+        Transform hint = _nameCanvas.Find("Image");
+        if (hint != null && hint.gameObject.activeSelf) hint.gameObject.SetActive(false);
     }
 
     // TẠM THỜI: ghi lại trạng thái hiển thị sau 1 giây, xóa khi đã sửa xong

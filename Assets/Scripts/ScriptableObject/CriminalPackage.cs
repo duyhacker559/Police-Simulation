@@ -15,6 +15,28 @@ public class CriminalPackage : ScriptableObject
         [Min(1)] public int amount = 1;
     }
 
+    public enum DeadlineEnd
+    {
+        Detected,   // hết giờ nếu NPC chưa bị phát hiện (đủ điểm đầu mối)
+        Arrested    // hết giờ nếu NPC chưa bị bắt giữ (nộp ở đồn)
+    }
+
+    [Header("Vụ án")]
+    [Tooltip("Tên vụ án, ghi trong vật chứng (đầu mối) — KHÔNG ghi tên nghi phạm. Trống = tên asset")]
+    public string caseName = "";
+
+    [Header("Giới hạn thời gian")]
+    [Tooltip("Số GIỜ TRONG GAME để tìm ra tội phạm (24 giờ = 1 ngày). 0 = không giới hạn")]
+    [Min(0f)] public float timeLimitHours = 0f;
+    [Tooltip("Thế nào là 'tìm ra': bị phát hiện hay bị bắt")]
+    public DeadlineEnd deadlineEnd = DeadlineEnd.Detected;
+    [Tooltip("Uy tín bị trừ khi hết giờ mà chưa tìm ra")]
+    [Min(0)] public int failReputationPenalty = 10;
+    [Tooltip("Hết giờ: tội phạm trốn thoát (NPC biến mất cùng đầu mối còn trên đất). Tắt = NPC vẫn ở lại nhưng không còn đồng hồ")]
+    public bool escapeOnTimeout = true;
+
+    public string CaseName => string.IsNullOrEmpty(caseName) ? name : caseName;
+
     [Header("Đầu mối")]
     [Tooltip("Mỗi phần tử: loại đầu mối và số lượng sẽ được tạo cho NPC")]
     public List<ClueEntry> clues = new List<ClueEntry>();

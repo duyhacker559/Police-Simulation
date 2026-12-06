@@ -1,0 +1,1526 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a382d921ff0154140b86b589cee23994, type: 3}
+  m_Name: Female
+  m_EditorClassIdentifier: 
+  gender: 1
+  spawnWeight: 1
+  nameList: {fileID: 11400000, guid: c9db774ca4b79b646b7a8cb55c695851, type: 2}
+  spriteFolder: Assets/Sprites/Npc/Female
+  outfits:
+  - label: Outfit_Clothe1_Face1
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 3831352325890986472, guid: 5f54b065843b47b4bad11f27af5ac9d8, type: 3}
+    handSprite: {fileID: 9075527760383494707, guid: 5f54b065843b47b4bad11f27af5ac9d8, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe1_Face2
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 3523320536798784826, guid: 2304897f42ed69849979c6da4e058598, type: 3}
+    handSprite: {fileID: 8038784962762821678, guid: 2304897f42ed69849979c6da4e058598, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe1_Face3
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 3508953391653260728, guid: 3a99cab378370b04da1ad61d8affdd56, type: 3}
+    handSprite: {fileID: 6278594296538254200, guid: 3a99cab378370b04da1ad61d8affdd56, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe1_Face4
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 7973083073969598541, guid: b6ea009138c205a4b898cbb48f850850, type: 3}
+    handSprite: {fileID: 4010055984740093046, guid: b6ea009138c205a4b898cbb48f850850, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe1_Face5
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 2694137656554815499, guid: a6b71d28173c88e48ac5c55f95871ba8, type: 3}
+    handSprite: {fileID: -3204257032278264002, guid: a6b71d28173c88e48ac5c55f95871ba8, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe1_Face6
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 6816838114824975883, guid: 42ccb52e2ab13e7489b80bb741770336, type: 3}
+    handSprite: {fileID: 5355303719827433859, guid: 42ccb52e2ab13e7489b80bb741770336, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe1_Face7
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 1505901975179404743, guid: 95498b905b28fc74b82afa64e29a1dc4, type: 3}
+    handSprite: {fileID: -697222979309164572, guid: 95498b905b28fc74b82afa64e29a1dc4, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe1_Face8
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 7016344276493714402, guid: 778b8f2355098d741abe2af6212adff6, type: 3}
+    handSprite: {fileID: 2361958852374233002, guid: 778b8f2355098d741abe2af6212adff6, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe1_Face9
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 7983658705866673639, guid: b126f83cef6eb6a4984fc4bd3fec491c, type: 3}
+    handSprite: {fileID: -3933251169565680955, guid: b126f83cef6eb6a4984fc4bd3fec491c, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe1_Face10
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 5116037540124036415, guid: 265668daa0e77a04180bd39ad396b2c2, type: 3}
+    handSprite: {fileID: 273636914456362815, guid: 265668daa0e77a04180bd39ad396b2c2, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe1_Face11
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -7923517383677339822, guid: 4eea42bf0d157e748bb4e622db4cab76, type: 3}
+    handSprite: {fileID: 7199692320328282043, guid: 4eea42bf0d157e748bb4e622db4cab76, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe1_Face12
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -6915938298968698152, guid: fc0f1557770889e4e95344a5e6141cd7, type: 3}
+    handSprite: {fileID: 5068830906876208558, guid: fc0f1557770889e4e95344a5e6141cd7, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe1_Face13
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -4326437075091040638, guid: a1613dab1afef754280b48ece9a267c2, type: 3}
+    handSprite: {fileID: -5209663090558119376, guid: a1613dab1afef754280b48ece9a267c2, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe1_Face14
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 2645810262653517046, guid: 53a5c9c137f4e204a9c9be3a430c195f, type: 3}
+    handSprite: {fileID: 2403789134350315415, guid: 53a5c9c137f4e204a9c9be3a430c195f, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe1_Face15
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -4140447106083395497, guid: d197851fa0ab441439e6a71e51bed100, type: 3}
+    handSprite: {fileID: -3801424562347017651, guid: d197851fa0ab441439e6a71e51bed100, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe1_Face16
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 4150309805770897733, guid: 589a7d55e915c4247853c74526b39d6a, type: 3}
+    handSprite: {fileID: -5104571330643858919, guid: 589a7d55e915c4247853c74526b39d6a, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe2_Face1
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 5051947845294358148, guid: 9ae320b8b77b36b4e9f73e0337591be9, type: 3}
+    handSprite: {fileID: -244006500659343021, guid: 9ae320b8b77b36b4e9f73e0337591be9, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe2_Face2
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -734144368455572084, guid: 5d9eb1cc4f9f1044983cdae6e93c07d9, type: 3}
+    handSprite: {fileID: 2245033772022762991, guid: 5d9eb1cc4f9f1044983cdae6e93c07d9, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe2_Face3
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -1469666237265259679, guid: 8381db7ebd5379e46a897a4bda40bc05, type: 3}
+    handSprite: {fileID: -7522282495437195912, guid: 8381db7ebd5379e46a897a4bda40bc05, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe2_Face4
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 8646412578626930156, guid: 88052177380e35d4fbece0ebf3f32121, type: 3}
+    handSprite: {fileID: 579831874788655828, guid: 88052177380e35d4fbece0ebf3f32121, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe2_Face5
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 834273290815888117, guid: dbeccec7e6810dd42962ecd66ab90e04, type: 3}
+    handSprite: {fileID: 3467493981901648363, guid: dbeccec7e6810dd42962ecd66ab90e04, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe2_Face6
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 2108373880683044403, guid: dbcd220623f77cd4b95c8fd7a643cf33, type: 3}
+    handSprite: {fileID: 3200399149200297879, guid: dbcd220623f77cd4b95c8fd7a643cf33, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe2_Face7
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -9155046444363257490, guid: 6e7882cc9062c2248b1cb23fb72e466f, type: 3}
+    handSprite: {fileID: 2886163732636134968, guid: 6e7882cc9062c2248b1cb23fb72e466f, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe2_Face8
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -5784443529913486295, guid: 4fdd604ad20883348b84d57f54325c7b, type: 3}
+    handSprite: {fileID: 8514408967291704587, guid: 4fdd604ad20883348b84d57f54325c7b, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe2_Face9
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 1320735462123449708, guid: ad2f7b81745bb0440a664b896388aa5f, type: 3}
+    handSprite: {fileID: 741214746679126732, guid: ad2f7b81745bb0440a664b896388aa5f, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe2_Face10
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 1605607470751267820, guid: 1e00cf8342ea1504eaaafd22dc2e574e, type: 3}
+    handSprite: {fileID: 2207150897501214325, guid: 1e00cf8342ea1504eaaafd22dc2e574e, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe2_Face11
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 4019603723882210433, guid: cdd2659fd1a9b8c4d80f9e4fefd3df54, type: 3}
+    handSprite: {fileID: 1892959633524758010, guid: cdd2659fd1a9b8c4d80f9e4fefd3df54, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe2_Face12
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -1992267251783351385, guid: 5023e6b6b51f30749b1c5b64ea723930, type: 3}
+    handSprite: {fileID: 6678230932544697482, guid: 5023e6b6b51f30749b1c5b64ea723930, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe2_Face13
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -6286272196106650006, guid: c2a771cc02caf314dae20b19d482c311, type: 3}
+    handSprite: {fileID: -3331804516319881378, guid: c2a771cc02caf314dae20b19d482c311, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe2_Face14
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 208916643960583013, guid: 9077b3c3e828ba1468ddd6af8698c4ef, type: 3}
+    handSprite: {fileID: -5997274349196031351, guid: 9077b3c3e828ba1468ddd6af8698c4ef, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe2_Face15
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 8629608535159246206, guid: 17dff11005becfc48b52f1e4ba4d0773, type: 3}
+    handSprite: {fileID: 597170186212553962, guid: 17dff11005becfc48b52f1e4ba4d0773, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe2_Face16
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 784952843889480654, guid: e1e07d16561909b46b42eca6ece6bd86, type: 3}
+    handSprite: {fileID: -360490549476266092, guid: e1e07d16561909b46b42eca6ece6bd86, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe3_Face1
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -3620345736233441987, guid: 3844c554ef9db88419f688806fa6592e, type: 3}
+    handSprite: {fileID: 2982264602350218901, guid: 3844c554ef9db88419f688806fa6592e, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe3_Face2
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 2898964153938995966, guid: 7776c97143599d241b2add2b4e7bea12, type: 3}
+    handSprite: {fileID: 1659692502131399589, guid: 7776c97143599d241b2add2b4e7bea12, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe3_Face3
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 5409392037478530713, guid: 6c84478355ec4bb4ba900d584c83d610, type: 3}
+    handSprite: {fileID: 8089365131591808961, guid: 6c84478355ec4bb4ba900d584c83d610, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe3_Face4
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -310724030229566284, guid: d7fc8fb525a1b4a4fbaebcad74d520f2, type: 3}
+    handSprite: {fileID: 660905087474026503, guid: d7fc8fb525a1b4a4fbaebcad74d520f2, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe3_Face5
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -1473304658742583137, guid: 76c261f75c356d1479c3ee84bc7c94d5, type: 3}
+    handSprite: {fileID: -1710912647574068752, guid: 76c261f75c356d1479c3ee84bc7c94d5, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe3_Face6
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -6938555863301602132, guid: 446ee8a76c83def489ca0db91f352e59, type: 3}
+    handSprite: {fileID: 5591095592192672838, guid: 446ee8a76c83def489ca0db91f352e59, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe3_Face7
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 4845945750535968431, guid: 8dfba8b3c2d97624f8717ef9f4e153d7, type: 3}
+    handSprite: {fileID: -213286385336860150, guid: 8dfba8b3c2d97624f8717ef9f4e153d7, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe3_Face8
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 1437003079682872670, guid: 445d263eb711b61489caaf83084f7de6, type: 3}
+    handSprite: {fileID: 8893941644932726097, guid: 445d263eb711b61489caaf83084f7de6, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe3_Face9
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 5476369616471656225, guid: f9dc5a05b84f194488a29a87e260afe0, type: 3}
+    handSprite: {fileID: -4038603738397589863, guid: f9dc5a05b84f194488a29a87e260afe0, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe3_Face10
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -8979984990353601379, guid: e22f05d8337dcb841ac8ea626648d595, type: 3}
+    handSprite: {fileID: 6427238783012164984, guid: e22f05d8337dcb841ac8ea626648d595, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe3_Face11
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -4233935279003350065, guid: f23e649803ad3254d9cdc83afb0f3e71, type: 3}
+    handSprite: {fileID: 5612477706408543886, guid: f23e649803ad3254d9cdc83afb0f3e71, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe3_Face12
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 8295739903899461690, guid: 6cc261f602264ff438d06d7b7ef94de3, type: 3}
+    handSprite: {fileID: 2902312748686589292, guid: 6cc261f602264ff438d06d7b7ef94de3, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe3_Face13
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 5171026317331356053, guid: 50e3346dbbb9c254fbf175c06e39d4c8, type: 3}
+    handSprite: {fileID: -8529011103466083441, guid: 50e3346dbbb9c254fbf175c06e39d4c8, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe3_Face14
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -1918313756838007075, guid: 5ee958cf82097aa4882bcc01a2ef2f25, type: 3}
+    handSprite: {fileID: -42504091689912910, guid: 5ee958cf82097aa4882bcc01a2ef2f25, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe3_Face15
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -3962807206361474936, guid: a7457722fdb41754189918516388eb30, type: 3}
+    handSprite: {fileID: -2704439405322074068, guid: a7457722fdb41754189918516388eb30, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe3_Face16
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -1907284109422547843, guid: 108809ee45e33e74abe65021a207adb7, type: 3}
+    handSprite: {fileID: 2635918214418007199, guid: 108809ee45e33e74abe65021a207adb7, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe4_Face1
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 6004508082113983587, guid: 5d26298684e653a4387b2287a3b65e5f, type: 3}
+    handSprite: {fileID: -7351548049954150582, guid: 5d26298684e653a4387b2287a3b65e5f, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe4_Face2
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 7979490805326812267, guid: 59be1e13a8a9c41418e053bda98e2cb0, type: 3}
+    handSprite: {fileID: -1338177165069370819, guid: 59be1e13a8a9c41418e053bda98e2cb0, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe4_Face3
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 2642191676131461113, guid: a0d1e27ff5990274b964fe1bc79e6f5b, type: 3}
+    handSprite: {fileID: 2530202558247767255, guid: a0d1e27ff5990274b964fe1bc79e6f5b, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe4_Face4
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 2170722392420084033, guid: 4941450d449e0b44e80c7e4cf5ff3cd6, type: 3}
+    handSprite: {fileID: -6536820563642046617, guid: 4941450d449e0b44e80c7e4cf5ff3cd6, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe4_Face5
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -747429928696233343, guid: 450ef90b350a29d43a38429f86730c3b, type: 3}
+    handSprite: {fileID: 124468742054231028, guid: 450ef90b350a29d43a38429f86730c3b, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe4_Face6
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 5560567882891599497, guid: 619fb8e961dd2424abd9741aab24b3e2, type: 3}
+    handSprite: {fileID: 6314278716169838203, guid: 619fb8e961dd2424abd9741aab24b3e2, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe4_Face7
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -6894985922270811172, guid: 96003f301dfbdb74f831a164f272f8a6, type: 3}
+    handSprite: {fileID: -4819538446073284137, guid: 96003f301dfbdb74f831a164f272f8a6, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe4_Face8
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -786431353038061148, guid: 4c75c81c584d64648bf9bb75c0683918, type: 3}
+    handSprite: {fileID: 6683745931940983704, guid: 4c75c81c584d64648bf9bb75c0683918, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe4_Face9
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 1766919520748721061, guid: 5a1fb4630d9659b43857b5e7871e18a6, type: 3}
+    handSprite: {fileID: 4288539231881356149, guid: 5a1fb4630d9659b43857b5e7871e18a6, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe4_Face10
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -3387330165046334407, guid: f2274183356f58a49a85ce057ce55661, type: 3}
+    handSprite: {fileID: -549446530089367423, guid: f2274183356f58a49a85ce057ce55661, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe4_Face11
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -2644925506969965580, guid: 5a1cf68f7a1cb2143876b95773c49cb6, type: 3}
+    handSprite: {fileID: -6652996192626546553, guid: 5a1cf68f7a1cb2143876b95773c49cb6, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe4_Face12
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -8102580808687517474, guid: d3fdf81b03d15b04abdc50fecba49dea, type: 3}
+    handSprite: {fileID: 3604591684468632137, guid: d3fdf81b03d15b04abdc50fecba49dea, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe4_Face13
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 6398395367063025428, guid: 4bdfea787688a214daf43a4cecd2b513, type: 3}
+    handSprite: {fileID: 5387578170012903243, guid: 4bdfea787688a214daf43a4cecd2b513, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe4_Face14
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -5999751179380410171, guid: f8f1d47e48046d74ba061b945dc4424a, type: 3}
+    handSprite: {fileID: 167425735452677608, guid: f8f1d47e48046d74ba061b945dc4424a, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe4_Face15
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 1593140265998472296, guid: 94953ee2608f3904797d928397302bbc, type: 3}
+    handSprite: {fileID: -8200381985519416539, guid: 94953ee2608f3904797d928397302bbc, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe4_Face16
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 3935904201006768951, guid: 914af32f3e3ee4c488a603194d4175dc, type: 3}
+    handSprite: {fileID: -2665567565298232694, guid: 914af32f3e3ee4c488a603194d4175dc, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe5_Face1
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -336622795540108742, guid: c66abb5401644b24f89d6415200ef21c, type: 3}
+    handSprite: {fileID: 2657501859892767028, guid: c66abb5401644b24f89d6415200ef21c, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe5_Face2
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 8176376046722889668, guid: ed2375e9f7185ee4baa579105f6a4d51, type: 3}
+    handSprite: {fileID: 8567893733300183128, guid: ed2375e9f7185ee4baa579105f6a4d51, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe5_Face3
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 8670687872407484862, guid: 05efa8bc31f460a40a7b7f1a0de8a47e, type: 3}
+    handSprite: {fileID: 5746269552107495496, guid: 05efa8bc31f460a40a7b7f1a0de8a47e, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe5_Face4
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -7583031664899694427, guid: c52ebd48f89364247b61e1fe6ccf822d, type: 3}
+    handSprite: {fileID: 1742213491436759658, guid: c52ebd48f89364247b61e1fe6ccf822d, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe5_Face5
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 3017978100457852266, guid: 857418104e80ac24a9cc636e79195c91, type: 3}
+    handSprite: {fileID: -271968308974020601, guid: 857418104e80ac24a9cc636e79195c91, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe5_Face6
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -3441215970249112089, guid: b046c9b897c7d9348a75358121b3b9a7, type: 3}
+    handSprite: {fileID: 2339253745132554509, guid: b046c9b897c7d9348a75358121b3b9a7, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe5_Face7
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -3912286146080364355, guid: 499225aaacc9c5449a029ed6ecb071c4, type: 3}
+    handSprite: {fileID: -3952467543972131083, guid: 499225aaacc9c5449a029ed6ecb071c4, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe5_Face8
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -127767450191401062, guid: 87a619abf1b007e43b964c96dfd2f761, type: 3}
+    handSprite: {fileID: 8329875293020101486, guid: 87a619abf1b007e43b964c96dfd2f761, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe5_Face9
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -1250198645400270725, guid: aefcefe1c1815fa4087ac7c971c86c31, type: 3}
+    handSprite: {fileID: -4049672352120766830, guid: aefcefe1c1815fa4087ac7c971c86c31, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe5_Face10
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 9220900776854822052, guid: 62a3db546699992449c9de32a9ceb12c, type: 3}
+    handSprite: {fileID: -5672971741082602075, guid: 62a3db546699992449c9de32a9ceb12c, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe5_Face11
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 4415595778486042821, guid: d7389fd5bdf9b8648a6ab05de05fa3b9, type: 3}
+    handSprite: {fileID: 1900237452109855888, guid: d7389fd5bdf9b8648a6ab05de05fa3b9, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe5_Face12
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 3023546784905812375, guid: a6a8572ba72372843913f5857dcfba1b, type: 3}
+    handSprite: {fileID: -8705134117036560964, guid: a6a8572ba72372843913f5857dcfba1b, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe5_Face13
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 755186908463630192, guid: 39ce3b72fc3e4da43aeaad922dc36b5f, type: 3}
+    handSprite: {fileID: -6662927362858807121, guid: 39ce3b72fc3e4da43aeaad922dc36b5f, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe5_Face14
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 669860909171489750, guid: 274bd88e15faf0242aed9827f848ca3f, type: 3}
+    handSprite: {fileID: 7151733200833540930, guid: 274bd88e15faf0242aed9827f848ca3f, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe5_Face15
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 4498884990801341159, guid: 4d9bdce7e3e624c4788f084193833eff, type: 3}
+    handSprite: {fileID: 3942839667405549599, guid: 4d9bdce7e3e624c4788f084193833eff, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe5_Face16
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -8210518118612658233, guid: bca34af3ddd31974c9dfc7c22dc8102e, type: 3}
+    handSprite: {fileID: -4241089774170301132, guid: bca34af3ddd31974c9dfc7c22dc8102e, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe6_Face1
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 2390574396301361663, guid: 6603f83cff47eab468d8e1e3c8f685d7, type: 3}
+    handSprite: {fileID: -6497980561215564364, guid: 6603f83cff47eab468d8e1e3c8f685d7, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe6_Face2
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 8782527498095364330, guid: c83da6aede74cb8488bc8072c5098ca4, type: 3}
+    handSprite: {fileID: -478892767270056484, guid: c83da6aede74cb8488bc8072c5098ca4, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe6_Face3
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 3391998693059984599, guid: 34c43ca9fbfb929419e3417498359b76, type: 3}
+    handSprite: {fileID: 7700970525425112683, guid: 34c43ca9fbfb929419e3417498359b76, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe6_Face4
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 1166646075415027845, guid: 1c121793f4b65a844b985503f82bfbf6, type: 3}
+    handSprite: {fileID: 9087957919779678998, guid: 1c121793f4b65a844b985503f82bfbf6, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe6_Face5
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 4262011969399590430, guid: 06ce4c436da852140899d938ad435b25, type: 3}
+    handSprite: {fileID: 5149153126121654712, guid: 06ce4c436da852140899d938ad435b25, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe6_Face6
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -4462968397761989585, guid: 1adf983a8fb4a2544ba0973a589894e1, type: 3}
+    handSprite: {fileID: -9169988171933870284, guid: 1adf983a8fb4a2544ba0973a589894e1, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe6_Face7
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -443637928004097073, guid: 6eabd922489812f44af07ae2741562f3, type: 3}
+    handSprite: {fileID: -5170298700992555900, guid: 6eabd922489812f44af07ae2741562f3, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe6_Face8
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 2086317808745619412, guid: 9f6a9c5a60e0aab4c84b91be4a7be8ad, type: 3}
+    handSprite: {fileID: -6959027230049404767, guid: 9f6a9c5a60e0aab4c84b91be4a7be8ad, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe6_Face9
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -344583018190957200, guid: c03c494bd58096d47bf1a691977dad41, type: 3}
+    handSprite: {fileID: -1175815602296338636, guid: c03c494bd58096d47bf1a691977dad41, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe6_Face10
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 2695168561318019041, guid: ca04fb81802bfa5429538337ce9d8a06, type: 3}
+    handSprite: {fileID: -8970317755561494521, guid: ca04fb81802bfa5429538337ce9d8a06, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe6_Face11
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 2071648418871005924, guid: 629e515ba93c699449a5969261666a09, type: 3}
+    handSprite: {fileID: -1486734823569137489, guid: 629e515ba93c699449a5969261666a09, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe6_Face12
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -3702441781154589454, guid: e57ca8ac04b21b1449225e9b5057c001, type: 3}
+    handSprite: {fileID: -5328606232852303785, guid: e57ca8ac04b21b1449225e9b5057c001, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe6_Face13
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 6145609078721402325, guid: 4bf4ebee74b638e40a0103e7eb1c4241, type: 3}
+    handSprite: {fileID: 4044755994819319885, guid: 4bf4ebee74b638e40a0103e7eb1c4241, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe6_Face14
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 5183197095402723356, guid: 6f75307585b2fe54e9f2606d7cc357ae, type: 3}
+    handSprite: {fileID: 6023474384107543717, guid: 6f75307585b2fe54e9f2606d7cc357ae, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe6_Face15
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -7858194005033471686, guid: 5a38b85087c895a42b5e1dea8dd554a6, type: 3}
+    handSprite: {fileID: 7721653114817093236, guid: 5a38b85087c895a42b5e1dea8dd554a6, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe6_Face16
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -5017253571356511223, guid: 6b38bf2090687ea49a54f6866bd1b7d8, type: 3}
+    handSprite: {fileID: 2549985573302489188, guid: 6b38bf2090687ea49a54f6866bd1b7d8, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe7_Face1
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 6327825296156932976, guid: ef64ffcb29dee3a40b429eb35198443f, type: 3}
+    handSprite: {fileID: -3493266103483552214, guid: ef64ffcb29dee3a40b429eb35198443f, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe7_Face2
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -6727128256570962073, guid: b1e57401b9e2c8d45a6d4bb80fec1af2, type: 3}
+    handSprite: {fileID: -3707871361541309443, guid: b1e57401b9e2c8d45a6d4bb80fec1af2, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe7_Face3
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -2271883103258540664, guid: 58d49ac81cede2643a13b12d94df753d, type: 3}
+    handSprite: {fileID: -5176946381231287528, guid: 58d49ac81cede2643a13b12d94df753d, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe7_Face4
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 8597765320159624561, guid: 15a1c18d6e96f1d4eb48e6af8117dfa3, type: 3}
+    handSprite: {fileID: 144491341138539414, guid: 15a1c18d6e96f1d4eb48e6af8117dfa3, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe7_Face5
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -2080715623035754317, guid: d9fceb25bd0c41445aea1778bbc16933, type: 3}
+    handSprite: {fileID: -8707525041549633048, guid: d9fceb25bd0c41445aea1778bbc16933, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe7_Face6
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -8884480954726109229, guid: 53ae445d75d056f48badd78279659ea8, type: 3}
+    handSprite: {fileID: 8320627198284653927, guid: 53ae445d75d056f48badd78279659ea8, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe7_Face7
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 3240088444072509337, guid: c6c3e7a8b11f1d248a7aba6e3d694c5c, type: 3}
+    handSprite: {fileID: 536272595175430421, guid: c6c3e7a8b11f1d248a7aba6e3d694c5c, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe7_Face8
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 3965102162374658580, guid: 3131823bddf291142b989dfa3702b05b, type: 3}
+    handSprite: {fileID: 384172687770596631, guid: 3131823bddf291142b989dfa3702b05b, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe7_Face9
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 6063886892818773637, guid: 9ebeaee4fdcddb94f8f31801c100901a, type: 3}
+    handSprite: {fileID: -6364605849277487645, guid: 9ebeaee4fdcddb94f8f31801c100901a, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe7_Face10
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -589072628065559498, guid: 30ea39416bc3568448a3d882e315726f, type: 3}
+    handSprite: {fileID: 1242581118667815202, guid: 30ea39416bc3568448a3d882e315726f, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe7_Face11
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -6687132473295597368, guid: 250c09d8161613740b844b61de25a87f, type: 3}
+    handSprite: {fileID: 5041079010008220961, guid: 250c09d8161613740b844b61de25a87f, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe7_Face12
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 509108435283148973, guid: 605e8ae27cdca41478aa311df3243601, type: 3}
+    handSprite: {fileID: 71786133663458647, guid: 605e8ae27cdca41478aa311df3243601, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe7_Face13
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -673707886969460581, guid: c79d712fe3edd2b48a7b3028323193d0, type: 3}
+    handSprite: {fileID: -8220550029340639196, guid: c79d712fe3edd2b48a7b3028323193d0, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe7_Face14
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -6408275496340381154, guid: 11b5fee33e5fbc148a568e37e48744d8, type: 3}
+    handSprite: {fileID: -7274856302821748740, guid: 11b5fee33e5fbc148a568e37e48744d8, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe7_Face15
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 4798292606659118290, guid: 5d2debf22cf8efa4abdf09c55f369d77, type: 3}
+    handSprite: {fileID: 1019278944901398535, guid: 5d2debf22cf8efa4abdf09c55f369d77, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe7_Face16
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 2927972695561015613, guid: 6e48be1fd001576469a8b0c908a0c45e, type: 3}
+    handSprite: {fileID: -4177168283278306265, guid: 6e48be1fd001576469a8b0c908a0c45e, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe8_Face1
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -6058581062683437251, guid: 2ffe7d34448db914fa7d62df1d854c0b, type: 3}
+    handSprite: {fileID: 2111749793110238916, guid: 2ffe7d34448db914fa7d62df1d854c0b, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe8_Face2
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 1382435694739997727, guid: 6c7db0c1e15ef064db96371790e1b234, type: 3}
+    handSprite: {fileID: -7526468236359490000, guid: 6c7db0c1e15ef064db96371790e1b234, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe8_Face3
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -8972920412810448648, guid: afc2de93d9a16be46808e4b93b8dbb03, type: 3}
+    handSprite: {fileID: 2701143368879096514, guid: afc2de93d9a16be46808e4b93b8dbb03, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe8_Face4
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 8538977604371081708, guid: 2373f0c6757197a4da37434608576f9c, type: 3}
+    handSprite: {fileID: 8832722225477648387, guid: 2373f0c6757197a4da37434608576f9c, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe8_Face5
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -5573808705429128593, guid: db91f52e60a33304cacd36a6acdb74a0, type: 3}
+    handSprite: {fileID: 6000903955788388240, guid: db91f52e60a33304cacd36a6acdb74a0, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe8_Face6
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -7842949086846063049, guid: 18fe60df3239e9b46847e18d9319457c, type: 3}
+    handSprite: {fileID: 7111602875898751694, guid: 18fe60df3239e9b46847e18d9319457c, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe8_Face7
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 4811399371876865549, guid: 57a5eed691f971748b65a211d26580b7, type: 3}
+    handSprite: {fileID: 4044513559543234879, guid: 57a5eed691f971748b65a211d26580b7, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe8_Face8
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 5525702912269122515, guid: 565ee35c8a2dbf947826c15c40d735ed, type: 3}
+    handSprite: {fileID: -6432090364155337417, guid: 565ee35c8a2dbf947826c15c40d735ed, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe8_Face9
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 1150947964498549745, guid: f35a3c98c373b454e9a86045e10f50a4, type: 3}
+    handSprite: {fileID: 7517040349375310389, guid: f35a3c98c373b454e9a86045e10f50a4, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe8_Face10
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -6489588356918257580, guid: 6912ea8a217af4a4fabf9ad5c89aaa82, type: 3}
+    handSprite: {fileID: 2100640538741470101, guid: 6912ea8a217af4a4fabf9ad5c89aaa82, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe8_Face11
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 4166629078417016176, guid: d9c548737aa5dd84c807cbe75106db5f, type: 3}
+    handSprite: {fileID: -6053311121768834861, guid: d9c548737aa5dd84c807cbe75106db5f, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe8_Face12
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -4887796623226160917, guid: 887a0c0563358cf4aa5ca1fd3a293c3b, type: 3}
+    handSprite: {fileID: 8932939037340068503, guid: 887a0c0563358cf4aa5ca1fd3a293c3b, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe8_Face13
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -596651199375730682, guid: 5431d706fff1f6b42a009137dc563aea, type: 3}
+    handSprite: {fileID: -7524998368384132965, guid: 5431d706fff1f6b42a009137dc563aea, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe8_Face14
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 3864693874691078861, guid: dbbee0709c496b54493624e1efec7758, type: 3}
+    handSprite: {fileID: 845468817949628976, guid: dbbee0709c496b54493624e1efec7758, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe8_Face15
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 6363128469991904875, guid: 59bb85c97676ac549b90b28d9693b431, type: 3}
+    handSprite: {fileID: -142666192544032895, guid: 59bb85c97676ac549b90b28d9693b431, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe8_Face16
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -3173373530857720874, guid: dc8927506c01e814d9cab2222cade674, type: 3}
+    handSprite: {fileID: 6734915212033059073, guid: dc8927506c01e814d9cab2222cade674, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe9_Face1
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -3857226958960333035, guid: 51e7af0ac8494794e8286d18655ce837, type: 3}
+    handSprite: {fileID: 3842813775246302411, guid: 51e7af0ac8494794e8286d18655ce837, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe9_Face2
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 50328985595617548, guid: 248ddd0e25f60444f81ccb77f1325870, type: 3}
+    handSprite: {fileID: 6646452131356700805, guid: 248ddd0e25f60444f81ccb77f1325870, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe9_Face3
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 2052110823672154508, guid: 3cc1978370f721646b48f10d021884c5, type: 3}
+    handSprite: {fileID: 557757206175159226, guid: 3cc1978370f721646b48f10d021884c5, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe9_Face4
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 1319138933606480950, guid: 3d681bd0afdbef145b67541c6dbc60a7, type: 3}
+    handSprite: {fileID: -1938662162982355002, guid: 3d681bd0afdbef145b67541c6dbc60a7, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe9_Face5
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -2026704689862290948, guid: d56e85115a16b12419bcf6d948d3437d, type: 3}
+    handSprite: {fileID: -513766312633716044, guid: d56e85115a16b12419bcf6d948d3437d, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe9_Face6
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -6978825967656062888, guid: fd23ef99fbafa214990f162cca69b071, type: 3}
+    handSprite: {fileID: 1287483583589191896, guid: fd23ef99fbafa214990f162cca69b071, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe9_Face7
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 3454842841816609357, guid: 40afabae774dc1643afee4a90b4dad74, type: 3}
+    handSprite: {fileID: -1950033057623123270, guid: 40afabae774dc1643afee4a90b4dad74, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe9_Face8
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 374745972676302364, guid: c1f8185edbbfbb34d9643fd8d7686d6a, type: 3}
+    handSprite: {fileID: -1909116779817964931, guid: c1f8185edbbfbb34d9643fd8d7686d6a, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe9_Face9
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -6526367567459062114, guid: 9d9334ff1e6f21445aa7bd9727d65246, type: 3}
+    handSprite: {fileID: -5037177054945852817, guid: 9d9334ff1e6f21445aa7bd9727d65246, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe9_Face10
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -1649758981626520741, guid: 4480ea9724f3fe14b9d1dcd3d0012312, type: 3}
+    handSprite: {fileID: 5971394920394015454, guid: 4480ea9724f3fe14b9d1dcd3d0012312, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe9_Face11
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -2109033852020636234, guid: 0f9d818f2e3c0094f8e1a85ea03bedaa, type: 3}
+    handSprite: {fileID: -2763446134473830468, guid: 0f9d818f2e3c0094f8e1a85ea03bedaa, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe9_Face12
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 119026990079422485, guid: 858ef65b3a86f184096fcca1f19acde5, type: 3}
+    handSprite: {fileID: -1733446256902365730, guid: 858ef65b3a86f184096fcca1f19acde5, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe9_Face13
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -5503845238932763329, guid: 96518f6023801454ea27e94c58d32e79, type: 3}
+    handSprite: {fileID: -6594316656313597141, guid: 96518f6023801454ea27e94c58d32e79, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe9_Face14
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 6213635272207167048, guid: 0d252cd2108d97849a5d46030391226d, type: 3}
+    handSprite: {fileID: 674341254103973675, guid: 0d252cd2108d97849a5d46030391226d, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe9_Face15
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -4164252205963414512, guid: a0eaee9e5ffd7d24482a085be63166ac, type: 3}
+    handSprite: {fileID: -947107976400910750, guid: a0eaee9e5ffd7d24482a085be63166ac, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe9_Face16
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -6108568980794940527, guid: 6dea6b1d29763534e9db6a0a4382d071, type: 3}
+    handSprite: {fileID: -1049954929600930344, guid: 6dea6b1d29763534e9db6a0a4382d071, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe10_Face1
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 6408149473406303699, guid: 2e1065deb32322342b3ef44f6d84e920, type: 3}
+    handSprite: {fileID: -8140050290283420085, guid: 2e1065deb32322342b3ef44f6d84e920, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe10_Face2
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -2905722797546799734, guid: 1b5f4839995430940937ed31f62ffd5d, type: 3}
+    handSprite: {fileID: -7892606112316857893, guid: 1b5f4839995430940937ed31f62ffd5d, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe10_Face3
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -8245613977146169380, guid: 35c6fd801122d1b42b2ef099baa80db5, type: 3}
+    handSprite: {fileID: -2827365726964723713, guid: 35c6fd801122d1b42b2ef099baa80db5, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe10_Face4
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 3208904278567268280, guid: c72928c5878b9ec4eacfe81741ade3d7, type: 3}
+    handSprite: {fileID: -4058816308620548098, guid: c72928c5878b9ec4eacfe81741ade3d7, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe10_Face5
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -1980213641691629603, guid: 37347bda9064cca4cad7c25b4cbd19a5, type: 3}
+    handSprite: {fileID: 3942989208741158283, guid: 37347bda9064cca4cad7c25b4cbd19a5, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe10_Face6
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 1044248616437115601, guid: dc31ea14bc12d314aa8952865d722e62, type: 3}
+    handSprite: {fileID: -7682083721598893419, guid: dc31ea14bc12d314aa8952865d722e62, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe10_Face7
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 7100706538620273146, guid: 98781aa548b7c9445b6b7f62f440fabe, type: 3}
+    handSprite: {fileID: 3473034142425951741, guid: 98781aa548b7c9445b6b7f62f440fabe, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe10_Face8
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 7565190183954322837, guid: d9bf401149c99c048b371bd71ca3253b, type: 3}
+    handSprite: {fileID: 6500297661053310788, guid: d9bf401149c99c048b371bd71ca3253b, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe10_Face9
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -5467837517983011885, guid: 8a0b5b3a831458843a22a4a3756add3c, type: 3}
+    handSprite: {fileID: 5843366672506685413, guid: 8a0b5b3a831458843a22a4a3756add3c, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe10_Face10
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -4955719461670336213, guid: 0aa55dfb1fde79440944ceca8f4cedaa, type: 3}
+    handSprite: {fileID: -3291806218229939713, guid: 0aa55dfb1fde79440944ceca8f4cedaa, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe10_Face11
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 5716637997861494408, guid: f3f4da31aaf35824680bb4f72048da1d, type: 3}
+    handSprite: {fileID: 6141372116366366198, guid: f3f4da31aaf35824680bb4f72048da1d, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe10_Face12
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -2432359837969765597, guid: 00e4173740b6ffe4a9268c1c8ca594e1, type: 3}
+    handSprite: {fileID: 3720189648736851134, guid: 00e4173740b6ffe4a9268c1c8ca594e1, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe10_Face13
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 3735792014759231194, guid: 4396ea9c84ad4d24f9d08db3a6ded17d, type: 3}
+    handSprite: {fileID: 8643359363525284957, guid: 4396ea9c84ad4d24f9d08db3a6ded17d, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe10_Face14
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -5631031749408322504, guid: 219100d39ea2d8b45b762764fe8af22e, type: 3}
+    handSprite: {fileID: 1129342811416456886, guid: 219100d39ea2d8b45b762764fe8af22e, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe10_Face15
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -5402674391823990388, guid: d1ad6f8461897fb49be5e1272d9bf65d, type: 3}
+    handSprite: {fileID: 1623680271093604618, guid: d1ad6f8461897fb49be5e1272d9bf65d, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe10_Face16
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -8171552442975700334, guid: 921f0dc3d4567394389286b906c1c9f2, type: 3}
+    handSprite: {fileID: -9222570693995121607, guid: 921f0dc3d4567394389286b906c1c9f2, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe11_Face1
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -998343890687983325, guid: 0c11a32d12adcda478e8b4ca050305db, type: 3}
+    handSprite: {fileID: 9159691460411620754, guid: 0c11a32d12adcda478e8b4ca050305db, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe11_Face2
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 7304843815210989893, guid: f3d79d55dedcc8344bf51f7a8dcd08ff, type: 3}
+    handSprite: {fileID: -8908107167461141638, guid: f3d79d55dedcc8344bf51f7a8dcd08ff, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe11_Face3
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 370327349667744247, guid: fe4c830f72fe4c345a0bf22df6ea7cd1, type: 3}
+    handSprite: {fileID: -7490605157366747338, guid: fe4c830f72fe4c345a0bf22df6ea7cd1, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe11_Face4
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -1298904186696884439, guid: 63598a674bd958c4fbc11ec7d40f3cb6, type: 3}
+    handSprite: {fileID: 238589276716269214, guid: 63598a674bd958c4fbc11ec7d40f3cb6, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe11_Face5
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 6335708984860531457, guid: 0a49095b514f3c5439a1bb15afa7661b, type: 3}
+    handSprite: {fileID: 4811833435063360815, guid: 0a49095b514f3c5439a1bb15afa7661b, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe11_Face6
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -5226315178758898484, guid: d218b26cb08205041a5dfb9997d190ab, type: 3}
+    handSprite: {fileID: -8135392013629683402, guid: d218b26cb08205041a5dfb9997d190ab, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe11_Face7
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 7987433582185566669, guid: 3eb21c306bf786c4f91ad61343705e38, type: 3}
+    handSprite: {fileID: 5457039082968166383, guid: 3eb21c306bf786c4f91ad61343705e38, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe11_Face8
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 4543375987228119925, guid: c1a9292f87caaf548b3275cb9115bffe, type: 3}
+    handSprite: {fileID: -6808440229597264145, guid: c1a9292f87caaf548b3275cb9115bffe, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe11_Face9
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -6441753220891486230, guid: f00c97c7f555428499994c300b216406, type: 3}
+    handSprite: {fileID: 8479611234906323175, guid: f00c97c7f555428499994c300b216406, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe11_Face10
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 8964060528264666998, guid: d1a910278963cfd41bc08741931920cb, type: 3}
+    handSprite: {fileID: 394064084744300067, guid: d1a910278963cfd41bc08741931920cb, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe11_Face11
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 9074205193657558814, guid: bf4e2485dd7a20c43b11764f4b014127, type: 3}
+    handSprite: {fileID: 5376399672648040784, guid: bf4e2485dd7a20c43b11764f4b014127, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe11_Face12
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -3189433887038435552, guid: d1e62a9ddffa1504c89d6fb7c8e7d22b, type: 3}
+    handSprite: {fileID: -8836944663658788005, guid: d1e62a9ddffa1504c89d6fb7c8e7d22b, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe11_Face13
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 111620998807540296, guid: 3d41096583ef3ec468a2ab7579060c01, type: 3}
+    handSprite: {fileID: -3933679752040224678, guid: 3d41096583ef3ec468a2ab7579060c01, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe11_Face14
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -4199968247544392684, guid: 94a5b55c52d426e44b48390376a22e7e, type: 3}
+    handSprite: {fileID: 4724026721072243102, guid: 94a5b55c52d426e44b48390376a22e7e, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe11_Face15
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -7677108743821176665, guid: 2f13f7f5ce67aed4c88183d441ace006, type: 3}
+    handSprite: {fileID: 6944741126886576306, guid: 2f13f7f5ce67aed4c88183d441ace006, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe11_Face16
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 6901545672248411759, guid: 729eee9d4ba850c4590c8cdd69fc3bac, type: 3}
+    handSprite: {fileID: 234620479998735840, guid: 729eee9d4ba850c4590c8cdd69fc3bac, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe12_Face1
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 2315408699814220129, guid: 270408915d4444441ae3997ad0fcc409, type: 3}
+    handSprite: {fileID: -7860288671504802281, guid: 270408915d4444441ae3997ad0fcc409, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe12_Face2
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -6951303209275016464, guid: e28d27b9ab8802f46986c63d41e0a691, type: 3}
+    handSprite: {fileID: 8038171610037296083, guid: e28d27b9ab8802f46986c63d41e0a691, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe12_Face3
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -8080872663698606778, guid: bc35512b7da36e94495d3d028efc04af, type: 3}
+    handSprite: {fileID: 4921739563597036102, guid: bc35512b7da36e94495d3d028efc04af, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe12_Face4
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -2531231294683367916, guid: f181bd04ea801214b8f523aff4e6ec94, type: 3}
+    handSprite: {fileID: 624384452539179326, guid: f181bd04ea801214b8f523aff4e6ec94, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe12_Face5
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 7296010244642074605, guid: 678bd77d8441440498cdbf2cde57ee17, type: 3}
+    handSprite: {fileID: 348844257818825571, guid: 678bd77d8441440498cdbf2cde57ee17, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe12_Face6
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 4084331271113619943, guid: 778df794393a6264db24851a5c3f7497, type: 3}
+    handSprite: {fileID: -6593364262158771720, guid: 778df794393a6264db24851a5c3f7497, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe12_Face7
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 5684787244752068686, guid: 8bcd578407a58fd49a5edd298e94e433, type: 3}
+    handSprite: {fileID: -7676459257625356027, guid: 8bcd578407a58fd49a5edd298e94e433, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe12_Face8
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -1481824127603142428, guid: 8eccf39bf10c2fb40bc32f8a32942fee, type: 3}
+    handSprite: {fileID: -4590041760311666177, guid: 8eccf39bf10c2fb40bc32f8a32942fee, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe12_Face9
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 7618862544769553909, guid: 03ab0afd729bb11409f4956375aa76dc, type: 3}
+    handSprite: {fileID: -3839941533126468282, guid: 03ab0afd729bb11409f4956375aa76dc, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe12_Face10
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -6245888039247343353, guid: 66799a4567320004cb119581b583f424, type: 3}
+    handSprite: {fileID: 1357551282220898102, guid: 66799a4567320004cb119581b583f424, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe12_Face11
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -7847048654155134811, guid: 86a4e0c0aa5d7d040bbb505e9d71960a, type: 3}
+    handSprite: {fileID: 2911315315688125671, guid: 86a4e0c0aa5d7d040bbb505e9d71960a, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe12_Face12
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -7726980518402414327, guid: 2199e3a6809c97247a2b0727acab2f3d, type: 3}
+    handSprite: {fileID: -248374298855622023, guid: 2199e3a6809c97247a2b0727acab2f3d, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe12_Face13
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -303251040271163085, guid: f0741e30824a32447a5994e6d0125068, type: 3}
+    handSprite: {fileID: 1177605440285614201, guid: f0741e30824a32447a5994e6d0125068, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe12_Face14
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -8017617861621745618, guid: 6669a65ae576cdd47b6a51768ede0714, type: 3}
+    handSprite: {fileID: -8405429957301430342, guid: 6669a65ae576cdd47b6a51768ede0714, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe12_Face15
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -3393107738462256386, guid: 23951a3ea69cec841aa56b137bcbc53d, type: 3}
+    handSprite: {fileID: 7160055463949315626, guid: 23951a3ea69cec841aa56b137bcbc53d, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe12_Face16
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -1719503980427264159, guid: fe95cc7bd75255a4c947812132434c21, type: 3}
+    handSprite: {fileID: 6845318667214727808, guid: fe95cc7bd75255a4c947812132434c21, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe13_Face1
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 1946270222051861214, guid: 13b1e8da216e4114db80583f800d89e4, type: 3}
+    handSprite: {fileID: -9199980676163137460, guid: 13b1e8da216e4114db80583f800d89e4, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe13_Face2
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -6929071242534136775, guid: 0ac3e96ff18a84b4cacb7476bb56ead2, type: 3}
+    handSprite: {fileID: -2827598096435764935, guid: 0ac3e96ff18a84b4cacb7476bb56ead2, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe13_Face3
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 6680854293155199177, guid: a4ec379cacf82a246a882912b787ef69, type: 3}
+    handSprite: {fileID: -364565824125962311, guid: a4ec379cacf82a246a882912b787ef69, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe13_Face4
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -5192884541023309393, guid: 8947a537397bbc040b6d2fe918206061, type: 3}
+    handSprite: {fileID: 2354316589538009160, guid: 8947a537397bbc040b6d2fe918206061, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe13_Face5
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -6565937096998207460, guid: ebc03ff1f37461c4090a183f6b403977, type: 3}
+    handSprite: {fileID: 6280824535075162008, guid: ebc03ff1f37461c4090a183f6b403977, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe13_Face6
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -6816434493333622058, guid: 644580aec079f8c429f93adc35ed9e5d, type: 3}
+    handSprite: {fileID: 3443520522065125278, guid: 644580aec079f8c429f93adc35ed9e5d, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe13_Face7
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 5719007016715891719, guid: 24e427ac6dfaa6e45902f34e9be8c0ba, type: 3}
+    handSprite: {fileID: -6402748224954233220, guid: 24e427ac6dfaa6e45902f34e9be8c0ba, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe13_Face8
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 4871054007771063410, guid: 9980fb5e5b8cd064fb56d134e2c97b40, type: 3}
+    handSprite: {fileID: 4274625749846517217, guid: 9980fb5e5b8cd064fb56d134e2c97b40, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe13_Face9
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 1255768101552885336, guid: 5befb02d5b9fed44bbb61584e106a7c0, type: 3}
+    handSprite: {fileID: -2259161612426716039, guid: 5befb02d5b9fed44bbb61584e106a7c0, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe13_Face10
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -7728897917730901870, guid: 1f1b8d932b3756d409ce0b85415d9886, type: 3}
+    handSprite: {fileID: 4383223426781036555, guid: 1f1b8d932b3756d409ce0b85415d9886, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe13_Face11
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 6599404761610367455, guid: d13e31e2fda9f0142abddb581bd41150, type: 3}
+    handSprite: {fileID: 5690752901812792649, guid: d13e31e2fda9f0142abddb581bd41150, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe13_Face12
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -5373591269839548185, guid: 67d3b70e021d15649814cb5868b57849, type: 3}
+    handSprite: {fileID: 6310439818418849364, guid: 67d3b70e021d15649814cb5868b57849, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe13_Face13
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -1267903040687420583, guid: 32689f57102bbe343ad9cf35cfbc6561, type: 3}
+    handSprite: {fileID: 6707862459703381236, guid: 32689f57102bbe343ad9cf35cfbc6561, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe13_Face14
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 712813192857419184, guid: 14920e7e0836c814f9363f4c4ecdd84e, type: 3}
+    handSprite: {fileID: -7582838328057330016, guid: 14920e7e0836c814f9363f4c4ecdd84e, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe13_Face15
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -7078995730089788401, guid: 7e58619863fdee146a37c20cf78cb760, type: 3}
+    handSprite: {fileID: 8849985213399975311, guid: 7e58619863fdee146a37c20cf78cb760, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe13_Face16
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -3981168436627149049, guid: a6602d9f8babba344b829771d11bcefb, type: 3}
+    handSprite: {fileID: -5437425819480593866, guid: a6602d9f8babba344b829771d11bcefb, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe14_Face1
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 8620858096774467816, guid: cac3bfd0eff99c843aaed4c8ab79a12d, type: 3}
+    handSprite: {fileID: -5463308094142039858, guid: cac3bfd0eff99c843aaed4c8ab79a12d, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe14_Face2
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 426650735304225848, guid: c946a20ab1a1fbc4eb18894606466a89, type: 3}
+    handSprite: {fileID: 2333433693761036018, guid: c946a20ab1a1fbc4eb18894606466a89, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe14_Face3
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 5658075874063866990, guid: e1d4f598138e8f44981b06173e315012, type: 3}
+    handSprite: {fileID: 7954657695523839395, guid: e1d4f598138e8f44981b06173e315012, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe14_Face4
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 8825484960654451124, guid: 9443d21668fe64e468f8c717230100a2, type: 3}
+    handSprite: {fileID: 4536505683513981524, guid: 9443d21668fe64e468f8c717230100a2, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe14_Face5
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -3351430702407099381, guid: 2fbcbcb059f36cb44bbd82ee1d71004c, type: 3}
+    handSprite: {fileID: 2248383603096559844, guid: 2fbcbcb059f36cb44bbd82ee1d71004c, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe14_Face6
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 2504355753969177836, guid: 54f52a5740e10ae40ac31eed71a8598a, type: 3}
+    handSprite: {fileID: -7418012660040441508, guid: 54f52a5740e10ae40ac31eed71a8598a, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe14_Face7
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 2408096599530973971, guid: 1bc25bd8fb92c9948a473cea9c35f2e6, type: 3}
+    handSprite: {fileID: 1095775814949097050, guid: 1bc25bd8fb92c9948a473cea9c35f2e6, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe14_Face8
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 1137304842923564557, guid: 59fbefec90c1f2247b0885bc6c9df6d2, type: 3}
+    handSprite: {fileID: -2241825801577421660, guid: 59fbefec90c1f2247b0885bc6c9df6d2, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe14_Face9
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -3451385821400207126, guid: 1f7211c4553c34e4babd6a4d0d57d3d5, type: 3}
+    handSprite: {fileID: -617668231994073079, guid: 1f7211c4553c34e4babd6a4d0d57d3d5, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe14_Face10
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 4989805709586736118, guid: d2f920152dc38f54f96b2a8cff2331e6, type: 3}
+    handSprite: {fileID: -4977600316135040375, guid: d2f920152dc38f54f96b2a8cff2331e6, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe14_Face11
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 2642736291898162389, guid: cd51397f2b5a35c4f877b62d0937e6a1, type: 3}
+    handSprite: {fileID: -2023969490107193688, guid: cd51397f2b5a35c4f877b62d0937e6a1, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe14_Face12
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -2511200052067056630, guid: a467414b11f1c8c4f8197771094d5f61, type: 3}
+    handSprite: {fileID: -2896665621454541593, guid: a467414b11f1c8c4f8197771094d5f61, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe14_Face13
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 7760210947074518222, guid: 22ba1257b57907f41aa3f7c624cb4ad4, type: 3}
+    handSprite: {fileID: 1884594066349047528, guid: 22ba1257b57907f41aa3f7c624cb4ad4, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe14_Face14
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: -8746348420107163276, guid: e93b5c5cba5ff1c499043f98f78c4843, type: 3}
+    handSprite: {fileID: 2192319411936573061, guid: e93b5c5cba5ff1c499043f98f78c4843, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe14_Face15
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 91797994385723036, guid: 493b64a5d47951c4b8f836fceab900d8, type: 3}
+    handSprite: {fileID: 6161757842344382929, guid: 493b64a5d47951c4b8f836fceab900d8, type: 3}
+    animatorController: {fileID: 0}
+  - label: Outfit_Clothe14_Face16
+    tags: []
+    generatedTags: []
+    bodySprite: {fileID: 5765151623237594986, guid: 751004c946314f94dbb10113df9128c3, type: 3}
+    handSprite: {fileID: 8715420824903315801, guid: 751004c946314f94dbb10113df9128c3, type: 3}
+    animatorController: {fileID: 0}
+  legs:
+  - {fileID: 21300000, guid: d466d3922ade27b4d98c4efea04006c3, type: 3}
+  - {fileID: 21300000, guid: 36eb2f7851dae4d43a77428044790a0e, type: 3}
+  - {fileID: 21300000, guid: 30a128d7309984948b6d717f6b4c659a, type: 3}
+  - {fileID: 21300000, guid: 039d365454c9fd1468bc693eace241b9, type: 3}
+  - {fileID: 21300000, guid: 17bd99345bee35344862bf2c5d355ab7, type: 3}
+  - {fileID: 21300000, guid: f0686e33ac4853f4c9e49678b20e6b2e, type: 3}
+  - {fileID: 21300000, guid: d8027490570a8e5429658398de430b6d, type: 3}
+  - {fileID: 21300000, guid: b93b5d253c35982458d4ecbc98c7587e, type: 3}
+  - {fileID: 21300000, guid: 5f9ed146d3ea4fa4b970827bf6e3eca3, type: 3}
+  - {fileID: 21300000, guid: e02f9d0a3e5baa44aaee91e3480bc8ae, type: 3}
+  - {fileID: 21300000, guid: 10af83df7477df946b7714aa8f9f8216, type: 3}
+  - {fileID: 21300000, guid: d5f543822b1444a44ad1252b61b81565, type: 3}
+  - {fileID: 21300000, guid: c954a11fdae8bbd4fa53ed9d104ad708, type: 3}
+  - {fileID: 21300000, guid: 0b60b2509b33c924eb2d651586900279, type: 3}
+  - {fileID: 21300000, guid: 72e6ddbf060f4fe4dbad530114017b14, type: 3}
+  - {fileID: 21300000, guid: 6cc3cfb0ddd97854f90a1a99765388b1, type: 3}
+  - {fileID: 21300000, guid: 35ff3c6b36857204897cf436e67c41e0, type: 3}
+  - {fileID: 21300000, guid: b7c2887bd2e6c5d4898871ce45d94687, type: 3}
+  - {fileID: 21300000, guid: 1684818237c4f194d990e97dd094a72b, type: 3}
+  - {fileID: 21300000, guid: 7a398bdbe79ee094ebbb9f220f5ae999, type: 3}
+  - {fileID: 21300000, guid: f32b359702c0bc549878366fe0fef68c, type: 3}
+  - {fileID: 21300000, guid: 10e9493e872e37f459364f3f6191faa4, type: 3}
+  hairs:
+  - {fileID: 21300000, guid: 3e93b769c1bd1834a94d1172aacad723, type: 3}
+  - {fileID: 21300000, guid: bdf6e7a21110dd24dbe8029f4f9268ca, type: 3}
+  - {fileID: 21300000, guid: dcdbac8eaed659145a01291e88cb83b2, type: 3}
+  - {fileID: 21300000, guid: 2a5d202241fdced4f9394729f52be1b9, type: 3}
+  - {fileID: 21300000, guid: bcb6580c4577e84488d40ea5955e4470, type: 3}
+  - {fileID: 21300000, guid: 2412de237a480344f947ff6fda23aa63, type: 3}
+  - {fileID: 21300000, guid: c9d16b4434f77cc42ba3b2fbb1fc3f1d, type: 3}
+  - {fileID: 21300000, guid: d1b807361ea613b4bb7cb4aaf6d681b0, type: 3}
+  - {fileID: 21300000, guid: 4a02b2237a35dac4d96310342e68b652, type: 3}
+  - {fileID: 21300000, guid: 809d26092c298bd47a09d69a4c4dd157, type: 3}
+  - {fileID: 21300000, guid: 6664477278076e848bdb9e0e3f36e376, type: 3}
+  - {fileID: 21300000, guid: 0879f56cffa335f4197c0fcbeaae080e, type: 3}
+  - {fileID: 21300000, guid: 9cb9337c296ea3344a40f20ed2bac92f, type: 3}
+  - {fileID: 21300000, guid: 876b09d030a32924ba1373b852a51573, type: 3}
+  - {fileID: 21300000, guid: 8b44e4025e825d94a96cec00f385a964, type: 3}
+  - {fileID: 21300000, guid: 428af674a1aca754d9663685b773fc37, type: 3}
+  partLibrary: {fileID: 0}
+  autoTagsFromName: 1
+  skinTags:
+  - part: 0
+    sprite: {fileID: 21300000, guid: d466d3922ade27b4d98c4efea04006c3, type: 3}
+    tags:
+    - Long Pant
+    - Black Pant
+    - Black Shoe
+  - part: 0
+    sprite: {fileID: 21300000, guid: 36eb2f7851dae4d43a77428044790a0e, type: 3}
+    tags:
+    - Brown Pant
+    - Long Pant
+    - Black Shoe
+  - part: 0
+    sprite: {fileID: 21300000, guid: 30a128d7309984948b6d717f6b4c659a, type: 3}
+    tags: []
+  - part: 0
+    sprite: {fileID: 21300000, guid: 039d365454c9fd1468bc693eace241b9, type: 3}
+    tags: []
+  - part: 0
+    sprite: {fileID: 21300000, guid: 17bd99345bee35344862bf2c5d355ab7, type: 3}
+    tags: []
+  - part: 0
+    sprite: {fileID: 21300000, guid: f0686e33ac4853f4c9e49678b20e6b2e, type: 3}
+    tags: []
+  - part: 0
+    sprite: {fileID: 21300000, guid: d8027490570a8e5429658398de430b6d, type: 3}
+    tags: []
+  - part: 0
+    sprite: {fileID: 21300000, guid: b93b5d253c35982458d4ecbc98c7587e, type: 3}
+    tags: []
+  - part: 0
+    sprite: {fileID: 21300000, guid: 5f9ed146d3ea4fa4b970827bf6e3eca3, type: 3}
+    tags: []
+  - part: 0
+    sprite: {fileID: 21300000, guid: e02f9d0a3e5baa44aaee91e3480bc8ae, type: 3}
+    tags: []
+  - part: 0
+    sprite: {fileID: 21300000, guid: 10af83df7477df946b7714aa8f9f8216, type: 3}
+    tags: []
+  - part: 0
+    sprite: {fileID: 21300000, guid: d5f543822b1444a44ad1252b61b81565, type: 3}
+    tags: []
+  - part: 0
+    sprite: {fileID: 21300000, guid: c954a11fdae8bbd4fa53ed9d104ad708, type: 3}
+    tags: []
+  - part: 0
+    sprite: {fileID: 21300000, guid: 0b60b2509b33c924eb2d651586900279, type: 3}
+    tags: []
+  - part: 0
+    sprite: {fileID: 21300000, guid: 72e6ddbf060f4fe4dbad530114017b14, type: 3}
+    tags: []
+  - part: 0
+    sprite: {fileID: 21300000, guid: 6cc3cfb0ddd97854f90a1a99765388b1, type: 3}
+    tags: []
+  - part: 0
+    sprite: {fileID: 21300000, guid: 35ff3c6b36857204897cf436e67c41e0, type: 3}
+    tags: []
+  - part: 0
+    sprite: {fileID: 21300000, guid: b7c2887bd2e6c5d4898871ce45d94687, type: 3}
+    tags: []
+  - part: 0
+    sprite: {fileID: 21300000, guid: 1684818237c4f194d990e97dd094a72b, type: 3}
+    tags: []
+  - part: 0
+    sprite: {fileID: 21300000, guid: 7a398bdbe79ee094ebbb9f220f5ae999, type: 3}
+    tags: []
+  - part: 0
+    sprite: {fileID: 21300000, guid: f32b359702c0bc549878366fe0fef68c, type: 3}
+    tags: []
+  - part: 0
+    sprite: {fileID: 21300000, guid: 10e9493e872e37f459364f3f6191faa4, type: 3}
+    tags: []
+  - part: 1
+    sprite: {fileID: 21300000, guid: 3e93b769c1bd1834a94d1172aacad723, type: 3}
+    tags: []
+  - part: 1
+    sprite: {fileID: 21300000, guid: bdf6e7a21110dd24dbe8029f4f9268ca, type: 3}
+    tags: []
+  - part: 1
+    sprite: {fileID: 21300000, guid: dcdbac8eaed659145a01291e88cb83b2, type: 3}
+    tags: []
+  - part: 1
+    sprite: {fileID: 21300000, guid: 2a5d202241fdced4f9394729f52be1b9, type: 3}
+    tags: []
+  - part: 1
+    sprite: {fileID: 21300000, guid: bcb6580c4577e84488d40ea5955e4470, type: 3}
+    tags: []
+  - part: 1
+    sprite: {fileID: 21300000, guid: 2412de237a480344f947ff6fda23aa63, type: 3}
+    tags: []
+  - part: 1
+    sprite: {fileID: 21300000, guid: c9d16b4434f77cc42ba3b2fbb1fc3f1d, type: 3}
+    tags: []
+  - part: 1
+    sprite: {fileID: 21300000, guid: d1b807361ea613b4bb7cb4aaf6d681b0, type: 3}
+    tags: []
+  - part: 1
+    sprite: {fileID: 21300000, guid: 4a02b2237a35dac4d96310342e68b652, type: 3}
+    tags: []
+  - part: 1
+    sprite: {fileID: 21300000, guid: 809d26092c298bd47a09d69a4c4dd157, type: 3}
+    tags: []
+  - part: 1
+    sprite: {fileID: 21300000, guid: 6664477278076e848bdb9e0e3f36e376, type: 3}
+    tags: []
+  - part: 1
+    sprite: {fileID: 21300000, guid: 0879f56cffa335f4197c0fcbeaae080e, type: 3}
+    tags: []
+  - part: 1
+    sprite: {fileID: 21300000, guid: 9cb9337c296ea3344a40f20ed2bac92f, type: 3}
+    tags: []
+  - part: 1
+    sprite: {fileID: 21300000, guid: 876b09d030a32924ba1373b852a51573, type: 3}
+    tags: []
+  - part: 1
+    sprite: {fileID: 21300000, guid: 8b44e4025e825d94a96cec00f385a964, type: 3}
+    tags: []
+  - part: 1
+    sprite: {fileID: 21300000, guid: 428af674a1aca754d9663685b773fc37, type: 3}
+    tags: []

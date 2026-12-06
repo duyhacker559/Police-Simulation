@@ -10,7 +10,7 @@ using UnityEngine.UI;
 using UnityEngine.UIElements;
 using UnityEngine.XR;
 
-public class Player : NetworkBehaviour, IStunnable
+public class Player : NetworkBehaviour, IStunnable, IPromptSource
 {
     // Basic stats
     // MaxMana = mana tối đa GỐC (của class). Dùng EffectiveMaxMana để lấy giá trị đã cộng modifier (MaxMP).
@@ -34,6 +34,7 @@ public class Player : NetworkBehaviour, IStunnable
     }
     public int cash = 0;
     public bool fallen = false;
+    [HideInInspector] public Transform renderPart;
 
     [Header("Police Simulation")]
     [Networked] public NetworkBool IsCarrying { get; set; }
@@ -42,6 +43,44 @@ public class Player : NetworkBehaviour, IStunnable
     [Header("Vehicle")]
     [Networked] public NetworkId VehicleId { get; set; }   // xe đang ngồi (host gán trong Vehicle.Enter/Exit)
     [Networked] public int VehicleSeat { get; set; }        // 0 = không ở xe, 1 = ghế lái, 2 = ghế khách
+    [Tooltip("Transform mà NetworkRigidbody2D/NetworkTransform nội suy khi render (ô 'Interpolation Target'). " +
+             "Trống = tự dò; không có = dùng transform gốc. Xe bám theo vị trí ĐÃ NỘI SUY này.")]
+    [SerializeField] private Transform visualFollowTarget;
+    private bool _visualTargetResolved;
+
+    /// <summary>
+    /// Vị trí hiển thị (đã nội suy) của Player, dùng cho xe / ghế khách bám theo.
+    /// Nếu NetworkRigidbody2D có Interpolation Target là object con thì transform GỐC chỉ đứng theo tick (giật ở tốc độ cao),
+    /// còn object con mới mượt → lấy từ object con, trừ offset local để ra đúng vị trí gốc.
+    /// </summary>
+    public Vector2 VisualPosition
+    {
+        get
+        {
+            if (!_visualTargetResolved) ResolveVisualTarget();
+            if (visualFollowTarget == null || visualFollowTarget == transform) return transform.position;
+            Vector3 p = visualFollowTarget.position;
+            if (visualFollowTarget.parent == transform) p -= visualFollowTarget.localPosition;   // bỏ offset cố định của object con
+            return p;
+        }
+    }
+
+    private void ResolveVisualTarget()
+    {
+        _visualTargetResolved = true;
+        if (visualFollowTarget != null) return;
+
+        // Đọc "InterpolationTarget" bằng reflection để không phụ thuộc phiên bản / assembly của Fusion Physics Addon
+        foreach (Component c in GetComponents<Component>())
+        {
+            if (c == null) continue;
+            System.Type t = c.GetType();
+            if (!t.Name.StartsWith("NetworkRigidbody") && !t.Name.StartsWith("NetworkTransform")) continue;
+            System.Reflection.PropertyInfo prop = t.GetProperty("InterpolationTarget");
+            if (prop != null && prop.GetValue(c) is Transform tr && tr != null && tr != transform) { visualFollowTarget = tr; break; }
+        }
+    }
+
     private Vehicle _vehicle;
     public Vehicle CurrentVehicle
     {
@@ -279,6 +318,7 @@ public class Player : NetworkBehaviour, IStunnable
     // ---------------------------------------------------------------------------
     public override void Spawned()
     {
+        PromptSystem.Register(this);   // gợi ý hồi sinh khi người chơi này ngã
         _class = Game.player_Class[ClassIndex];
         Debug.Log("Loaded Class " + _class.name);
 
@@ -310,7 +350,45 @@ public class Player : NetworkBehaviour, IStunnable
 
     public override void Despawned(NetworkRunner runner, bool hasState)
     {
+        PromptSystem.Unregister(this);
         if (health != null) health.HitVisual -= OnHitVisual;
+    }
+
+    private void OnDestroy() { PromptSystem.Unregister(this); }
+
+    // ── IPromptSource: hồi sinh đồng đội đã ngã (người xem = người chơi local) ──
+    private PromptGlow _reviveGlow;
+
+    public Transform PromptPoint => transform;
+    public float PromptRange => 1.5f;
+    public string PromptGroup => "revive";
+
+    public bool TryGetPrompt(Player viewer, out PromptInfo info)
+    {
+        info = default;
+        if (viewer == null || viewer == this || !fallen) return false;
+
+        PlayerInventory inv = viewer.GetComponent<PlayerInventory>();
+        string nick = string.IsNullOrEmpty(PlayerNick.ToString()) ? "Player" : PlayerNick.ToString();
+
+        info = inv != null && inv.HasMedkit()
+            ? new PromptInfo { key = KeyCode.E, text = "Revive " + nick, holdTime = 5f }
+            : new PromptInfo { key = KeyCode.None, text = "Need a Medkit to revive " + nick, holdTime = 0f };   // dòng thông tin: không phím
+        return true;
+    }
+
+    public void OnPromptTriggered(Player viewer)
+    {
+        PlayerInventory inv = viewer != null ? viewer.GetComponent<PlayerInventory>() : null;
+        if (inv != null) inv.TryRevive(this);
+    }
+
+    public void OnPromptNear(bool near) { }
+
+    public void OnPromptHighlight(bool on)
+    {
+        if (_reviveGlow == null) _reviveGlow = PromptGlow.Ensure(gameObject);
+        _reviveGlow.SetVisible(on);
     }
 
     // Được gọi khi ClassIndex/PlayerNick thay đổi SAU khi Spawned() đã chạy
@@ -499,7 +577,9 @@ public class Player : NetworkBehaviour, IStunnable
 
             UI.Find("Loadout").GetComponent<LoadOut>().gameObject.SetActive(true);
 
-            UICam.Find("MinimapCam").GetComponent<FollowObject>().TargetObject = gameObject.transform.Find("Render").Find("Model").gameObject;
+            renderPart = gameObject.transform.Find("Render").Find("Model");
+
+            UICam.Find("MinimapCam").GetComponent<FollowObject>().TargetObject = renderPart.gameObject;
             UICam.Find("PlayerTrackerCam").GetComponent<FollowObject>().TargetObject = model.gameObject;
 
             Game.localPlayer = transform.gameObject;
@@ -579,6 +659,9 @@ public class Player : NetworkBehaviour, IStunnable
 
         if (Object.HasInputAuthority && !fallen)
             UpdateCamera(pos, dt);
+
+        // Xe bám người lái NGAY trong LateUpdate này, cùng `pos` (đã nội suy) với camera/animation → không trễ / lệch frame
+        if (IsDriving) CurrentVehicle.SnapToDriver(VisualPosition);
     }
 
     private void UpdateCamera(Vector2 pos, float dt)
@@ -611,11 +694,13 @@ public class Player : NetworkBehaviour, IStunnable
         }
         //model.localRotation = Quaternion.identity;
 
-        isMoving = _visualVelocity.magnitude > 0.2f;
+        // Ngồi trên xe (lái / khách): luôn "đứng yên" với Animator → không phát animation đi bộ / tiếng bước chân
+        bool inVehicle = VehicleSeat != 0 && CurrentVehicle != null;
+        isMoving = !inVehicle && _visualVelocity.magnitude > 0.2f;
         float forward = _visualVelocity.x < 0 ? -1f : 1f;
 
         // Chân / thân do Animator điều khiển: +1 = đi về phía chuột, -1 = đi lùi
-        SetAnimatorState(isMoving, _visualVelocity.magnitude, (forward * inverse) * (moveSpeed / Mathf.Max(_class.feetStep, 0.01f)), false,
+        SetAnimatorState(isMoving, inVehicle ? 0f : _visualVelocity.magnitude, (forward * inverse) * (moveSpeed / Mathf.Max(_class.feetStep, 0.01f)), false,
                          isMoving && IsSprinting, IsStunnedNow, IsTalking);
 
         // Flip model và tay theo hướng chuột
@@ -903,8 +988,8 @@ public class Player : NetworkBehaviour, IStunnable
         _heldBuilt = true;
 
         // Render: model trên tay đọc từ Held Item Data
-        HeldModelR = BuildHeldModel(itemR, data != null ? data.HeldModelR : null);
-        HeldModelL = BuildHeldModel(itemL, data != null ? data.model_L : null);
+        HeldModelR = BuildHeldModel(itemR, data != null ? data.HeldModelR : null, data != null ? data.heldModelOffset : Vector2.zero);
+        HeldModelL = BuildHeldModel(itemL, data != null ? data.model_L : null, data != null ? data.heldModelOffset_L : Vector2.zero);
 
         // Animation: clip của Held Item Data ghi đè clip base trong layer Item.
         // Item thiếu holdAnimation thì dùng holdAnimation của Empty Hand để tay không bị đứng yên.
@@ -920,7 +1005,7 @@ public class Player : NetworkBehaviour, IStunnable
 
     private bool _heldBuilt;
 
-    private static Transform BuildHeldModel(Transform slot, GameObject prefab)
+    private static Transform BuildHeldModel(Transform slot, GameObject prefab, Vector2 offset)
     {
         if (slot == null) return null;
 
@@ -929,6 +1014,7 @@ public class Player : NetworkBehaviour, IStunnable
 
         GameObject go = Instantiate(prefab, slot);
         go.name = "Model";
+        go.transform.localPosition += (Vector3)offset;   // Item.heldModelOffset: dịch model khi root prefab không ở giữa
 
         // Vẽ sau (dưới) bàn tay nếu HandR/HandL có SpriteRenderer, như cách cũ
         SpriteRenderer handSr = slot.parent != null ? slot.parent.GetComponent<SpriteRenderer>() : null;
@@ -982,7 +1068,7 @@ public class Player : NetworkBehaviour, IStunnable
         Vehicle veh = IsDriving ? CurrentVehicle : null;
         bool driving = veh != null;
         float accel = acceleration, decel = deceleration;
-        if (driving) { maxSpeed = veh.maxSpeed; accel = veh.acceleration; decel = veh.deceleration; }
+        if (driving) { maxSpeed = veh.CurrentMaxSpeed; accel = veh.acceleration; decel = veh.deceleration; }
         else if (IsCarrying) maxSpeed *= carrySpeedMultiplier;   // mang NPC thì chậm lại
 
         float dt = Runner.DeltaTime;
@@ -997,7 +1083,7 @@ public class Player : NetworkBehaviour, IStunnable
         // Ngồi ghế khách: đứng yên theo xe, không nhận input di chuyển
         if (VehicleSeat == 2 && CurrentVehicle != null)
         {
-            Vector2 seat = CurrentVehicle.PassengerPosition;
+            Vector2 seat = CurrentVehicle.PassengerTickPosition;   // logic tick: dùng vị trí tick, không dùng vị trí nội suy
             NetVelocity = Vector2.zero;
             IsSprinting = false;
             TickMana(Runner.DeltaTime, false);
@@ -1118,14 +1204,20 @@ public class Player : NetworkBehaviour, IStunnable
         float dist = axisDelta.magnitude;
         if (dist < 1e-5f) return pos;
 
-        if (_col == null)
+        // Đang lái xe: quét va chạm theo hình dạng THÂN XE (Vehicle.BodyCollider), không phải collider của Player
+        Vehicle veh = IsDriving ? CurrentVehicle : null;
+        Collider2D col = _col;
+        Transform origin = transform;
+        if (veh != null && veh.BodyCollider != null) { col = veh.BodyCollider; origin = veh.transform; }
+
+        if (col == null)
         {
             if (!_warnedNoCollider) { _warnedNoCollider = true; Debug.LogError("[Player] Không có collider để quét va chạm", this); }
             return pos + axisDelta;
         }
 
         Vector2 dir = axisDelta / dist;
-        int count = CastShape(pos, dir, dist + collisionSkin);
+        int count = CastShape(col, origin, pos, dir, dist + collisionSkin);
 
         float allowed = dist;
         for (int i = 0; i < count; i++)
@@ -1133,6 +1225,7 @@ public class Player : NetworkBehaviour, IStunnable
             RaycastHit2D h = _hits[i];
             if (h.collider == null) continue;
             if (h.collider.transform.IsChildOf(transform)) continue;   // collider của chính mình
+            if (veh != null && h.collider.transform.IsChildOf(veh.transform)) continue;   // thân xe đang lái
             // Đang kẹt sẵn trong collider mà đi ra xa thì cho đi
             if (h.distance <= 0f && Vector2.Dot(h.normal, dir) >= 0f) continue;
 
@@ -1144,16 +1237,17 @@ public class Player : NetworkBehaviour, IStunnable
     }
 
     // Cast đúng hình dạng collider tại vị trí `pos` (không phụ thuộc pose physics đã cũ)
-    private int CastShape(Vector2 pos, Vector2 dir, float distance)
+    // `origin` = object mà `pos` mô tả vị trí (Player, hoặc xe khi đang lái) → shift là offset cố định của collider so với origin
+    private int CastShape(Collider2D col, Transform origin, Vector2 pos, Vector2 dir, float distance)
     {
-        Transform ct = _col.transform;
+        Transform ct = col.transform;
         Vector3 ls = ct.lossyScale;
         Vector2 abs = new Vector2(Mathf.Abs(ls.x), Mathf.Abs(ls.y));
-        Vector2 shift = (Vector2)ct.position - (Vector2)transform.position;
-        Vector2 center = pos + shift + Vector2.Scale(_col.offset, new Vector2(ls.x, ls.y));
+        Vector2 shift = (Vector2)ct.position - (Vector2)origin.position;
+        Vector2 center = pos + shift + Vector2.Scale(col.offset, new Vector2(ls.x, ls.y));
         float angle = ct.eulerAngles.z;
 
-        switch (_col)
+        switch (col)
         {
             case BoxCollider2D b:
                 return Physics2D.BoxCast(center, Vector2.Scale(b.size, abs), angle, dir, _moveFilter, _hits, distance);
@@ -1162,7 +1256,7 @@ public class Player : NetworkBehaviour, IStunnable
             case CapsuleCollider2D cp:
                 return Physics2D.CapsuleCast(center, Vector2.Scale(cp.size, abs), cp.direction, angle, dir, _moveFilter, _hits, distance);
             default:
-                return Physics2D.BoxCast(center, _col.bounds.size, 0f, dir, _moveFilter, _hits, distance);
+                return Physics2D.BoxCast(center, col.bounds.size, 0f, dir, _moveFilter, _hits, distance);
         }
     }
 

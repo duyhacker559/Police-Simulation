@@ -137,6 +137,10 @@ public class PlayerUI : NetworkBehaviour
     private GameObject wp_loadout;
     private ItemInstance usingWP = null;
 
+    // Phím Tab: ép về tay không (Empty Hand) nhưng vẫn giữ loadout (usingWP) → tránh lỡ click đánh NPC.
+    private bool handsEmpty = false;
+    public bool HandsEmpty => handsEmpty;
+
     HealthSystem health = null;
     public Player player = null;
 
@@ -433,7 +437,9 @@ public class PlayerUI : NetworkBehaviour
 
         if (usingWP != null && usingWP.itemRef)
         {
-            if (Input.GetMouseButton(0) && !AttackBlocker.IsAttackBlocked() && !Iventory_UI.activeSelf && !Admin_UI.activeSelf && !Shop_UI.gameObject.activeSelf && !Pause_UI.gameObject.activeSelf)
+            // Vũ khí tấn công: giữ chuột được; item dùng / đặt (consumable, building, can xăng): mỗi click 1 lần
+            bool mouse = usingWP.itemRef.IsClickUse ? Input.GetMouseButtonDown(0) : Input.GetMouseButton(0);
+            if (mouse && !handsEmpty && !AttackBlocker.IsAttackBlocked() && !Iventory_UI.activeSelf && !Admin_UI.activeSelf && !Shop_UI.gameObject.activeSelf && !Pause_UI.gameObject.activeSelf)
             {
                 if (atkCooldown <= 0f)
                 {
@@ -445,6 +451,11 @@ public class PlayerUI : NetworkBehaviour
 
         if (!PlayerUI.isChatting)
         {
+            if (Input.GetKeyDown(KeyCode.Tab))
+            {
+                ToggleEmptyHand();
+            }
+
             if (Input.GetKeyDown(KeyCode.Alpha1))
             {
                 UseItem(Consumer_Slot[0].GetComponent<ItemHolder>());
@@ -943,6 +954,14 @@ public class PlayerUI : NetworkBehaviour
         UpdateLoadOut();
     }
 
+    /// <summary>Tab: bật/tắt tay không. Bật → cầm Empty Hand và không thể tấn công; tắt → cầm lại vũ khí trong loadout.</summary>
+    public void ToggleEmptyHand()
+    {
+        if (player != null && player.fallen) return;
+        handsEmpty = !handsEmpty;
+        UpdateWP();
+    }
+
     public void UpdateWP()
     {
         try
@@ -965,7 +984,15 @@ public class PlayerUI : NetworkBehaviour
             }
 
             // Chỉ báo Holding khi thực sự khác (trước đây mỗi lần inventory refresh đều gửi RPC + phát tiếng)
-            if (Inventory.holdingItem != usingWP) Inventory.Holding(usingWP);
+            // Tay không (Tab): loadout vẫn giữ nguyên, chỉ item đang cầm thật sự là null
+            ItemInstance effective = handsEmpty ? null : usingWP;
+            if (Inventory.holdingItem != effective) Inventory.Holding(effective);
+
+            if (wp_loadout != null)
+            {
+                var img = wp_loadout.GetComponent<UnityEngine.UI.Image>();
+                if (img != null) { Color c = img.color; c.a = handsEmpty ? 0.35f : 1f; img.color = c; }   // mờ = đang tay không
+            }
         }
         catch (System.Exception e)
         {

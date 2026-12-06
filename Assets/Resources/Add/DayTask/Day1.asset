@@ -1,0 +1,39 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88b4f6ab7ed932740857778add994d0c, type: 3}
+  m_Name: Day1
+  m_EditorClassIdentifier: 
+  tasks:
+  - tag: 
+    time: 4.7
+    type: 3
+    zoneGroup: 0
+    enemyPackage: {fileID: 0}
+    itemPackage: {fileID: 0}
+    npcData: {fileID: 0}
+    crime: {fileID: 11400000, guid: 6389cc0ddeb0502479f6850a15411296, type: 2}
+    amount: 1
+    npcZone: -1
+    minorCase:
+      subType: 0
+      caseName: 
+      announcement: 
+      mapMarker: 1
+      timeLimitHours: 0
+      rewardReputation: 10
+      failReputationPenalty: 5
+      amount: 1
+      npcZone: -1
+      npcData: {fileID: 0}
+      keepRunning: 1
+      contrabandItem: {fileID: 0}
+      zoneGroup: 0
