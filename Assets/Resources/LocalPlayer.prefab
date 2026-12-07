@@ -6139,6 +6139,7 @@ MonoBehaviour:
   _class: {fileID: 11400000, guid: 42e818aa9e8333b4dab76806405eae2d, type: 2}
   lookAheadDistance: 10
   lookSmooth: 4
+  recenterLookWhenMenuOpen: 0
   model: {fileID: 4864481813586382945}
   animator: {fileID: 5501494287118965083}
   hat: {fileID: 41911250967996244}
@@ -7649,10 +7650,10 @@ Canvas:
   m_OverrideSorting: 0
   m_OverridePixelPerfect: 0
   m_SortingBucketNormalizedSize: 0
-  m_VertexColorAlwaysGammaSpace: 0
+  m_VertexColorAlwaysGammaSpace: 1
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
-  m_SortingLayerID: 0
+  m_SortingLayerID: 1228534661
   m_SortingOrder: 99
   m_TargetDisplay: 0
 --- !u!114 &2169424622875074094
