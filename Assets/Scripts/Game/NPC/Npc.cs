@@ -139,6 +139,12 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
     private HealthSystem health;
     private Transform model, mainHand, handItem, legL, legR;
     private float wanderTimeout, stuckTimer;
+
+    [Header("Tối ưu hiệu năng")]
+    [Tooltip("Animator chỉ cập nhật transform khi NPC nằm trong tầm nhìn camera (CullUpdateTransforms). State machine / animation event vẫn chạy bình thường")]
+    [SerializeField] private bool cullOffscreenAnimators = true;
+    private float _nextNameRefresh;      // làm tươi tên trên đầu không cần mỗi frame (NetworkString.ToString() cấp phát chuỗi)
+    private Vector2 _pathTarget;         // đích đã gửi cho NavMeshAgent lần gần nhất
     private Vector2 stuckPos;
     private Slider healthBar;
     private TMP_Text nameTag;
@@ -157,12 +163,18 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
         agent.updateRotation = false;
         agent.updateUpAxis = false;
         agent.updatePosition = false;      // rb di chuyển, agent chỉ dò đường
+        // Hướng đi lấy từ agent.steeringTarget (điểm quẹo của đường đi), không dùng velocity của agent → tính tránh va chạm của agent là phí
+        agent.obstacleAvoidanceType = ObstacleAvoidanceType.NoObstacleAvoidance;
         rb.gravityScale = 0;
         rb.freezeRotation = true;
 
         health.SetFaction(TargetMask.Civilian);
 
         if (rig == null) rig = GetComponentInChildren<CharacterAnimDriver>(true);
+
+        if (cullOffscreenAnimators)
+            foreach (Animator a in GetComponentsInChildren<Animator>(true))
+                a.cullingMode = AnimatorCullingMode.CullUpdateTransforms;
 
         if (onTopDisplay == null) onTopDisplay = FindChild("onTopDisplay") ?? FindChild("OnTopDisplay");
         if (onTopDisplay != null)
@@ -541,6 +553,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
             wanderWait -= dt;
             if (wanderWait <= 0f)
             {
+                if (!TryAcquireWanderBudget()) return;   // nhường các NPC khác ở tick này, thử lại ở tick sau
                 if (PickWanderDestination(out dest))
                 {
                     hasDest = true;
@@ -838,8 +851,10 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
     /// <summary>Host: NPC quanh `origin` thấy chuyện xảy ra thì chạy khỏi `threat`.</summary>
     public static void AlertNearby(Vector2 origin, Vector2 threat, float radius, Npc except)
     {
-        foreach (Npc n in All.ToArray())
+        for (int i = All.Count - 1; i >= 0; i--)   // duyệt ngược theo chỉ số: không cần sao chép list mỗi lần báo động
         {
+            if (i >= All.Count) continue;
+            Npc n = All[i];
             if (n == null || n == except) continue;
             if (Vector2.Distance(n.rb.position, origin) > radius) continue;
             if (n.IsCriminal && n.Bravery > 0.7f) continue;
@@ -1001,9 +1016,17 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
         {
             if (agent.pathPending) { rb.linearVelocity = Vector2.zero; return; }   // chờ tính đường xong rồi mới đi
             repathTimer -= Runner.DeltaTime;
-            if (!agent.hasPath || repathTimer <= 0f)
+
+            // Chỉ yêu cầu đường mới khi thật sự cần: chưa có đường (thử lại mỗi 0.4s), đích nhảy xa, hoặc đích (người bị đuổi) đã dịch đáng kể.
+            // Điểm đi dạo đứng yên nên không còn bị SetDestination lại mỗi 0.4s.
+            float moved = (target - _pathTarget).sqrMagnitude;
+            bool repath = agent.hasPath
+                ? (moved > 9f || (repathTimer <= 0f && moved > 0.36f))
+                : repathTimer <= 0f;
+            if (repath)
             {
                 agent.SetDestination(target);
+                _pathTarget = target;
                 repathTimer = 0.4f;
             }
             Vector2 steer = agent.steeringTarget;
@@ -1025,9 +1048,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
         float maxDist = Mathf.Max(1f, data.wanderRadius);
         float minDist = Mathf.Min(wanderMinDistance, maxDist);
 
-        bool found = false;
-        Vector2 best = rb.position;
-        float bestScore = float.MinValue;
+        _wanderCands.Clear();
 
         for (int attempt = 0; attempt < wanderAttempts; attempt++)
         {
@@ -1043,15 +1064,21 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
             if (!SnapToNavMesh(p, out Vector2 cand)) continue;
             if (Vector2.Distance(rb.position, cand) < minDist * 0.5f) continue;
             if (spawner != null && !spawner.IsNearZone(cand, ZoneIndex, spawner.zoneWanderMargin)) continue;
-            if (!IsReachable(rb.position, cand)) continue;
 
             // Điểm càng xa NPC khác (vị trí + điểm đến của họ) càng tốt
             float score = NearestOtherNpcDistance(cand);
-            if (score > bestScore) { bestScore = score; best = cand; found = true; }
+            _wanderCands.Add(new KeyValuePair<Vector2, float>(cand, score));
             if (score >= wanderSpacing) break;                                    // đã đủ thưa, không cần thử tiếp
         }
 
-        if (found) { result = best; return true; }
+        // NavMesh.CalculatePath là phần tốn nhất: chỉ kiểm tra "đi tới được không" cho vài ứng viên tốt nhất thay vì mọi lần thử
+        _wanderCands.Sort(WanderScoreDesc);
+        int pathChecks = 0;
+        foreach (KeyValuePair<Vector2, float> c in _wanderCands)
+        {
+            if (pathChecks++ >= 3) break;
+            if (IsReachable(rb.position, c.Key)) { result = c.Key; return true; }
+        }
 
         // Không hướng nào dùng được (kẹt giữa các barrier): điểm ngẫu nhiên trong zone
         if (spawner != null && spawner.TryGetZonePoint(ZoneIndex, out Vector2 zonePoint) &&
@@ -1060,6 +1087,19 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
 
         result = rb.position;
         return false;
+    }
+
+    private static readonly List<KeyValuePair<Vector2, float>> _wanderCands = new List<KeyValuePair<Vector2, float>>();
+    private static readonly System.Comparison<KeyValuePair<Vector2, float>> WanderScoreDesc = (a, b) => b.Value.CompareTo(a.Value);
+
+    // Ngân sách chọn điểm đi dạo: tối đa vài NPC mỗi frame (tránh nhiều NPC cùng tính đường một lúc, ví dụ lúc vừa spawn hàng loạt)
+    private const int MaxWanderPicksPerFrame = 2;
+    private static int _wanderBudgetFrame = -1, _wanderBudgetUsed;
+
+    private static bool TryAcquireWanderBudget()
+    {
+        if (_wanderBudgetFrame != Time.frameCount) { _wanderBudgetFrame = Time.frameCount; _wanderBudgetUsed = 0; }
+        return _wanderBudgetUsed++ < MaxWanderPicksPerFrame;
     }
 
     private float NearestOtherNpcDistance(Vector2 p)
@@ -1639,8 +1679,13 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
 
         if (nameTag != null)
         {
-            string n = DisplayName;
-            if (n != shownName) { shownName = n; nameTag.SetText(n); }
+            // DisplayName đọc NetworkString.ToString() (cấp phát chuỗi mới) nên chỉ làm tươi 2 lần/giây thay vì mỗi frame
+            if (Time.unscaledTime >= _nextNameRefresh)
+            {
+                _nextNameRefresh = Time.unscaledTime + 0.5f;
+                string n = DisplayName;
+                if (n != shownName) { shownName = n; nameTag.SetText(n); }
+            }
             if (!nameTag.gameObject.activeSelf) nameTag.gameObject.SetActive(true);
         }
 

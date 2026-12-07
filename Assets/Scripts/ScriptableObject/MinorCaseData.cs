@@ -52,11 +52,14 @@ public class MinorCaseData
     [Tooltip("Uy tín bị trừ khi hết giờ mà chưa giải quyết xong")]
     [Min(0)] public int failReputationPenalty = 5;
 
+    [Tooltip("Khu diễn ra vụ án (component District trong scene). Chọn khu thì zone lấy từ khu đó và bỏ qua Zone Group / NPC Zone bên dưới. Any = nhập tay như cũ")]
+    public DistrictType district = DistrictType.Any;
+
     // ── Dùng chung theo subType ──────────────────────────────────
     [Tooltip("Pursuit: số nghi phạm. Contraband: số món hàng cấm. Brawl: số NPC ẩu đả (tối thiểu 2)")]
     [Min(1)] public int amount = 1;
 
-    [Tooltip("Pursuit / Brawl: chỉ số zone trong NpcSpawner.zones nơi NPC xuất hiện (-1 = ngẫu nhiên)")]
+    [Tooltip("Pursuit / Brawl (khi District = Any): chỉ số zone trong NpcSpawner.zones nơi NPC xuất hiện (-1 = ngẫu nhiên)")]
     public int npcZone = -1;
 
     [Tooltip("Pursuit / Brawl: loại NPC. Trống = random theo weight của NpcSpawner. Brawl cần NPC có vũ khí (NpcData.weapon) mới gây sát thương")]
@@ -70,7 +73,7 @@ public class MinorCaseData
     [Tooltip("Item hàng cấm (nên đặt Item Type = Evidence, Have Life Time = false)")]
     public Item contrabandItem;
 
-    [Tooltip("Contraband: chỉ số trong DayNightCycle2D.zoneGroups — hàng cấm rải trong ItemZone của zone group này")]
+    [Tooltip("Contraband (khi District = Any): chỉ số trong DayNightCycle2D.zoneGroups — hàng cấm rải trong ItemZone của zone group này")]
     public int zoneGroup = 0;
 
     /// <summary>Tên hiển thị của vụ án: caseName, trống thì tên subType.</summary>

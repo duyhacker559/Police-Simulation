@@ -234,10 +234,22 @@ public class DayNightCycle2D : NetworkBehaviour
     private void StartContraband(MinorCaseData mc)
     {
         if (mc.contrabandItem == null) { Debug.LogWarning($"[DayNightCycle2D] Minor Case '{mc.CaseTitle}' (Contraband) chưa gán Contraband Item."); return; }
-        if (!ValidZoneGroup(mc.zoneGroup)) return;
 
-        List<Transform> zones = zoneGroups[mc.zoneGroup].ItemZone;
-        if (zones == null || zones.Count == 0) { Debug.LogWarning($"[DayNightCycle2D] zoneGroup {mc.zoneGroup} chưa có ItemZone."); return; }
+        // Chọn khu → ItemZone của District; Any → ItemZone của zoneGroup nhập tay
+        List<Transform> zones;
+        if (mc.district != DistrictType.Any)
+        {
+            District d = District.Find(mc.district);
+            if (d == null) { Debug.LogWarning($"[DayNightCycle2D] Minor Case '{mc.CaseTitle}': không có District '{mc.district}' trong scene."); return; }
+            zones = d.itemZones;
+            if (zones == null || zones.Count == 0) { Debug.LogWarning($"[DayNightCycle2D] District '{d.DisplayName}' chưa có Item Zone nào (bấm + Item Zone ở inspector của khu)."); return; }
+        }
+        else
+        {
+            if (!ValidZoneGroup(mc.zoneGroup)) return;
+            zones = zoneGroups[mc.zoneGroup].ItemZone;
+            if (zones == null || zones.Count == 0) { Debug.LogWarning($"[DayNightCycle2D] zoneGroup {mc.zoneGroup} chưa có ItemZone."); return; }
+        }
 
         string info = mc.CaseTitle;
         if (info.Length > 60) info = info.Substring(0, 60);   // cùng giới hạn với CriminalSystem.SpawnClues
@@ -245,7 +257,8 @@ public class DayNightCycle2D : NetworkBehaviour
         var spawned = new List<NetworkId>();
         for (int i = 0; i < Mathf.Max(1, mc.amount); i++)
         {
-            BoxCollider2D box = zones[UnityEngine.Random.Range(0, zones.Count)].GetComponent<BoxCollider2D>();
+            Transform zone = zones[UnityEngine.Random.Range(0, zones.Count)];
+            BoxCollider2D box = zone != null ? zone.GetComponent<BoxCollider2D>() : null;
             if (box == null) continue;
 
             var inst = new ItemInstance(mc.contrabandItem, 0, 1) { caseInfo = info };

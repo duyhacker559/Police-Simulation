@@ -1312,6 +1312,7 @@ GameObject:
   - component: {fileID: 450100228686381385}
   - component: {fileID: 362796210241203250}
   - component: {fileID: 3655952486018004784}
+  - component: {fileID: 6904656212423777255}
   m_Layer: 8
   m_Name: NPC
   m_TagString: Player
@@ -1376,8 +1377,8 @@ SpriteRenderer:
   m_AutoUVMaxDistance: 0.5
   m_AutoUVMaxAngle: 89
   m_LightmapParameters: {fileID: 0}
-  m_SortingLayerID: 0
-  m_SortingLayer: 0
+  m_SortingLayerID: -1139153895
+  m_SortingLayer: 4
   m_SortingOrder: 12
   m_Sprite: {fileID: -7905857065169784764, guid: cb449c9091e1cb64799f6979c93c090b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
@@ -1440,6 +1441,7 @@ MonoBehaviour:
   - {fileID: 3824583472779521742}
   - {fileID: 3259868755445158632}
   - {fileID: 450100228686381385}
+  - {fileID: 6904656212423777255}
   ForceRemoteRenderTimeframe: 0
 --- !u!114 &3259868755445158632
 MonoBehaviour:
@@ -1762,6 +1764,7 @@ MonoBehaviour:
   _IsStunned:
     RawValue: 0
   ZoneIndex: -1
+  cullOffscreenAnimators: 1
 --- !u!114 &362796210241203250
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1820,11 +1823,29 @@ MonoBehaviour:
   ring: {fileID: 3473548527104196852}
   color: {r: 0, g: 0.91580486, b: 1, a: 0.9}
   diameter: 2.5
-  localOffset: {x: 0, y: -0.5}
+  localOffset: {x: 0, y: -0.6}
   pulseSpeed: 3
   pulseAmount: 0.12
   sortingLayer: 
   sortingOrder: -5
+--- !u!114 &6904656212423777255
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5316107548548077316}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6073f986dc8ea0a4aa48deb7ec965370, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  markerLayerName: Minimap
+  minimapCamera: {fileID: 0}
+  markerSize: 0.09
+  pinOffscreen: 1
+  pulse: 1
+  styles: []
 --- !u!1 &5323837441058585728
 GameObject:
   m_ObjectHideFlags: 0
@@ -7269,7 +7290,7 @@ Transform:
   m_GameObject: {fileID: 6906623747473519594}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: -0.4, z: 0}
+  m_LocalPosition: {x: 0, y: -0.45, z: 0}
   m_LocalScale: {x: 3, y: 3, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -7391,8 +7412,8 @@ Canvas:
   m_VertexColorAlwaysGammaSpace: 0
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
-  m_SortingLayerID: 0
-  m_SortingOrder: 99
+  m_SortingLayerID: -1139153895
+  m_SortingOrder: 100
   m_TargetDisplay: 0
 --- !u!114 &2865050841424841826
 MonoBehaviour:

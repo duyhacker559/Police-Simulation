@@ -86,7 +86,7 @@ public static class MinorCaseSystem
         Case c = NewCase(mc);
         for (int i = 0; i < Mathf.Max(1, mc.amount); i++)
         {
-            Npc npc = spawner.SpawnWanted(mc.npcData, mc.npcZone, PlainPackage);
+            Npc npc = spawner.SpawnWanted(mc.npcData, ResolveNpcZone(spawner, mc), PlainPackage);   // mỗi nghi phạm một zone ngẫu nhiên trong khu
             if (npc == null) continue;
             c.npcs.Add(npc);
             FleeFromPlayers(npc);
@@ -105,10 +105,11 @@ public static class MinorCaseSystem
         if (spawner == null) { Debug.LogWarning("[MinorCase] Brawl nhưng scene thiếu NpcSpawner."); return; }
 
         Case c = NewCase(mc);
+        int zone = ResolveNpcZone(spawner, mc);   // cả nhóm ẩu đả dùng chung một zone
         Vector2? anchor = null;
         for (int i = 0; i < Mathf.Max(2, mc.amount); i++)
         {
-            Npc npc = spawner.SpawnWanted(mc.npcData, mc.npcZone, PlainPackage, anchor);
+            Npc npc = spawner.SpawnWanted(mc.npcData, zone, PlainPackage, anchor);
             if (npc == null) continue;
             c.npcs.Add(npc);
             if (anchor == null) anchor = npc.transform.position;   // những NPC sau đứng quanh NPC đầu tiên
@@ -144,7 +145,7 @@ public static class MinorCaseSystem
         return new Case
         {
             data = mc,
-            title = mc.CaseTitle,
+            title = TitleWithDistrict(mc),
             hoursLeft = mc.timeLimitHours > 0f ? mc.timeLimitHours : -1f
         };
     }
@@ -346,6 +347,35 @@ public static class MinorCaseSystem
         }
         c.npcs.Clear();
         c.items.Clear();
+    }
+
+    // ── Khu (District) ──────────────────────────────────────────────────
+
+    /// <summary>"Brawl (Mall)" khi vụ án gắn với một khu, ngược lại chỉ tên vụ án.</summary>
+    private static string TitleWithDistrict(MinorCaseData mc)
+    {
+        if (mc.district == DistrictType.Any) return mc.CaseTitle;
+        District d = District.Find(mc.district);
+        return $"{mc.CaseTitle} ({(d != null ? d.DisplayName : mc.district.ToString())})";
+    }
+
+    /// <summary>
+    /// Chỉ số zone trong NpcSpawner.zones để spawn NPC. District = Any → mc.npcZone nhập tay.
+    /// Chọn khu → một NPC zone ngẫu nhiên của khu (phải nằm trong NpcSpawner.zones); không tìm được thì -1 (spawner tự random).
+    /// </summary>
+    private static int ResolveNpcZone(NpcSpawner spawner, MinorCaseData mc)
+    {
+        if (mc.district == DistrictType.Any) return mc.npcZone;
+
+        District d = District.Find(mc.district);
+        if (d == null) { Debug.LogWarning($"[MinorCase] '{mc.CaseTitle}': không có District '{mc.district}' trong scene — NPC spawn ở zone ngẫu nhiên."); return -1; }
+
+        BoxCollider2D z = d.RandomNpcZone();
+        if (z == null) { Debug.LogWarning($"[MinorCase] District '{d.DisplayName}' chưa có NPC Zone nào — NPC spawn ở zone ngẫu nhiên."); return -1; }
+
+        int index = spawner.zones.IndexOf(z);
+        if (index < 0) { Debug.LogWarning($"[MinorCase] NPC Zone '{z.name}' của khu '{d.DisplayName}' chưa nằm trong NpcSpawner.zones — NPC spawn ở zone ngẫu nhiên."); return -1; }
+        return index;
     }
 
     // ── Minimap (MapMarkers) ────────────────────────────────────────────

@@ -73,6 +73,7 @@ public static class MinorCaseEditor
         EditorGUILayout.LabelField("Chung", EditorStyles.miniBoldLabel);
         EditorGUILayout.PropertyField(mc.FindPropertyRelative("caseName"), new GUIContent("Case Name"));
         EditorGUILayout.PropertyField(mc.FindPropertyRelative("announcement"), new GUIContent("Announcement"));
+        EditorGUILayout.PropertyField(mc.FindPropertyRelative("district"), new GUIContent("District"));
         EditorGUILayout.PropertyField(mc.FindPropertyRelative("mapMarker"), new GUIContent("Minimap Marker"));
         EditorGUILayout.PropertyField(mc.FindPropertyRelative("timeLimitHours"), new GUIContent("Time Limit (game hours, 0 = none)"));
         EditorGUILayout.PropertyField(mc.FindPropertyRelative("rewardReputation"), new GUIContent("Reward Reputation"));
@@ -91,22 +92,27 @@ public static class MinorCaseEditor
     {
         EditorGUILayout.PropertyField(mc.FindPropertyRelative("amount"), new GUIContent(AmountLabel(st)));
 
+        // Đã chọn khu → zone lấy từ District, không nhập chỉ số zone tay nữa
+        bool byDistrict = (DistrictType)mc.FindPropertyRelative("district").enumValueIndex != DistrictType.Any;
+        if (byDistrict)
+            EditorGUILayout.HelpBox("Zone lấy từ District đã chọn (các zone đã thêm vào khu đó). Zone Group / NPC Zone nhập tay bị bỏ qua.", MessageType.None);
+
         switch (st)
         {
             case MinorCaseSubType.Pursuit:
                 EditorGUILayout.PropertyField(mc.FindPropertyRelative("npcData"), new GUIContent("NPC Data (trống = random)"));
-                EditorGUILayout.PropertyField(mc.FindPropertyRelative("npcZone"), new GUIContent("NPC Zone (-1 = random)"));
+                if (!byDistrict) EditorGUILayout.PropertyField(mc.FindPropertyRelative("npcZone"), new GUIContent("NPC Zone (-1 = random)"));
                 EditorGUILayout.PropertyField(mc.FindPropertyRelative("keepRunning"), new GUIContent("Keep Running"));
                 break;
 
             case MinorCaseSubType.Contraband:
                 EditorGUILayout.PropertyField(mc.FindPropertyRelative("contrabandItem"), new GUIContent("Contraband Item"));
-                EditorGUILayout.PropertyField(mc.FindPropertyRelative("zoneGroup"), new GUIContent("Zone Group (ItemZone)"));
+                if (!byDistrict) EditorGUILayout.PropertyField(mc.FindPropertyRelative("zoneGroup"), new GUIContent("Zone Group (ItemZone)"));
                 break;
 
             case MinorCaseSubType.Brawl:
                 EditorGUILayout.PropertyField(mc.FindPropertyRelative("npcData"), new GUIContent("NPC Data (trống = random)"));
-                EditorGUILayout.PropertyField(mc.FindPropertyRelative("npcZone"), new GUIContent("NPC Zone (-1 = random)"));
+                if (!byDistrict) EditorGUILayout.PropertyField(mc.FindPropertyRelative("npcZone"), new GUIContent("NPC Zone (-1 = random)"));
                 break;
         }
     }
@@ -149,6 +155,7 @@ public static class MinorCaseEditor
         mc.FindPropertyRelative("subType").enumValueIndex = (int)MinorCaseSubType.Pursuit;
         mc.FindPropertyRelative("caseName").stringValue = "";
         mc.FindPropertyRelative("announcement").stringValue = "";
+        mc.FindPropertyRelative("district").enumValueIndex = (int)DistrictType.Any;
         mc.FindPropertyRelative("mapMarker").enumValueIndex = (int)MapMarkerMode.Entity;
         mc.FindPropertyRelative("timeLimitHours").floatValue = 0f;
         mc.FindPropertyRelative("rewardReputation").intValue = 10;

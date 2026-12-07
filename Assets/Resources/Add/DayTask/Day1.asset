@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Day1
   m_EditorClassIdentifier: 
   tasks:
-  - tag: 
-    time: 4.7
+  - tag: Truy na
+    time: 7
     type: 3
     zoneGroup: 0
     enemyPackage: {fileID: 0}
@@ -25,12 +25,63 @@ MonoBehaviour:
     npcZone: -1
     minorCase:
       subType: 0
+      caseName: CS-0121
+      announcement: A suspect robbed a store
+      mapMarker: 1
+      timeLimitHours: 0
+      rewardReputation: 10
+      failReputationPenalty: 5
+      district: 1
+      amount: 1
+      npcZone: -1
+      npcData: {fileID: 0}
+      keepRunning: 1
+      contrabandItem: {fileID: 0}
+      zoneGroup: 0
+  - tag: Tich thu
+    time: 7.5
+    type: 1
+    zoneGroup: 0
+    enemyPackage: {fileID: 0}
+    itemPackage: {fileID: 11400000, guid: 149022dbb9ec34949b645476b17b5b6e, type: 2}
+    npcData: {fileID: 0}
+    crime: {fileID: 0}
+    amount: 1
+    npcZone: -1
+    minorCase:
+      subType: 0
       caseName: 
       announcement: 
       mapMarker: 1
       timeLimitHours: 0
       rewardReputation: 10
       failReputationPenalty: 5
+      district: 0
+      amount: 1
+      npcZone: -1
+      npcData: {fileID: 0}
+      keepRunning: 1
+      contrabandItem: {fileID: 0}
+      zoneGroup: 0
+  - tag: 
+    time: 8
+    type: 3
+    zoneGroup: 0
+    enemyPackage: {fileID: 0}
+    itemPackage: {fileID: 0}
+    npcData: {fileID: 0}
+    crime: {fileID: 0}
+    amount: 1
+    npcZone: -1
+    minorCase:
+      subType: 2
+      caseName: 
+      announcement: There is a brawl happening
+      mapMarker: 1
+      timeLimitHours: 0
+      rewardReputation: 10
+      failReputationPenalty: 5
+      district: 1
       amount: 1
       npcZone: -1
       npcData: {fileID: 0}

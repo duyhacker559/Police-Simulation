@@ -26,6 +26,73 @@ public class NpcSpawnerEditor : Editor
 
         DrawFinder("Wander / Flee Nodes", NpcSpawner.NodeTag, spawner, spawner.nodes, ref resultNodes);
         DrawFinder("Clue Nodes", NpcSpawner.ClueNodeTag, spawner, spawner.clueNodes, ref resultClues);
+        DrawDistrictZones(spawner);
+    }
+
+    // ───────────────────────── Zone từ District ─────────────────────────
+
+    private string resultDistrictZones = "";
+
+    private void DrawDistrictZones(NpcSpawner spawner)
+    {
+        EditorGUILayout.Space(4);
+        EditorGUILayout.LabelField("NPC Zones từ District", EditorStyles.boldLabel);
+
+        using (new EditorGUILayout.VerticalScope(EditorStyles.helpBox))
+        {
+            List<BoxCollider2D> fromDistricts = CollectDistrictZones(spawner);
+            int missing = 0;
+            foreach (BoxCollider2D z in fromDistricts) if (!spawner.zones.Contains(z)) missing++;
+
+            EditorGUILayout.LabelField($"District trong scene có {fromDistricts.Count} NPC zone, {missing} chưa nằm trong zones", EditorStyles.miniLabel);
+            if (spawner.collectZonesFromDistricts)
+                EditorGUILayout.HelpBox("Collect Zones From Districts đang bật: khi vào game các zone còn thiếu sẽ tự được thêm. Nút dưới chỉ để thêm sẵn vào list cho dễ nhìn.", MessageType.None);
+
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                if (GUILayout.Button("Add Missing"))
+                {
+                    Undo.RecordObject(spawner, "Add District Zones");
+                    int added = 0;
+                    foreach (BoxCollider2D z in fromDistricts)
+                        if (!spawner.zones.Contains(z)) { spawner.zones.Add(z); added++; }
+                    MarkDirty(spawner);
+                    resultDistrictZones = $"Đã thêm {added} zone (nối vào cuối, chỉ số zone cũ không đổi).";
+                }
+
+                if (GUILayout.Button("Replace All"))
+                {
+                    if (EditorUtility.DisplayDialog("Replace zones",
+                        "Thay toàn bộ NpcSpawner.zones bằng zone của các District?\n\nChỉ số zone sẽ đổi — các DailyTask / Minor Case đang nhập tay chỉ số npcZone có thể trỏ sai zone.",
+                        "Replace", "Cancel"))
+                    {
+                        Undo.RecordObject(spawner, "Replace District Zones");
+                        spawner.zones.Clear();
+                        spawner.zones.AddRange(fromDistricts);
+                        MarkDirty(spawner);
+                        resultDistrictZones = $"Đã thay bằng {fromDistricts.Count} zone từ District.";
+                    }
+                }
+            }
+
+            if (!string.IsNullOrEmpty(resultDistrictZones))
+                EditorGUILayout.HelpBox(resultDistrictZones, MessageType.Info);
+        }
+    }
+
+    /// <summary>NPC zone của mọi District trong scene của spawner, theo thứ tự khu (type) rồi thứ tự trong khu; bỏ trùng.</summary>
+    private List<BoxCollider2D> CollectDistrictZones(NpcSpawner spawner)
+    {
+        var districts = new List<District>();
+        foreach (District d in Object.FindObjectsOfType<District>())
+            if (d.gameObject.scene == spawner.gameObject.scene) districts.Add(d);
+        districts.Sort((a, b) => a.type.CompareTo(b.type));
+
+        var result = new List<BoxCollider2D>();
+        foreach (District d in districts)
+            foreach (BoxCollider2D z in d.npcZones)
+                if (z != null && !result.Contains(z)) result.Add(z);
+        return result;
     }
 
     private void DrawFinder(string title, string tag, NpcSpawner spawner, List<Transform> list, ref string result)

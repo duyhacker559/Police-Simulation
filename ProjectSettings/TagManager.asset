@@ -11,6 +11,9 @@ TagManager:
   - Bullet
   - Node
   - ClueNode
+  - Zone
+  - EnemyZone
+  - ItemZone
   layers:
   - Default
   - TransparentFX
@@ -26,7 +29,7 @@ TagManager:
   - Decoration
   - Menu
   - Attack
-  - MiniMap
+  - Minimap
   - Ground
   - Interior
   - Character
@@ -34,7 +37,7 @@ TagManager:
   - Darkness
   - Node
   - WalkArea
-  - 
+  - MapStuff
   - 
   - 
   - 

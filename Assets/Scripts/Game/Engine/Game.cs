@@ -1,6 +1,3 @@
-using NUnit.Framework;
-using System.Runtime.InteropServices.ComTypes;
-using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -18,6 +15,17 @@ public class Game : MonoBehaviour
     public static GameObject g_npcs;
 
     public static GameObject[] effects;
+
+    [Header("Folder chứa entity spawn ra — kéo thả vào đây để khỏi phải Find lúc vào game")]
+    [Tooltip("Trống = tìm theo tên như trước (chậm hơn). Dùng menu ⋮ của component → Auto Assign Folders để điền sẵn")]
+    [SerializeField] private GameObject enemiesFolder;
+    [SerializeField] private GameObject itemsFolder;
+    [SerializeField] private GameObject cluesFolder;
+    [SerializeField] private GameObject playersFolder;
+    [SerializeField] private GameObject projectilesFolder;
+    [SerializeField] private GameObject shopsFolder;
+    [SerializeField] private GameObject blackSmithsFolder;
+    [SerializeField] private GameObject npcsFolder;
 
     public static Item[] items;
 
@@ -68,21 +76,43 @@ public class Game : MonoBehaviour
         {
             Instance = this;
 
-            g_enemies = GameObject.Find("Enemies");
+            // Ưu tiên folder đã gán trong Inspector (không tốn Find). Ô nào trống thì tìm theo tên như trước.
+            var unassigned = new System.Collections.Generic.List<string>();
+
+            g_enemies = enemiesFolder;
+            if (g_enemies == null) { unassigned.Add("Enemies"); g_enemies = GameObject.Find("Enemies"); }
             if (g_enemies == null) g_enemies = new GameObject("Enemies");   // thiếu thì Enemy.Start() sẽ NRE ở SetParent
-            g_items = GameObject.Find("Items");
-            g_clues = GameObject.Find("Clues");
+
+            g_items = itemsFolder;
+            if (g_items == null) { unassigned.Add("Items"); g_items = GameObject.Find("Items"); }
+
+            g_clues = cluesFolder;
+            if (g_clues == null) { unassigned.Add("Clues"); g_clues = GameObject.Find("Clues"); }
             if (g_clues == null) g_clues = new GameObject("Clues");
-            g_players = GameObject.Find("Players");
-            g_projectiles = GameObject.Find("Projectiles");
-            g_shops = GameObject.Find("Shops");
-            g_blackSmiths = GameObject.Find("BlackSmiths");
-            g_npcs = FindGroup("Npcs", "NPCs", "Npc", "NPC");
+
+            g_players = playersFolder;
+            if (g_players == null) { unassigned.Add("Players"); g_players = GameObject.Find("Players"); }
+
+            g_projectiles = projectilesFolder;
+            if (g_projectiles == null) { unassigned.Add("Projectiles"); g_projectiles = GameObject.Find("Projectiles"); }
+
+            g_shops = shopsFolder;
+            if (g_shops == null) { unassigned.Add("Shops"); g_shops = GameObject.Find("Shops"); }
+
+            g_blackSmiths = blackSmithsFolder;
+            if (g_blackSmiths == null) { unassigned.Add("BlackSmiths"); g_blackSmiths = GameObject.Find("BlackSmiths"); }
+
+            g_npcs = npcsFolder;
+            if (g_npcs == null) { unassigned.Add("Npcs"); g_npcs = FindGroup("Npcs", "NPCs", "Npc", "NPC"); }
             if (g_npcs == null)
             {
                 Debug.LogWarning("[Game] Không tìm thấy folder 'Npcs' trong scene — tự tạo mới ở root.");
                 g_npcs = new GameObject("Npcs");
             }
+
+            if (unassigned.Count > 0)
+                Debug.LogWarning("[Game] Folder chưa gán trong Inspector (đang tìm theo tên, chậm hơn): " + string.Join(", ", unassigned) +
+                                 ". Dùng menu ⋮ của component Game → Auto Assign Folders.", this);
 
             ItemObjectSample = Resources.Load<GameObject>("Add/ItemObject");
             AreaAtkSample = Resources.Load<GameObject>("Add/AreaAttack");
@@ -117,6 +147,39 @@ public class Game : MonoBehaviour
     {
         
     }
+
+#if UNITY_EDITOR
+    /// <summary>Điền sẵn các ô folder còn trống bằng cách tìm theo tên trong scene (chạy một lần trong Editor, không tốn gì lúc chơi).</summary>
+    [ContextMenu("Auto Assign Folders")]
+    private void AutoAssignFolders()
+    {
+        UnityEditor.Undo.RecordObject(this, "Auto Assign Folders");
+
+        var filled = new System.Collections.Generic.List<string>();
+        var missing = new System.Collections.Generic.List<string>();
+
+        Assign(ref enemiesFolder, "Enemies", filled, missing, "Enemies");
+        Assign(ref itemsFolder, "Items", filled, missing, "Items");
+        Assign(ref cluesFolder, "Clues", filled, missing, "Clues");
+        Assign(ref playersFolder, "Players", filled, missing, "Players");
+        Assign(ref projectilesFolder, "Projectiles", filled, missing, "Projectiles");
+        Assign(ref shopsFolder, "Shops", filled, missing, "Shops");
+        Assign(ref blackSmithsFolder, "BlackSmiths", filled, missing, "BlackSmiths");
+        Assign(ref npcsFolder, "Npcs", filled, missing, "Npcs", "NPCs", "Npc", "NPC");
+
+        UnityEditor.EditorUtility.SetDirty(this);
+        Debug.Log("[Game] Auto Assign Folders — đã điền: " + (filled.Count > 0 ? string.Join(", ", filled) : "(không có)") +
+                  (missing.Count > 0 ? " | không tìm thấy trong scene: " + string.Join(", ", missing) : ""), this);
+    }
+
+    private static void Assign(ref GameObject slot, string label, System.Collections.Generic.List<string> filled,
+                               System.Collections.Generic.List<string> missing, params string[] names)
+    {
+        if (slot != null) return;
+        slot = FindGroup(names);
+        if (slot != null) filled.Add(label); else missing.Add(label);
+    }
+#endif
 
     public static PlayerClass GetClassFromName(string name)
     {
