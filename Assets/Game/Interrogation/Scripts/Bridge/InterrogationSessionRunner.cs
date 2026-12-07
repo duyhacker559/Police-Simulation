@@ -1,0 +1,293 @@
+using System;
+using System.Collections.Generic;
+using System.Threading;
+using System.Threading.Tasks;
+using Game.Interrogation;
+using UnityEngine;
+
+namespace PoliceInterrogation
+{
+    public struct AiTurnOutcome
+    {
+        public string Reply;
+        public float Fear;
+        public float Trust;
+        public int UpdatedCurrency;
+        public string Strategy;
+        public string Emotion;
+        public string CollectedEvidenceCsv;
+        public string DealSummary;
+        public bool ProgressionUnlocked;
+        public bool ShouldEndConversation;
+    }
+
+    public struct AiNpcSnapshot
+    {
+        public float Fear;
+        public float Trust;
+        public string Strategy;
+        public string Emotion;
+        public string CollectedEvidenceCsv;
+    }
+
+    /// <summary>
+    /// Self-contained host-side RAG + LLM runner living inside Game.Interrogation.
+    /// Exposes a clean namespace (PoliceInterrogation) so Assembly-CSharp avoids any collision with class Game.
+    /// </summary>
+    public sealed class InterrogationSessionRunner : MonoBehaviour
+    {
+        [Header("Interrogation Case & AI Assets")]
+        public CaseDefinitionSO caseDefinition;
+        public AISettingsSO aiSettings;
+
+        [Header("Runtime Options")]
+        public bool useLiveLlm = true;
+        public bool useLiveEmbeddings = true;
+        public bool fallbackToKeywordIfOffline = true;
+        public string saveGameId = "GAME_DEFAULT";
+
+        private CaseDataRepository _repository;
+        private InMemoryVectorStore _vectorStore;
+        private IEmbeddingProvider _embeddingProvider;
+        private ILlmChatClient _llmClient;
+        private HybridRAGService _ragService;
+        private DisclosureEngine _disclosureEngine;
+        private InterrogationTurnCoordinator _coordinator;
+        private CaseSaveRepository _saveRepository;
+        private Task _initTask;
+
+        public bool IsBusy => _coordinator != null && _coordinator.IsBusy;
+
+        private void Awake()
+        {
+            if (caseDefinition != null)
+            {
+                _repository = new CaseDataRepository(caseDefinition);
+            }
+        }
+
+        private void Start()
+        {
+            _initTask = InitializeAsync();
+        }
+
+        private void OnDestroy()
+        {
+            if (_embeddingProvider is IDisposable embDisp) embDisp.Dispose();
+            if (_llmClient is IDisposable llmDisp) llmDisp.Dispose();
+        }
+
+        public async Task InitializeAsync()
+        {
+            if (caseDefinition == null)
+            {
+                Debug.LogWarning("[InterrogationSessionRunner] CaseDefinitionSO is not assigned.");
+                return;
+            }
+
+            try
+            {
+                _vectorStore = new InMemoryVectorStore();
+                _saveRepository = new CaseSaveRepository();
+                _repository ??= new CaseDataRepository(caseDefinition);
+                RAGSettingsData ragSettings = aiSettings != null ? aiSettings.rag : new RAGSettingsData();
+                _disclosureEngine = new DisclosureEngine(_repository, ragSettings);
+
+                await BuildRagIndexAsync(ragSettings);
+
+                _llmClient = useLiveLlm
+                    ? new LMStudioChatClient(aiSettings?.llm ?? new LLMSettingsData())
+                    : new OfflineFallbackLlmClient();
+
+                CaseState initialState = CaseState.CreateFromCase(caseDefinition, saveGameId);
+                _coordinator = new InterrogationTurnCoordinator(
+                    caseDefinition,
+                    aiSettings,
+                    _ragService,
+                    _disclosureEngine,
+                    _llmClient,
+                    _vectorStore,
+                    _embeddingProvider,
+                    initialState);
+
+                Debug.Log($"[InterrogationSessionRunner] Ready for '{caseDefinition.Id}' (Docs: {_vectorStore.Count}).");
+            }
+            catch (Exception ex)
+            {
+                Debug.LogError($"[InterrogationSessionRunner] Init failed: {ex.Message}");
+            }
+        }
+
+        public bool HasNpcProfile(string npcProfileId)
+        {
+            if (_repository == null || string.IsNullOrWhiteSpace(npcProfileId)) return false;
+            return _repository.GetNPC(npcProfileId.Trim()) != null;
+        }
+
+        public void CollectEvidence(string evidenceId)
+        {
+            if (_coordinator?.CaseState == null || string.IsNullOrWhiteSpace(evidenceId)) return;
+            _coordinator.CaseState.CollectEvidence(evidenceId.Trim());
+        }
+
+        public void SaveProgress()
+        {
+            if (_saveRepository == null || _coordinator == null) return;
+            _saveRepository.Save(_coordinator.CaseState, _coordinator.RuntimeMemories, _coordinator.RuntimeTestimonies);
+        }
+
+        public AiNpcSnapshot GetNpcSnapshot(string npcProfileId, int playerCash)
+        {
+            if (_coordinator == null || _repository == null) return default;
+            NPCProfileSO profile = _repository.GetNPC(npcProfileId);
+            if (profile == null) return default;
+
+            _coordinator.CaseState.PlayerCurrency = playerCash;
+            NPCState npcState = _coordinator.CaseState.GetOrCreateNPCState(profile);
+
+            return new AiNpcSnapshot
+            {
+                Fear = npcState != null ? npcState.Fear : 0f,
+                Trust = npcState != null ? npcState.Trust : 0f,
+                Strategy = npcState != null ? npcState.PreviousDialogueStrategy.ToString() : string.Empty,
+                Emotion = npcState != null ? ActorContextBuilder.DeriveEmotion(profile, npcState.Fear, npcState.Trust) : "guarded",
+                CollectedEvidenceCsv = GetCollectedEvidenceCsv()
+            };
+        }
+
+        public async Task<AiTurnOutcome> ExecuteTurnAsync(
+            string npcProfileId,
+            string playerText,
+            string activeEvidenceId,
+            int proposedPrice,
+            int playerCash)
+        {
+            if (_initTask != null && !_initTask.IsCompleted)
+            {
+                await _initTask;
+            }
+
+            if (_coordinator == null)
+            {
+                throw new InvalidOperationException("InterrogationSessionRunner failed to initialize.");
+            }
+
+            _coordinator.CaseState.PlayerCurrency = playerCash;
+
+            float timeout = aiSettings?.llm != null ? Mathf.Max(15f, aiSettings.llm.timeoutSeconds * 2f) : 60f;
+            using (var cts = new CancellationTokenSource(TimeSpan.FromSeconds(timeout)))
+            {
+                InterrogationTurnResult result = await _coordinator.ExecuteTurnAsync(
+                    npcProfileId,
+                    playerText,
+                    string.IsNullOrWhiteSpace(activeEvidenceId) ? null : activeEvidenceId.Trim(),
+                    proposedPrice >= 0 ? (int?)proposedPrice : null,
+                    cts.Token);
+
+                NPCProfileSO profile = _repository.GetNPC(npcProfileId);
+                NPCState npcState = profile != null ? _coordinator.CaseState.GetOrCreateNPCState(profile) : null;
+                string dealInfo = result.NegotiationResult?.Directive != null
+                    ? $"{result.NegotiationResult.Directive.dealId}: {result.NegotiationResult.Directive.currentStatus} ({result.NegotiationResult.Directive.directiveType})"
+                    : string.Empty;
+
+                return new AiTurnOutcome
+                {
+                    Reply = result.Response.npcReply,
+                    Fear = npcState != null ? npcState.Fear : 0f,
+                    Trust = npcState != null ? npcState.Trust : 0f,
+                    UpdatedCurrency = _coordinator.CaseState.PlayerCurrency,
+                    Strategy = result.Decision.selectedStrategy.ToString(),
+                    Emotion = result.Decision.derivedEmotion,
+                    CollectedEvidenceCsv = GetCollectedEvidenceCsv(),
+                    DealSummary = dealInfo,
+                    ProgressionUnlocked = result.ProgressionResult != null && result.ProgressionResult.TriggeredRuleIds.Count > 0,
+                    ShouldEndConversation = result.Decision.selectedStrategy == DialogueStrategy.EndConversation
+                };
+            }
+        }
+
+        private string GetCollectedEvidenceCsv()
+        {
+            if (_coordinator?.CaseState?.EvidenceStates == null) return string.Empty;
+            var ids = new List<string>();
+            foreach (KeyValuePair<string, EvidenceState> kvp in _coordinator.CaseState.EvidenceStates)
+            {
+                if (kvp.Value != null && kvp.Value.IsCollected)
+                {
+                    ids.Add(kvp.Key);
+                }
+            }
+            return string.Join(",", ids);
+        }
+
+        private async Task BuildRagIndexAsync(RAGSettingsData ragSettings)
+        {
+            var docBuilder = new RAGDocumentBuilder();
+            IReadOnlyList<RAGDocument> docs = docBuilder.Build(caseDefinition);
+            _vectorStore.Clear();
+
+            EmbeddingSettingsData embSettings = aiSettings != null ? aiSettings.embedding : new EmbeddingSettingsData();
+            float timeout = aiSettings?.llm != null ? aiSettings.llm.timeoutSeconds : 15f;
+
+            if (useLiveEmbeddings && aiSettings != null)
+            {
+                try
+                {
+                    var provider = new LMStudioEmbeddingProvider(embSettings, timeout);
+                    _embeddingProvider = provider;
+                    IEmbeddingCache cache = embSettings.enableCache
+                        ? JsonEmbeddingCache.CreateForCase(caseDefinition.Id, embSettings)
+                        : null;
+
+                    var indexer = new CaseEmbeddingIndexer(docBuilder, provider, cache, aiSettings);
+                    using (var cts = new CancellationTokenSource(TimeSpan.FromSeconds(Mathf.Max(15f, timeout * 2f))))
+                    {
+                        EmbeddingIndexResult indexed = await indexer.BuildOrUpdateIndexAsync(caseDefinition, cts.Token);
+                        _vectorStore.UpsertStaticIndex(indexed);
+                    }
+                }
+                catch (Exception ex)
+                {
+                    if (!fallbackToKeywordIfOffline) throw;
+                    Debug.LogWarning($"[InterrogationSessionRunner] Embedding offline ({ex.Message}). Using keyword RAG fallback.");
+                    LoadKeywordOnly(docs);
+                }
+            }
+            else
+            {
+                LoadKeywordOnly(docs);
+            }
+
+            _ragService = new HybridRAGService(
+                _vectorStore,
+                _embeddingProvider,
+                ragSettings,
+                fallbackToKeywordOnEmbeddingError: fallbackToKeywordIfOffline);
+        }
+
+        private void LoadKeywordOnly(IReadOnlyList<RAGDocument> docs)
+        {
+            for (int i = 0; i < docs.Count; i++)
+            {
+                _vectorStore.Upsert(docs[i], null);
+            }
+        }
+
+        private sealed class OfflineFallbackLlmClient : ILlmChatClient
+        {
+            public Task<string> CompleteJsonAsync(
+                string systemPrompt,
+                string userPrompt,
+                float temperature,
+                int maxTokens,
+                CancellationToken cancellationToken = default)
+            {
+                if (userPrompt != null && userPrompt.Contains("PlayerMessage:"))
+                {
+                    return Task.FromResult("{\"intent\":\"AskInformation\",\"matchedKeywords\":[],\"targetDealId\":\"\",\"proposedPrice\":-1,\"needsClarification\":false,\"confidence\":0.8}");
+                }
+                return Task.FromResult("{\"npcReply\":\"(Offline Fallback) Enable Use Live LLM and LM Studio to get full AI responses.\",\"citedClaimIds\":[]}");
+            }
+        }
+    }
+}
