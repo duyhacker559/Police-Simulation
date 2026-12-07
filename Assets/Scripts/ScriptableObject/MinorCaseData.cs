@@ -12,7 +12,8 @@ public enum MinorCaseSubType
 {
     Pursuit,      // Truy bắt: một hoặc nhiều NPC bị truy nã bỏ chạy, đội phải bắt và nộp ở đồn
     Contraband,   // Tịch thu hàng cấm: hàng cấm rải ngoài thế giới, đội nhặt (tịch thu) cho đủ số lượng
-    Brawl         // Ẩu đả: nhóm NPC lao vào đánh nhau, đội phải khống chế (bắt / hạ gục) hết
+    Brawl,        // Ẩu đả: nhóm NPC lao vào đánh nhau, đội phải khống chế (bắt / hạ gục) hết
+    Obtain        // Xin item: NPC nhờ đưa một item (tạo tự động khi chat "Need any help?", KHÔNG dùng trong DailyTask)
 }
 
 /// <summary>Cách vụ án hiện mục tiêu trên minimap (xem MapMarkers).</summary>
@@ -59,6 +60,9 @@ public class MinorCaseData
     [Tooltip("Pursuit: số nghi phạm. Contraband: số món hàng cấm. Brawl: số NPC ẩu đả (tối thiểu 2)")]
     [Min(1)] public int amount = 1;
 
+    [Tooltip("Bật: số lượng thực tế = Amount × số người chơi đang trong phiên lúc vụ án bắt đầu")]
+    public bool scaleWithPlayers = false;
+
     [Tooltip("Pursuit / Brawl (khi District = Any): chỉ số zone trong NpcSpawner.zones nơi NPC xuất hiện (-1 = ngẫu nhiên)")]
     public int npcZone = -1;
 
@@ -70,11 +74,44 @@ public class MinorCaseData
     public bool keepRunning = true;
 
     // ── Contraband ───────────────────────────────────────────────
-    [Tooltip("Item hàng cấm (nên đặt Item Type = Evidence, Have Life Time = false)")]
+    [Tooltip("Danh sách hàng cấm + weight (giống Item Group): mỗi món được bốc ngẫu nhiên theo weight. Bất kỳ loại Item nào cũng được")]
+    public ItemGroup contrabandGroup;
+
+    [Tooltip("Có NPC đứng canh quanh hàng cấm. Bị khống chế / bắt như tội phạm bình thường; không bắt buộc để hoàn thành vụ án")]
+    public bool spawnGuards = false;
+
+    [Tooltip("Số NPC canh (nhân theo số người chơi nếu bật Scale with player amount). Mỗi NPC đứng gần một món hàng cấm ngẫu nhiên")]
+    [Min(1)] public int guardAmount = 1;
+
+    [Tooltip("Loại NPC canh. Trống = random theo weight của NpcSpawner")]
+    public NpcData guardNpcData;
+
+    [Tooltip("(Cũ) một item cố định — chỉ dùng khi Contraband Group trống")]
     public Item contrabandItem;
 
     [Tooltip("Contraband (khi District = Any): chỉ số trong DayNightCycle2D.zoneGroups — hàng cấm rải trong ItemZone của zone group này")]
     public int zoneGroup = 0;
+
+    /// <summary>Số lượng thực tế: amount (× số người chơi nếu bật scaleWithPlayers), không nhỏ hơn `min`.</summary>
+    public int ScaledAmount(int min)
+    {
+        int n = amount;
+        if (scaleWithPlayers) n *= PlayerCount();
+        return Mathf.Max(min, n);
+    }
+
+    /// <summary>Số NPC canh thực tế (× số người chơi nếu bật scaleWithPlayers).</summary>
+    public int ScaledGuards() { return Mathf.Max(1, scaleWithPlayers ? guardAmount * PlayerCount() : guardAmount); }
+
+    /// <summary>Số người chơi hiện có (đếm Player dưới Game.g_players), tối thiểu 1.</summary>
+    public static int PlayerCount()
+    {
+        int count = 0;
+        if (Game.g_players != null)
+            foreach (Transform t in Game.g_players.transform)
+                if (t.GetComponent<Player>() != null) count++;
+        return Mathf.Max(1, count);
+    }
 
     /// <summary>Tên hiển thị của vụ án: caseName, trống thì tên subType.</summary>
     public string CaseTitle => string.IsNullOrWhiteSpace(caseName) ? subType.ToString() : caseName;

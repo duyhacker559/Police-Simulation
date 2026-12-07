@@ -71,6 +71,15 @@ public class GameManager : NetworkBehaviour
     [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
     private void Rpc_Notify(string text) { InteractionHUD.ShowToast(text); }
 
+    /// <summary>Host: đẩy tiến độ vụ án nhỏ xuống mọi máy cho MinorCaseHUD.</summary>
+    public void SyncCaseHud(string payload)
+    {
+        if (Runner != null && Runner.IsServer) Rpc_CaseHud(payload);
+    }
+
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    private void Rpc_CaseHud(string payload) { MinorCaseHUD.Apply(payload); }
+
     public void TriggerGameOver()
     {
         if (Runner == null || !Runner.IsServer || _gameOver) return;

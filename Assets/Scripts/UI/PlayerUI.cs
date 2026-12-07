@@ -72,6 +72,8 @@ public class PlayerUI : NetworkBehaviour
     [SerializeField] GameObject Interrogation_UI = null;
     [SerializeField] TMP_Text Interrogation_Title = null;
     [SerializeField] TMP_Text Interrogation_Log = null;
+    [Tooltip("Các CanvasGroup bị ẩn (alpha = 0, không bấm được) trong lúc đang thẩm vấn, tự hiện lại khi đóng")]
+    [SerializeField] List<CanvasGroup> HideWhileInterrogating = new List<CanvasGroup>();
     [Tooltip("Ô nhập chat với NPC (cần ít nhất 2 từ). Có thể để trống nếu chưa dùng chat")]
     [SerializeField] TMPro.TMP_InputField Interrogation_Input = null;
     [SerializeField] UnityEngine.UI.Button Interrogation_SendButton = null;
@@ -84,7 +86,8 @@ public class PlayerUI : NetworkBehaviour
         "Ask about the crime",
         "Confront with evidence",
         "Demand surrender",
-        "End conversation"
+        "End conversation",
+        "Need any help?"
     };
 
     [Header("Sounds")]
@@ -265,6 +268,8 @@ public class PlayerUI : NetworkBehaviour
             InteractPrompt_Text.gameObject.SetActive(show);
         }
 
+        SetInterrogationHiddenGroups(interrogationOpen);
+
         if (Interrogation_UI != null && Interrogation_UI.activeSelf != interrogationOpen)
         {
             Interrogation_UI.SetActive(interrogationOpen);
@@ -286,6 +291,40 @@ public class PlayerUI : NetworkBehaviour
         {
             _lastLog = log;
             Interrogation_Log.text = log;
+        }
+    }
+
+    private bool _groupsHidden;
+    private readonly List<(float alpha, bool interactable, bool blocks)> _groupBackup = new List<(float, bool, bool)>();
+
+    /// <summary>Ẩn / hiện các CanvasGroup trong HideWhileInterrogating. Lưu trạng thái cũ để trả lại đúng như trước khi ẩn.</summary>
+    private void SetInterrogationHiddenGroups(bool hide)
+    {
+        if (hide == _groupsHidden) return;
+        _groupsHidden = hide;
+
+        if (hide)
+        {
+            _groupBackup.Clear();
+            foreach (CanvasGroup g in HideWhileInterrogating)
+            {
+                if (g == null) { _groupBackup.Add((1f, true, true)); continue; }
+                _groupBackup.Add((g.alpha, g.interactable, g.blocksRaycasts));
+                g.alpha = 0f;
+                g.interactable = false;
+                g.blocksRaycasts = false;
+            }
+        }
+        else
+        {
+            for (int i = 0; i < HideWhileInterrogating.Count && i < _groupBackup.Count; i++)
+            {
+                CanvasGroup g = HideWhileInterrogating[i];
+                if (g == null) continue;
+                g.alpha = _groupBackup[i].alpha;
+                g.interactable = _groupBackup[i].interactable;
+                g.blocksRaycasts = _groupBackup[i].blocks;
+            }
         }
     }
 

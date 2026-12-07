@@ -93,6 +93,9 @@ public class Player : NetworkBehaviour, IStunnable, IPromptSource
         }
     }
     public bool IsDriving => VehicleSeat == 1 && CurrentVehicle != null;
+
+    /// <summary>Đang mang NPC hoặc lái xe: không cầm / dùng item được (hiện tay không), tay không hướng theo chuột.</summary>
+    public bool HandsBusy => IsCarrying || IsDriving;
     [Tooltip("Bán kính (đơn vị thế giới) quanh NPC: đi ra xa hơn mức này thì cuộc hội thoại / thẩm vấn tự kết thúc. Host kiểm tra mỗi frame.")]
     public float npcConversationEndRadius = 6f;
     public float CurrentMana => _currentMana;
@@ -735,12 +738,15 @@ public class Player : NetworkBehaviour, IStunnable, IPromptSource
         float angle = Mathf.Atan2(direction.y, direction.x) * Mathf.Rad2Deg;
         lookDir = angle;
 
+        // Mang NPC / lái xe: tay thả xuôi theo hướng người nhìn (trái / phải), không xoay theo chuột
+        float handAngle = HandsBusy ? (inverse > 0f ? 0f : 180f) : angle + (currentSwing + swingOffset) * -1f;
+
         Quaternion handPre_Rotation = Quaternion.Lerp(
             hand_rotation.rotation,
             Quaternion.Euler(
                 0f,
                 0f,
-                angle + (currentSwing + swingOffset) * -1f
+                handAngle
             ),
             1f - Mathf.Exp(-rotationSpeed * 1.1f * dt)
         );
@@ -748,7 +754,7 @@ public class Player : NetworkBehaviour, IStunnable, IPromptSource
         float offset_X = 0f;
         float offset_Y = 0f;
 
-        if (inventory.holdingItem != null)
+        if (inventory.holdingItem != null && !HandsBusy)
         {
             offset_X = inventory.holdingItem.itemRef.handOffset_X;
             offset_Y = inventory.holdingItem.itemRef.handOffset_Y;

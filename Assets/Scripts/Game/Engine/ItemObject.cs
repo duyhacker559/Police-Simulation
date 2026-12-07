@@ -462,7 +462,9 @@ public class ItemObject : NetworkBehaviour, IPromptSource
                 }
             }
 
-            if (Timer > DayNightCycle2D.DayDuration * Data.itemRef.lifeTime && Data.itemRef.haveLifeTime)
+            // Hàng cấm của Minor Case (caseInfo != "", không phải clue): không tự hết hạn — MinorCaseSystem tự despawn khi hết giờ
+            bool isContraband = string.IsNullOrEmpty(Data.clueId) && !string.IsNullOrEmpty(Data.caseInfo);
+            if (!isContraband && Timer > DayNightCycle2D.DayDuration * Data.itemRef.lifeTime && Data.itemRef.haveLifeTime)
             {
                 Runner.Despawn(Object);
             }

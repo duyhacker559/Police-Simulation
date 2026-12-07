@@ -340,6 +340,13 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
         if (pkg != null && CriminalSystem.Instance != null) CriminalSystem.Instance.SpawnClues(this, pkg);
     }
 
+    /// <summary>Host: true = đứng canh tại HoldAnchor khi Idle (không đi dạo). Dùng cho NPC canh hàng cấm.</summary>
+    public bool HoldPosition { get; private set; }
+    public Vector2 HoldAnchor { get; private set; }
+
+    public void Hold(Vector2 anchor) { HoldPosition = true; HoldAnchor = anchor; }
+    public void Release() { HoldPosition = false; }
+
     /// <summary>Host (admin): trả NPC về vô tội và xoá đầu mối.</summary>
     public void ClearCriminal()
     {
@@ -545,6 +552,15 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
                 StartAggro(b.GetComponent<HealthSystem>());
                 return;
             }
+        }
+
+        // NPC canh (Minor Case Contraband): đứng yên quanh điểm canh, không đi dạo; bị đẩy ra xa thì quay lại
+        if (HoldPosition)
+        {
+            hasDest = false;
+            if (Vector2.Distance(rb.position, HoldAnchor) > 1.5f) MoveToward(HoldAnchor, data.speed, 0.4f);
+            else Stop();
+            return;
         }
 
         if (!hasDest)
@@ -1403,10 +1419,63 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
                 }
                 break;
 
+            case 4: // Hỏi "Need any help?" / đưa item đã xin
+                HandleHelp(p);
+                break;
+
             default:
                 EndTalking("Conversation ended.");
                 break;
         }
+    }
+
+    // ── Nhiệm vụ phụ: xin item (Minor Case Obtain) ───────────────────────────
+    private int _helpRoll;               // 0 chưa quyết, 1 có nhiệm vụ, 2 không
+    private NpcItemRequest _request;     // yêu cầu hiện tại / gần nhất
+    private bool _requestFulfilled;
+    private static readonly string[] HelpKeywords = { "help", "need" };
+
+    private string FormatRequest(string s, NpcItemRequest r)
+    {
+        if (string.IsNullOrEmpty(s)) return s;
+        return Fill(s.Replace("{itemname}", r.item != null ? r.item.itemName : "something")
+                     .Replace("{amount}", r.amount.ToString()));
+    }
+
+    /// <summary>Host: người chơi hỏi giúp gì không. Chưa có nhiệm vụ → NPC xin item và tạo Minor Case; đang có → nhận item nếu người chơi đủ.</summary>
+    private void HandleHelp(Player p)
+    {
+        if (data.itemRequests == null || data.itemRequests.Count == 0)
+        { Say(p, Fill(Pick(data.noRequestLines, "I'm fine, thank you."))); return; }
+
+        // Đang có nhiệm vụ: đưa item nếu đủ
+        if (MinorCaseSystem.TryGetObtain(this, out Item want, out int amount))
+        {
+            PlayerInventory inv = p.GetComponent<PlayerInventory>();
+            if (inv != null && inv.TakeItem(want, amount))
+            {
+                string thanks = _request != null && _request.thanksLines != null && _request.thanksLines.Length > 0
+                    ? FormatRequest(Pick(_request.thanksLines, ""), _request)
+                    : Fill($"Thank you! Just what I needed — {amount}x {want.itemName}.");
+                _requestFulfilled = true;
+                MinorCaseSystem.CompleteObtain(this);
+                Say(p, thanks);
+            }
+            else Say(p, Fill($"I'm still waiting for {amount}x {want.itemName}."));
+            return;
+        }
+
+        if (_requestFulfilled) { Say(p, Fill(Pick(data.fulfilledLines, "Thanks again for the help!"))); return; }
+
+        if (_helpRoll == 0) _helpRoll = Random.value <= data.requestChance ? 1 : 2;
+        if (_helpRoll == 2) { Say(p, Fill(Pick(data.noRequestLines, "I'm fine, thank you."))); return; }
+
+        var valid = data.itemRequests.FindAll(r => r != null && r.item != null);
+        if (valid.Count == 0) { Say(p, Fill(Pick(data.noRequestLines, "I'm fine, thank you."))); return; }
+
+        _request = valid[Random.Range(0, valid.Count)];
+        if (!MinorCaseSystem.StartObtain(this, _request)) { Say(p, Fill(Pick(data.noRequestLines, "I'm fine, thank you."))); return; }
+        Say(p, FormatRequest(Pick(_request.messages, "I need {itemname}..."), _request));
     }
 
     // ── Chat offline (chưa có AI) ────────────────────────────────────────────
@@ -1429,6 +1498,13 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
         if (ClueData.WordCount(folded) < 2)
         {
             Say(p, "(Say a full sentence — one word is not enough.)");
+            return;
+        }
+
+        // Nhắc tới "help" / "need" → như bấm "Need any help?"
+        if (data.itemRequests != null && data.itemRequests.Count > 0 && ClueData.MatchesAny(folded, HelpKeywords))
+        {
+            HandleHelp(p);
             return;
         }
 

@@ -25,7 +25,9 @@ public static class MinorCaseSystem
         public float hoursLeft = -1f;                          // < 0 = không giới hạn
         public readonly List<Npc> npcs = new List<Npc>();      // Pursuit / Brawl: những NPC còn chưa xong
         public readonly List<NetworkId> items = new List<NetworkId>();   // Contraband: hàng chưa bị nhặt
+        public readonly List<Npc> guards = new List<Npc>();              // Contraband: NPC canh hàng
         public int total, done, lost;
+        public Item requestItem; public int requestAmount;   // Obtain: item NPC xin
 
         // Minimap (id từ MapMarkers, 0 = không có)
         public readonly Dictionary<Npc, int> npcMarkers = new Dictionary<Npc, int>();
@@ -72,6 +74,7 @@ public static class MinorCaseSystem
     {
         cases.Clear();
         checkTimer = 0f;
+        _lastHud = null;   // lần Tick kế tiếp gửi lại payload rỗng để xoá HUD
         MapMarkers.ClearAll();
     }
 
@@ -84,7 +87,7 @@ public static class MinorCaseSystem
         if (spawner == null) { Debug.LogWarning("[MinorCase] Pursuit nhưng scene thiếu NpcSpawner."); return; }
 
         Case c = NewCase(mc);
-        for (int i = 0; i < Mathf.Max(1, mc.amount); i++)
+        for (int i = 0, n = mc.ScaledAmount(1); i < n; i++)
         {
             Npc npc = spawner.SpawnWanted(mc.npcData, ResolveNpcZone(spawner, mc), PlainPackage);   // mỗi nghi phạm một zone ngẫu nhiên trong khu
             if (npc == null) continue;
@@ -107,7 +110,7 @@ public static class MinorCaseSystem
         Case c = NewCase(mc);
         int zone = ResolveNpcZone(spawner, mc);   // cả nhóm ẩu đả dùng chung một zone
         Vector2? anchor = null;
-        for (int i = 0; i < Mathf.Max(2, mc.amount); i++)
+        for (int i = 0, n = mc.ScaledAmount(2); i < n; i++)
         {
             Npc npc = spawner.SpawnWanted(mc.npcData, zone, PlainPackage, anchor);
             if (npc == null) continue;
@@ -137,7 +140,105 @@ public static class MinorCaseSystem
         c.items.AddRange(items);
         c.total = c.items.Count;
         AddItemMarkers(c);
+        if (mc.spawnGuards) SpawnGuards(c);
         Begin(c, $"New case: {c.title}. Find and confiscate {c.total} piece(s) of contraband.");
+    }
+
+    /// <summary>Contraband: spawn NPC đứng canh quanh các món hàng (NpcData override hoặc random theo weight).</summary>
+    private static void SpawnGuards(Case c)
+    {
+        NpcSpawner spawner = NpcSpawner.Instance;
+        if (spawner == null) { Debug.LogWarning("[MinorCase] Contraband có NPC canh nhưng scene thiếu NpcSpawner."); return; }
+
+        NetworkRunner runner = GameManager.Instance.Runner;
+        var points = new List<Vector2>();
+        foreach (NetworkId id in c.items)
+            if (runner.TryFindObject(id, out NetworkObject no)) points.Add(no.transform.position);
+        if (points.Count == 0) return;
+
+        for (int i = 0, n = c.data.ScaledGuards(); i < n; i++)
+        {
+            Vector2 at = points[UnityEngine.Random.Range(0, points.Count)];
+            Npc guard = spawner.SpawnWanted(c.data.guardNpcData, -1, PlainPackage, at);
+            if (guard == null) continue;
+            guard.Hold(guard.transform.position);
+            c.guards.Add(guard);
+        }
+    }
+
+    /// <summary>Hết vụ án: NPC canh thôi đứng canh (và trở về dân thường nếu còn đứng được).</summary>
+    private static void ReleaseGuards(Case c)
+    {
+        foreach (Npc g in c.guards)
+        {
+            if (!IsAlive(g)) continue;
+            g.Release();
+            if (g.State == NpcState.Idle && !g.CarrierId.IsValid) g.ClearCriminal();
+        }
+        c.guards.Clear();
+    }
+
+    // ── Obtain (NPC xin item) ───────────────────────────────────────────
+
+    /// <summary>Host (Npc gọi): tạo vụ "đưa item cho NPC". Marker bám theo NPC để người chơi biết đường tới. false nếu không tạo được.</summary>
+    public static bool StartObtain(Npc npc, NpcItemRequest req)
+    {
+        if (!IsHost || npc == null || req == null || req.item == null) return false;
+        if (TryGetObtain(npc, out Item _, out int _)) return false;
+
+        var mc = new MinorCaseData
+        {
+            subType = MinorCaseSubType.Obtain,
+            caseName = $"Help {npc.DisplayName}",
+            mapMarker = MapMarkerMode.Entity,
+            timeLimitHours = req.timeLimitHours,
+            rewardReputation = req.rewardReputation,
+            failReputationPenalty = req.failReputationPenalty
+        };
+
+        Case c = NewCase(mc);
+        c.npcs.Add(npc);
+        c.total = 1;
+        c.requestItem = req.item;
+        c.requestAmount = Mathf.Max(1, req.amount);
+
+        int marker = MapMarkers.AddEntity(npc.Object, MapMarkerStyle.Objective);   // mũi tên / chấm chỉ về NPC trên minimap
+        if (marker != 0) c.npcMarkers[npc] = marker;
+
+        Begin(c, $"New case: {c.title}. {npc.DisplayName} needs {c.requestAmount}x {req.item.itemName} — bring it to them.");
+        return true;
+    }
+
+    /// <summary>NPC này đang có vụ Obtain chưa xong? Trả về item + số lượng cần đưa.</summary>
+    public static bool TryGetObtain(Npc npc, out Item item, out int amount)
+    {
+        foreach (Case c in cases)
+            if (c.data.subType == MinorCaseSubType.Obtain && c.npcs.Contains(npc)) { item = c.requestItem; amount = c.requestAmount; return true; }
+        item = null; amount = 0;
+        return false;
+    }
+
+    /// <summary>Host (Npc gọi sau khi đã lấy item của người chơi): hoàn thành vụ → nhận uy tín.</summary>
+    public static void CompleteObtain(Npc npc)
+    {
+        if (!IsHost) return;
+        for (int i = cases.Count - 1; i >= 0; i--)
+        {
+            Case c = cases[i];
+            if (c.data.subType != MinorCaseSubType.Obtain || !c.npcs.Remove(npc)) continue;
+            RemoveNpcMarker(c, npc);
+            c.done++;
+            CheckFinished(c);
+            return;
+        }
+    }
+
+    private static void UpdateObtain(Case c)
+    {
+        // NPC biến mất (chết / bị xoá) = không còn ai để đưa
+        for (int i = c.npcs.Count - 1; i >= 0; i--)
+            if (!IsAlive(c.npcs[i])) { RemoveNpcMarker(c, c.npcs[i]); c.npcs.RemoveAt(i); c.lost++; }
+        CheckFinished(c);
     }
 
     private static Case NewCase(MinorCaseData mc)
@@ -211,7 +312,9 @@ public static class MinorCaseSystem
     /// <summary>DayNightCycle2D gọi mỗi frame. Đếm giờ trong game; mỗi giây kiểm tra tiến độ / điều khiển hành vi NPC.</summary>
     public static void Tick(float dt)
     {
-        if (cases.Count == 0 || !IsHost) return;
+        if (!IsHost) return;
+        PushHud(dt);
+        if (cases.Count == 0) return;
 
         float gameHours = dt * DayNightCycle2D.timeScale * 24f / Mathf.Max(1f, DayNightCycle2D.DayDuration);
         for (int i = cases.Count - 1; i >= 0; i--)
@@ -236,6 +339,7 @@ public static class MinorCaseSystem
                 case MinorCaseSubType.Pursuit:    UpdatePursuit(c); break;
                 case MinorCaseSubType.Brawl:      UpdateBrawl(c); break;
                 case MinorCaseSubType.Contraband: UpdateContraband(c); break;
+                case MinorCaseSubType.Obtain:     UpdateObtain(c); break;
             }
         }
     }
@@ -288,6 +392,43 @@ public static class MinorCaseSystem
         CheckFinished(c);
     }
 
+    // ── HUD (MinorCaseHUD) ──────────────────────────────────────────────
+
+    private static string _lastHud;
+    private static float _hudResend;
+    private const float HudResendInterval = 5f;   // gửi lại định kỳ để người vào muộn cũng có dữ liệu
+    private const int HudMaxEntries = 6;
+
+    /// <summary>Host: gửi tiến độ các vụ án tới mọi máy khi có thay đổi (hoặc định kỳ).</summary>
+    private static void PushHud(float dt)
+    {
+        string payload = BuildHudPayload();
+        _hudResend -= dt;
+        if (payload == _lastHud && _hudResend > 0f) return;
+
+        _lastHud = payload;
+        _hudResend = HudResendInterval;
+        if (GameManager.Instance != null) GameManager.Instance.SyncCaseHud(payload);
+    }
+
+    /// <summary>Mỗi vụ một dòng: subType \t done \t total \t phút-game-còn-lại (-1 = không giới hạn) \t tiêu đề.</summary>
+    private static string BuildHudPayload()
+    {
+        var sb = new System.Text.StringBuilder();
+        for (int i = 0; i < cases.Count && i < HudMaxEntries; i++)
+        {
+            Case c = cases[i];
+            int type = c.data.subType == MinorCaseSubType.Contraband ? 1 : c.data.subType == MinorCaseSubType.Brawl ? 2 : c.data.subType == MinorCaseSubType.Obtain ? 3 : 0;
+            int minutes = c.hoursLeft < 0f ? -1 : Mathf.CeilToInt(c.hoursLeft * 60f);
+            string title = c.title.Replace('\t', ' ').Replace('\n', ' ');
+            if (title.Length > 30) title = title.Substring(0, 30);   // giữ payload RPC nhỏ
+
+            if (sb.Length > 0) sb.Append('\n');
+            sb.Append(type).Append('\t').Append(c.done).Append('\t').Append(c.total).Append('\t').Append(minutes).Append('\t').Append(title);
+        }
+        return sb.ToString();
+    }
+
     // ── Kết thúc ────────────────────────────────────────────────────────
 
     private static void CheckFinished(Case c)
@@ -304,6 +445,7 @@ public static class MinorCaseSystem
     {
         cases.Remove(c);
         RemoveAllMarkers(c);
+        ReleaseGuards(c);
         int rep = c.data.rewardReputation;
         if (rep != 0) ReputationSystem.Add(rep, "Case solved: " + c.title);
         Notify(rep != 0 ? $"Case solved: {c.title}. +{rep} reputation." : $"Case solved: {c.title}.");
@@ -313,6 +455,7 @@ public static class MinorCaseSystem
     {
         cases.Remove(c);
         RemoveAllMarkers(c);
+        ReleaseGuards(c);
         CleanUp(c);
 
         int penalty = c.data.failReputationPenalty;

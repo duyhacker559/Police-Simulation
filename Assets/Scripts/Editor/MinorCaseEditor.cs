@@ -36,7 +36,9 @@ public static class MinorCaseEditor
             case MinorCaseSubType.Pursuit:
                 return "Truy bắt: spawn một hoặc nhiều NPC tội phạm bỏ chạy. Xong khi TẤT CẢ đã được bắt và nộp ở đồn cảnh sát. Hết giờ: số còn lại trốn thoát.";
             case MinorCaseSubType.Contraband:
-                return "Tịch thu hàng cấm: rải hàng cấm trong ItemZone của zone group. Xong khi đội nhặt (tịch thu) đủ số lượng. Hết giờ: hàng bị tẩu tán.";
+                return "Tịch thu hàng cấm: bốc ngẫu nhiên theo weight từ Contraband Group và rải trong ItemZone của khu / zone group. Xong khi đội nhặt (tịch thu) đủ số lượng. Hết giờ: hàng bị tẩu tán.";
+            case MinorCaseSubType.Obtain:
+                return "Xin item: KHÔNG dùng trong DailyTask. Vụ này do NPC tự tạo khi người chơi hỏi \"Need any help?\" (cấu hình ở NpcData ▸ Side Quest).";
             default:
                 return "Ẩu đả: spawn nhóm NPC đứng gần nhau và đánh nhau liên tục. Xong khi TẤT CẢ đã bị khống chế (bắt / hạ gục / đang bị mang). Hết giờ: nhóm giải tán.";
         }
@@ -91,6 +93,7 @@ public static class MinorCaseEditor
     private static void DrawSubTypeFields(SerializedProperty mc, MinorCaseSubType st)
     {
         EditorGUILayout.PropertyField(mc.FindPropertyRelative("amount"), new GUIContent(AmountLabel(st)));
+        EditorGUILayout.PropertyField(mc.FindPropertyRelative("scaleWithPlayers"), new GUIContent("Scale with player amount", "Số lượng thực tế = Amount × số người chơi"));
 
         // Đã chọn khu → zone lấy từ District, không nhập chỉ số zone tay nữa
         bool byDistrict = (DistrictType)mc.FindPropertyRelative("district").enumValueIndex != DistrictType.Any;
@@ -106,7 +109,18 @@ public static class MinorCaseEditor
                 break;
 
             case MinorCaseSubType.Contraband:
-                EditorGUILayout.PropertyField(mc.FindPropertyRelative("contrabandItem"), new GUIContent("Contraband Item"));
+                EditorGUILayout.PropertyField(mc.FindPropertyRelative("contrabandGroup"), new GUIContent("Contraband Group (item + weight)"));
+                EditorGUILayout.PropertyField(mc.FindPropertyRelative("spawnGuards"), new GUIContent("Spawn Guards (NPC canh)"));
+                if (mc.FindPropertyRelative("spawnGuards").boolValue)
+                {
+                    EditorGUI.indentLevel++;
+                    EditorGUILayout.PropertyField(mc.FindPropertyRelative("guardAmount"), new GUIContent("Guard Amount"));
+                    EditorGUILayout.PropertyField(mc.FindPropertyRelative("guardNpcData"), new GUIContent("Guard NPC Data (trống = random)"));
+                    EditorGUI.indentLevel--;
+                }
+                // Item cố định kiểu cũ: chỉ hiện khi asset cũ còn dữ liệu
+                if (mc.FindPropertyRelative("contrabandItem").objectReferenceValue != null)
+                    EditorGUILayout.PropertyField(mc.FindPropertyRelative("contrabandItem"), new GUIContent("Contraband Item (cũ, dùng khi Group trống)"));
                 if (!byDistrict) EditorGUILayout.PropertyField(mc.FindPropertyRelative("zoneGroup"), new GUIContent("Zone Group (ItemZone)"));
                 break;
 
@@ -122,18 +136,17 @@ public static class MinorCaseEditor
         switch (st)
         {
             case MinorCaseSubType.Contraband:
+                SerializedProperty grp = mc.FindPropertyRelative("contrabandGroup");
                 SerializedProperty item = mc.FindPropertyRelative("contrabandItem");
-                if (item.objectReferenceValue == null)
+                if (grp.objectReferenceValue is ItemGroup g)
                 {
-                    EditorGUILayout.HelpBox("Chưa gán Contraband Item — vụ án sẽ không spawn gì.", MessageType.Warning);
+                    bool anyValid = false;
+                    foreach (var w in g.Items) if (w != null && w.weight > 0 && w.item != null && w.item.itemRef != null) { anyValid = true; break; }
+                    if (!anyValid)
+                        EditorGUILayout.HelpBox("Contraband Group chưa có món nào hợp lệ (cần Item Ref và Weight > 0) — vụ án sẽ không spawn gì.", MessageType.Warning);
                 }
-                else if (item.objectReferenceValue is Item it)
-                {
-                    if (it.haveLifeTime)
-                        EditorGUILayout.HelpBox("Item đang bật Have Life Time — hàng cấm sẽ biến mất sau một lúc và vụ án tính là thất bại. Nên tắt.", MessageType.Warning);
-                    if (it._itemType != ItemType.Evidence)
-                        EditorGUILayout.HelpBox("Item này không có Item Type = Evidence (vẫn dùng được, nhưng nên dùng Evidence).", MessageType.Info);
-                }
+                else if (item.objectReferenceValue == null)
+                    EditorGUILayout.HelpBox("Chưa gán Contraband Group — vụ án sẽ không spawn gì.", MessageType.Warning);
                 break;
 
             case MinorCaseSubType.Brawl:
@@ -164,6 +177,11 @@ public static class MinorCaseEditor
         mc.FindPropertyRelative("npcZone").intValue = -1;
         mc.FindPropertyRelative("npcData").objectReferenceValue = null;
         mc.FindPropertyRelative("keepRunning").boolValue = true;
+        mc.FindPropertyRelative("scaleWithPlayers").boolValue = false;
+        mc.FindPropertyRelative("spawnGuards").boolValue = false;
+        mc.FindPropertyRelative("guardAmount").intValue = 1;
+        mc.FindPropertyRelative("guardNpcData").objectReferenceValue = null;
+        mc.FindPropertyRelative("contrabandGroup").objectReferenceValue = null;
         mc.FindPropertyRelative("contrabandItem").objectReferenceValue = null;
         mc.FindPropertyRelative("zoneGroup").intValue = 0;
     }
