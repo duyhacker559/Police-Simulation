@@ -46,12 +46,24 @@ namespace Game.Interrogation.UI
         [Header("Right Inspector Column")]
         public TMP_Text inspectorText;
 
+        [Header("Money Deal Popup")]
+        public GameObject dealPopupRoot;
+        public TMP_Text dealPopupTitleText;
+        public TMP_Text dealPopupDescText;
+        public UnityEngine.UI.Button dealAcceptButton;
+        public TMP_Text dealAcceptButtonText;
+        public UnityEngine.UI.Button dealDeclineButton;
+
         private readonly StringBuilder _chatLog = new StringBuilder();
         private readonly List<string> _evidenceIds = new List<string>();
         private bool _updatingUi;
+        private string _pendingDealId;
+        private string _pendingDealTitle;
+        private int _pendingDealPrice;
 
         private void Awake()
         {
+            if (dealPopupRoot != null) dealPopupRoot.SetActive(false);
             WireControls();
         }
 
@@ -151,6 +163,9 @@ namespace Game.Interrogation.UI
                     if (proposedPriceInput != null) proposedPriceInput.text = "200";
                 });
             }
+
+            if (dealAcceptButton != null) dealAcceptButton.onClick.AddListener(AcceptPendingDeal);
+            if (dealDeclineButton != null) dealDeclineButton.onClick.AddListener(HideDealPopup);
         }
 
         private void SetPrompt(string text)
@@ -191,6 +206,55 @@ namespace Game.Interrogation.UI
                 $"<size=13><color=#9AA6B2>   dFear: {result.AppliedFearDelta:+0.#;-0.#;0} | dTrust: {result.AppliedTrustDelta:+0.#;-0.#;0} | Intent: {result.Intent.intent}</color></size>\n");
             UpdateTranscriptUI();
             RenderInspector(result);
+            CheckPendingMoneyDealPopup(result);
+        }
+
+        private void CheckPendingMoneyDealPopup(InterrogationTurnResult result)
+        {
+            if (dealPopupRoot == null || result?.NegotiationResult?.Deal == null || result.NegotiationResult.Directive == null)
+                return;
+
+            DealSO deal = result.NegotiationResult.Deal;
+            ActorDealDirective dir = result.NegotiationResult.Directive;
+            bool isMoneyPending = deal.benefitType == DealBenefitType.Money &&
+                                  (dir.currentStatus == DealStatus.Proposed || dir.currentStatus == DealStatus.Negotiating) &&
+                                  (dir.directiveType == "propose_offer" || dir.directiveType == "counter_offer");
+
+            if (!isMoneyPending) return;
+
+            int price = dir.counterOfferPrice ?? (dir.proposedPrice > 0 ? dir.proposedPrice : deal.initialPrice);
+            int cash = harness?.CaseState != null ? harness.CaseState.PlayerCurrency : 0;
+            bool canAfford = cash >= price;
+
+            _pendingDealId = deal.Id;
+            _pendingDealTitle = deal.DisplayName;
+            _pendingDealPrice = price;
+
+            if (dealPopupTitleText != null) dealPopupTitleText.text = $"Đề nghị thỏa thuận: {deal.DisplayName}";
+            if (dealPopupDescText != null) dealPopupDescText.text = $"{deal.offerDescription}\n\nChi phí: <b>${price}</b>  (Tiền hiện có: <b>${cash}</b>)";
+            if (dealAcceptButton != null) dealAcceptButton.interactable = canAfford && (harness == null || !harness.IsBusy);
+            if (dealAcceptButtonText != null) dealAcceptButtonText.text = canAfford ? $"Chấp nhận (-${price})" : $"Thiếu tiền (${price})";
+            dealPopupRoot.SetActive(true);
+        }
+
+        private async void AcceptPendingDeal()
+        {
+            if (harness == null || harness.IsBusy || string.IsNullOrWhiteSpace(_pendingDealId)) return;
+
+            string dealId = _pendingDealId;
+            string title = _pendingDealTitle;
+            int price = _pendingDealPrice;
+            HideDealPopup();
+
+            _chatLog.AppendLine($"<color=#88FF99><b>[Deal]</b> Chấp nhận '{title}' (-${price})</color>");
+            UpdateTranscriptUI();
+            await harness.AcceptPendingMoneyDealAsync(dealId);
+        }
+
+        private void HideDealPopup()
+        {
+            _pendingDealId = null;
+            if (dealPopupRoot != null) dealPopupRoot.SetActive(false);
         }
 
         private void OnTurnFailed(string error)

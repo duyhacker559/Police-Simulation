@@ -116,19 +116,6 @@ MonoBehaviour:
       conditions:
         anyOf:
         - allOf:
-          - type: 7
-            negate: 0
-            threshold: 0
-            evidence: {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
-            targetNPC: {fileID: 0}
-            requiredStageId: STAGE_IDENTIFIED
-            deal: {fileID: 0}
-            fact: {fileID: 0}
-            minimumDisclosureLevel: 1
-            requiredAbilityId: 
-            requiredObjectiveId: 
-            requiredLocationId: 
-            requiredInteractionId: 
           - type: 6
             negate: 0
             threshold: 0

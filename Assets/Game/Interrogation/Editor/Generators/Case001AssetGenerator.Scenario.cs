@@ -427,6 +427,9 @@ namespace Game.Interrogation.Editor
                     }
                 };
 
+                ConditionSet bgE004Presented = ConditionSet.FromSingleGroup(
+                    new ConditionData { type = ConditionType.EvidencePresented, evidence = evidence["E004"] });
+
                 ConditionSet bgE004Ready = ConditionSet.FromSingleGroup(
                     new ConditionData { type = ConditionType.EvidenceAnalyzed, evidence = evidence["E004"], requiredStageId = "STAGE_IDENTIFIED" },
                     new ConditionData { type = ConditionType.EvidencePresented, evidence = evidence["E004"] });
@@ -463,7 +466,7 @@ namespace Game.Interrogation.Editor
                         coverStoryContradictions = new List<EvidenceSO> { evidence["E004"] },
                         disclosures = new List<DisclosureEntry>
                         {
-                            new DisclosureEntry { disclosureId = "BG_F010_FULL", level = DisclosureLevel.Full, useCanonicalContent = true, conditions = bgE004Ready }
+                            new DisclosureEntry { disclosureId = "BG_F010_FULL", level = DisclosureLevel.Full, useCanonicalContent = true, conditions = bgE004Presented }
                         }
                     },
                     new KnowledgeEntry
@@ -761,7 +764,7 @@ namespace Game.Interrogation.Editor
                 d.SetDisplayTitleEditor("Warehouse Camera Access");
                 d.dealTitle = "Warehouse Camera Access";
                 d.targetNPC = npcs["NPC_GUARD"];
-                d.initiative = NegotiationInitiative.PlayerInitiated;
+                d.initiative = NegotiationInitiative.Either;
                 d.benefitType = DealBenefitType.Money;
                 d.triggerKeywords = new List<string> { "camera", "money", "cash", "pay", "cctv" };
                 d.offerDescription = "Pay the warehouse guard (or reach Trust >= 70) to unlock warehouse CCTV access.";
@@ -792,10 +795,9 @@ namespace Game.Interrogation.Editor
                 d.initiative = NegotiationInitiative.PlayerInitiated;
                 d.benefitType = DealBenefitType.FamilyProtection;
                 d.triggerKeywords = new List<string> { "family", "protect", "protection", "safe" };
-                d.offerDescription = "Grant witness protection for the Accountant's family once Trust >= 55.";
+                d.offerDescription = "Grant witness protection for the Accountant's family.";
                 ConditionSet accCond = ConditionSet.FromSingleGroup(
-                    new ConditionData { type = ConditionType.HasAbility, requiredAbilityId = "ABILITY_WITNESS_PROTECTION" },
-                    new ConditionData { type = ConditionType.MinimumTrust, threshold = 55f });
+                    new ConditionData { type = ConditionType.HasAbility, requiredAbilityId = "ABILITY_WITNESS_PROTECTION" });
                 d.triggerConditions = ConditionSet.Always();
                 d.acceptanceConditions = accCond;
                 d.fulfillmentConditions = accCond;

@@ -14,7 +14,9 @@ namespace Game.Interrogation
     {
         private const string DefaultSystemPrompt =
             "You roleplay an NPC during a police interrogation.\n" +
-            "Express ONLY facts inside allowedClaims or authorizedCoverStory, in natural English matching the NPC's pronouns, speechStyle, emotion, and maxResponseSentences.\n" +
+            "Express ONLY facts inside allowedClaims or authorizedCoverStory, matching the NPC's pronouns, speechStyle, emotion, and maxResponseSentences.\n" +
+            "If dealDirective has directiveType 'fulfilled_and_rewarded', confirm the deal AND reveal the facts in allowedClaims.\n" +
+            "If dealDirective has directiveType 'propose_offer' or 'counter_offer', clearly state the offer and price.\n" +
             "Never invent suspects, evidence, locations, passwords, or deals. Output ONLY valid JSON: {\"npcReply\": string, \"citedClaimIds\": string[]}.";
 
         [Serializable]

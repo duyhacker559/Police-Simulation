@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
@@ -75,6 +75,10 @@ public class NpcData : ScriptableObject
     public float fleeDistance = 12f;
     public float aggroLoseTime = 8f;
     public float loseSightRange = 15f;
+
+    [Header("Interrogation (RAG + LLM)")]
+    [Tooltip("ID matching NPCProfileSO.Id in CaseDefinitionSO (e.g. NPC_GUARD). Leave empty for standard street NPCs.")]
+    public string interrogationProfileId;
 
     [Header("Interrogation")]
     [Range(0f, 1f)] public float revealChance = 0.25f;

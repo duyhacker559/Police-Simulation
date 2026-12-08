@@ -136,6 +136,34 @@ namespace Game.Interrogation.Editor
             BuildLeftStateColumn(body.transform, view, font);
             BuildCenterChatColumn(body.transform, view, font);
             BuildRightInspectorColumn(body.transform, view, font);
+            BuildDealConfirmPopup(backdrop.transform, view, font);
+        }
+
+        private static void BuildDealConfirmPopup(Transform root, InterrogationChatCanvasView view, TMP_FontAsset font)
+        {
+            GameObject overlay = CreatePanel("DealConfirmPopup", root, new Color(0.03f, 0.04f, 0.07f, 0.85f));
+            SetRect(overlay.GetComponent<RectTransform>(), Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+            view.dealPopupRoot = overlay;
+
+            GameObject card = CreatePanel("PopupCard", overlay.transform, BgPanel);
+            SetRect(card.GetComponent<RectTransform>(), new Vector2(0.30f, 0.30f), new Vector2(0.70f, 0.70f), Vector2.zero, Vector2.zero);
+
+            view.dealPopupTitleText = CreateText("DealTitle", card.transform, "Đề nghị thỏa thuận", 22, font, new Color(1f, 0.86f, 0.42f), FontStyles.Bold);
+            SetRect(view.dealPopupTitleText.rectTransform, new Vector2(0f, 0.72f), new Vector2(1f, 1f), new Vector2(20f, 0f), new Vector2(-20f, -10f));
+
+            view.dealPopupDescText = CreateText("DealDesc", card.transform, string.Empty, 17, font, TextPrimary);
+            view.dealPopupDescText.alignment = TextAlignmentOptions.TopLeft;
+            view.dealPopupDescText.textWrappingMode = TextWrappingModes.Normal;
+            SetRect(view.dealPopupDescText.rectTransform, new Vector2(0f, 0.28f), new Vector2(1f, 0.72f), new Vector2(20f, 8f), new Vector2(-20f, -4f));
+
+            view.dealAcceptButton = CreateButton("AcceptDealButton", card.transform, "Chấp nhận", new Color(0.18f, 0.56f, 0.32f, 1f), font, 17);
+            SetRect(view.dealAcceptButton.GetComponent<RectTransform>(), new Vector2(0.08f, 0.08f), new Vector2(0.52f, 0.24f), Vector2.zero, Vector2.zero);
+            view.dealAcceptButtonText = view.dealAcceptButton.GetComponentInChildren<TMP_Text>(true);
+
+            view.dealDeclineButton = CreateButton("DeclineDealButton", card.transform, "Để sau", BgSecondaryBtn, font, 17);
+            SetRect(view.dealDeclineButton.GetComponent<RectTransform>(), new Vector2(0.56f, 0.08f), new Vector2(0.92f, 0.24f), Vector2.zero, Vector2.zero);
+
+            overlay.SetActive(false);
         }
 
         private static void BuildLeftStateColumn(Transform parent, InterrogationChatCanvasView view, TMP_FontAsset font)

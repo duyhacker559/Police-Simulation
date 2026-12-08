@@ -134,8 +134,10 @@ namespace Game.Interrogation
             {
                 InterrogationSessionState session = GetOrCreateSession(npcId);
                 NPCState npcState = CaseState.GetOrCreateNPCState(profile);
+                PromoteEligibleEvidenceStages(npcState, session);
 
                 // Step 1: Call 1 Intent Analyzer
+                var preContext = new RuleContext(CaseState, npcState, session);
                 var intentRequest = new IntentRequest
                 {
                     caseId = CaseState.CaseId,
@@ -143,6 +145,7 @@ namespace Game.Interrogation
                     playerMessage = playerMessage ?? string.Empty,
                     availableKeywords = CollectKnownKeywords(profile),
                     activeEvidenceId = activeEvidenceId,
+                    availableDeals = BuildDealHints(profile, preContext),
                     recentTurns = new List<SessionTurnSummary>(session.RecentTurns)
                 };
 
@@ -150,17 +153,18 @@ namespace Game.Interrogation
                 cancellationToken.ThrowIfCancellationRequested();
 
                 // Normalize explicit UI evidence presentation and price input
+                string resolvedEvidenceId = ResolvePresentedEvidenceId(profile, activeEvidenceId, playerMessage, intentResult);
                 EvidenceSO presentedEvidence = null;
                 bool isNewlyPresentedEvidence = false;
-                if (!string.IsNullOrWhiteSpace(activeEvidenceId))
+                if (!string.IsNullOrWhiteSpace(resolvedEvidenceId))
                 {
-                    presentedEvidence = _repository.GetEvidence(activeEvidenceId);
-                    if (presentedEvidence != null && CaseState.HasEvidence(activeEvidenceId))
+                    presentedEvidence = _repository.GetEvidence(resolvedEvidenceId);
+                    if (presentedEvidence != null && CaseState.HasEvidence(resolvedEvidenceId))
                     {
-                        isNewlyPresentedEvidence = !CaseState.IsEvidencePresentedTo(activeEvidenceId, npcId);
+                        isNewlyPresentedEvidence = !CaseState.IsEvidencePresentedTo(resolvedEvidenceId, npcId);
                         if (isNewlyPresentedEvidence)
                         {
-                            CaseState.PresentEvidenceToNPC(activeEvidenceId, npcId);
+                            CaseState.PresentEvidenceToNPC(resolvedEvidenceId, npcId);
                         }
 
                         if (isNewlyPresentedEvidence &&
@@ -184,7 +188,7 @@ namespace Game.Interrogation
                     out float appliedFearDelta,
                     out float appliedTrustDelta);
 
-                // Step 3: Deterministic Negotiation
+                // Step 3: Deterministic Negotiation (defer Money deduction until popup confirmation)
                 var ruleContext = new RuleContext(CaseState, npcState, session);
                 NegotiationTurnResult negotiationResult = EvaluateNegotiation(
                     profile,
@@ -195,13 +199,18 @@ namespace Game.Interrogation
                     effectiveProposedPrice);
 
                 // Step 4: Hybrid RAG + DisclosureEngine
+                string[] enrichedHints = BuildRagKeywordHints(
+                    intentResult.matchedKeywords,
+                    presentedEvidence,
+                    negotiationResult?.Deal);
+
                 var ragQuery = new RetrievalQuery
                 {
                     caseId = CaseState.CaseId,
                     saveGameId = CaseState.SaveGameId,
                     npcId = npcId,
-                    queryText = playerMessage ?? string.Empty,
-                    keywordHints = intentResult.matchedKeywords ?? Array.Empty<string>(),
+                    queryText = BuildRagQueryText(playerMessage, presentedEvidence, negotiationResult?.Deal),
+                    keywordHints = enrichedHints,
                     includeMemories = true
                 };
 
@@ -244,6 +253,7 @@ namespace Game.Interrogation
                 npcState.CurrentBehaviorState = decision.selectedStrategy.ToString();
 
                 CommitDisclosedClaims(authorizedContext, npcState);
+                PromoteEligibleEvidenceStages(npcState, session);
                 ProgressionUpdateResult progressionResult = _progressionEvaluator.Evaluate(_caseDefinition, CaseState, npcState);
 
                 session.RecentTurns.Add(new SessionTurnSummary
@@ -373,10 +383,19 @@ namespace Game.Interrogation
                     CaseState,
                     intentResult.targetDealId,
                     intentResult.matchedKeywords,
-                    playerMessage);
+                    playerMessage,
+                    ruleContext,
+                    intentResult.intent,
+                    proposedPrice);
                 if (deal != null)
                 {
-                    return _negotiationEngine.ProcessDealAction(deal, CaseState, npcState, ruleContext, proposedPrice);
+                    return _negotiationEngine.ProcessDealAction(
+                        deal,
+                        CaseState,
+                        npcState,
+                        ruleContext,
+                        proposedPrice,
+                        deferMoneyConfirmation: true);
                 }
             }
 
@@ -400,6 +419,354 @@ namespace Game.Interrogation
                 }
             }
 
+            return null;
+        }
+
+        /// <summary>
+        /// Confirms and pays for a pending Money deal after the player clicks Accept on the UI popup,
+        /// then runs Call 2 (NPC Actor) so the NPC immediately discloses the paid information.
+        /// </summary>
+        public async Task<InterrogationTurnResult> AcceptPendingDealAsync(
+            string npcId,
+            string dealId,
+            CancellationToken cancellationToken = default)
+        {
+            if (_isBusy)
+            {
+                throw new InvalidOperationException("Another interrogation turn is already in progress.");
+            }
+
+            NPCProfileSO profile = _repository.GetNPC(npcId);
+            if (profile == null)
+            {
+                throw new ArgumentException($"Unknown NPC '{npcId}' in case '{_caseDefinition.Id}'.", nameof(npcId));
+            }
+
+            DealSO deal = FindDealOnProfile(profile, dealId) ?? _repository.GetDeal(dealId);
+            if (deal == null)
+            {
+                throw new ArgumentException($"Unknown deal '{dealId}'.", nameof(dealId));
+            }
+
+            _isBusy = true;
+            string preTurnSnapshot = _snapshotSerializer.SerializeToJson(CaseState, RuntimeMemories, RuntimeTestimonies);
+
+            try
+            {
+                InterrogationSessionState session = GetOrCreateSession(npcId);
+                NPCState npcState = CaseState.GetOrCreateNPCState(profile);
+                PromoteEligibleEvidenceStages(npcState, session);
+
+                var ruleContext = new RuleContext(CaseState, npcState, session);
+                float prevTrust = npcState.Trust;
+                NegotiationTurnResult negotiationResult = _negotiationEngine.ConfirmAndFulfillMoneyDeal(
+                    deal,
+                    CaseState,
+                    npcState,
+                    ruleContext);
+                float appliedTrustDelta = npcState.Trust - prevTrust;
+
+                string dealConfirmPrompt = $"Tôi đồng ý trả {deal.initialPrice}$ theo thỏa thuận ({deal.DisplayName}). Hãy nói cho tôi biết thông tin.";
+                if (CaseState.DealStates.TryGetValue(deal.Id, out DealState ds) && ds.AgreedPrice > 0)
+                {
+                    dealConfirmPrompt = $"Tôi đồng ý trả {ds.AgreedPrice}$ theo thỏa thuận ({deal.DisplayName}). Hãy nói cho tôi biết thông tin.";
+                }
+
+                string[] hints = BuildRagKeywordHints(null, null, deal);
+                var ragQuery = new RetrievalQuery
+                {
+                    caseId = CaseState.CaseId,
+                    saveGameId = CaseState.SaveGameId,
+                    npcId = npcId,
+                    queryText = BuildRagQueryText(dealConfirmPrompt, null, deal),
+                    keywordHints = hints,
+                    includeMemories = true
+                };
+
+                IReadOnlyList<RetrievalCandidate> candidates = await _ragService.RetrieveAsync(ragQuery, cancellationToken);
+                AuthorizedContext authorizedContext = _disclosureEngine.Authorize(candidates, ruleContext);
+
+                var intentResult = new IntentResult
+                {
+                    intent = InterrogationIntent.FulfillPromise,
+                    targetDealId = deal.Id,
+                    matchedKeywords = hints,
+                    confidence = 1f
+                };
+
+                DirectorDecision decision = _strategyDirector.Decide(
+                    profile,
+                    npcState,
+                    intentResult,
+                    authorizedContext,
+                    negotiationResult?.Directive,
+                    _aiSettings?.defaultBehavior);
+
+                ActorContext actorContext = _contextBuilder.Build(
+                    profile,
+                    npcState,
+                    authorizedContext,
+                    decision,
+                    session,
+                    dealConfirmPrompt);
+
+                ActorResponse rawResponse = await _actorService.GenerateReplyAsync(actorContext, cancellationToken);
+                cancellationToken.ThrowIfCancellationRequested();
+
+                ActorResponse cleanResponse = _responseGuard.ValidateAndSanitize(
+                    rawResponse,
+                    actorContext,
+                    decision,
+                    _repository,
+                    CaseState);
+
+                int nextTurnId = session.TurnNumber + 1;
+                session.TurnNumber = nextTurnId;
+                npcState.InteractionCount++;
+                npcState.PreviousDialogueStrategy = decision.selectedStrategy;
+                npcState.CurrentBehaviorState = decision.selectedStrategy.ToString();
+
+                CommitDisclosedClaims(authorizedContext, npcState);
+                PromoteEligibleEvidenceStages(npcState, session);
+                ProgressionUpdateResult progressionResult = _progressionEvaluator.Evaluate(_caseDefinition, CaseState, npcState);
+
+                session.RecentTurns.Add(new SessionTurnSummary
+                {
+                    TurnId = nextTurnId,
+                    PlayerMessage = dealConfirmPrompt,
+                    NPCReply = cleanResponse.npcReply,
+                    StrategyUsed = decision.selectedStrategy
+                });
+                if (session.RecentTurns.Count > 10)
+                {
+                    session.RecentTurns.RemoveAt(0);
+                }
+
+                MemoryRecord memory = BuildMemoryRecord(npcId, nextTurnId, dealConfirmPrompt, cleanResponse, authorizedContext, null, negotiationResult);
+                RuntimeMemories.Add(memory);
+                await TryIndexDynamicMemoryAsync(memory, cancellationToken);
+
+                List<TestimonyRecord> testimonies = BuildTestimonyRecords(npcId, nextTurnId, cleanResponse, authorizedContext, decision);
+                RuntimeTestimonies.AddRange(testimonies);
+
+                return new InterrogationTurnResult
+                {
+                    NPCId = npcId,
+                    TurnId = nextTurnId,
+                    Intent = intentResult,
+                    Decision = decision,
+                    AuthorizedContext = authorizedContext,
+                    ActorContext = actorContext,
+                    Response = cleanResponse,
+                    AppliedFearDelta = 0f,
+                    AppliedTrustDelta = appliedTrustDelta,
+                    NegotiationResult = negotiationResult,
+                    ProgressionResult = progressionResult,
+                    RecordedMemory = memory,
+                    RecordedTestimonies = testimonies
+                };
+            }
+            catch (Exception)
+            {
+                if (_snapshotSerializer.TryDeserializeFromJson(
+                        preTurnSnapshot,
+                        out CaseState restoredCase,
+                        out _,
+                        out _))
+                {
+                    CaseState = restoredCase;
+                }
+                throw;
+            }
+            finally
+            {
+                _isBusy = false;
+            }
+        }
+
+        private List<IntentDealHint> BuildDealHints(NPCProfileSO profile, RuleContext context)
+        {
+            var list = new List<IntentDealHint>();
+            if (profile?.availableDeals == null) return list;
+
+            for (int i = 0; i < profile.availableDeals.Count; i++)
+            {
+                DealSO deal = profile.availableDeals[i];
+                if (deal == null) continue;
+                DealStatus status = CaseState.DealStates.TryGetValue(deal.Id, out DealState ds) ? ds.Status : DealStatus.Available;
+                if (status == DealStatus.Rewarded && !deal.repeatable) continue;
+
+                list.Add(new IntentDealHint
+                {
+                    dealId = deal.Id,
+                    benefitType = deal.benefitType,
+                    title = deal.DisplayName,
+                    description = deal.offerDescription ?? string.Empty,
+                    price = ds != null && ds.AgreedPrice > 0 ? ds.AgreedPrice : deal.initialPrice,
+                    status = status,
+                    requirementsMet = ConditionEvaluator.Evaluate(deal.triggerConditions, context)
+                });
+            }
+            return list;
+        }
+
+        private void PromoteEligibleEvidenceStages(NPCState npcState, InterrogationSessionState session)
+        {
+            if (_caseDefinition?.evidence == null || CaseState == null) return;
+            var ctx = new RuleContext(CaseState, npcState, session);
+
+            for (int i = 0; i < _caseDefinition.evidence.Count; i++)
+            {
+                EvidenceSO ev = _caseDefinition.evidence[i];
+                if (ev == null || ev.analysisStages == null || !CaseState.HasEvidence(ev.Id)) continue;
+
+                for (int s = 0; s < ev.analysisStages.Count; s++)
+                {
+                    EvidenceAnalysisStage stage = ev.analysisStages[s];
+                    if (stage == null || string.IsNullOrWhiteSpace(stage.stageId)) continue;
+                    if (CaseState.IsEvidenceAnalyzed(ev.Id, stage.stageId)) continue;
+
+                    if (stage.analysisConditions != null &&
+                        stage.analysisConditions.HasConditions &&
+                        ConditionEvaluator.Evaluate(stage.analysisConditions, ctx))
+                    {
+                        CaseState.MarkEvidenceAnalyzed(ev.Id, stage.stageId);
+                    }
+                }
+            }
+        }
+
+        private string ResolvePresentedEvidenceId(
+            NPCProfileSO profile,
+            string explicitEvidenceId,
+            string playerMessage,
+            IntentResult intentResult)
+        {
+            if (!string.IsNullOrWhiteSpace(explicitEvidenceId))
+            {
+                return explicitEvidenceId.Trim();
+            }
+
+            if (profile == null || _caseDefinition?.evidence == null) return null;
+
+            string foldedMsg = VietnameseKeywordMatcher.Fold(playerMessage);
+            if (string.IsNullOrWhiteSpace(foldedMsg)) return null;
+
+            for (int i = 0; i < _caseDefinition.evidence.Count; i++)
+            {
+                EvidenceSO ev = _caseDefinition.evidence[i];
+                if (ev == null || !CaseState.HasEvidence(ev.Id)) continue;
+                if (CaseState.IsEvidencePresentedTo(ev.Id, profile.Id)) continue;
+
+                bool mentioned = (" " + foldedMsg + " ").Contains(" " + VietnameseKeywordMatcher.Fold(ev.Id) + " ") ||
+                                 (!string.IsNullOrWhiteSpace(ev.evidenceTitle) &&
+                                  (" " + foldedMsg + " ").Contains(" " + VietnameseKeywordMatcher.Fold(ev.evidenceTitle) + " "));
+
+                if (!mentioned && ev.keywords != null)
+                {
+                    for (int k = 0; k < ev.keywords.Count; k++)
+                    {
+                        string kw = VietnameseKeywordMatcher.Fold(ev.keywords[k]);
+                        if (!string.IsNullOrWhiteSpace(kw) && (" " + foldedMsg + " ").Contains(" " + kw + " "))
+                        {
+                            mentioned = true;
+                            break;
+                        }
+                    }
+                }
+
+                if (mentioned)
+                {
+                    return ev.Id;
+                }
+            }
+
+            return null;
+        }
+
+        private static string[] BuildRagKeywordHints(string[] baseHints, EvidenceSO presentedEvidence, DealSO deal)
+        {
+            var list = new List<string>();
+            void AddUnique(string s)
+            {
+                if (!string.IsNullOrWhiteSpace(s) && !list.Contains(s.Trim()))
+                    list.Add(s.Trim());
+            }
+
+            if (baseHints != null)
+            {
+                for (int i = 0; i < baseHints.Length; i++) AddUnique(baseHints[i]);
+            }
+
+            if (presentedEvidence != null)
+            {
+                if (presentedEvidence.keywords != null)
+                {
+                    for (int i = 0; i < presentedEvidence.keywords.Count; i++) AddUnique(presentedEvidence.keywords[i]);
+                }
+                if (presentedEvidence.relatedFacts != null)
+                {
+                    for (int i = 0; i < presentedEvidence.relatedFacts.Count; i++)
+                    {
+                        CaseFactSO f = presentedEvidence.relatedFacts[i];
+                        if (f?.keywords != null)
+                        {
+                            for (int k = 0; k < f.keywords.Count; k++) AddUnique(f.keywords[k]);
+                        }
+                    }
+                }
+            }
+
+            if (deal?.authorizedFacts != null)
+            {
+                for (int i = 0; i < deal.authorizedFacts.Count; i++)
+                {
+                    CaseFactSO f = deal.authorizedFacts[i];
+                    if (f?.keywords != null)
+                    {
+                        for (int k = 0; k < f.keywords.Count; k++) AddUnique(f.keywords[k]);
+                    }
+                }
+            }
+
+            return list.ToArray();
+        }
+
+        private static string BuildRagQueryText(string playerMessage, EvidenceSO presentedEvidence, DealSO deal)
+        {
+            var parts = new List<string>();
+            if (!string.IsNullOrWhiteSpace(playerMessage)) parts.Add(playerMessage.Trim());
+
+            if (presentedEvidence?.relatedFacts != null)
+            {
+                for (int i = 0; i < presentedEvidence.relatedFacts.Count; i++)
+                {
+                    CaseFactSO f = presentedEvidence.relatedFacts[i];
+                    if (f != null && !string.IsNullOrWhiteSpace(f.factTitle)) parts.Add(f.factTitle);
+                }
+            }
+
+            if (deal?.authorizedFacts != null)
+            {
+                for (int i = 0; i < deal.authorizedFacts.Count; i++)
+                {
+                    CaseFactSO f = deal.authorizedFacts[i];
+                    if (f != null && !string.IsNullOrWhiteSpace(f.factTitle)) parts.Add(f.factTitle);
+                }
+            }
+
+            return string.Join(" ", parts);
+        }
+
+        private static DealSO FindDealOnProfile(NPCProfileSO profile, string dealId)
+        {
+            if (profile?.availableDeals == null || string.IsNullOrWhiteSpace(dealId)) return null;
+            for (int i = 0; i < profile.availableDeals.Count; i++)
+            {
+                DealSO d = profile.availableDeals[i];
+                if (d != null && string.Equals(d.Id, dealId.Trim(), StringComparison.Ordinal))
+                    return d;
+            }
             return null;
         }
 

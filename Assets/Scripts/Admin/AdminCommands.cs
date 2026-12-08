@@ -11,7 +11,9 @@ public enum AdminCmd
     SpawnBuilding, DamageBuilding, UpgradeBuilding, DestroyAllBuildings,
     TeleportZone,
     AddCash,
-    SpawnVehicle, ClearVehicles   // thêm CUỐI enum: Admin prefab lưu AdminCmd theo số, chèn giữa sẽ lệch lệnh
+    SpawnVehicle, ClearVehicles,   // thêm CUỐI enum: Admin prefab lưu AdminCmd theo số, chèn giữa sẽ lệch lệnh
+    SpawnInterrogationNpcs,
+    SpawnCaseEvidence
 }
 
 /// <summary>Lệnh test cho các tính năng Police Simulation. Chỉ chạy trên host (Admin chỉ mở được ở host).</summary>
@@ -113,6 +115,20 @@ public static class AdminCommands
                 }
                 if (ok == 0) return $"Spawn FAILED for {arg} — xem Console";
                 return $"Spawned {ok}/{count}x {arg}{(cmd == AdminCmd.SpawnCriminalNpc ? " (criminal)" : "")}";
+            }
+
+            case AdminCmd.SpawnInterrogationNpcs:
+            {
+                if (InterrogationGameBridge.Instance == null) return "InterrogationSystem prefab not found in scene.";
+                int spawned = InterrogationGameBridge.Instance.SpawnAllInterrogationNpcs();
+                return $"Spawned {spawned} interrogation NPCs.";
+            }
+
+            case AdminCmd.SpawnCaseEvidence:
+            {
+                if (InterrogationGameBridge.Instance == null) return "InterrogationSystem prefab not found in scene.";
+                int spawned = InterrogationGameBridge.Instance.SpawnAllCaseEvidence();
+                return $"Spawned {spawned} case evidence items.";
             }
 
             // ── Xe ──────────────────────────────────────────────────

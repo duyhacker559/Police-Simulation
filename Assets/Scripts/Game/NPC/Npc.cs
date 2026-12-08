@@ -23,6 +23,40 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
     /// <summary>Host: bắn khi một tội phạm được nộp ở đồn cảnh sát (trước khi NPC bị despawn). MinorCaseSystem dùng để đếm tiến độ.</summary>
     public static event System.Action<Npc, Player> Arrested;
 
+    /// <summary>Host: bắn khi mở hội thoại với một NPC để AI Bridge kiểm tra và đồng bộ state về client.</summary>
+    public static event System.Action<Npc, Player> InterrogationStarted;
+
+    /// <summary>Host: hook async xử lý lượt thẩm vấn AI. Trả về true nếu bridge đảm nhận trả lời async.</summary>
+    public static System.Func<Npc, Player, string, string, int, bool> AsyncAiTurnHandler;
+
+    public string InterrogationProfileId =>
+        !string.IsNullOrWhiteSpace(data?.interrogationProfileId) ? data.interrogationProfileId.Trim() : NpcID.ToString();
+
+    public bool IsTalkingTo(Player p) => State == NpcState.Talking && talker == p;
+
+    public void SayToTalker(Player p, string text, bool end = false)
+    {
+        if (State == NpcState.Talking && talker == p) Say(p, text, end);
+    }
+
+    public void TriggerSurrenderFromInterrogation()
+    {
+        if (Object.HasStateAuthority) SetState(NpcState.Surrender);
+    }
+
+    public void TriggerAggroFromInterrogation(Player p)
+    {
+        if (Object.HasStateAuthority && p != null) StartAggro(p.health);
+    }
+
+    public void SetCustomName(string customName)
+    {
+        if (Object != null && Object.HasStateAuthority && !string.IsNullOrWhiteSpace(customName))
+        {
+            NpcName = customName.Length > 30 ? customName.Substring(0, 30) : customName;
+        }
+    }
+
     public NpcData data;
     public LayerMask obstacleMask;       // tường/vật cản chắn tầm nhìn
 
@@ -522,6 +556,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
     private void TickIdle(float dt)
     {
         if (WeaponDrawn && stateTimer > 2f) WeaponDrawn = false;
+        if (data != null && data.speed <= 0f) { Stop(); return; }
 
         // Tội phạm hay phá hoại có thể nhắm building
         if (IsCriminal && data.targetBuildings && data.weapon != null && vandalTimer <= 0f)
@@ -1297,6 +1332,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
         SetState(NpcState.Talking);
         talker = p; // SetState từ state cũ không đụng talker mới
         p.Rpc_OpenInterrogation(Object.Id, DisplayName);
+        InterrogationStarted?.Invoke(this, p);
         Say(p, Fill(Pick(data.greetLines, "Hello, officer.")));
     }
 
@@ -1377,6 +1413,18 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
     /// đầu mối còn lại của NPC. Sau này có thể thay bằng AI: AI trả lời và chỉnh Bravery, cảm giác bị đe doạ,
     /// nói dối... (xem ComputeCooperation).
     /// </summary>
+    public void HandleAiInterrogationTurn(Player p, string text, string activeEvidenceId, int proposedPrice)
+    {
+        if (State != NpcState.Talking || p != talker) return;
+
+        if (AsyncAiTurnHandler != null && AsyncAiTurnHandler(this, p, text, activeEvidenceId, proposedPrice))
+        {
+            return;
+        }
+
+        HandleInterrogationChat(p, text);
+    }
+
     public void HandleInterrogationChat(Player p, string text)
     {
         if (State != NpcState.Talking || p != talker) return;

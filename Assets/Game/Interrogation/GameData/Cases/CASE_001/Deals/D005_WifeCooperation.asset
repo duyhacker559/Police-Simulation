@@ -124,7 +124,7 @@ MonoBehaviour:
   - effectType: 2
     targetAsset: {fileID: 0}
     targetId: INT_OPEN_SAFE
-    intAmount: 0
+    intAmount: 1122
     description: Unlock safe unlocking interaction.
   brokenPromiseConsequences:
     fearDelta: 10

@@ -41,15 +41,31 @@ public sealed class InterrogationGameCanvasUI : MonoBehaviour
     public UnityEngine.UI.Button sendButton;
     public TMP_Text statusText;
 
+    [Header("Quick Test Spawner")]
+    public UnityEngine.UI.Button quickSpawnNpcsButton;
+
+    [Header("Money Deal Popup")]
+    public GameObject dealPopupRoot;
+    public TMP_Text dealPopupTitleText;
+    public TMP_Text dealPopupDescText;
+    public UnityEngine.UI.Button dealAcceptButton;
+    public TMP_Text dealAcceptButtonText;
+    public UnityEngine.UI.Button dealDeclineButton;
+
     private readonly StringBuilder _log = new StringBuilder();
     private readonly List<string> _evidenceIds = new List<string>();
     private bool _isAiMode;
     private bool _waitingReply;
+    private int _lastCurrency;
+    private string _pendingDealId;
+    private string _pendingDealTitle;
+    private int _pendingDealPrice;
 
     private void Awake()
     {
         InteractionHUD.UseExternalUI = true;
         if (panelRoot != null) panelRoot.SetActive(false);
+        if (dealPopupRoot != null) dealPopupRoot.SetActive(false);
         WireControls();
     }
 
@@ -59,6 +75,7 @@ public sealed class InterrogationGameCanvasUI : MonoBehaviour
         InteractionHUD.InterrogationMessageReceived += OnMessageReceived;
         InteractionHUD.InterrogationClosed += OnInterrogationClosed;
         Player.AiInterrogationSynced += OnAiStateSynced;
+        Player.AiMoneyDealOffered += OnMoneyDealOffered;
     }
 
     private void OnDisable()
@@ -67,6 +84,7 @@ public sealed class InterrogationGameCanvasUI : MonoBehaviour
         InteractionHUD.InterrogationMessageReceived -= OnMessageReceived;
         InteractionHUD.InterrogationClosed -= OnInterrogationClosed;
         Player.AiInterrogationSynced -= OnAiStateSynced;
+        Player.AiMoneyDealOffered -= OnMoneyDealOffered;
     }
 
     private void OnDestroy()
@@ -77,6 +95,17 @@ public sealed class InterrogationGameCanvasUI : MonoBehaviour
 
     private void Update()
     {
+        if (quickSpawnNpcsButton != null)
+        {
+            bool shouldShowSpawn = InterrogationGameBridge.Instance != null &&
+                                   InterrogationGameBridge.Instance.showQuickSpawnButton &&
+                                   !InteractionHUD.InterrogationOpen;
+            if (quickSpawnNpcsButton.gameObject.activeSelf != shouldShowSpawn)
+            {
+                quickSpawnNpcsButton.gameObject.SetActive(shouldShowSpawn);
+            }
+        }
+
         if (panelRoot != null && panelRoot.activeSelf && Input.GetKeyDown(KeyCode.Escape))
         {
             InteractionHUD.Close();
@@ -93,6 +122,10 @@ public sealed class InterrogationGameCanvasUI : MonoBehaviour
         if (surrenderButton != null) surrenderButton.onClick.AddListener(() => InteractionHUD.Choose(2));
 
         if (sendButton != null) sendButton.onClick.AddListener(SubmitChat);
+        if (quickSpawnNpcsButton != null)
+        {
+            quickSpawnNpcsButton.onClick.AddListener(() => InterrogationGameBridge.Instance?.SpawnAllTestObjects());
+        }
 
         if (chatInput != null)
         {
@@ -106,6 +139,9 @@ public sealed class InterrogationGameCanvasUI : MonoBehaviour
             priceInput.onSelect.AddListener(_ => SetChatLock(true));
             priceInput.onDeselect.AddListener(_ => SetChatLock(false));
         }
+
+        if (dealAcceptButton != null) dealAcceptButton.onClick.AddListener(AcceptPendingMoneyDeal);
+        if (dealDeclineButton != null) dealDeclineButton.onClick.AddListener(HideDealPopup);
     }
 
     private void OnInterrogationOpened(NetworkId npcId, string npcName)
@@ -113,6 +149,7 @@ public sealed class InterrogationGameCanvasUI : MonoBehaviour
         _log.Clear();
         _waitingReply = false;
         _isAiMode = false;
+        HideDealPopup();
 
         if (titleText != null) titleText.text = $"Interrogation - {npcName}";
         if (modeBadgeText != null) modeBadgeText.text = "[Street NPC]";
@@ -140,6 +177,7 @@ public sealed class InterrogationGameCanvasUI : MonoBehaviour
     {
         _isAiMode = isAiMode;
         _waitingReply = false;
+        _lastCurrency = currency;
 
         ApplyModeVisibility(isAiMode);
 
@@ -177,9 +215,63 @@ public sealed class InterrogationGameCanvasUI : MonoBehaviour
     private void OnInterrogationClosed()
     {
         _waitingReply = false;
+        HideDealPopup();
         SetChatLock(false);
         if (chatInput != null) chatInput.SetTextWithoutNotify(string.Empty);
         if (panelRoot != null) panelRoot.SetActive(false);
+    }
+
+    private void OnMoneyDealOffered(string dealId, string dealTitle, string offerDescription, int price)
+    {
+        if (string.IsNullOrWhiteSpace(dealId) || dealPopupRoot == null) return;
+
+        _pendingDealId = dealId;
+        _pendingDealTitle = dealTitle;
+        _pendingDealPrice = price;
+
+        bool canAfford = _lastCurrency >= price;
+        if (dealPopupTitleText != null)
+        {
+            dealPopupTitleText.text = $"Đề nghị thỏa thuận: {dealTitle}";
+        }
+        if (dealPopupDescText != null)
+        {
+            dealPopupDescText.text = $"{offerDescription}\n\nChi phí: <b>${price}</b>  (Tiền hiện có: <b>${_lastCurrency}</b>)";
+        }
+        if (dealAcceptButton != null)
+        {
+            dealAcceptButton.interactable = canAfford && !_waitingReply;
+        }
+        if (dealAcceptButtonText != null)
+        {
+            dealAcceptButtonText.text = canAfford ? $"Chấp nhận (-${price})" : $"Thiếu tiền (${price})";
+        }
+
+        dealPopupRoot.SetActive(true);
+    }
+
+    private void AcceptPendingMoneyDeal()
+    {
+        if (_waitingReply || string.IsNullOrWhiteSpace(_pendingDealId)) return;
+
+        string dealId = _pendingDealId;
+        string title = _pendingDealTitle;
+        int price = _pendingDealPrice;
+        HideDealPopup();
+
+        if (InteractionHUD.AcceptAiDeal(dealId))
+        {
+            AppendLine($"<color=#88FF99><b>[Deal]</b> Chấp nhận '{title}' (-${price})</color>");
+            _waitingReply = true;
+            if (statusText != null) statusText.text = "Processing deal...";
+            UpdateInteractability();
+        }
+    }
+
+    private void HideDealPopup()
+    {
+        _pendingDealId = null;
+        if (dealPopupRoot != null) dealPopupRoot.SetActive(false);
     }
 
     private void SubmitChat()

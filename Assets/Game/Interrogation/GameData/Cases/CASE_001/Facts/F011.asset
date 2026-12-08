@@ -18,7 +18,8 @@ MonoBehaviour:
   designerNotes: 
   factTitle: Safe Password
   category: 4
-  content: The boss's wife revealed the exact password to unlock the office safe.
+  content: The boss's wife revealed the exact password to unlock the office safe
+    is 4829.
   keywords:
   - password
   - code
@@ -29,6 +30,6 @@ MonoBehaviour:
   structuredValue:
     valueType: 1
     key: safe_password
-    exactValue: 
+    exactValue: 4829
     requiredForCompletion: 1
-    isConfigured: 0
+    isConfigured: 1

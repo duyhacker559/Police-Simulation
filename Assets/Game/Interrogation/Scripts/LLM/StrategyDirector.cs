@@ -51,24 +51,35 @@ namespace Game.Interrogation
                 switch (dealDirective.directiveType)
                 {
                     case "propose_offer":
-                        Boost(scores, DialogueStrategy.ProposeDeal, 5f);
+                        Boost(scores, DialogueStrategy.ProposeDeal, 8f);
+                        scores[DialogueStrategy.Lie] = -999f;
+                        scores[DialogueStrategy.Deny] = -999f;
+                        scores[DialogueStrategy.Evade] = -999f;
                         break;
                     case "counter_offer":
-                        Boost(scores, DialogueStrategy.CounterOffer, 5f);
+                        Boost(scores, DialogueStrategy.CounterOffer, 8f);
+                        scores[DialogueStrategy.Lie] = -999f;
+                        scores[DialogueStrategy.Deny] = -999f;
+                        scores[DialogueStrategy.Evade] = -999f;
                         break;
                     case "accepted_pending_fulfillment":
                         Boost(scores, DialogueStrategy.AcceptDeal, 5f);
+                        if (hasFullClaim) Boost(scores, DialogueStrategy.FullDisclosure, 8f);
+                        else if (hasPartialClaim) Boost(scores, DialogueStrategy.PartialDisclosure, 7f);
                         break;
                     case "fulfilled_and_rewarded":
-                        Boost(scores, DialogueStrategy.AcceptDeal, 3f);
-                        if (hasFullClaim) Boost(scores, DialogueStrategy.FullDisclosure, 5f);
-                        else if (hasPartialClaim) Boost(scores, DialogueStrategy.PartialDisclosure, 4f);
-                        else Boost(scores, DialogueStrategy.AnswerTruth, 4f);
+                        Boost(scores, DialogueStrategy.AcceptDeal, 4f);
+                        if (hasFullClaim) Boost(scores, DialogueStrategy.FullDisclosure, 9f);
+                        else if (hasPartialClaim) Boost(scores, DialogueStrategy.PartialDisclosure, 7.5f);
+                        else Boost(scores, DialogueStrategy.AnswerTruth, 6f);
+                        scores[DialogueStrategy.Lie] = -999f;
+                        scores[DialogueStrategy.Deny] = -999f;
+                        scores[DialogueStrategy.Evade] = -999f;
                         break;
                     case "reject_requirements_unmet":
                     case "insufficient_currency":
                     case "broken_promise":
-                        Boost(scores, DialogueStrategy.RejectDeal, 5f);
+                        Boost(scores, DialogueStrategy.RejectDeal, 6f);
                         break;
                 }
             }
@@ -83,18 +94,23 @@ namespace Game.Interrogation
             // Gate disclosure strategies strictly from AuthorizedContext
             if (hasFullClaim)
             {
-                Boost(scores, DialogueStrategy.FullDisclosure, 4f);
-                Boost(scores, DialogueStrategy.AnswerTruth, 3f);
+                Boost(scores, DialogueStrategy.FullDisclosure, 5f);
+                Boost(scores, DialogueStrategy.AnswerTruth, 4f);
+                scores[DialogueStrategy.Lie] = -999f;
+                scores[DialogueStrategy.Deny] = -999f;
+                scores[DialogueStrategy.Evade] = -999f;
             }
             else if (hasPartialClaim)
             {
-                Boost(scores, DialogueStrategy.PartialDisclosure, 3.5f);
-                Boost(scores, DialogueStrategy.AnswerTruth, 2f);
+                Boost(scores, DialogueStrategy.PartialDisclosure, 4.5f);
+                Boost(scores, DialogueStrategy.AnswerTruth, 3f);
                 scores[DialogueStrategy.FullDisclosure] = -999f;
+                scores[DialogueStrategy.Lie] = -999f;
+                scores[DialogueStrategy.Deny] = -999f;
             }
             else if (hasHintClaim)
             {
-                Boost(scores, DialogueStrategy.GiveHint, 3.5f);
+                Boost(scores, DialogueStrategy.GiveHint, 4f);
                 scores[DialogueStrategy.FullDisclosure] = -999f;
                 scores[DialogueStrategy.PartialDisclosure] = -999f;
             }

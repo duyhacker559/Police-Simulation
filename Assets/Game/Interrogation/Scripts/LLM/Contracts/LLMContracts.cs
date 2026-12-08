@@ -4,6 +4,18 @@ using System.Collections.Generic;
 namespace Game.Interrogation
 {
     [Serializable]
+    public class IntentDealHint
+    {
+        public string dealId;
+        public DealBenefitType benefitType;
+        public string title;
+        public string description;
+        public int price;
+        public DealStatus status;
+        public bool requirementsMet;
+    }
+
+    [Serializable]
     public class IntentRequest
     {
         public string caseId;
@@ -11,6 +23,7 @@ namespace Game.Interrogation
         public string playerMessage;
         public string[] availableKeywords;
         public string activeEvidenceId;
+        public List<IntentDealHint> availableDeals = new List<IntentDealHint>();
         public List<SessionTurnSummary> recentTurns = new List<SessionTurnSummary>();
     }
 
@@ -66,6 +79,7 @@ namespace Game.Interrogation
         public string directiveType;
         public string offerSummary;
         public int? counterOfferPrice;
+        public int proposedPrice;
     }
 
     /// <summary>

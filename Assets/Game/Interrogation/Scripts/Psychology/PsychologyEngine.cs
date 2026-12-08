@@ -146,8 +146,63 @@ namespace Game.Interrogation
                 }
             }
 
+            // Fallback leverage when EvidenceSO relates to this NPC's knowledge or deals even without manual leverage entries
+            if (levFear == 0f && levTrust == 0f && IsEvidenceRelevantToNpc(profile, evidence))
+            {
+                levFear = 20f;
+                levTrust = 5f;
+            }
+
             fearDelta += levFear;
             trustDelta += levTrust;
+        }
+
+        private static bool IsEvidenceRelevantToNpc(NPCProfileSO profile, EvidenceSO evidence)
+        {
+            if (profile == null || evidence == null) return false;
+
+            if (evidence.relatedFacts != null && profile.knowledge != null)
+            {
+                for (int i = 0; i < profile.knowledge.Count; i++)
+                {
+                    KnowledgeEntry k = profile.knowledge[i];
+                    if (k?.fact != null && evidence.relatedFacts.Contains(k.fact))
+                        return true;
+                }
+            }
+
+            if (profile.availableDeals != null)
+            {
+                for (int i = 0; i < profile.availableDeals.Count; i++)
+                {
+                    DealSO deal = profile.availableDeals[i];
+                    if (deal == null) continue;
+                    if (ReferencesEvidence(deal.triggerConditions, evidence) ||
+                        ReferencesEvidence(deal.acceptanceConditions, evidence) ||
+                        ReferencesEvidence(deal.fulfillmentConditions, evidence))
+                    {
+                        return true;
+                    }
+                }
+            }
+
+            return false;
+        }
+
+        private static bool ReferencesEvidence(ConditionSet set, EvidenceSO evidence)
+        {
+            if (set?.anyOf == null || evidence == null) return false;
+            for (int i = 0; i < set.anyOf.Count; i++)
+            {
+                ConditionGroup g = set.anyOf[i];
+                if (g?.allOf == null) continue;
+                for (int j = 0; j < g.allOf.Count; j++)
+                {
+                    if (g.allOf[j] != null && g.allOf[j].evidence == evidence)
+                        return true;
+                }
+            }
+            return false;
         }
     }
 }

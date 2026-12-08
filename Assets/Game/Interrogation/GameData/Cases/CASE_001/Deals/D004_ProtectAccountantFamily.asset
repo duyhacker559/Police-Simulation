@@ -62,19 +62,6 @@ MonoBehaviour:
         requiredObjectiveId: 
         requiredLocationId: 
         requiredInteractionId: 
-      - type: 3
-        negate: 0
-        threshold: 55
-        evidence: {fileID: 0}
-        targetNPC: {fileID: 0}
-        requiredStageId: 
-        deal: {fileID: 0}
-        fact: {fileID: 0}
-        minimumDisclosureLevel: 1
-        requiredAbilityId: 
-        requiredObjectiveId: 
-        requiredLocationId: 
-        requiredInteractionId: 
   fulfillmentConditions:
     anyOf:
     - allOf:
@@ -88,19 +75,6 @@ MonoBehaviour:
         fact: {fileID: 0}
         minimumDisclosureLevel: 1
         requiredAbilityId: ABILITY_WITNESS_PROTECTION
-        requiredObjectiveId: 
-        requiredLocationId: 
-        requiredInteractionId: 
-      - type: 3
-        negate: 0
-        threshold: 55
-        evidence: {fileID: 0}
-        targetNPC: {fileID: 0}
-        requiredStageId: 
-        deal: {fileID: 0}
-        fact: {fileID: 0}
-        minimumDisclosureLevel: 1
-        requiredAbilityId: 
         requiredObjectiveId: 
         requiredLocationId: 
         requiredInteractionId: 

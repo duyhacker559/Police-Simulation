@@ -10,9 +10,13 @@ public static class InterrogationSystemPrefabGenerator
 {
     public const string PrefabFolder = "Assets/Game/Interrogation/Prefabs";
     public const string PrefabPath = PrefabFolder + "/InterrogationSystem.prefab";
+    public const string EvidencePrefabPath = PrefabFolder + "/CaseEvidenceItem.prefab";
     public const string GameScenePath = "Assets/Scence/Game.unity";
     private const string Case001AssetPath = "Assets/Game/Interrogation/GameData/Cases/CASE_001/Case001.asset";
     private const string AISettingsAssetPath = "Assets/Game/Interrogation/GameData/AISettings.asset";
+    private const string NpcResourcesFolder = "Assets/Resources/Add/Npc";
+    private const string DemoNpcAssetPath = NpcResourcesFolder + "/DemoNpc.asset";
+    private const string EvidenceSpritePath = "Assets/Sprites/Effect/Proof.png";
     private const string FontAssetPath = "Assets/Resources/Fonts/VietnameseArial SDF.asset";
 
     private static readonly Color BgWindow = new Color(0.10f, 0.12f, 0.16f, 0.94f);
@@ -22,6 +26,13 @@ public static class InterrogationSystemPrefabGenerator
     private static readonly Color BgSecondary = new Color(0.25f, 0.29f, 0.36f, 1f);
     private static readonly Color BgDanger = new Color(0.58f, 0.22f, 0.22f, 1f);
     private static readonly Color TextPrimary = new Color(0.94f, 0.96f, 0.99f, 1f);
+
+    [MenuItem("Tools/Interrogation/Create Case 001 NpcData Assets")]
+    public static void CreateCase001NpcDataAssetsMenu()
+    {
+        int createdOrUpdated = CreateCase001NpcDataAssets();
+        Debug.Log($"[Interrogation] Created/Updated {createdOrUpdated} Case 001 NpcData assets in '{NpcResourcesFolder}'.");
+    }
 
     [MenuItem("Tools/Interrogation/Create InterrogationSystem Prefab")]
     public static GameObject CreatePrefabMenu()
@@ -56,8 +67,112 @@ public static class InterrogationSystemPrefabGenerator
         }
     }
 
+    public static int CreateCase001NpcDataAssets()
+    {
+        if (!AssetDatabase.IsValidFolder(NpcResourcesFolder))
+        {
+            Directory.CreateDirectory(NpcResourcesFolder);
+            AssetDatabase.Refresh();
+        }
+
+        NpcData template = AssetDatabase.LoadAssetAtPath<NpcData>(DemoNpcAssetPath);
+        var specs = new (string id, string displayName)[]
+        {
+            ("NPC_INFORMANT", "Street Informant"),
+            ("NPC_DEALER", "Dealer"),
+            ("NPC_GUARD", "Warehouse Guard"),
+            ("NPC_ACCOUNTANT", "Accountant"),
+            ("NPC_WIFE", "Boss's Wife"),
+            ("NPC_BODYGUARD", "Bodyguard")
+        };
+
+        int count = 0;
+        for (int i = 0; i < specs.Length; i++)
+        {
+            string id = specs[i].id;
+            string title = specs[i].displayName;
+            string assetPath = $"{NpcResourcesFolder}/{id}.asset";
+
+            NpcData npcData = AssetDatabase.LoadAssetAtPath<NpcData>(assetPath);
+            if (npcData == null)
+            {
+                npcData = ScriptableObject.CreateInstance<NpcData>();
+                if (template != null) EditorUtility.CopySerialized(template, npcData);
+                AssetDatabase.CreateAsset(npcData, assetPath);
+            }
+
+            npcData.ID = id;
+            npcData.displayName = title;
+            npcData.interrogationProfileId = id;
+            npcData.baseWeight = 0f; // Never randomly spawned by ambient street NpcSpawner
+            npcData.speed = 0f;      // Stationary at designated test spawn point
+            npcData.wanderRadius = 0f;
+            if (template != null && string.IsNullOrEmpty(npcData.path)) npcData.path = template.path;
+
+            EditorUtility.SetDirty(npcData);
+            count++;
+        }
+
+        AssetDatabase.SaveAssets();
+        AssetDatabase.Refresh();
+        return count;
+    }
+
+    public static GameObject CreateOrUpdateEvidencePrefab()
+    {
+        if (!AssetDatabase.IsValidFolder(PrefabFolder))
+        {
+            Directory.CreateDirectory(PrefabFolder);
+            AssetDatabase.Refresh();
+        }
+
+        Sprite proofSprite = AssetDatabase.LoadAssetAtPath<Sprite>(EvidenceSpritePath);
+        TMP_FontAsset font = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>(FontAssetPath);
+
+        var go = new GameObject("CaseEvidenceItem");
+        try
+        {
+            go.AddComponent<Fusion.NetworkObject>();
+            var item = go.AddComponent<EvidenceItem>();
+            item.interactRange = 2f;
+
+            var sr = go.AddComponent<SpriteRenderer>();
+            if (proofSprite != null) sr.sprite = proofSprite;
+            sr.color = new Color(1f, 0.9f, 0.35f, 1f);
+            sr.sortingOrder = 5;
+
+            var col = go.AddComponent<CircleCollider2D>();
+            col.isTrigger = true;
+            col.radius = 0.6f;
+
+            var labelGo = new GameObject("Label");
+            labelGo.transform.SetParent(go.transform, false);
+            labelGo.transform.localPosition = new Vector3(0f, 0.7f, 0f);
+            var tmp = labelGo.AddComponent<TextMeshPro>();
+            tmp.text = "Evidence";
+            tmp.fontSize = 3f;
+            tmp.alignment = TextAlignmentOptions.Center;
+            tmp.color = Color.yellow;
+            if (font != null) tmp.font = font;
+            tmp.GetComponent<MeshRenderer>().sortingOrder = 6;
+
+            GameObject saved = PrefabUtility.SaveAsPrefabAsset(go, EvidencePrefabPath);
+            AssetDatabase.SaveAssets();
+            AssetDatabase.Refresh();
+            AssetDatabase.ImportAsset("Assets/Photon/Fusion/Resources/NetworkProjectConfig.fusion", ImportAssetOptions.ForceUpdate);
+            return saved;
+        }
+        finally
+        {
+            Object.DestroyImmediate(go);
+        }
+    }
+
     public static GameObject CreateOrUpdatePrefab()
     {
+        CreateCase001NpcDataAssets();
+        GameObject evidencePrefab = CreateOrUpdateEvidencePrefab();
+
         if (!AssetDatabase.IsValidFolder(PrefabFolder))
         {
             Directory.CreateDirectory(PrefabFolder);
@@ -83,6 +198,7 @@ public static class InterrogationSystemPrefabGenerator
             var bridge = root.AddComponent<InterrogationGameBridge>();
             var soBridge = new SerializedObject(bridge);
             soBridge.FindProperty("runner").objectReferenceValue = runner;
+            soBridge.FindProperty("evidencePrefab").objectReferenceValue = evidencePrefab;
             soBridge.ApplyModifiedPropertiesWithoutUndo();
 
             var ui = root.AddComponent<InterrogationGameCanvasUI>();
@@ -101,6 +217,15 @@ public static class InterrogationSystemPrefabGenerator
             canvasGo.AddComponent<UnityEngine.UI.GraphicRaycaster>();
 
             BuildOverlayWindow(canvasGo.transform, ui, font);
+
+        // Unobtrusive quick-spawn test button at top-right corner
+        ui.quickSpawnNpcsButton = CreateButton("QuickSpawnCaseNpcsButton", canvasGo.transform, "Spawn Case Test (F9)", BgButton, font, 15);
+        RectTransform spRt = ui.quickSpawnNpcsButton.GetComponent<RectTransform>();
+        spRt.anchorMin = new Vector2(1f, 1f);
+        spRt.anchorMax = new Vector2(1f, 1f);
+        spRt.pivot = new Vector2(1f, 1f);
+        spRt.offsetMin = new Vector2(-210f, -54f);
+        spRt.offsetMax = new Vector2(-16f, -14f);
 
             GameObject savedPrefab = PrefabUtility.SaveAsPrefabAsset(root, PrefabPath);
             AssetDatabase.SaveAssets();
@@ -186,7 +311,37 @@ public static class InterrogationSystemPrefabGenerator
         ui.statusText.alignment = TextAlignmentOptions.Center;
         SetRect(ui.statusText.rectTransform, new Vector2(0.92f, 0f), new Vector2(1f, 0f), new Vector2(2f, 14f), new Vector2(-10f, 60f));
 
+        BuildDealConfirmPopup(panel.transform, ui, font);
+
         panel.SetActive(false);
+    }
+
+    private static void BuildDealConfirmPopup(Transform panelRoot, InterrogationGameCanvasUI ui, TMP_FontAsset font)
+    {
+        GameObject overlay = CreatePanel("DealConfirmPopup", panelRoot, new Color(0.03f, 0.04f, 0.07f, 0.86f));
+        SetRect(overlay.GetComponent<RectTransform>(), Vector2.zero, Vector2.one, Vector2.zero, Vector2.zero);
+        ui.dealPopupRoot = overlay;
+
+        GameObject box = CreatePanel("PopupCard", overlay.transform, new Color(0.14f, 0.18f, 0.25f, 1f));
+        SetRect(box.GetComponent<RectTransform>(), new Vector2(0.22f, 0.24f), new Vector2(0.78f, 0.76f), Vector2.zero, Vector2.zero);
+
+        ui.dealPopupTitleText = CreateText("DealTitle", box.transform, "Đề nghị thỏa thuận", 22, font, new Color(1f, 0.86f, 0.42f), FontStyles.Bold);
+        ui.dealPopupTitleText.alignment = TextAlignmentOptions.MidlineLeft;
+        SetRect(ui.dealPopupTitleText.rectTransform, new Vector2(0f, 0.72f), new Vector2(1f, 1f), new Vector2(20f, 0f), new Vector2(-20f, -10f));
+
+        ui.dealPopupDescText = CreateText("DealDesc", box.transform, string.Empty, 17, font, TextPrimary);
+        ui.dealPopupDescText.alignment = TextAlignmentOptions.TopLeft;
+        ui.dealPopupDescText.textWrappingMode = TextWrappingModes.Normal;
+        SetRect(ui.dealPopupDescText.rectTransform, new Vector2(0f, 0.28f), new Vector2(1f, 0.72f), new Vector2(20f, 8f), new Vector2(-20f, -4f));
+
+        ui.dealAcceptButton = CreateButton("AcceptDealButton", box.transform, "Chấp nhận", new Color(0.18f, 0.56f, 0.32f, 1f), font, 17);
+        SetRect(ui.dealAcceptButton.GetComponent<RectTransform>(), new Vector2(0.08f, 0.06f), new Vector2(0.52f, 0.24f), Vector2.zero, Vector2.zero);
+        ui.dealAcceptButtonText = ui.dealAcceptButton.GetComponentInChildren<TMP_Text>(true);
+
+        ui.dealDeclineButton = CreateButton("DeclineDealButton", box.transform, "Để sau", BgSecondary, font, 17);
+        SetRect(ui.dealDeclineButton.GetComponent<RectTransform>(), new Vector2(0.56f, 0.06f), new Vector2(0.92f, 0.24f), Vector2.zero, Vector2.zero);
+
+        overlay.SetActive(false);
     }
 
     private static GameObject CreateRect(string name, Transform parent)

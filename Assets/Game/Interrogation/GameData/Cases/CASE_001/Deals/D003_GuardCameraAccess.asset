@@ -18,7 +18,7 @@ MonoBehaviour:
   designerNotes: 
   dealTitle: Warehouse Camera Access
   targetNPC: {fileID: 11400000, guid: d50e210bdc51ec54c8f2d9fcc23cc8f4, type: 2}
-  initiative: 0
+  initiative: 2
   benefitType: 0
   triggerKeywords:
   - camera

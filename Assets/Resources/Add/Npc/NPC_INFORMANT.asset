@@ -1,0 +1,67 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ca46334995a3b404283aa87710d221f7, type: 3}
+  m_Name: NPC_INFORMANT
+  m_EditorClassIdentifier: 
+  ID: NPC_INFORMANT
+  displayName: Street Informant
+  path: Add/NpcModel/Citizen1
+  baseWeight: 0
+  weightPerLoop: 0
+  minLoop: 1
+  maxWeight: 0
+  health: 100
+  armor: 0
+  defense: 0
+  speed: 0
+  runSpeed: 4
+  weapon: {fileID: 0}
+  attackRange: 6
+  bravery: 0.35
+  braveryBonusRange: 0.15
+  isDangerous: 0
+  targetBuildings: 0
+  wanderRadius: 0
+  wanderWait: {x: 2, y: 6}
+  surrenderHealthRatio: 0.25
+  surrenderBraveryLimit: 0.7
+  moraleSurrenderBonus: 0.5
+  breakBravery: 0.1
+  fleeDuration: 8
+  fleeDistance: 12
+  aggroLoseTime: 8
+  loseSightRange: 15
+  interrogationProfileId: NPC_INFORMANT
+  revealChance: 0.25
+  aggroOnConfess: 0.6
+  fleeChanceOnConfess: 0.4
+  denyLines:
+  - I haven't done anything wrong.
+  confessLines:
+  - ...Alright. I did it.
+  refuseLines:
+  - Leave me alone!
+  greetLines:
+  - Hello, officer. Can I help you?
+  chatPresets: []
+  smallTalkLines:
+  - Hmm, I see.
+  - Interesting. Anything else?
+  - I'm just minding my own business.
+  hitPenalty: 1
+  downPenalty: 10
+  rescueReputation: 8
+  arrestReputation: 15
+  wrongArrestPenalty: 10
+  dangerReputation: 10
+  dropLootOnDown: 1
+  Loot: []

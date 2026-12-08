@@ -13,6 +13,14 @@ public static class InteractionHUD
 
     // Thẩm vấn
     public static bool InterrogationOpen { get; private set; }
+    public static bool UseExternalUI { get; set; }
+
+    public static event System.Action<NetworkId, string> InterrogationOpened;
+    public static event System.Action<string, bool> InterrogationMessageReceived;
+    public static event System.Action InterrogationClosed;
+
+    public static NetworkId CurrentNpcId => _npcId;
+    public static string CurrentNpcName => _npcName;
 
     private static NetworkId _npcId;
     private static string _npcName;
@@ -33,6 +41,7 @@ public static class InteractionHUD
         _log.Clear();
         _log.Add($"You start questioning {npcName}.");
         InterrogationOpen = true;
+        InterrogationOpened?.Invoke(npcId, npcName);
     }
 
     public static void InterrogationMessage(string text, bool end)
@@ -42,7 +51,12 @@ public static class InteractionHUD
             _log.Add(text);
             if (end) ShowToast(text);
         }
-        if (end) InterrogationOpen = false;
+        InterrogationMessageReceived?.Invoke(text, end);
+        if (end)
+        {
+            InterrogationOpen = false;
+            InterrogationClosed?.Invoke();
+        }
     }
 
     public static void Close()
@@ -53,6 +67,7 @@ public static class InteractionHUD
             if (me != null) me.RequestInterrogationChoice(_npcId, 3);
         }
         InterrogationOpen = false;
+        InterrogationClosed?.Invoke();
     }
 
     /// <summary>Gọi từ nút lựa chọn trên PlayerUI.</summary>
@@ -87,6 +102,28 @@ public static class InteractionHUD
         return true;
     }
 
+    public static bool SendAiTurn(string text, string activeEvidenceId, int proposedPrice)
+    {
+        if (!InterrogationOpen || Game.localPlayer == null) return false;
+
+        text = (text ?? "").Trim();
+        if (string.IsNullOrEmpty(text)) return false;
+
+        _log.Add("You: " + text);
+        Player me = Game.localPlayer.GetComponent<Player>();
+        if (me != null) me.RequestAiInterrogationTurn(_npcId, text, activeEvidenceId ?? "", proposedPrice);
+        return true;
+    }
+
+    public static bool AcceptAiDeal(string dealId)
+    {
+        if (!InterrogationOpen || Game.localPlayer == null || string.IsNullOrWhiteSpace(dealId)) return false;
+        Player me = Game.localPlayer.GetComponent<Player>();
+        if (me == null) return false;
+        me.RequestAcceptAiDeal(_npcId, dealId.Trim());
+        return true;
+    }
+
     /// <summary>Gọi mỗi frame từ PlayerUI.Update: cập nhật toàn bộ HUD police.</summary>
     public static void Tick(PlayerUI ui)
     {
@@ -95,7 +132,10 @@ public static class InteractionHUD
         {
             var runner = Object.FindFirstObjectByType<NetworkRunner>();
             if (runner == null || !runner.TryFindObject(_npcId, out NetworkObject _))
+            {
                 InterrogationOpen = false;
+                InterrogationClosed?.Invoke();
+            }
         }
 
         string title = "", log = "";
@@ -105,9 +145,10 @@ public static class InteractionHUD
             log = string.Join("\n", _log.GetRange(Mathf.Max(0, _log.Count - LogLines), Mathf.Min(LogLines, _log.Count)));
         }
 
+        bool showLegacyUi = InterrogationOpen && !UseExternalUI;
         ui.SetPoliceHUD(
             $"Reputation: {ReputationSystem.Value}",
             InterrogationOpen ? null : InteractionSystem.CurrentPrompt,
-            InterrogationOpen, title, log);
+            showLegacyUi, title, log);
     }
 }

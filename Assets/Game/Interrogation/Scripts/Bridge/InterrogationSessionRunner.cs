@@ -7,6 +7,18 @@ using UnityEngine;
 
 namespace PoliceInterrogation
 {
+    public struct AiNpcInfo
+    {
+        public string ProfileId;
+        public string DisplayName;
+    }
+
+    public struct AiEvidenceInfo
+    {
+        public string EvidenceId;
+        public string Title;
+    }
+
     public struct AiTurnOutcome
     {
         public string Reply;
@@ -19,6 +31,11 @@ namespace PoliceInterrogation
         public string DealSummary;
         public bool ProgressionUnlocked;
         public bool ShouldEndConversation;
+        public bool HasPendingMoneyDeal;
+        public string PendingDealId;
+        public string PendingDealTitle;
+        public string PendingDealDescription;
+        public int PendingDealPrice;
     }
 
     public struct AiNpcSnapshot
@@ -124,6 +141,47 @@ namespace PoliceInterrogation
             return _repository.GetNPC(npcProfileId.Trim()) != null;
         }
 
+        public List<AiNpcInfo> GetAllCaseNpcs()
+        {
+            var list = new List<AiNpcInfo>();
+            if (caseDefinition?.npcs == null) return list;
+
+            for (int i = 0; i < caseDefinition.npcs.Count; i++)
+            {
+                NPCProfileSO p = caseDefinition.npcs[i];
+                if (p == null || string.IsNullOrWhiteSpace(p.Id)) continue;
+                list.Add(new AiNpcInfo
+                {
+                    ProfileId = p.Id,
+                    DisplayName = p.DisplayName
+                });
+            }
+            return list;
+        }
+
+        public List<AiEvidenceInfo> GetAllCaseEvidence()
+        {
+            var list = new List<AiEvidenceInfo>();
+            if (caseDefinition?.evidence == null) return list;
+
+            for (int i = 0; i < caseDefinition.evidence.Count; i++)
+            {
+                EvidenceSO ev = caseDefinition.evidence[i];
+                if (ev == null || string.IsNullOrWhiteSpace(ev.Id)) continue;
+                list.Add(new AiEvidenceInfo
+                {
+                    EvidenceId = ev.Id,
+                    Title = ev.DisplayName
+                });
+            }
+            return list;
+        }
+
+        public bool IsEvidenceCollected(string evidenceId)
+        {
+            return _coordinator?.CaseState != null && _coordinator.CaseState.HasEvidence(evidenceId);
+        }
+
         public void CollectEvidence(string evidenceId)
         {
             if (_coordinator?.CaseState == null || string.IsNullOrWhiteSpace(evidenceId)) return;
@@ -184,26 +242,83 @@ namespace PoliceInterrogation
                     proposedPrice >= 0 ? (int?)proposedPrice : null,
                     cts.Token);
 
-                NPCProfileSO profile = _repository.GetNPC(npcProfileId);
-                NPCState npcState = profile != null ? _coordinator.CaseState.GetOrCreateNPCState(profile) : null;
-                string dealInfo = result.NegotiationResult?.Directive != null
-                    ? $"{result.NegotiationResult.Directive.dealId}: {result.NegotiationResult.Directive.currentStatus} ({result.NegotiationResult.Directive.directiveType})"
-                    : string.Empty;
-
-                return new AiTurnOutcome
-                {
-                    Reply = result.Response.npcReply,
-                    Fear = npcState != null ? npcState.Fear : 0f,
-                    Trust = npcState != null ? npcState.Trust : 0f,
-                    UpdatedCurrency = _coordinator.CaseState.PlayerCurrency,
-                    Strategy = result.Decision.selectedStrategy.ToString(),
-                    Emotion = result.Decision.derivedEmotion,
-                    CollectedEvidenceCsv = GetCollectedEvidenceCsv(),
-                    DealSummary = dealInfo,
-                    ProgressionUnlocked = result.ProgressionResult != null && result.ProgressionResult.TriggeredRuleIds.Count > 0,
-                    ShouldEndConversation = result.Decision.selectedStrategy == DialogueStrategy.EndConversation
-                };
+                return BuildOutcome(npcProfileId, result);
             }
+        }
+
+        public async Task<AiTurnOutcome> AcceptMoneyDealAsync(
+            string npcProfileId,
+            string dealId,
+            int playerCash)
+        {
+            if (_initTask != null && !_initTask.IsCompleted)
+            {
+                await _initTask;
+            }
+
+            if (_coordinator == null)
+            {
+                throw new InvalidOperationException("InterrogationSessionRunner failed to initialize.");
+            }
+
+            _coordinator.CaseState.PlayerCurrency = playerCash;
+
+            float timeout = aiSettings?.llm != null ? Mathf.Max(15f, aiSettings.llm.timeoutSeconds * 2f) : 60f;
+            using (var cts = new CancellationTokenSource(TimeSpan.FromSeconds(timeout)))
+            {
+                InterrogationTurnResult result = await _coordinator.AcceptPendingDealAsync(
+                    npcProfileId,
+                    dealId,
+                    cts.Token);
+
+                return BuildOutcome(npcProfileId, result);
+            }
+        }
+
+        private AiTurnOutcome BuildOutcome(string npcProfileId, InterrogationTurnResult result)
+        {
+            NPCProfileSO profile = _repository.GetNPC(npcProfileId);
+            NPCState npcState = profile != null ? _coordinator.CaseState.GetOrCreateNPCState(profile) : null;
+            ActorDealDirective directive = result.NegotiationResult?.Directive;
+            DealSO deal = result.NegotiationResult?.Deal;
+
+            string dealInfo = directive != null
+                ? $"{directive.dealId}: {directive.currentStatus} ({directive.directiveType})"
+                : string.Empty;
+
+            bool hasPendingMoney = deal != null &&
+                                   deal.benefitType == DealBenefitType.Money &&
+                                   directive != null &&
+                                   (directive.currentStatus == DealStatus.Proposed ||
+                                    directive.currentStatus == DealStatus.Negotiating) &&
+                                   (directive.directiveType == "propose_offer" ||
+                                    directive.directiveType == "counter_offer");
+
+            int pendingPrice = 0;
+            if (hasPendingMoney)
+            {
+                pendingPrice = directive.counterOfferPrice ??
+                               (directive.proposedPrice > 0 ? directive.proposedPrice : deal.initialPrice);
+            }
+
+            return new AiTurnOutcome
+            {
+                Reply = result.Response.npcReply,
+                Fear = npcState != null ? npcState.Fear : 0f,
+                Trust = npcState != null ? npcState.Trust : 0f,
+                UpdatedCurrency = _coordinator.CaseState.PlayerCurrency,
+                Strategy = result.Decision.selectedStrategy.ToString(),
+                Emotion = result.Decision.derivedEmotion,
+                CollectedEvidenceCsv = GetCollectedEvidenceCsv(),
+                DealSummary = dealInfo,
+                ProgressionUnlocked = result.ProgressionResult != null && result.ProgressionResult.TriggeredRuleIds.Count > 0,
+                ShouldEndConversation = result.Decision.selectedStrategy == DialogueStrategy.EndConversation,
+                HasPendingMoneyDeal = hasPendingMoney,
+                PendingDealId = hasPendingMoney ? deal.Id : string.Empty,
+                PendingDealTitle = hasPendingMoney ? deal.DisplayName : string.Empty,
+                PendingDealDescription = hasPendingMoney ? (deal.offerDescription ?? string.Empty) : string.Empty,
+                PendingDealPrice = pendingPrice
+            };
         }
 
         private string GetCollectedEvidenceCsv()

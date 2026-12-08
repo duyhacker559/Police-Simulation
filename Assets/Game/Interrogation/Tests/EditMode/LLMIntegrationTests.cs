@@ -320,6 +320,79 @@ namespace Game.Interrogation.Tests
             }
         }
 
+        [Test]
+        public async Task Coordinator_VerbalDealConfirmsByTalkingAndMoneyDealWaitsForPopupAccept()
+        {
+            CaseDefinitionSO caseDef = BuildMinimalCase(out NPCProfileSO npc, out CaseFactSO secretFact, out DealSO moneyDeal);
+            moneyDeal.authorizedFacts = new List<CaseFactSO> { secretFact };
+            moneyDeal.triggerConditions = ConditionSet.Always();
+
+            // Unlock secretFact on DealFulfilled of either deal
+            var verbalDeal = ScriptableObject.CreateInstance<DealSO>();
+            verbalDeal.SetIdEditor("D_VERBAL");
+            verbalDeal.targetNPC = npc;
+            verbalDeal.benefitType = DealBenefitType.SentenceReduction;
+            verbalDeal.triggerKeywords = new List<string> { "giam an", "sentence" };
+            verbalDeal.triggerConditions = ConditionSet.Always();
+            verbalDeal.acceptanceConditions = ConditionSet.Always();
+            verbalDeal.fulfillmentConditions = ConditionSet.Always();
+            verbalDeal.authorizedFacts = new List<CaseFactSO> { secretFact };
+            caseDef.deals.Add(verbalDeal);
+            npc.availableDeals.Add(verbalDeal);
+
+            npc.knowledge[0].disclosures[0].conditions = new ConditionSet
+            {
+                anyOf = new List<ConditionGroup>
+                {
+                    new ConditionGroup { allOf = new List<ConditionData> { new ConditionData { type = ConditionType.DealFulfilled, deal = moneyDeal } } },
+                    new ConditionGroup { allOf = new List<ConditionData> { new ConditionData { type = ConditionType.DealFulfilled, deal = verbalDeal } } }
+                }
+            };
+
+            AISettingsSO aiSettings = ScriptableObject.CreateInstance<AISettingsSO>();
+            var repo = new CaseDataRepository(caseDef);
+            var vectorStore = new InMemoryVectorStore();
+            var docBuilder = new RAGDocumentBuilder();
+            foreach (RAGDocument doc in docBuilder.Build(caseDef))
+            {
+                vectorStore.Upsert(doc, null);
+            }
+
+            var ragService = new HybridRAGService(vectorStore, null, aiSettings.rag);
+            var disclosureEngine = new DisclosureEngine(repo, aiSettings.rag);
+            var fakeLlm = new FakeLlmChatClient();
+            var state = CaseState.CreateFromCase(caseDef, "SAVE_DEAL_TYPES");
+            state.PlayerCurrency = 1000000;
+
+            var coordinator = new InterrogationTurnCoordinator(caseDef, aiSettings, ragService, disclosureEngine, fakeLlm, vectorStore, initialCaseState: state);
+
+            // 1. Money deal chat turn -> proposes offer, does NOT deduct cash yet
+            fakeLlm.EnqueueJson("{\"intent\":\"OfferRelevantBenefit\",\"matchedKeywords\":[\"money\"],\"targetDealId\":\"D_INFO\",\"proposedPrice\":600000,\"needsClarification\":false,\"confidence\":0.95}");
+            fakeLlm.EnqueueJson("{\"npcReply\":\"Give me 600000 and I will talk.\",\"citedClaimIds\":[]}");
+            InterrogationTurnResult moneyOfferTurn = await coordinator.ExecuteTurnAsync(npc.Id, "Tôi trả tiền mua thông tin");
+
+            Assert.AreEqual(DealStatus.Proposed, coordinator.CaseState.DealStates["D_INFO"].Status);
+            Assert.AreEqual(1000000, coordinator.CaseState.PlayerCurrency);
+            Assert.AreEqual("propose_offer", moneyOfferTurn.NegotiationResult?.Directive?.directiveType);
+
+            // 2. Accept Money deal via popup -> deducts cash & reveals secretFact
+            fakeLlm.EnqueueJson("{\"npcReply\":\"Deal accepted. The warehouse door code is 8899.\",\"citedClaimIds\":[\"F_SECRET\"]}");
+            InterrogationTurnResult acceptTurn = await coordinator.AcceptPendingDealAsync(npc.Id, "D_INFO");
+
+            Assert.AreEqual(DealStatus.Rewarded, coordinator.CaseState.DealStates["D_INFO"].Status);
+            Assert.AreEqual(400000, coordinator.CaseState.PlayerCurrency);
+            Assert.AreEqual("fulfilled_and_rewarded", acceptTurn.NegotiationResult?.Directive?.directiveType);
+            Assert.AreEqual(DisclosureLevel.Full, coordinator.CaseState.PlayerKnowledge.GetDisclosureLevel(secretFact.Id));
+
+            // 3. Verbal deal (SentenceReduction) -> confirms immediately on chat turn without popup
+            fakeLlm.EnqueueJson("{\"intent\":\"OfferRelevantBenefit\",\"matchedKeywords\":[\"giam an\"],\"targetDealId\":\"D_VERBAL\",\"proposedPrice\":-1,\"needsClarification\":false,\"confidence\":0.95}");
+            fakeLlm.EnqueueJson("{\"npcReply\":\"Agreed, the code is 8899.\",\"citedClaimIds\":[\"F_SECRET\"]}");
+            InterrogationTurnResult verbalTurn = await coordinator.ExecuteTurnAsync(npc.Id, "Tôi sẽ giảm án cho anh");
+
+            Assert.AreEqual(DealStatus.Rewarded, coordinator.CaseState.DealStates["D_VERBAL"].Status);
+            Assert.AreEqual("fulfilled_and_rewarded", verbalTurn.NegotiationResult?.Directive?.directiveType);
+        }
+
         private static CaseDefinitionSO BuildMinimalCase(
             out NPCProfileSO npc,
             out CaseFactSO secretFact,

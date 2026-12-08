@@ -1371,6 +1371,70 @@ public class Player : NetworkBehaviour, IStunnable, IPromptSource
         if (npc != null) npc.HandleInterrogationChoice(this, choice);
     }
 
+    public static event System.Action<string, float, float, int, string, string, string, string, bool> AiInterrogationSynced;
+    public static event System.Action<string, string, string, int> AiMoneyDealOffered;
+    public static event System.Action<Npc, Player, string> AiDealAcceptRequested;
+
+    public void RequestAiInterrogationTurn(NetworkId npcId, string text, string activeEvidenceId, int proposedPrice)
+    {
+        if (Object.HasStateAuthority) HandleAiInterrogationTurn(npcId, text, activeEvidenceId, proposedPrice);
+        else Rpc_AiInterrogationTurn(npcId, text, activeEvidenceId, proposedPrice);
+    }
+
+    public void RequestAcceptAiDeal(NetworkId npcId, string dealId)
+    {
+        if (Object == null || !Object.IsValid) return;
+        if (Object.HasStateAuthority) HandleAcceptAiDeal(npcId, dealId);
+        else Rpc_AcceptAiDeal(npcId, dealId);
+    }
+
+    [Rpc(RpcSources.InputAuthority, RpcTargets.StateAuthority)]
+    private void Rpc_AcceptAiDeal(NetworkId npcId, string dealId)
+    {
+        HandleAcceptAiDeal(npcId, dealId);
+    }
+
+    private void HandleAcceptAiDeal(NetworkId npcId, string dealId)
+    {
+        if (!Runner.TryFindObject(npcId, out NetworkObject no)) return;
+        Npc npc = no.GetComponent<Npc>();
+        if (npc != null) AiDealAcceptRequested?.Invoke(npc, this, dealId);
+    }
+
+    [Rpc(RpcSources.InputAuthority, RpcTargets.StateAuthority)]
+    private void Rpc_AiInterrogationTurn(NetworkId npcId, string text, string activeEvidenceId, int proposedPrice)
+    {
+        HandleAiInterrogationTurn(npcId, text, activeEvidenceId, proposedPrice);
+    }
+
+    private void HandleAiInterrogationTurn(NetworkId npcId, string text, string activeEvidenceId, int proposedPrice)
+    {
+        if (!Runner.TryFindObject(npcId, out NetworkObject no)) return;
+        Npc npc = no.GetComponent<Npc>();
+        if (npc != null) npc.HandleAiInterrogationTurn(this, text, activeEvidenceId, proposedPrice);
+    }
+
+    [Rpc(RpcSources.StateAuthority, RpcTargets.InputAuthority)]
+    public void Rpc_SyncAiInterrogation(
+        string profileId,
+        float fear,
+        float trust,
+        int currency,
+        string strategy,
+        string emotion,
+        string collectedEvidenceCsv,
+        string dealSummary,
+        bool isAiMode)
+    {
+        AiInterrogationSynced?.Invoke(profileId, fear, trust, currency, strategy, emotion, collectedEvidenceCsv, dealSummary, isAiMode);
+    }
+
+    [Rpc(RpcSources.StateAuthority, RpcTargets.InputAuthority)]
+    public void Rpc_OfferAiMoneyDeal(string dealId, string dealTitle, string offerDescription, int price)
+    {
+        AiMoneyDealOffered?.Invoke(dealId, dealTitle, offerDescription, price);
+    }
+
     // Chat thẩm vấn (offline: NPC lọc theo từ khoá đầu mối; sau này có thể thay bằng AI)
     public void RequestInterrogationChat(NetworkId npcId, string text)
     {

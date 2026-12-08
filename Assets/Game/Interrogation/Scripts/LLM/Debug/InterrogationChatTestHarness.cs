@@ -279,6 +279,52 @@ namespace Game.Interrogation
             }
         }
 
+        public async Task AcceptPendingMoneyDealAsync(string dealId)
+        {
+            if (IsBusy || _coordinator == null || SelectedNPC == null || string.IsNullOrWhiteSpace(dealId))
+            {
+                return;
+            }
+
+            IsBusy = true;
+            LastNote = string.Empty;
+            StatusText = $"Confirming deal {dealId} ({SelectedNPC.DisplayName})...";
+            StatusChanged?.Invoke();
+
+            try
+            {
+                float timeout = aiSettings?.llm != null ? Mathf.Max(10f, aiSettings.llm.timeoutSeconds * 2f) : 60f;
+                using (var cts = new CancellationTokenSource(TimeSpan.FromSeconds(timeout)))
+                {
+                    InterrogationTurnResult result = await _coordinator.AcceptPendingDealAsync(
+                        SelectedNPC.Id,
+                        dealId.Trim(),
+                        cts.Token);
+
+                    StatusText = $"Ready | Deal {dealId} | Strategy: {result.Decision.selectedStrategy}";
+                    if (result.Response.usedFallback)
+                    {
+                        LastNote = "ResponseGuard applied safe fallback.";
+                    }
+
+                    TurnCompleted?.Invoke(result);
+                    StateChanged?.Invoke();
+                }
+            }
+            catch (Exception ex)
+            {
+                LastNote = $"Deal rolled back: {ex.Message}";
+                StatusText = "Deal Error (State Rolled Back)";
+                TurnFailed?.Invoke(ex.Message);
+                StateChanged?.Invoke();
+            }
+            finally
+            {
+                IsBusy = false;
+                StatusChanged?.Invoke();
+            }
+        }
+
         private async Task BuildRagIndexAsync()
         {
             var docBuilder = new RAGDocumentBuilder();

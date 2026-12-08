@@ -90,6 +90,18 @@ namespace Game.Interrogation
                 sb.Append("KnownKeywords: ").AppendLine(string.Join(", ", request.availableKeywords));
             }
 
+            if (request.availableDeals != null && request.availableDeals.Count > 0)
+            {
+                sb.AppendLine("AvailableDeals (match targetDealId + OfferRelevantBenefit when player offers/agrees to these terms in English or Vietnamese):");
+                for (int i = 0; i < request.availableDeals.Count; i++)
+                {
+                    IntentDealHint d = request.availableDeals[i];
+                    if (d == null) continue;
+                    string pricePart = d.benefitType == DealBenefitType.Money ? $" price={d.price}" : "";
+                    sb.AppendLine($"- {d.dealId} [{d.benefitType}{pricePart} | status={d.status} | ready={d.requirementsMet}]: {d.title} — {d.description}");
+                }
+            }
+
             if (request.recentTurns != null && request.recentTurns.Count > 0)
             {
                 sb.AppendLine("RecentTurns:");
