@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: Day1
   m_EditorClassIdentifier: 
   tasks:
-  - tag: 
-    time: 4.7
+  - tag: Truy na
+    time: 7
     type: 3
     zoneGroup: 0
     enemyPackage: {fileID: 0}
@@ -25,15 +25,102 @@ MonoBehaviour:
     npcZone: -1
     minorCase:
       subType: 0
-      caseName: 
-      announcement: 
+      caseName: CS-0121
+      announcement: A suspect robbed a store
       mapMarker: 1
       timeLimitHours: 0
       rewardReputation: 10
       failReputationPenalty: 5
+      district: 1
       amount: 1
+      scaleWithPlayers: 0
       npcZone: -1
       npcData: {fileID: 0}
       keepRunning: 1
+      contrabandGroup: {fileID: 0}
+      spawnGuards: 0
+      guardAmount: 1
+      guardNpcData: {fileID: 0}
       contrabandItem: {fileID: 0}
       zoneGroup: 0
+      anyBuilding: 1
+      buildingSubType: 1
+      buildingItems: {fileID: 0}
+      buildingItemAmount: 1
+      keepAttacking: 1
+      robSeconds: 30
+      robbedReputationPenalty: 5
+  - tag: Tich thu
+    time: 7.5
+    type: 3
+    zoneGroup: 0
+    enemyPackage: {fileID: 0}
+    itemPackage: {fileID: 11400000, guid: 149022dbb9ec34949b645476b17b5b6e, type: 2}
+    npcData: {fileID: 0}
+    crime: {fileID: 0}
+    amount: 1
+    npcZone: -1
+    minorCase:
+      subType: 1
+      caseName: 
+      announcement: An illegal gun were arrived at storage. Take it to station!
+      mapMarker: 1
+      timeLimitHours: 0
+      rewardReputation: 10
+      failReputationPenalty: 5
+      district: 3
+      amount: 1
+      scaleWithPlayers: 0
+      npcZone: -1
+      npcData: {fileID: 0}
+      keepRunning: 1
+      contrabandGroup: {fileID: 11400000, guid: 43a9f7da2052b624cbc3be7206087b78, type: 2}
+      spawnGuards: 0
+      guardAmount: 1
+      guardNpcData: {fileID: 0}
+      contrabandItem: {fileID: 0}
+      zoneGroup: 0
+      anyBuilding: 1
+      buildingSubType: 1
+      buildingItems: {fileID: 0}
+      buildingItemAmount: 1
+      keepAttacking: 1
+      robSeconds: 30
+      robbedReputationPenalty: 5
+  - tag: 
+    time: 8
+    type: 3
+    zoneGroup: 0
+    enemyPackage: {fileID: 0}
+    itemPackage: {fileID: 0}
+    npcData: {fileID: 0}
+    crime: {fileID: 0}
+    amount: 1
+    npcZone: -1
+    minorCase:
+      subType: 2
+      caseName: 
+      announcement: There is a brawl happening
+      mapMarker: 1
+      timeLimitHours: 0
+      rewardReputation: 10
+      failReputationPenalty: 5
+      district: 1
+      amount: 1
+      scaleWithPlayers: 0
+      npcZone: -1
+      npcData: {fileID: 0}
+      keepRunning: 1
+      contrabandGroup: {fileID: 0}
+      spawnGuards: 0
+      guardAmount: 1
+      guardNpcData: {fileID: 0}
+      contrabandItem: {fileID: 0}
+      zoneGroup: 0
+      anyBuilding: 1
+      buildingSubType: 1
+      buildingItems: {fileID: 0}
+      buildingItemAmount: 1
+      keepAttacking: 1
+      robSeconds: 30
+      robbedReputationPenalty: 5

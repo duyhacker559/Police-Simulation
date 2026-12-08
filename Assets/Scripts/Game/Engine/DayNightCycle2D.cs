@@ -212,7 +212,8 @@ public class DayNightCycle2D : NetworkBehaviour
 
     private void RunMinorCase(MinorCaseData mc)
     {
-        if (mc == null) return;
+        if (mc == null) { Debug.LogWarning("[DayNightCycle2D] Task MinorCase chưa gán Minor Case data."); return; }
+        Debug.Log($"[DayNightCycle2D] Chạy Minor Case '{mc.CaseTitle}' ({mc.subType}) ngày {currentDay}.");
 
         switch (mc.subType)
         {
@@ -227,31 +228,66 @@ public class DayNightCycle2D : NetworkBehaviour
             case MinorCaseSubType.Brawl:
                 MinorCaseSystem.StartBrawl(mc);
                 break;
+
+            case MinorCaseSubType.Vandalism:
+                MinorCaseSystem.StartVandalism(mc);
+                break;
+
+            case MinorCaseSubType.AtmRobbery:
+                MinorCaseSystem.StartAtmRobbery(mc);
+                break;
+
+            case MinorCaseSubType.Obtain:
+                Debug.LogWarning($"[DayNightCycle2D] Minor Case '{mc.CaseTitle}' (Obtain) không dùng trong DailyTask — NPC tự tạo khi người chơi chat \"Need any help?\" (cấu hình ở NpcData ▸ Side Quest).");
+                break;
         }
     }
 
     /// <summary>Contraband: rải `amount` món hàng cấm ngẫu nhiên trong ItemZone của zone group rồi giao cho MinorCaseSystem theo dõi.</summary>
     private void StartContraband(MinorCaseData mc)
     {
-        if (mc.contrabandItem == null) { Debug.LogWarning($"[DayNightCycle2D] Minor Case '{mc.CaseTitle}' (Contraband) chưa gán Contraband Item."); return; }
-        if (!ValidZoneGroup(mc.zoneGroup)) return;
+        if (mc.contrabandGroup == null && mc.contrabandItem == null) { Debug.LogWarning($"[DayNightCycle2D] Minor Case '{mc.CaseTitle}' (Contraband) chưa gán Contraband Group."); return; }
 
-        List<Transform> zones = zoneGroups[mc.zoneGroup].ItemZone;
-        if (zones == null || zones.Count == 0) { Debug.LogWarning($"[DayNightCycle2D] zoneGroup {mc.zoneGroup} chưa có ItemZone."); return; }
+        // Chọn khu → ItemZone của District; Any → ItemZone của zoneGroup nhập tay
+        List<Transform> zones;
+        if (mc.district != DistrictType.Any)
+        {
+            District d = District.Find(mc.district);
+            if (d == null) { Debug.LogWarning($"[DayNightCycle2D] Minor Case '{mc.CaseTitle}': không có District '{mc.district}' trong scene."); return; }
+            zones = d.itemZones;
+            if (zones == null || zones.Count == 0) { Debug.LogWarning($"[DayNightCycle2D] District '{d.DisplayName}' chưa có Item Zone nào (bấm + Item Zone ở inspector của khu)."); return; }
+        }
+        else
+        {
+            if (!ValidZoneGroup(mc.zoneGroup)) return;
+            zones = zoneGroups[mc.zoneGroup].ItemZone;
+            if (zones == null || zones.Count == 0) { Debug.LogWarning($"[DayNightCycle2D] zoneGroup {mc.zoneGroup} chưa có ItemZone."); return; }
+        }
 
         string info = mc.CaseTitle;
         if (info.Length > 60) info = info.Substring(0, 60);   // cùng giới hạn với CriminalSystem.SpawnClues
 
         var spawned = new List<NetworkId>();
-        for (int i = 0; i < Mathf.Max(1, mc.amount); i++)
+        int count = mc.ScaledAmount(1);
+        for (int i = 0; i < count; i++)
         {
-            BoxCollider2D box = zones[UnityEngine.Random.Range(0, zones.Count)].GetComponent<BoxCollider2D>();
-            if (box == null) continue;
+            Transform zone = zones[UnityEngine.Random.Range(0, zones.Count)];
+            BoxCollider2D box = zone != null ? zone.GetComponent<BoxCollider2D>() : null;
+            if (box == null) { Debug.LogWarning($"[DayNightCycle2D] Contraband '{mc.CaseTitle}': Item Zone '{(zone != null ? zone.name : "null")}' không có BoxCollider2D."); continue; }
 
-            var inst = new ItemInstance(mc.contrabandItem, 0, 1) { caseInfo = info };
+            // Bốc một món theo weight từ Contraband Group; group trống thì dùng item cố định (cũ)
+            ItemInstance template = mc.contrabandGroup != null
+                ? GetRandomWeightedItem<ItemInstance>(mc.contrabandGroup.Items)
+                : new ItemInstance(mc.contrabandItem, 0, 1);
+            if (template == null || template.itemRef == null) { Debug.LogWarning($"[DayNightCycle2D] Contraband '{mc.CaseTitle}': Contraband Group không có món hợp lệ (kiểm tra Item và Weight > 0)."); continue; }
+
+            var inst = new ItemInstance(template) { caseInfo = info };
+            if (inst.amount <= 0) inst.amount = 1;
             NetworkObject obj = GameManager.SpawnClueItem(inst, GetRandomPositionInBarrier(box, new Vector2(0.1f, 0.1f)));
             if (obj != null) spawned.Add(obj.Id);
+            else Debug.LogWarning($"[DayNightCycle2D] Contraband '{mc.CaseTitle}': spawn '{inst.itemRef.name}' thất bại (xem lỗi GameManager phía trên, ví dụ thiếu prefab 'ItemObject' trong Resources).");
         }
+        Debug.Log($"[DayNightCycle2D] Contraband '{mc.CaseTitle}' bắt đầu: spawn {spawned.Count}/{count} món.");
 
         MinorCaseSystem.StartContraband(mc, spawned);
     }

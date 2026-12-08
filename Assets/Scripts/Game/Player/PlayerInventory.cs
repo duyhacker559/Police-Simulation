@@ -109,6 +109,43 @@ public class PlayerInventory : NetworkBehaviour
         RefreshInventoryUI();
     }
 
+    /// <summary>Tổng số `item` đang có (stack: cộng amount; không stack: mỗi cái 1).</summary>
+    public int CountOf(Item item)
+    {
+        int n = 0;
+        if (item == null || Items == null) return 0;
+        foreach (ItemInstance it in Items)
+            if (it != null && it.itemRef == item) n += it.IsStackable ? it.amount : 1;
+        return n;
+    }
+
+    /// <summary>Host: lấy đi `amount` món `item` khỏi túi (ví dụ đưa cho NPC). false nếu không đủ — khi đó không lấy gì.</summary>
+    public bool TakeItem(Item item, int amount)
+    {
+        if (!Object.HasStateAuthority || item == null || amount <= 0 || CountOf(item) < amount) return false;
+
+        int need = amount;
+        foreach (ItemInstance it in Items.ToArray())
+        {
+            if (need <= 0) break;
+            if (it == null || it.itemRef != item) continue;
+
+            if (it.IsStackable)
+            {
+                int take = Mathf.Min(need, it.amount);
+                it.amount -= take;
+                need -= take;
+                SyncItem(it);
+            }
+            else
+            {
+                need--;
+                Rpc_RemoveItem(it.itemID);
+            }
+        }
+        return true;
+    }
+
     // ===================== Holding / Wearing =====================
 
     [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
@@ -322,6 +359,7 @@ public class PlayerInventory : NetworkBehaviour
     {
         ItemInstance item = GetItemInstanceFromID(id);
         if (item == null || !item.itemRef.isConsumable || item.amount <= 0) return;
+        if (player.HandsBusy) return;
         if (item.itemRef.isPetrolCan) return;   // không tự tiêu hao: chỉ dùng qua Vehicle (Refuel)
 
         Rpc_UseItem(id, pos, look);
@@ -387,6 +425,7 @@ public class PlayerInventory : NetworkBehaviour
     public void UseItem(ItemInstance item)
     {
         if (item == null || !Items.Contains(item)) return;
+        if (player.HandsBusy) return;
 
         if (item.itemRef.isPetrolCan)
         {
@@ -724,7 +763,7 @@ public class PlayerInventory : NetworkBehaviour
             currentWeaponModel = model;
 
             // Player vẽ item vào ItemR/ItemL; không cầm gì (null) → Player tự dùng emptyHand
-            Item held = (holdingItem != null && holdingItem.itemRef != null) ? holdingItem.itemRef : null;
+            Item held = (!player.HandsBusy && holdingItem != null && holdingItem.itemRef != null) ? holdingItem.itemRef : null;   // mang NPC / lái xe → tay không
             player.SetHeldItem(held);
 
             Transform main = player.HeldModelR;
@@ -894,7 +933,7 @@ public class PlayerInventory : NetworkBehaviour
         timer += Time.deltaTime;
         atkCooldown -= Time.deltaTime;
 
-        if (holdingItem != null && holdingItem.itemRef)
+        if (holdingItem != null && holdingItem.itemRef && !player.HandsBusy)
         {
             player.swingOffset = holdingItem.itemRef.swingOffset;
             GetWeaponModel(holdingItem.itemRef.itemID);
@@ -1073,6 +1112,7 @@ public class PlayerInventory : NetworkBehaviour
 
     private bool CanAttack()
     {
+        if (player.HandsBusy) return false;
         if (holdingItem == null || !holdingItem.itemRef) return false;
         if (atkCooldown > 0f || holdingItem.amount <= 0) return false;
 
@@ -1215,6 +1255,7 @@ public class PlayerInventory : NetworkBehaviour
 
     public void Attack()
     {
+        if (player.HandsBusy) return;   // mang NPC / lái xe: không dùng item
         // Item không phải vũ khí tấn công: click = đặt (Building) / đổ xăng (Petrol Can) / dùng (Consumable)
         ItemInstance held = holdingItem;
         if (held != null && held.itemRef != null && held.itemRef.IsClickUse && held.amount > 0)
@@ -1243,7 +1284,7 @@ public class PlayerInventory : NetworkBehaviour
 
     private bool CanStartReload()
     {
-        return holdingItem != null && holdingItem.itemRef
+        return !player.HandsBusy && holdingItem != null && holdingItem.itemRef
             && holdingItem.itemRef.canShoot && holdingItem.amount > 0
             && !holdingItem.reloading && holdingItem.ammo < holdingItem.itemRef.clipSize;
     }

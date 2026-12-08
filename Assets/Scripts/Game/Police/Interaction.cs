@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Text.RegularExpressions;
 using UnityEngine;
 
-public enum InteractAction { Primary = 0, Carry = 1, Detain = 2, Refuel = 3 }   // thêm giá trị mới ở CUỐI (có thể đã serialize)
+public enum InteractAction { Primary = 0, Carry = 1, Detain = 2, Refuel = 3, Inspect = 4, Dispense = 5 }   // thêm giá trị mới ở CUỐI (có thể đã serialize)
 
 /// <summary>Thứ người chơi có thể tương tác (NPC, enemy đầu hàng, building, điểm quyên góp...).</summary>
 public interface IInteractable

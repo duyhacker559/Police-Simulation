@@ -173,6 +173,12 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
     private HealthSystem health;
     private Transform model, mainHand, handItem, legL, legR;
     private float wanderTimeout, stuckTimer;
+
+    [Header("Tối ưu hiệu năng")]
+    [Tooltip("Animator chỉ cập nhật transform khi NPC nằm trong tầm nhìn camera (CullUpdateTransforms). State machine / animation event vẫn chạy bình thường")]
+    [SerializeField] private bool cullOffscreenAnimators = true;
+    private float _nextNameRefresh;      // làm tươi tên trên đầu không cần mỗi frame (NetworkString.ToString() cấp phát chuỗi)
+    private Vector2 _pathTarget;         // đích đã gửi cho NavMeshAgent lần gần nhất
     private Vector2 stuckPos;
     private Slider healthBar;
     private TMP_Text nameTag;
@@ -191,12 +197,18 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
         agent.updateRotation = false;
         agent.updateUpAxis = false;
         agent.updatePosition = false;      // rb di chuyển, agent chỉ dò đường
+        // Hướng đi lấy từ agent.steeringTarget (điểm quẹo của đường đi), không dùng velocity của agent → tính tránh va chạm của agent là phí
+        agent.obstacleAvoidanceType = ObstacleAvoidanceType.NoObstacleAvoidance;
         rb.gravityScale = 0;
         rb.freezeRotation = true;
 
         health.SetFaction(TargetMask.Civilian);
 
         if (rig == null) rig = GetComponentInChildren<CharacterAnimDriver>(true);
+
+        if (cullOffscreenAnimators)
+            foreach (Animator a in GetComponentsInChildren<Animator>(true))
+                a.cullingMode = AnimatorCullingMode.CullUpdateTransforms;
 
         if (onTopDisplay == null) onTopDisplay = FindChild("onTopDisplay") ?? FindChild("OnTopDisplay");
         if (onTopDisplay != null)
@@ -361,6 +373,13 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
 
         if (pkg != null && CriminalSystem.Instance != null) CriminalSystem.Instance.SpawnClues(this, pkg);
     }
+
+    /// <summary>Host: true = đứng canh tại HoldAnchor khi Idle (không đi dạo). Dùng cho NPC canh hàng cấm.</summary>
+    public bool HoldPosition { get; private set; }
+    public Vector2 HoldAnchor { get; private set; }
+
+    public void Hold(Vector2 anchor) { HoldPosition = true; HoldAnchor = anchor; }
+    public void Release() { HoldPosition = false; }
 
     /// <summary>Host (admin): trả NPC về vô tội và xoá đầu mối.</summary>
     public void ClearCriminal()
@@ -570,12 +589,22 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
             }
         }
 
+        // NPC canh (Minor Case Contraband): đứng yên quanh điểm canh, không đi dạo; bị đẩy ra xa thì quay lại
+        if (HoldPosition)
+        {
+            hasDest = false;
+            if (Vector2.Distance(rb.position, HoldAnchor) > 1.5f) MoveToward(HoldAnchor, data.speed, 0.4f);
+            else Stop();
+            return;
+        }
+
         if (!hasDest)
         {
             Stop();
             wanderWait -= dt;
             if (wanderWait <= 0f)
             {
+                if (!TryAcquireWanderBudget()) return;   // nhường các NPC khác ở tick này, thử lại ở tick sau
                 if (PickWanderDestination(out dest))
                 {
                     hasDest = true;
@@ -703,11 +732,24 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
         var cfg = ReputationSystem.Config;
         witnessTimer = cfg.witnessInterval;
 
+        // Đã bị phát hiện / đã báo sự cố rồi → KHÔNG trừ lặp lại (marker + nhiệm vụ đang theo dõi)
+        if (IsCriminal ? _bodyPenalized : MinorCaseSystem.HasIncident(this)) return;
+
         if (IsPoliceNear(cfg.policeSafeRadius)) return;
         if (!HasWitness(cfg.witnessRadius)) return;
 
         ReputationSystem.Add(-cfg.witnessPenalty, "Someone saw an injured citizen");
+
+        if (IsCriminal) { _bodyPenalized = true; return; }   // tội phạm đã có marker của vụ án
+        MinorCaseSystem.ReportIncident(this, true,
+            $"Someone saw an injured citizen! -{cfg.witnessPenalty} reputation. Marked on the map — take them to the infirmary.");
     }
+
+    // Tội phạm gục bị phát hiện: chỉ trừ một lần (reset khi hết gục). Dân thường dùng MinorCaseSystem.HasIncident
+    private bool _bodyPenalized;
+
+    /// <summary>Có người chơi (còn đứng được) trong bán kính `radius` quanh NPC không.</summary>
+    public bool HasPlayerNear(float radius) => IsPoliceNear(radius);
 
     private bool IsPoliceNear(float radius)
     {
@@ -755,7 +797,8 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
         if (s != NpcState.Aggro) { aggroTarget = null; TargetsBuilding = false; }
         if (s != NpcState.Aggro) WeaponDrawn = false;
 
-        if (s == NpcState.Down) OnEnterDown();
+        if (old == NpcState.Down && s != NpcState.Down) _bodyPenalized = false;
+        if (s == NpcState.Down) { MinorCaseSystem.MarkInjured(this); OnEnterDown(); }
     }
 
     private void OnEnterDown()
@@ -806,6 +849,18 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
 
         if (!IsCriminal && info.attackerFaction.Overlaps(TargetMask.Player))
             ReputationSystem.Add(-data.hitPenalty, "Hit a civilian", info.attacker);
+
+        // Bị tấn công (không phải do đội) mà không có ai của đội ở gần → trừ uy tín MỘT lần, hiện marker + nhiệm vụ
+        if (!IsCriminal && !info.attackerFaction.Overlaps(TargetMask.Player) && !MinorCaseSystem.HasIncident(this))
+        {
+            var cfg = ReputationSystem.Config;
+            if (!IsPoliceNear(cfg.attackedFarRadius))
+            {
+                ReputationSystem.Add(-cfg.attackedFarPenalty, "Citizen attacked out of reach");
+                MinorCaseSystem.ReportIncident(this, false,
+                    $"A citizen is being attacked and nobody is nearby! -{cfg.attackedFarPenalty} reputation. Marked on the map.");
+            }
+        }
 
         // Vũ khí làm giảm độ gan dạ → dễ đầu hàng/bỏ chạy hơn
         if (startBravery < 0f) startBravery = Bravery;
@@ -861,6 +916,19 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
         StartAggro(target);
     }
 
+    /// <summary>Host (MinorCaseSystem): NPC lao vào đập `b` (Vandalism / AtmRobbery). Bỏ qua nếu NPC đang Surrender / Down / bị mang.</summary>
+    public void Vandalize(Building b)
+    {
+        if (!Object.HasStateAuthority || data == null || b == null) return;
+        if (State == NpcState.Down || State == NpcState.Surrender || CarrierId.IsValid) return;
+
+        HealthSystem target = b.GetComponent<HealthSystem>();
+        if (target == null) return;
+
+        if (State == NpcState.Talking) EndTalking("");
+        StartAggro(target);
+    }
+
     public void Flee(Vector2 from)
     {
         if (!Object.HasStateAuthority) return;
@@ -873,8 +941,10 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
     /// <summary>Host: NPC quanh `origin` thấy chuyện xảy ra thì chạy khỏi `threat`.</summary>
     public static void AlertNearby(Vector2 origin, Vector2 threat, float radius, Npc except)
     {
-        foreach (Npc n in All.ToArray())
+        for (int i = All.Count - 1; i >= 0; i--)   // duyệt ngược theo chỉ số: không cần sao chép list mỗi lần báo động
         {
+            if (i >= All.Count) continue;
+            Npc n = All[i];
             if (n == null || n == except) continue;
             if (Vector2.Distance(n.rb.position, origin) > radius) continue;
             if (n.IsCriminal && n.Bravery > 0.7f) continue;
@@ -1036,9 +1106,17 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
         {
             if (agent.pathPending) { rb.linearVelocity = Vector2.zero; return; }   // chờ tính đường xong rồi mới đi
             repathTimer -= Runner.DeltaTime;
-            if (!agent.hasPath || repathTimer <= 0f)
+
+            // Chỉ yêu cầu đường mới khi thật sự cần: chưa có đường (thử lại mỗi 0.4s), đích nhảy xa, hoặc đích (người bị đuổi) đã dịch đáng kể.
+            // Điểm đi dạo đứng yên nên không còn bị SetDestination lại mỗi 0.4s.
+            float moved = (target - _pathTarget).sqrMagnitude;
+            bool repath = agent.hasPath
+                ? (moved > 9f || (repathTimer <= 0f && moved > 0.36f))
+                : repathTimer <= 0f;
+            if (repath)
             {
                 agent.SetDestination(target);
+                _pathTarget = target;
                 repathTimer = 0.4f;
             }
             Vector2 steer = agent.steeringTarget;
@@ -1060,9 +1138,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
         float maxDist = Mathf.Max(1f, data.wanderRadius);
         float minDist = Mathf.Min(wanderMinDistance, maxDist);
 
-        bool found = false;
-        Vector2 best = rb.position;
-        float bestScore = float.MinValue;
+        _wanderCands.Clear();
 
         for (int attempt = 0; attempt < wanderAttempts; attempt++)
         {
@@ -1078,15 +1154,21 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
             if (!SnapToNavMesh(p, out Vector2 cand)) continue;
             if (Vector2.Distance(rb.position, cand) < minDist * 0.5f) continue;
             if (spawner != null && !spawner.IsNearZone(cand, ZoneIndex, spawner.zoneWanderMargin)) continue;
-            if (!IsReachable(rb.position, cand)) continue;
 
             // Điểm càng xa NPC khác (vị trí + điểm đến của họ) càng tốt
             float score = NearestOtherNpcDistance(cand);
-            if (score > bestScore) { bestScore = score; best = cand; found = true; }
+            _wanderCands.Add(new KeyValuePair<Vector2, float>(cand, score));
             if (score >= wanderSpacing) break;                                    // đã đủ thưa, không cần thử tiếp
         }
 
-        if (found) { result = best; return true; }
+        // NavMesh.CalculatePath là phần tốn nhất: chỉ kiểm tra "đi tới được không" cho vài ứng viên tốt nhất thay vì mọi lần thử
+        _wanderCands.Sort(WanderScoreDesc);
+        int pathChecks = 0;
+        foreach (KeyValuePair<Vector2, float> c in _wanderCands)
+        {
+            if (pathChecks++ >= 3) break;
+            if (IsReachable(rb.position, c.Key)) { result = c.Key; return true; }
+        }
 
         // Không hướng nào dùng được (kẹt giữa các barrier): điểm ngẫu nhiên trong zone
         if (spawner != null && spawner.TryGetZonePoint(ZoneIndex, out Vector2 zonePoint) &&
@@ -1095,6 +1177,19 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
 
         result = rb.position;
         return false;
+    }
+
+    private static readonly List<KeyValuePair<Vector2, float>> _wanderCands = new List<KeyValuePair<Vector2, float>>();
+    private static readonly System.Comparison<KeyValuePair<Vector2, float>> WanderScoreDesc = (a, b) => b.Value.CompareTo(a.Value);
+
+    // Ngân sách chọn điểm đi dạo: tối đa vài NPC mỗi frame (tránh nhiều NPC cùng tính đường một lúc, ví dụ lúc vừa spawn hàng loạt)
+    private const int MaxWanderPicksPerFrame = 2;
+    private static int _wanderBudgetFrame = -1, _wanderBudgetUsed;
+
+    private static bool TryAcquireWanderBudget()
+    {
+        if (_wanderBudgetFrame != Time.frameCount) { _wanderBudgetFrame = Time.frameCount; _wanderBudgetUsed = 0; }
+        return _wanderBudgetUsed++ < MaxWanderPicksPerFrame;
     }
 
     private float NearestOtherNpcDistance(Vector2 p)
@@ -1399,9 +1494,168 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
                 }
                 break;
 
+            case 4: // Hỏi "Need any help?" / đưa item đã xin
+                HandleHelp(p);
+                break;
+
+            case 5: // Làm việc giúp NPC để đổi lấy một đầu mối
+                HandleFavorForInfo(p);
+                break;
+
+            case 6: // Đe doạ (tiêu uy tín)
+                HandlePressure(p, false);
+                break;
+
+            case 7: // Dọa tống vào ngục (tiêu nhiều uy tín hơn, hiệu quả hơn)
+                HandlePressure(p, true);
+                break;
+
             default:
                 EndTalking("Conversation ended.");
                 break;
+        }
+    }
+
+    // ── Nhiệm vụ phụ: xin item (Minor Case Obtain) ───────────────────────────
+    private int _helpRoll;               // 0 chưa quyết, 1 có nhiệm vụ, 2 không
+    private NpcItemRequest _request;     // yêu cầu hiện tại / gần nhất
+    private bool _requestFulfilled;
+    private static readonly string[] HelpKeywords = { "help", "need" };
+
+    private string FormatRequest(string s, NpcItemRequest r)
+    {
+        if (string.IsNullOrEmpty(s)) return s;
+        return Fill(s.Replace("{itemname}", r.item != null ? r.item.itemName : "something")
+                     .Replace("{amount}", r.amount.ToString()));
+    }
+
+    /// <summary>Host: người chơi hỏi giúp gì không. Chưa có nhiệm vụ → NPC xin item và tạo Minor Case; đang có → nhận item nếu người chơi đủ.</summary>
+    private void HandleHelp(Player p)
+    {
+        if (data.itemRequests == null || data.itemRequests.Count == 0)
+        { Say(p, Fill(Pick(data.noRequestLines, "I'm fine, thank you."))); return; }
+
+        // Đang có nhiệm vụ: đưa item nếu đủ
+        if (MinorCaseSystem.TryGetObtain(this, out Item want, out int amount))
+        {
+            PlayerInventory inv = p.GetComponent<PlayerInventory>();
+            if (inv != null && inv.TakeItem(want, amount))
+            {
+                string thanks = _request != null && _request.thanksLines != null && _request.thanksLines.Length > 0
+                    ? FormatRequest(Pick(_request.thanksLines, ""), _request)
+                    : Fill($"Thank you! Just what I needed — {amount}x {want.itemName}.");
+                _requestFulfilled = true;
+                MinorCaseSystem.CompleteObtain(this);
+                Say(p, thanks);
+
+                // Việc này là giá của thông tin: NPC khai ra một đầu mối
+                if (_favorForInfo)
+                {
+                    _favorForInfo = false;
+                    if (CanGiveInfo) RevealClue(p);
+                }
+            }
+            else Say(p, Fill($"I'm still waiting for {amount}x {want.itemName}."));
+            return;
+        }
+
+        if (_requestFulfilled) { Say(p, Fill(Pick(data.fulfilledLines, "Thanks again for the help!"))); return; }
+
+        if (_helpRoll == 0) _helpRoll = Random.value <= data.requestChance ? 1 : 2;
+        if (_helpRoll == 2) { Say(p, Fill(Pick(data.noRequestLines, "I'm fine, thank you."))); return; }
+
+        var valid = data.itemRequests.FindAll(r => r != null && r.item != null);
+        if (valid.Count == 0) { Say(p, Fill(Pick(data.noRequestLines, "I'm fine, thank you."))); return; }
+
+        _request = valid[Random.Range(0, valid.Count)];
+        _favorForInfo = false;   // quest xin item thường: không đổi thông tin
+        if (!MinorCaseSystem.StartObtain(this, _request)) { Say(p, Fill(Pick(data.noRequestLines, "I'm fine, thank you."))); return; }
+        Say(p, FormatRequest(Pick(_request.messages, "I need {itemname}..."), _request));
+    }
+
+    // ── Khai đầu mối bằng "giá": làm việc giúp NPC hoặc tiêu uy tín ─────────
+    private bool _favorForInfo;   // quest Obtain hiện tại là giao dịch lấy thông tin: xong thì NPC khai một đầu mối
+
+    /// <summary>Tội phạm còn đầu mối chưa lộ và chưa bị phát hiện → còn gì để khai.</summary>
+    private bool CanGiveInfo => IsCriminal && !detected && clues.Count > 0;
+
+    /// <summary>NPC khai ra một đầu mối (mặc định ngẫu nhiên): xoá đầu mối ngoài thế giới, nói câu khai, cộng điểm.</summary>
+    private void RevealClue(Player p, ClueState hit = null)
+    {
+        if (clues.Count == 0) return;
+        if (hit == null) hit = clues[Random.Range(0, clues.Count)];
+
+        clues.Remove(hit);
+        if (hit.worldObject.IsValid && Runner.TryFindObject(hit.worldObject, out NetworkObject no)) Runner.Despawn(no);
+
+        Say(p, hit.data.GetAnswer(DisplayName));
+        AddClueScore(hit.data.points, p);   // đủ điểm thì OnDetected lo phần thú nhận
+    }
+
+    /// <summary>Host: người chơi đề nghị "làm việc giúp để đổi lấy thông tin". NPC ra điều kiện (đưa item); đưa đủ thì khai một đầu mối.</summary>
+    private void HandleFavorForInfo(Player p)
+    {
+        if (!IsCriminal) { Say(p, Pick(data.denyLines, "I don't know anything.")); return; }
+        if (!CanGiveInfo) { Say(p, "I've already told you everything I know."); return; }
+
+        // Đang có quest xin item (do "Need any help?" tạo): đổi nó thành giao dịch, đưa item luôn nếu đủ
+        if (MinorCaseSystem.TryGetObtain(this, out Item _, out int _))
+        {
+            _favorForInfo = true;
+            HandleHelp(p);
+            return;
+        }
+
+        var valid = data.itemRequests != null ? data.itemRequests.FindAll(r => r != null && r.item != null) : null;
+        if (valid == null || valid.Count == 0) { Say(p, Fill("I don't need anything from you, officer.")); return; }
+
+        _requestFulfilled = false;   // mỗi đầu mối là một giao dịch mới
+        _request = valid[Random.Range(0, valid.Count)];
+        if (!MinorCaseSystem.StartObtain(this, _request)) { Say(p, "Not now. Come back later."); return; }
+
+        _favorForInfo = true;
+        _helpRoll = 1;
+        Say(p, Fill("Maybe I'll remember something... if you do me a favor. ") +
+               FormatRequest(Pick(_request.messages, "I need {itemname}..."), _request));
+    }
+
+    /// <summary>
+    /// Host: ép khai bằng uy tín. jail = false: Đe doạ; jail = true: dọa tống vào ngục (đắt hơn, dễ khai hơn).
+    /// Tội phạm còn đầu mối: trả uy tín (dù thành công hay không), tỉ lệ khai giảm theo độ lì lợm. Dân thường: không có gì để khai → bị trừ uy tín như đe doạ dân.
+    /// </summary>
+    private void HandlePressure(Player p, bool jail)
+    {
+        ReputationConfig cfg = ReputationSystem.Config;
+
+        if (!IsCriminal)
+        {
+            Say(p, Pick(data.refuseLines, "Leave me alone!"), true);
+            ReputationSystem.Add(-cfg.civilianThreatPenalty * (jail ? 2 : 1),
+                jail ? "Threatened a civilian with jail" : "Threatened a civilian", p);
+            Flee(p.transform.position);
+            return;
+        }
+
+        if (!CanGiveInfo) { Say(p, "I've already told you everything I know."); return; }
+
+        int cost = Mathf.Max(0, jail ? cfg.jailThreatCost : cfg.threatCost);
+        if (ReputationSystem.Value < cost)
+        {
+            Say(p, $"(You need at least {cost} reputation to do that.)");
+            return;
+        }
+
+        ReputationSystem.Add(-cost, jail ? "Threatened a suspect with prison" : "Threatened a suspect", p);
+
+        float chance = Mathf.Clamp01((jail ? cfg.jailThreatChance : cfg.threatChance) - Bravery * cfg.pressureBraveryResist);
+        if (Random.value < chance)
+        {
+            Say(p, jail ? "Not prison, please! Okay, okay, I'll talk..." : "Alright, alright! I'll tell you what I know.");
+            RevealClue(p);
+        }
+        else
+        {
+            Say(p, jail ? "You've got nothing on me. Lock me up, I'm not talking!" : Pick(data.refuseLines, "I'm not telling you anything."));
         }
     }
 
@@ -1437,6 +1691,13 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
         if (ClueData.WordCount(folded) < 2)
         {
             Say(p, "(Say a full sentence — one word is not enough.)");
+            return;
+        }
+
+        // Nhắc tới "help" / "need" → như bấm "Need any help?"
+        if (data.itemRequests != null && data.itemRequests.Count > 0 && ClueData.MatchesAny(folded, HelpKeywords))
+        {
+            HandleHelp(p);
             return;
         }
 
@@ -1687,8 +1948,13 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
 
         if (nameTag != null)
         {
-            string n = DisplayName;
-            if (n != shownName) { shownName = n; nameTag.SetText(n); }
+            // DisplayName đọc NetworkString.ToString() (cấp phát chuỗi mới) nên chỉ làm tươi 2 lần/giây thay vì mỗi frame
+            if (Time.unscaledTime >= _nextNameRefresh)
+            {
+                _nextNameRefresh = Time.unscaledTime + 0.5f;
+                string n = DisplayName;
+                if (n != shownName) { shownName = n; nameTag.SetText(n); }
+            }
             if (!nameTag.gameObject.activeSelf) nameTag.gameObject.SetActive(true);
         }
 

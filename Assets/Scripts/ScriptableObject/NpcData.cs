@@ -16,6 +16,25 @@ public class NpcChatPreset
     public string[] replies;
 }
 
+/// <summary>Một nhiệm vụ phụ "đưa item cho NPC" (Minor Case Obtain). NPC xin khi người chơi hỏi "Need any help?".</summary>
+[System.Serializable]
+public class NpcItemRequest
+{
+    [Tooltip("Item NPC muốn có")]
+    public Item item;
+    [Min(1)] public int amount = 1;
+    [Tooltip("NPC nói khi xin (random một câu). Token: {itemname} {amount} {name}")]
+    public string[] messages = { "I need {itemname}..." };
+    [Tooltip("NPC nói khi nhận được item (random). Trống = câu mặc định")]
+    public string[] thanksLines;
+    [Tooltip("Uy tín cộng khi đưa đủ")]
+    public int rewardReputation = 10;
+    [Tooltip("Uy tín bị trừ khi hết giờ mà chưa đưa (0 = không phạt)")]
+    [Min(0)] public int failReputationPenalty = 0;
+    [Tooltip("Số GIỜ TRONG GAME để hoàn thành. 0 = không giới hạn")]
+    [Min(0f)] public float timeLimitHours = 0f;
+}
+
 [CreateAssetMenu(fileName = "NpcData", menuName = "Items/NpcData")]
 public class NpcData : ScriptableObject
 {
@@ -97,6 +116,16 @@ public class NpcData : ScriptableObject
     public List<NpcChatPreset> chatPresets = new List<NpcChatPreset>();
     [Tooltip("Không khớp preset nào")]
     public string[] smallTalkLines = { "Hmm, I see.", "Interesting. Anything else?", "I'm just minding my own business." };
+
+    [Header("Side Quest (xin item — nút \"Need any help?\" khi trò chuyện)")]
+    [Tooltip("Xác suất một NPC loại này có nhiệm vụ xin item (quyết định một lần khi người chơi hỏi lần đầu)")]
+    [Range(0f, 1f)] public float requestChance = 1f;
+    [Tooltip("Các item NPC có thể xin; mỗi lần NPC nhờ giúp sẽ chọn ngẫu nhiên một dòng. Trống = NPC không có nhiệm vụ")]
+    public List<NpcItemRequest> itemRequests = new List<NpcItemRequest>();
+    [Tooltip("Khi không có gì cần giúp")]
+    public string[] noRequestLines = { "I'm fine, thank you." };
+    [Tooltip("Khi đã được giúp rồi")]
+    public string[] fulfilledLines = { "Thanks again for the help!" };
 
     [Header("Reputation")]
     public int hitPenalty = 1;           // dân thường bị đánh trúng

@@ -81,6 +81,27 @@ public class Vehicle : NetworkBehaviour, IInteractable, IPromptSource
     [Tooltip("Người lái đi ngang ít nhất bấy nhiêu mỗi tick thì mới đổi hướng xe")]
     [SerializeField] private float flipThreshold = 0.002f;
 
+    [Header("Animation")]
+    [Tooltip("Animator của xe (tuỳ chọn). Trống = không animate. Parameter nào controller không có thì bỏ qua. " +
+             "Gợi ý: Parked (không ai ngồi) → Idle (có người, đứng yên) → Moving (đang chạy); trigger Start / Stop khi bắt đầu / dừng chạy")]
+    [SerializeField] private Animator animator;
+    [Tooltip("Bool: đang chạy")]
+    [SerializeField] private string movingParam = "IsMoving";
+    [Tooltip("Bool: có người ngồi trên xe (lái hoặc khách). Có người mà không chạy = idle trên xe")]
+    [SerializeField] private string occupiedParam = "IsOccupied";
+    [Tooltip("Bool: có người LÁI (xe nổ máy)")]
+    [SerializeField] private string drivenParam = "IsDriven";
+    [Tooltip("Float: tốc độ hiện tại (đơn vị / giây)")]
+    [SerializeField] private string speedParam = "Speed";
+    [Tooltip("Float 0..1: tốc độ / maxSpeed (để blend tree)")]
+    [SerializeField] private string speedRatioParam = "SpeedRatio";
+    [Tooltip("Trigger: vừa bắt đầu chạy")]
+    [SerializeField] private string startTrigger = "Start";
+    [Tooltip("Trigger: vừa dừng lại")]
+    [SerializeField] private string stopTrigger = "Stop";
+    [Tooltip("Tốc độ tối thiểu để tính là đang chạy; dừng khi xuống dưới một nửa mức này (tránh nhấp nháy)")]
+    [SerializeField] private float animMoveSpeed = 0.5f;
+
     [Networked] public NetworkId DriverId { get; set; }
     [Networked] public NetworkId PassengerId { get; set; }
     [Networked] public NetworkBool FacingRight { get; set; }
@@ -234,9 +255,7 @@ public class Vehicle : NetworkBehaviour, IInteractable, IPromptSource
 
     // Mọi máy: xe bám người lái (sau khi Player đã được nội suy), không có người lái thì đứng ở ParkedPos
     private int _snapFrame = -1;
-    private Vector2 _soundLastPos;
     private float _soundSpeed;
-    private bool _soundInit;
 
     /// <summary>
     /// Đặt xe đúng vị trí người lái. Player gọi hàm này ở cuối LateUpdate của chính nó với cùng `pos` đã dùng cho camera/animation
@@ -248,6 +267,61 @@ public class Vehicle : NetworkBehaviour, IInteractable, IPromptSource
         transform.position = new Vector3(pos.x, pos.y, transform.position.z);
         transform.rotation = _baseRotation;   // chạm barrier cũng không xoay
         //if (_rb != null) { _rb.position = pos; _rb.angularVelocity = 0f; _rb.linearVelocity = Vector2.zero; }   // giữ collider khớp vị trí xe
+    }
+
+    // ── Animation (mọi máy): đọc tốc độ từ vị trí hiển thị của xe ────────────
+    private Vector2 _speedLastPos;
+    private bool _speedInit;
+    private float _speed;
+    private bool _animMoving;
+    private readonly Dictionary<int, AnimatorControllerParameterType> _animParams = new Dictionary<int, AnimatorControllerParameterType>();
+
+    private void BindAnimator()
+    {
+        _animParams.Clear();
+        if (animator == null || animator.runtimeAnimatorController == null) return;
+        foreach (AnimatorControllerParameter ap in animator.parameters) _animParams[ap.nameHash] = ap.type;
+    }
+
+    private bool HasParam(string name, AnimatorControllerParameterType type)
+    {
+        return !string.IsNullOrEmpty(name) && _animParams.TryGetValue(Animator.StringToHash(name), out var t) && t == type;
+    }
+
+    private void SetBool(string name, bool v) { if (HasParam(name, AnimatorControllerParameterType.Bool)) animator.SetBool(name, v); }
+    private void SetFloat(string name, float v) { if (HasParam(name, AnimatorControllerParameterType.Float)) animator.SetFloat(name, v); }
+    private void Fire(string name) { if (HasParam(name, AnimatorControllerParameterType.Trigger)) animator.SetTrigger(name); }
+
+    private void UpdateSpeed(float dt)
+    {
+        Vector2 p = transform.position;
+        if (!_speedInit) { _speedLastPos = p; _speedInit = true; }
+        if (dt > 0.0001f)
+        {
+            float raw = (p - _speedLastPos).magnitude / dt;
+            _speed = Mathf.Lerp(_speed, raw, 1f - Mathf.Exp(-15f * dt));
+        }
+        _speedLastPos = p;
+    }
+
+    private void UpdateAnimation(bool driven)
+    {
+        if (animator == null) return;
+        if (_animParams.Count == 0) BindAnimator();
+
+        // Có độ trễ: bắt đầu chạy khi >= ngưỡng, dừng khi < nửa ngưỡng
+        bool moving = driven && (_animMoving ? _speed >= animMoveSpeed * 0.5f : _speed >= animMoveSpeed);
+        if (moving != _animMoving)
+        {
+            _animMoving = moving;
+            Fire(moving ? startTrigger : stopTrigger);
+        }
+
+        SetBool(movingParam, moving);
+        SetBool(occupiedParam, driven || Passenger != null);
+        SetBool(drivenParam, driven);
+        SetFloat(speedParam, _speed);
+        SetFloat(speedRatioParam, Mathf.Clamp01(_speed / Mathf.Max(maxSpeed, 0.01f)));
     }
 
     private void LateUpdate()
@@ -269,7 +343,9 @@ public class Vehicle : NetworkBehaviour, IInteractable, IPromptSource
         ls.x = FacingRight ? Mathf.Abs(ls.x) : -Mathf.Abs(ls.x);
         flip.localScale = ls;
 
+        UpdateSpeed(Time.deltaTime);
         UpdateMoveSound(d != null);
+        UpdateAnimation(d != null);
     }
 
     // Âm thanh di chuyển (mọi máy): tốc độ lấy từ vị trí hiển thị của xe nên khớp với những gì người chơi nhìn thấy
@@ -277,16 +353,7 @@ public class Vehicle : NetworkBehaviour, IInteractable, IPromptSource
     {
         if (!hasMoveSound || moveSound == null) return;
 
-        Vector2 p = transform.position;
-        float dt = Time.deltaTime;
-        if (!_soundInit) { _soundLastPos = p; _soundInit = true; }
-        if (dt > 0.0001f)
-        {
-            float raw = (p - _soundLastPos).magnitude / dt;
-            _soundSpeed = Mathf.Lerp(_soundSpeed, raw, 1f - Mathf.Exp(-15f * dt));
-        }
-        _soundLastPos = p;
-
+        _soundSpeed = _speed;
         bool moving = driven && _soundSpeed > soundMinSpeed;
         if (moving)
         {

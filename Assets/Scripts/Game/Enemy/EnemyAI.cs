@@ -57,7 +57,8 @@ public class EnemyAI : NetworkBehaviour, IStunnable
     {
         Transform detectedPlayer = null;
         float minDistance = Mathf.Infinity;
-        foreach (Transform player in GameObject.Find("Players").transform)
+        if (Game.g_players == null) return null;
+        foreach (Transform player in Game.g_players.transform)
         {
             UnityEngine.Vector2 dirToPlayer = (player.position - transform.position).normalized;
             float distanceToPlayer = UnityEngine.Vector2.Distance(transform.position, player.position);

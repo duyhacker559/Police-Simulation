@@ -22,6 +22,9 @@ public class NpcSpawner : MonoBehaviour
     [Tooltip("Các NpcData (thuộc tính NPC) có thể spawn. Weight lấy từ NpcData.GetWeight(loop): loop càng cao, loại khó càng dễ ra. Trống = tự dùng mọi NpcData trong Resources/Add/Npc")]
     public List<NpcData> population = new List<NpcData>();
     public List<BoxCollider2D> zones = new List<BoxCollider2D>();
+    [Tooltip("Khi vào game, tự thêm NPC zone của mọi District trong scene vào `zones` (chỉ thêm cái còn thiếu, không đổi chỉ số zone cũ). " +
+             "Nhờ vậy chỉ cần gán zone vào District, không phải thêm lần nữa ở đây")]
+    public bool collectZonesFromDistricts = true;
     [Header("Nodes (điểm đi dạo / chạy trốn của NPC)")]
     [Tooltip("Đặt các Transform rải trên map. Dùng menu ⋮ → Collect Nodes From Children để gom các object con.")]
     public List<Transform> nodes = new List<Transform>();
@@ -33,6 +36,11 @@ public class NpcSpawner : MonoBehaviour
     public float interval = 3f;
     [Tooltip("Tối đa spawn trong 1 lần kiểm tra (0 = bù đủ ngay)")]
     public int maxSpawnPerCheck = 0;
+    [Tooltip("Số NPC tối đa spawn trong MỖI frame (0 = không giới hạn). Spawn dồn cả chục NPC trong một frame gây giật; chia ra nhiều frame thì mượt hơn")]
+    [Min(0)] public int spawnsPerFrame = 1;
+
+    private struct PendingSpawn { public int zone; public District district; }   // district null = NPC chung
+    private readonly List<PendingSpawn> _queue = new List<PendingSpawn>();
 
     [Header("Danh tính NPC (giới tính → tên + trang phục lấy từ NpcGenderProfile ở Resources/Add/NpcGender)")]
     [Tooltip("Chỉ dùng khi giới tính được chọn không có NpcNameList riêng")]
@@ -80,6 +88,33 @@ public class NpcSpawner : MonoBehaviour
     private int _pendingZone = -1;
 
     private void Awake() { Instance = this; }
+
+    // Start (không phải Awake): lúc này mọi District đã OnEnable và tự đăng ký vào District.All
+    private void Start()
+    {
+        if (collectZonesFromDistricts) MergeDistrictZones();
+    }
+
+    /// <summary>
+    /// Thêm NPC zone của mọi District đang bật vào `zones` nếu chưa có. Chỉ nối thêm vào cuối nên chỉ số các zone cũ
+    /// (DailyTask.npcZone, MinorCase District = Any) không bị lệch. Trả về số zone vừa thêm.
+    /// </summary>
+    public int MergeDistrictZones()
+    {
+        int added = 0;
+        foreach (District d in District.All)
+        {
+            if (d == null) continue;
+            foreach (BoxCollider2D z in d.npcZones)
+            {
+                if (z == null || zones.Contains(z)) continue;
+                zones.Add(z);
+                added++;
+            }
+        }
+        if (added > 0) Debug.Log($"[NpcSpawner] Đã thêm {added} NPC zone từ District vào zones (tổng {zones.Count}).");
+        return added;
+    }
     private void OnDestroy() { if (Instance == this) Instance = null; }
 
     public bool HasNodes
@@ -316,33 +351,127 @@ public class NpcSpawner : MonoBehaviour
         if (gm == null || gm.Runner == null || !gm.Runner.IsServer || HostMigrationManager.IsResuming) return;
         if (zones.Count == 0) return;
 
+        DrainSpawnQueue();
+
         _timer -= Time.deltaTime;
         if (_timer > 0f) return;
         _timer = interval;
 
-        // Thiếu bao nhiêu NPC so với số cần có thì spawn bù bấy nhiêu
-        int missing = DesiredCount - Npc.All.Count;
+        EnqueueMissing(DayNightCycle2D.LoopCount);
+    }
+
+    /// <summary>Mỗi frame spawn tối đa `spawnsPerFrame` NPC trong hàng đợi.</summary>
+    private void DrainSpawnQueue()
+    {
+        if (_queue.Count == 0) return;
+
+        int loop = DayNightCycle2D.LoopCount;
+        int budget = spawnsPerFrame > 0 ? spawnsPerFrame : int.MaxValue;
+        while (_queue.Count > 0 && budget > 0)
+        {
+            PendingSpawn p = _queue[0];
+            _queue.RemoveAt(0);
+            budget--;
+            if (!SpawnAmbient(p.zone, loop)) { _queue.Clear(); return; }   // hết NpcData để spawn
+        }
+    }
+
+    private int QueuedFor(District d)
+    {
+        int count = 0;
+        foreach (PendingSpawn p in _queue) if (p.district == d) count++;
+        return count;
+    }
+
+    /// <summary>Tính số NPC còn thiếu (đã trừ phần đang chờ trong hàng đợi) rồi xếp vào hàng đợi; DrainSpawnQueue spawn dần.</summary>
+    private void EnqueueMissing(int loop)
+    {
+        // 1) Khu có npcTarget > 0 tự giữ số NPC thường của riêng nó (District.npcTarget)
+        bool anyManaged = false;
+        foreach (District d in District.All)
+        {
+            if (d == null || !d.ManagesNpcs) continue;
+            anyManaged = true;
+
+            int have = 0;
+            foreach (Npc n in Npc.All)
+                if (n != null && d.HasNpcZone(ZoneCollider(n.ZoneIndex))) have++;
+
+            int missingHere = d.DesiredNpcCount(loop) - have - QueuedFor(d);
+            if (maxSpawnPerCheck > 0) missingHere = Mathf.Min(missingHere, maxSpawnPerCheck);
+
+            for (int i = 0; i < missingHere; i++)
+            {
+                int zi = zones.IndexOf(d.RandomNpcZone());
+                if (zi < 0) break;   // khu chưa có NPC zone nào nằm trong NpcSpawner.zones
+                _queue.Add(new PendingSpawn { zone = zi, district = d });
+            }
+        }
+
+        // 2) NPC chung: không có khu nào quản lý → như cũ (đếm mọi NPC, spawn ở mọi zone).
+        //    Có khu quản lý → chỉ đếm NPC ngoài các khu đó và chỉ spawn ở zone ngoài các khu đó.
+        int existing = Npc.All.Count;
+        List<int> open = null;
+        if (anyManaged)
+        {
+            existing = 0;
+            foreach (Npc n in Npc.All)
+                if (n != null && !IsInManagedDistrict(n.ZoneIndex)) existing++;
+
+            open = new List<int>();
+            for (int i = 0; i < zones.Count; i++)
+                if (zones[i] != null && !IsInManagedDistrict(i)) open.Add(i);
+            if (open.Count == 0) return;   // mọi zone đều thuộc khu có quản lý
+        }
+
+        // Thiếu bao nhiêu NPC so với số cần có thì xếp hàng spawn bù bấy nhiêu
+        int missing = DesiredCount - existing - QueuedFor(null);
         if (missing <= 0) return;
         if (maxSpawnPerCheck > 0) missing = Mathf.Min(missing, maxSpawnPerCheck);
 
-        int loop = DayNightCycle2D.LoopCount;
         for (int i = 0; i < missing; i++)
         {
-            NpcData data = PickData(loop);
-            if (data == null) return;
-
-            int zoneIndex = Random.Range(0, zones.Count);
-            BoxCollider2D zone = zones[zoneIndex];
-            if (zone == null) continue;
-            Vector2 p = DayNightCycle2D.GetRandomPositionInBarrier(zone, new Vector2(0.2f, 0.2f));
-            if (NavMesh.SamplePosition(new Vector3(p.x, p.y, 0f), out NavMeshHit hit, 3f, NavMesh.AllAreas))
-                p = hit.position;
-
-            // NPC spawn ra luôn vô tội; zone được truyền qua _pendingZone (SpawnNpc chạy đồng bộ)
-            _pendingZone = zoneIndex;
-            GameManager.SpawnNpc(data.ID, p, null, null);
-            _pendingZone = -1;
+            int zoneIndex = open != null ? open[Random.Range(0, open.Count)] : Random.Range(0, zones.Count);
+            _queue.Add(new PendingSpawn { zone = zoneIndex, district = null });
         }
+    }
+
+    private BoxCollider2D ZoneCollider(int zoneIndex)
+    {
+        return (zoneIndex >= 0 && zoneIndex < zones.Count) ? zones[zoneIndex] : null;
+    }
+
+    /// <summary>Zone này thuộc một khu có tự quản lý số NPC (District.npcTarget &gt; 0) không.</summary>
+    private bool IsInManagedDistrict(int zoneIndex)
+    {
+        BoxCollider2D z = ZoneCollider(zoneIndex);
+        if (z == null) return false;
+        foreach (District d in District.All)
+            if (d != null && d.ManagesNpcs && d.HasNpcZone(z)) return true;
+        return false;
+    }
+
+    /// <summary>
+    /// Spawn một NPC thường (vô tội) ở zone `zoneIndex`. Trả về false khi không còn NpcData nào để spawn (dừng cả đợt);
+    /// zone null thì bỏ qua và trả về true.
+    /// </summary>
+    private bool SpawnAmbient(int zoneIndex, int loop)
+    {
+        NpcData data = PickData(loop);
+        if (data == null) return false;
+
+        BoxCollider2D zone = ZoneCollider(zoneIndex);
+        if (zone == null) return true;
+
+        Vector2 p = DayNightCycle2D.GetRandomPositionInBarrier(zone, new Vector2(0.2f, 0.2f));
+        if (NavMesh.SamplePosition(new Vector3(p.x, p.y, 0f), out NavMeshHit hit, 3f, NavMesh.AllAreas))
+            p = hit.position;
+
+        // NPC spawn ra luôn vô tội; zone được truyền qua _pendingZone (SpawnNpc chạy đồng bộ)
+        _pendingZone = zoneIndex;
+        GameManager.SpawnNpc(data.ID, p, null, null);
+        _pendingZone = -1;
+        return true;
     }
 
     /// <summary>
