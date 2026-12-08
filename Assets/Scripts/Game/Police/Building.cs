@@ -122,8 +122,31 @@ public class Building : NetworkBehaviour, IInteractable
         PromptSystem.Register(_inspectPrompt);
         _dispensePrompt = new DispensePrompt(this);
         PromptSystem.Register(_dispensePrompt);
+        SetupGlow();
 
         if (Object.HasStateAuthority && !HostMigrationManager.IsResuming) ApplyLevelStats();
+    }
+
+    // ── Highlight (vòng sáng khi tới gần / là mục tiêu prompt gần nhất) ─────────
+    private PromptGlow _glow;
+
+    /// <summary>Tạo vòng sáng dùng chung cho mọi prompt của building (nâng cấp / Inspect / Dispense), cỡ theo sprite để bao trọn building.</summary>
+    private void SetupGlow()
+    {
+        if (_glow != null) return;
+        _glow = PromptGlow.Ensure(gameObject);
+
+        float size = 0f;
+        if (sprites != null)
+            foreach (SpriteRenderer sr in sprites)
+                if (sr != null) size = Mathf.Max(size, sr.bounds.size.x, sr.bounds.size.y);
+        if (size > 0f) _glow.diameter = Mathf.Max(_glow.diameter, size * 1.1f);
+    }
+
+    private void SetHighlight(bool on)
+    {
+        if (_glow == null) SetupGlow();
+        _glow.SetVisible(on);
     }
 
     public override void Despawned(NetworkRunner runner, bool hasState) { Cleanup(); }
@@ -421,7 +444,7 @@ public class Building : NetworkBehaviour, IInteractable
         }
 
         public void OnPromptNear(bool near) { }
-        public void OnPromptHighlight(bool on) { }
+        public void OnPromptHighlight(bool on) { if (!Dead) _b.SetHighlight(on); }
     }
 
     // ── Prompt Inspect (cùng nhóm "building" với prompt nâng cấp) ───────────
@@ -449,6 +472,6 @@ public class Building : NetworkBehaviour, IInteractable
         }
 
         public void OnPromptNear(bool near) { }
-        public void OnPromptHighlight(bool on) { }
+        public void OnPromptHighlight(bool on) { if (!Dead) _b.SetHighlight(on); }
     }
 }
