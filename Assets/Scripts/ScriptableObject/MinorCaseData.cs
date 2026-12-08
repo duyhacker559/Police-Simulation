@@ -13,7 +13,9 @@ public enum MinorCaseSubType
     Pursuit,      // Truy bắt: một hoặc nhiều NPC bị truy nã bỏ chạy, đội phải bắt và nộp ở đồn
     Contraband,   // Tịch thu hàng cấm: hàng cấm rải ngoài thế giới, đội nhặt (tịch thu) cho đủ số lượng
     Brawl,        // Ẩu đả: nhóm NPC lao vào đánh nhau, đội phải khống chế (bắt / hạ gục) hết
-    Obtain        // Xin item: NPC nhờ đưa một item (tạo tự động khi chat "Need any help?", KHÔNG dùng trong DailyTask)
+    Obtain,       // Xin item: NPC nhờ đưa một item (tạo tự động khi chat "Need any help?", KHÔNG dùng trong DailyTask)
+    Vandalism,    // Phá hoại: NPC lao vào đập một Building (mỗi sát thương làm mất uy tín); đội khống chế hết kẻ phá hoại. Inspect building để lấy item liên quan
+    AtmRobbery    // Cướp ATM: băng cướp phá ATM, hết thời gian thì cuỗm tiền bỏ chạy; đội phải bắt và nộp ở đồn. Inspect ATM để lấy item liên quan
 }
 
 /// <summary>Cách vụ án hiện mục tiêu trên minimap (xem MapMarkers).</summary>
@@ -91,6 +93,28 @@ public class MinorCaseData
 
     [Tooltip("Contraband (khi District = Any): chỉ số trong DayNightCycle2D.zoneGroups — hàng cấm rải trong ItemZone của zone group này")]
     public int zoneGroup = 0;
+
+    // ── Building (Vandalism / AtmRobbery) ────────────────────────
+    [Tooltip("Vandalism: bật = phá building bất kỳ; tắt = chỉ phá loại Building Sub Type bên dưới. AtmRobbery luôn nhắm ATM, bỏ qua field này")]
+    public bool anyBuilding = true;
+
+    [Tooltip("Vandalism (khi Any Building tắt): loại building bị phá (Camera, Vendor, Storage...)")]
+    public BuildingSubType buildingSubType = BuildingSubType.Camera;
+
+    [Tooltip("Item xuất ra khi người chơi Inspect building của vụ án (bốc ngẫu nhiên theo weight). Trống = building không cho Inspect")]
+    public ItemGroup buildingItems;
+
+    [Tooltip("Số món bốc từ Building Items mỗi lần Inspect")]
+    [Min(1)] public int buildingItemAmount = 1;
+
+    [Tooltip("Vandalism: bật = kẻ phá hoại liên tục quay lại đập building tới khi bị khống chế. Tắt: chỉ lao vào một lần")]
+    public bool keepAttacking = true;
+
+    [Tooltip("AtmRobbery: số GIÂY (thực) từ lúc bắt đầu phá ATM tới khi cướp xong và bỏ chạy. Đội khống chế hết băng cướp trước đó thì ATM an toàn")]
+    [Min(1f)] public float robSeconds = 30f;
+
+    [Tooltip("AtmRobbery: uy tín bị trừ ngay khi ATM bị cướp xong (ngoài uy tín mất do ATM bị đập)")]
+    [Min(0)] public int robbedReputationPenalty = 5;
 
     /// <summary>Số lượng thực tế: amount (× số người chơi nếu bật scaleWithPlayers), không nhỏ hơn `min`.</summary>
     public int ScaledAmount(int min)

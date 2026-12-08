@@ -27,6 +27,12 @@ public class MinorCaseHUD : MonoBehaviour
     [SerializeField] string contrabandFormat = "{title}  {done}/{total} confiscated";
     [SerializeField] string brawlFormat = "{title}  {done}/{total} subdued";
     [SerializeField] string obtainFormat = "{title}  {done}/{total} delivered";
+    [SerializeField] string vandalismFormat = "{title}  {done}/{total} stopped";
+    [SerializeField] string atmRobberyFormat = "{title}  {done}/{total} caught";
+    [Tooltip("Sự cố: dân thường đã gục, cần đưa tới trạm y tế")]
+    [SerializeField] string injuredFormat = "{title}  {total} to rescue";
+    [Tooltip("Sự cố: dân thường bị tấn công khi đội ở xa, cần tới xem")]
+    [SerializeField] string attackedFormat = "{title}  {total} to check on";
     [Tooltip("Nối thêm vào cuối dòng khi vụ án có giới hạn thời gian. Token: {time}")]
     [SerializeField] string timeFormat = "  [{time}]";
     [Tooltip("Tối đa số vụ án hiển thị cùng lúc")]
@@ -78,7 +84,18 @@ public class MinorCaseHUD : MonoBehaviour
             if (!active) continue;
 
             Entry e = entries[i];
-            string fmt = e.type == 1 ? contrabandFormat : e.type == 2 ? brawlFormat : e.type == 3 ? obtainFormat : pursuitFormat;
+            string fmt;
+            switch (e.type)
+            {
+                case 1:  fmt = contrabandFormat; break;
+                case 2:  fmt = brawlFormat; break;
+                case 3:  fmt = obtainFormat; break;
+                case 4:  fmt = vandalismFormat; break;
+                case 5:  fmt = atmRobberyFormat; break;
+                case 6:  fmt = injuredFormat; break;
+                case 7:  fmt = attackedFormat; break;
+                default: fmt = pursuitFormat; break;
+            }
             string text = fmt.Replace("{title}", e.title)
                              .Replace("{done}", e.done.ToString())
                              .Replace("{total}", e.total.ToString())

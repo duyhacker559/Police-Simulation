@@ -222,7 +222,7 @@ public static class AdminCommands
             }
             case AdminCmd.DestroyAllBuildings:
                 foreach (Building b in Building.All.ToArray())
-                    if (b != null) b.GetComponent<HealthSystem>().TakeDamage(1000000);
+                    if (b != null) b.AdminCollapse();
                 return "All buildings destroyed";
 
             // ── Teleport ────────────────────────────────────────────

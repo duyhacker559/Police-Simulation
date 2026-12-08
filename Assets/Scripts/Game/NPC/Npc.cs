@@ -697,11 +697,24 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
         var cfg = ReputationSystem.Config;
         witnessTimer = cfg.witnessInterval;
 
+        // Đã bị phát hiện / đã báo sự cố rồi → KHÔNG trừ lặp lại (marker + nhiệm vụ đang theo dõi)
+        if (IsCriminal ? _bodyPenalized : MinorCaseSystem.HasIncident(this)) return;
+
         if (IsPoliceNear(cfg.policeSafeRadius)) return;
         if (!HasWitness(cfg.witnessRadius)) return;
 
         ReputationSystem.Add(-cfg.witnessPenalty, "Someone saw an injured citizen");
+
+        if (IsCriminal) { _bodyPenalized = true; return; }   // tội phạm đã có marker của vụ án
+        MinorCaseSystem.ReportIncident(this, true,
+            $"Someone saw an injured citizen! -{cfg.witnessPenalty} reputation. Marked on the map — take them to the infirmary.");
     }
+
+    // Tội phạm gục bị phát hiện: chỉ trừ một lần (reset khi hết gục). Dân thường dùng MinorCaseSystem.HasIncident
+    private bool _bodyPenalized;
+
+    /// <summary>Có người chơi (còn đứng được) trong bán kính `radius` quanh NPC không.</summary>
+    public bool HasPlayerNear(float radius) => IsPoliceNear(radius);
 
     private bool IsPoliceNear(float radius)
     {
@@ -749,7 +762,8 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
         if (s != NpcState.Aggro) { aggroTarget = null; TargetsBuilding = false; }
         if (s != NpcState.Aggro) WeaponDrawn = false;
 
-        if (s == NpcState.Down) OnEnterDown();
+        if (old == NpcState.Down && s != NpcState.Down) _bodyPenalized = false;
+        if (s == NpcState.Down) { MinorCaseSystem.MarkInjured(this); OnEnterDown(); }
     }
 
     private void OnEnterDown()
@@ -801,6 +815,18 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
         if (!IsCriminal && info.attackerFaction.Overlaps(TargetMask.Player))
             ReputationSystem.Add(-data.hitPenalty, "Hit a civilian", info.attacker);
 
+        // Bị tấn công (không phải do đội) mà không có ai của đội ở gần → trừ uy tín MỘT lần, hiện marker + nhiệm vụ
+        if (!IsCriminal && !info.attackerFaction.Overlaps(TargetMask.Player) && !MinorCaseSystem.HasIncident(this))
+        {
+            var cfg = ReputationSystem.Config;
+            if (!IsPoliceNear(cfg.attackedFarRadius))
+            {
+                ReputationSystem.Add(-cfg.attackedFarPenalty, "Citizen attacked out of reach");
+                MinorCaseSystem.ReportIncident(this, false,
+                    $"A citizen is being attacked and nobody is nearby! -{cfg.attackedFarPenalty} reputation. Marked on the map.");
+            }
+        }
+
         // Vũ khí làm giảm độ gan dạ → dễ đầu hàng/bỏ chạy hơn
         if (startBravery < 0f) startBravery = Bravery;
         if (info.moraleDamage > 0f) Bravery = Mathf.Clamp01(Bravery - info.moraleDamage);
@@ -850,6 +876,19 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
 
         HealthSystem target = opponent.GetComponent<HealthSystem>();
         if (target == null || target.CurrentHealth <= 0f) return;
+
+        if (State == NpcState.Talking) EndTalking("");
+        StartAggro(target);
+    }
+
+    /// <summary>Host (MinorCaseSystem): NPC lao vào đập `b` (Vandalism / AtmRobbery). Bỏ qua nếu NPC đang Surrender / Down / bị mang.</summary>
+    public void Vandalize(Building b)
+    {
+        if (!Object.HasStateAuthority || data == null || b == null) return;
+        if (State == NpcState.Down || State == NpcState.Surrender || CarrierId.IsValid) return;
+
+        HealthSystem target = b.GetComponent<HealthSystem>();
+        if (target == null) return;
 
         if (State == NpcState.Talking) EndTalking("");
         StartAggro(target);

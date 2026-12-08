@@ -12,6 +12,8 @@ public static class MinorCaseEditor
     private static readonly Color PursuitColor    = new Color(0.95f, 0.55f, 0.35f);
     private static readonly Color ContrabandColor = new Color(0.55f, 0.85f, 0.55f);
     private static readonly Color BrawlColor      = new Color(0.90f, 0.40f, 0.60f);
+    private static readonly Color VandalismColor  = new Color(0.55f, 0.65f, 0.95f);
+    private static readonly Color AtmColor        = new Color(0.95f, 0.85f, 0.30f);
 
     public static Color ColorOf(MinorCaseSubType t)
     {
@@ -19,6 +21,8 @@ public static class MinorCaseEditor
         {
             case MinorCaseSubType.Pursuit:    return PursuitColor;
             case MinorCaseSubType.Contraband: return ContrabandColor;
+            case MinorCaseSubType.Vandalism:  return VandalismColor;
+            case MinorCaseSubType.AtmRobbery: return AtmColor;
             default:                          return BrawlColor;
         }
     }
@@ -39,6 +43,10 @@ public static class MinorCaseEditor
                 return "Tịch thu hàng cấm: bốc ngẫu nhiên theo weight từ Contraband Group và rải trong ItemZone của khu / zone group. Xong khi đội nhặt (tịch thu) đủ số lượng. Hết giờ: hàng bị tẩu tán.";
             case MinorCaseSubType.Obtain:
                 return "Xin item: KHÔNG dùng trong DailyTask. Vụ này do NPC tự tạo khi người chơi hỏi \"Need any help?\" (cấu hình ở NpcData ▸ Side Quest).";
+            case MinorCaseSubType.Vandalism:
+                return "Phá hoại: spawn kẻ phá hoại cạnh một Building (lọc theo loại: Camera / Vendor / Storage...). Chúng đập building → mỗi sát thương làm mất uy tín (xem ReputationConfig). Xong khi TẤT CẢ bị khống chế. Inspect building (phím X) để lấy item trong Building Items. Hết giờ: chúng bỏ đi.";
+            case MinorCaseSubType.AtmRobbery:
+                return "Cướp ATM: băng cướp phá một Building loại ATM. Sau Rob Seconds mà chưa bị khống chế hết thì ATM bị cướp (trừ uy tín) và số còn lại bỏ chạy — phải bắt và nộp ở đồn. Inspect ATM để lấy item trong Building Items. Hết giờ: kẻ còn lại trốn thoát.";
             default:
                 return "Ẩu đả: spawn nhóm NPC đứng gần nhau và đánh nhau liên tục. Xong khi TẤT CẢ đã bị khống chế (bắt / hạ gục / đang bị mang). Hết giờ: nhóm giải tán.";
         }
@@ -50,6 +58,8 @@ public static class MinorCaseEditor
         {
             case MinorCaseSubType.Pursuit:    return "Suspects";
             case MinorCaseSubType.Contraband: return "Contraband Amount";
+            case MinorCaseSubType.Vandalism:  return "Vandals";
+            case MinorCaseSubType.AtmRobbery: return "Robbers";
             default:                          return "Brawlers (min 2)";
         }
     }
@@ -128,6 +138,34 @@ public static class MinorCaseEditor
                 EditorGUILayout.PropertyField(mc.FindPropertyRelative("npcData"), new GUIContent("NPC Data (trống = random)"));
                 if (!byDistrict) EditorGUILayout.PropertyField(mc.FindPropertyRelative("npcZone"), new GUIContent("NPC Zone (-1 = random)"));
                 break;
+
+            case MinorCaseSubType.Vandalism:
+            case MinorCaseSubType.AtmRobbery:
+                EditorGUILayout.PropertyField(mc.FindPropertyRelative("npcData"), new GUIContent("NPC Data (trống = random, cần weapon)"));
+                if (!byDistrict) EditorGUILayout.PropertyField(mc.FindPropertyRelative("npcZone"), new GUIContent("NPC Zone (-1 = random)"));
+
+                if (st == MinorCaseSubType.Vandalism)
+                {
+                    SerializedProperty any = mc.FindPropertyRelative("anyBuilding");
+                    EditorGUILayout.PropertyField(any, new GUIContent("Any Building", "Tắt = chỉ phá loại building chọn bên dưới"));
+                    if (!any.boolValue)
+                    {
+                        EditorGUI.indentLevel++;
+                        EditorGUILayout.PropertyField(mc.FindPropertyRelative("buildingSubType"), new GUIContent("Building Sub Type"));
+                        EditorGUI.indentLevel--;
+                    }
+                    EditorGUILayout.PropertyField(mc.FindPropertyRelative("keepAttacking"), new GUIContent("Keep Attacking"));
+                }
+                else
+                {
+                    EditorGUILayout.PropertyField(mc.FindPropertyRelative("robSeconds"), new GUIContent("Rob Seconds (real time)"));
+                    EditorGUILayout.PropertyField(mc.FindPropertyRelative("robbedReputationPenalty"), new GUIContent("Robbed Reputation Penalty"));
+                }
+
+                EditorGUILayout.PropertyField(mc.FindPropertyRelative("buildingItems"), new GUIContent("Building Items (Inspect, item + weight)"));
+                if (mc.FindPropertyRelative("buildingItems").objectReferenceValue != null)
+                    EditorGUILayout.PropertyField(mc.FindPropertyRelative("buildingItemAmount"), new GUIContent("Items per Inspect"));
+                break;
         }
     }
 
@@ -147,6 +185,20 @@ public static class MinorCaseEditor
                 }
                 else if (item.objectReferenceValue == null)
                     EditorGUILayout.HelpBox("Chưa gán Contraband Group — vụ án sẽ không spawn gì.", MessageType.Warning);
+                break;
+
+            case MinorCaseSubType.Vandalism:
+            case MinorCaseSubType.AtmRobbery:
+                SerializedProperty vn = mc.FindPropertyRelative("npcData");
+                if (vn.objectReferenceValue is NpcData vd && vd.weapon == null)
+                    EditorGUILayout.HelpBox("NPC Data này không có weapon — NPC sẽ chạy tới building nhưng không gây sát thương (không mất uy tín).", MessageType.Warning);
+                else if (vn.objectReferenceValue == null)
+                    EditorGUILayout.HelpBox("Trống → NPC random theo weight; loại không có weapon sẽ không đập được building.", MessageType.Info);
+                if (!(mc.FindPropertyRelative("buildingItems").objectReferenceValue is ItemGroup))
+                    EditorGUILayout.HelpBox("Chưa gán Building Items — building của vụ án sẽ không cho Inspect.", MessageType.Info);
+                EditorGUILayout.HelpBox(st == MinorCaseSubType.AtmRobbery
+                    ? "Scene cần ít nhất một Building có Sub Type = ATM."
+                    : "Scene cần Building đúng loại đã chọn (hoặc bất kỳ nếu bật Any Building).", MessageType.None);
                 break;
 
             case MinorCaseSubType.Brawl:
@@ -184,6 +236,13 @@ public static class MinorCaseEditor
         mc.FindPropertyRelative("contrabandGroup").objectReferenceValue = null;
         mc.FindPropertyRelative("contrabandItem").objectReferenceValue = null;
         mc.FindPropertyRelative("zoneGroup").intValue = 0;
+        mc.FindPropertyRelative("anyBuilding").boolValue = true;
+        mc.FindPropertyRelative("buildingSubType").enumValueIndex = (int)BuildingSubType.Camera;
+        mc.FindPropertyRelative("buildingItems").objectReferenceValue = null;
+        mc.FindPropertyRelative("buildingItemAmount").intValue = 1;
+        mc.FindPropertyRelative("keepAttacking").boolValue = true;
+        mc.FindPropertyRelative("robSeconds").floatValue = 30f;
+        mc.FindPropertyRelative("robbedReputationPenalty").intValue = 5;
     }
 }
 #endif

@@ -229,6 +229,14 @@ public class DayNightCycle2D : NetworkBehaviour
                 MinorCaseSystem.StartBrawl(mc);
                 break;
 
+            case MinorCaseSubType.Vandalism:
+                MinorCaseSystem.StartVandalism(mc);
+                break;
+
+            case MinorCaseSubType.AtmRobbery:
+                MinorCaseSystem.StartAtmRobbery(mc);
+                break;
+
             case MinorCaseSubType.Obtain:
                 Debug.LogWarning($"[DayNightCycle2D] Minor Case '{mc.CaseTitle}' (Obtain) không dùng trong DailyTask — NPC tự tạo khi người chơi chat \"Need any help?\" (cấu hình ở NpcData ▸ Side Quest).");
                 break;

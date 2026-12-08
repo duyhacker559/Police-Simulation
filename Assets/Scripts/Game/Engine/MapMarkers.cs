@@ -9,7 +9,8 @@ public enum MapMarkerStyle : byte
     Suspect,       // nghi phạm / NPC bị truy nã
     Item,          // vật phẩm / hàng cấm
     Danger,        // nguy hiểm (ẩu đả...)
-    Destination    // nơi cần đến (đồn cảnh sát...)
+    Destination,   // nơi cần đến (đồn cảnh sát...)
+    Base           // căn cứ của đội: marker cố định, luôn hiện (xanh dương, nhỏ) — tự dựng, không dùng ô marker
 }
 
 /// <summary>Một ô marker được replicate. id = 0 là ô trống.</summary>
@@ -70,7 +71,15 @@ public class MapMarkers : NetworkBehaviour
     [Tooltip("Nhấp nháy nhẹ cho marker trong vùng nhìn")]
     public bool pulse = true;
 
-    [Header("Style (trống = màu mặc định, hình tròn)")]
+    [Header("Base (marker căn cứ — luôn hiện trên minimap, mọi máy tự dựng, không tốn ô marker)")]
+    [Tooltip("Bật: luôn có một marker chỉ về căn cứ")]
+    public bool showBase = true;
+    [Tooltip("Vị trí căn cứ. Trống = tự tìm DropOffZone loại PoliceStation")]
+    public Transform baseTarget;
+    [Tooltip("Kích thước marker căn cứ so với marker thường (nhỏ hơn = icon nhỏ)")]
+    [Range(0.2f, 1f)] public float baseScale = 0.6f;
+
+    [Header("Style (trống = màu mặc định, hình tròn). Style Base: gán sprite icon căn cứ / đổi màu tại đây")]
     public List<StyleEntry> styles = new List<StyleEntry>();
 
     // ── Dữ liệu replicate ────────────────────────────────────────────────
@@ -86,7 +95,12 @@ public class MapMarkers : NetworkBehaviour
         public SpriteRenderer sr, outline;
         public MapMarkerStyle style;
         public float phase;
+        public bool isBase;   // marker căn cứ: nhỏ, không nhấp nháy, luôn ghim mép
     }
+
+    private const int BaseId = -1;   // khoá trong `visuals` (id marker thật luôn > 0)
+    private DropOffZone _baseZone;
+    private float _baseRetry;
 
     private readonly Dictionary<int, Visual> visuals = new Dictionary<int, Visual>();
     private readonly HashSet<int> seen = new HashSet<int>();
@@ -246,6 +260,8 @@ public class MapMarkers : NetworkBehaviour
             Place(v, cam, pos);
         }
 
+        UpdateBaseMarker(cam);
+
         // Dọn visual của marker đã bị xoá
         removeBuffer.Clear();
         foreach (KeyValuePair<int, Visual> kv in visuals)
@@ -255,6 +271,33 @@ public class MapMarkers : NetworkBehaviour
             if (visuals[id].go != null) Destroy(visuals[id].go);
             visuals.Remove(id);
         }
+    }
+
+    /// <summary>Marker căn cứ: cục bộ trên mỗi máy, không nằm trong Slots nên MapMarkers.ClearAll không xoá được.</summary>
+    private void UpdateBaseMarker(Camera cam)
+    {
+        if (!showBase) return;
+
+        Vector2 pos;
+        if (baseTarget != null) pos = baseTarget.position;
+        else
+        {
+            if (_baseZone == null)
+            {
+                _baseRetry -= Time.unscaledDeltaTime;
+                if (_baseRetry > 0f) return;
+                _baseRetry = 1f;
+                _baseZone = DropOffZone.FindByType(DropOffZone.ZoneType.PoliceStation);
+                if (_baseZone == null) return;
+            }
+            Collider2D col = _baseZone.GetComponent<Collider2D>();
+            pos = col != null ? (Vector2)col.bounds.center : (Vector2)_baseZone.transform.position;
+        }
+
+        seen.Add(BaseId);   // giữ visual khỏi bị dọn
+        Visual v = GetVisual(BaseId, MapMarkerStyle.Base);
+        v.isBase = true;
+        Place(v, cam, pos);
     }
 
     private bool TryGetPosition(MapMarkerState s, out Vector2 pos)
@@ -369,6 +412,7 @@ public class MapMarkers : NetworkBehaviour
             case MapMarkerStyle.Item:        return new Color(0.45f, 0.95f, 0.45f);
             case MapMarkerStyle.Danger:      return new Color(1f, 0.60f, 0.15f);
             case MapMarkerStyle.Destination: return new Color(0.30f, 0.85f, 1f);
+            case MapMarkerStyle.Base:        return new Color(0.20f, 0.45f, 1f);
             default:                         return new Color(1f, 0.90f, 0.25f);
         }
     }
@@ -382,7 +426,7 @@ public class MapMarkers : NetworkBehaviour
         Vector2 center = cam.transform.position;
         float halfH = cam.orthographicSize;
         float halfW = halfH * cam.aspect;
-        float size = halfH * 2f * markerSize;
+        float size = halfH * 2f * markerSize * (v.isBase ? baseScale : 1f);
 
         float limX = Mathf.Max(0.01f, halfW - size * 0.75f);
         float limY = Mathf.Max(0.01f, halfH - size * 0.75f);
@@ -390,7 +434,7 @@ public class MapMarkers : NetworkBehaviour
         Vector2 d = pos - center;
         bool outside = Mathf.Abs(d.x) > limX || Mathf.Abs(d.y) > limY;
 
-        if (outside && !pinOffscreen) { v.go.SetActive(false); return; }
+        if (outside && !pinOffscreen && !v.isBase) { v.go.SetActive(false); return; }
         v.go.SetActive(true);
 
         Transform tr = v.go.transform;
@@ -403,7 +447,7 @@ public class MapMarkers : NetworkBehaviour
             v.sr.sprite = s;
             v.outline.sprite = s;
 
-            float k = pulse ? 1f + 0.12f * Mathf.Sin(Time.unscaledTime * 4f + v.phase) : 1f;
+            float k = pulse && !v.isBase ? 1f + 0.12f * Mathf.Sin(Time.unscaledTime * 4f + v.phase) : 1f;
             tr.position = new Vector3(pos.x, pos.y, 0f);
             tr.rotation = Quaternion.identity;
             tr.localScale = Vector3.one * size * k;
