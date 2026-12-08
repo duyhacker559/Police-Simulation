@@ -1462,6 +1462,18 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
                 HandleHelp(p);
                 break;
 
+            case 5: // Làm việc giúp NPC để đổi lấy một đầu mối
+                HandleFavorForInfo(p);
+                break;
+
+            case 6: // Đe doạ (tiêu uy tín)
+                HandlePressure(p, false);
+                break;
+
+            case 7: // Dọa tống vào ngục (tiêu nhiều uy tín hơn, hiệu quả hơn)
+                HandlePressure(p, true);
+                break;
+
             default:
                 EndTalking("Conversation ended.");
                 break;
@@ -1499,6 +1511,13 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
                 _requestFulfilled = true;
                 MinorCaseSystem.CompleteObtain(this);
                 Say(p, thanks);
+
+                // Việc này là giá của thông tin: NPC khai ra một đầu mối
+                if (_favorForInfo)
+                {
+                    _favorForInfo = false;
+                    if (CanGiveInfo) RevealClue(p);
+                }
             }
             else Say(p, Fill($"I'm still waiting for {amount}x {want.itemName}."));
             return;
@@ -1513,8 +1532,95 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
         if (valid.Count == 0) { Say(p, Fill(Pick(data.noRequestLines, "I'm fine, thank you."))); return; }
 
         _request = valid[Random.Range(0, valid.Count)];
+        _favorForInfo = false;   // quest xin item thường: không đổi thông tin
         if (!MinorCaseSystem.StartObtain(this, _request)) { Say(p, Fill(Pick(data.noRequestLines, "I'm fine, thank you."))); return; }
         Say(p, FormatRequest(Pick(_request.messages, "I need {itemname}..."), _request));
+    }
+
+    // ── Khai đầu mối bằng "giá": làm việc giúp NPC hoặc tiêu uy tín ─────────
+    private bool _favorForInfo;   // quest Obtain hiện tại là giao dịch lấy thông tin: xong thì NPC khai một đầu mối
+
+    /// <summary>Tội phạm còn đầu mối chưa lộ và chưa bị phát hiện → còn gì để khai.</summary>
+    private bool CanGiveInfo => IsCriminal && !detected && clues.Count > 0;
+
+    /// <summary>NPC khai ra một đầu mối (mặc định ngẫu nhiên): xoá đầu mối ngoài thế giới, nói câu khai, cộng điểm.</summary>
+    private void RevealClue(Player p, ClueState hit = null)
+    {
+        if (clues.Count == 0) return;
+        if (hit == null) hit = clues[Random.Range(0, clues.Count)];
+
+        clues.Remove(hit);
+        if (hit.worldObject.IsValid && Runner.TryFindObject(hit.worldObject, out NetworkObject no)) Runner.Despawn(no);
+
+        Say(p, hit.data.GetAnswer(DisplayName));
+        AddClueScore(hit.data.points, p);   // đủ điểm thì OnDetected lo phần thú nhận
+    }
+
+    /// <summary>Host: người chơi đề nghị "làm việc giúp để đổi lấy thông tin". NPC ra điều kiện (đưa item); đưa đủ thì khai một đầu mối.</summary>
+    private void HandleFavorForInfo(Player p)
+    {
+        if (!IsCriminal) { Say(p, Pick(data.denyLines, "I don't know anything.")); return; }
+        if (!CanGiveInfo) { Say(p, "I've already told you everything I know."); return; }
+
+        // Đang có quest xin item (do "Need any help?" tạo): đổi nó thành giao dịch, đưa item luôn nếu đủ
+        if (MinorCaseSystem.TryGetObtain(this, out Item _, out int _))
+        {
+            _favorForInfo = true;
+            HandleHelp(p);
+            return;
+        }
+
+        var valid = data.itemRequests != null ? data.itemRequests.FindAll(r => r != null && r.item != null) : null;
+        if (valid == null || valid.Count == 0) { Say(p, Fill("I don't need anything from you, officer.")); return; }
+
+        _requestFulfilled = false;   // mỗi đầu mối là một giao dịch mới
+        _request = valid[Random.Range(0, valid.Count)];
+        if (!MinorCaseSystem.StartObtain(this, _request)) { Say(p, "Not now. Come back later."); return; }
+
+        _favorForInfo = true;
+        _helpRoll = 1;
+        Say(p, Fill("Maybe I'll remember something... if you do me a favor. ") +
+               FormatRequest(Pick(_request.messages, "I need {itemname}..."), _request));
+    }
+
+    /// <summary>
+    /// Host: ép khai bằng uy tín. jail = false: Đe doạ; jail = true: dọa tống vào ngục (đắt hơn, dễ khai hơn).
+    /// Tội phạm còn đầu mối: trả uy tín (dù thành công hay không), tỉ lệ khai giảm theo độ lì lợm. Dân thường: không có gì để khai → bị trừ uy tín như đe doạ dân.
+    /// </summary>
+    private void HandlePressure(Player p, bool jail)
+    {
+        ReputationConfig cfg = ReputationSystem.Config;
+
+        if (!IsCriminal)
+        {
+            Say(p, Pick(data.refuseLines, "Leave me alone!"), true);
+            ReputationSystem.Add(-cfg.civilianThreatPenalty * (jail ? 2 : 1),
+                jail ? "Threatened a civilian with jail" : "Threatened a civilian", p);
+            Flee(p.transform.position);
+            return;
+        }
+
+        if (!CanGiveInfo) { Say(p, "I've already told you everything I know."); return; }
+
+        int cost = Mathf.Max(0, jail ? cfg.jailThreatCost : cfg.threatCost);
+        if (ReputationSystem.Value < cost)
+        {
+            Say(p, $"(You need at least {cost} reputation to do that.)");
+            return;
+        }
+
+        ReputationSystem.Add(-cost, jail ? "Threatened a suspect with prison" : "Threatened a suspect", p);
+
+        float chance = Mathf.Clamp01((jail ? cfg.jailThreatChance : cfg.threatChance) - Bravery * cfg.pressureBraveryResist);
+        if (Random.value < chance)
+        {
+            Say(p, jail ? "Not prison, please! Okay, okay, I'll talk..." : "Alright, alright! I'll tell you what I know.");
+            RevealClue(p);
+        }
+        else
+        {
+            Say(p, jail ? "You've got nothing on me. Lock me up, I'm not talking!" : Pick(data.refuseLines, "I'm not telling you anything."));
+        }
     }
 
     // ── Chat offline (chưa có AI) ────────────────────────────────────────────

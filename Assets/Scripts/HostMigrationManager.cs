@@ -18,7 +18,9 @@ using UnityEngine.SceneManagement;
 ///  2. StartGame bằng HostMigrationToken. Fusion chọn 1 client làm host mới.
 ///  3. Host mới spawn lại toàn bộ NetworkObject từ snapshot (HostMigrationResume):
 ///     người chơi, enemy, item, PlayerRegistry... và copy lại state.
-///  4. Dọn Player của người host cũ (không còn ai điều khiển).
+///  4. Dọn Player của người host cũ (không còn ai điều khiển) + dọn PlayerRegistry.
+///  5. Scene Game: đóng lại phòng (không cho người lạ vào giữa ván).
+///  Có timeout cho StartGame; lỗi thì về Menu. Mất kết nối không migrate được thì cũng về Menu.
 /// </summary>
 public class HostMigrationManager : MonoBehaviour, INetworkRunnerCallbacks
 {
@@ -37,7 +39,15 @@ public class HostMigrationManager : MonoBehaviour, INetworkRunnerCallbacks
     private NetworkRunner _current;
 
     // Chờ client khác kết nối lại vào host mới trước khi dọn Player mồ côi
-    private const float PRUNE_DELAY = 4f;
+    private const float PRUNE_DELAY = 4f;          // chờ tối thiểu
+    private const float PRUNE_MAX_WAIT = 12f;       // chờ tối đa nếu client kết nối lại chậm
+    private const float START_TIMEOUT = 25f;        // StartGame treo quá lâu thì coi như thất bại
+    private const int MAX_PLAYERS = 4;
+    private const string GAME_SCENE = "Game";
+    private const string MENU_SCENE = "Menu";
+
+    // Số người chơi (khác host cũ) cần kết nối lại, tính từ snapshot. Chỉ host mới có giá trị.
+    private int _expectedActive;
 
     private static HostMigrationManager Ensure()
     {
@@ -66,6 +76,7 @@ public class HostMigrationManager : MonoBehaviour, INetworkRunnerCallbacks
         if (_migrating) return;
         _migrating = true;
         IsResuming = true;
+        _expectedActive = 0;
         Debug.LogWarning("[HostMigration] Host disconnected — migrating...");
 
         NetworkRunner newRunner = null;
@@ -89,7 +100,8 @@ public class HostMigrationManager : MonoBehaviour, INetworkRunnerCallbacks
             newRunner.ProvideInput = true;
 
             // Đang ở scene Game thì cần thu input mỗi tick
-            if (SceneManager.GetActiveScene().name == "Game")
+            bool inGame = SceneManager.GetActiveScene().name == GAME_SCENE;
+            if (inGame)
                 go.AddComponent<PlayerInputCollector>();
 
             Attach(newRunner);
@@ -97,6 +109,7 @@ public class HostMigrationManager : MonoBehaviour, INetworkRunnerCallbacks
             var args = new StartGameArgs
             {
                 GameMode = hostMigrationToken.GameMode,
+                PlayerCount = MAX_PLAYERS,
                 HostMigrationToken = hostMigrationToken,
                 HostMigrationResume = HostMigrationResume,
                 SceneManager = sceneManager,
@@ -104,7 +117,15 @@ public class HostMigrationManager : MonoBehaviour, INetworkRunnerCallbacks
                 Scene = SceneRef.FromIndex(SceneManager.GetActiveScene().buildIndex),
             };
 
-            var result = await newRunner.StartGame(args);
+            var startTask = newRunner.StartGame(args);
+            var finished = await Task.WhenAny(startTask, Task.Delay(TimeSpan.FromSeconds(START_TIMEOUT)));
+            if (finished != startTask)
+            {
+                Debug.LogError("[HostMigration] StartGame timeout.");
+                Fail(newRunner);
+                return;
+            }
+            var result = await startTask;
 
             if (!result.Ok)
             {
@@ -114,6 +135,13 @@ public class HostMigrationManager : MonoBehaviour, INetworkRunnerCallbacks
             }
 
             Debug.Log($"[HostMigration] Done. IsServer={newRunner.IsServer}");
+
+            // Session mới mặc định mở + hiện trong danh sách phòng: ván đang chạy thì phải đóng lại
+            if (inGame && newRunner.IsServer && newRunner.SessionInfo.IsValid)
+            {
+                newRunner.SessionInfo.IsOpen = false;
+                newRunner.SessionInfo.IsVisible = false;
+            }
 
             // SpawnPlayers (nếu đang ở scene Game) phải bám runner mới
             var spawner = FindObjectOfType<SpawnPlayers>();
@@ -138,8 +166,13 @@ public class HostMigrationManager : MonoBehaviour, INetworkRunnerCallbacks
 
     private void HostMigrationResume(NetworkRunner runner)
     {
+        var authorities = new HashSet<PlayerRef>();
+
         foreach (var resumeNO in runner.GetResumeSnapshotNetworkObjects())
         {
+            if (resumeNO.GetComponent<Player>() != null && resumeNO.InputAuthority != PlayerRef.None)
+                authorities.Add(resumeNO.InputAuthority);
+
             // Vị trí: Player lưu ở transform (NetworkTransform đã ghi vào snapshot)
             Vector3 position = resumeNO.transform.position;
             Quaternion rotation = resumeNO.transform.rotation;
@@ -153,13 +186,17 @@ public class HostMigrationManager : MonoBehaviour, INetworkRunnerCallbacks
                     newNO.CopyStateFrom(resumeNO);
 
                     // Copy state của từng NetworkBehaviour (cùng thứ tự component)
-                    var oldB = resumeNO.GetComponents<NetworkBehaviour>();
-                    var newB = newNO.GetComponents<NetworkBehaviour>();
+                    // InChildren: NetworkBehaviour nằm ở object con (HealthSystem, EnemyAI...) cũng được copy
+                    var oldB = resumeNO.GetComponentsInChildren<NetworkBehaviour>(true);
+                    var newB = newNO.GetComponentsInChildren<NetworkBehaviour>(true);
                     int n = Mathf.Min(oldB.Length, newB.Length);
                     for (int i = 0; i < n; i++)
                         newB[i].CopyStateFrom(oldB[i]);
                 });
         }
+
+        // Host cũ không quay lại → trừ 1. Dùng để biết khi nào mọi client đã kết nối lại xong.
+        _expectedActive = Mathf.Max(0, authorities.Count - 1);
     }
 
     // Dọn Player của host cũ và kết thúc trạng thái resume
@@ -167,9 +204,27 @@ public class HostMigrationManager : MonoBehaviour, INetworkRunnerCallbacks
     {
         yield return new WaitForSeconds(PRUNE_DELAY);
 
+        // Chờ client kết nối lại chậm (tối đa PRUNE_MAX_WAIT) thay vì dọn nhầm Player của họ
+        float waited = PRUNE_DELAY;
+        while (runner != null && !runner.IsShutdown && runner.IsServer
+               && waited < PRUNE_MAX_WAIT
+               && runner.ActivePlayers.Count() - 1 < _expectedActive)   // -1: chính host mới
+        {
+            waited += 0.5f;
+            yield return new WaitForSeconds(0.5f);
+        }
+
         if (runner != null && !runner.IsShutdown && runner.IsServer)
         {
             var active = new HashSet<PlayerRef>(runner.ActivePlayers);
+
+            // Xoá nick/class và slot registry của host cũ (tránh đầy slot 4 người + ghost data)
+            if (PlayerRegistry.Instance != null) PlayerRegistry.Instance.PruneInactive(active);
+            foreach (var k in LobbyNetworkManager.PlayerNickNames.Keys.Where(k => !active.Contains(k)).ToList())
+                LobbyNetworkManager.PlayerNickNames.Remove(k);
+            foreach (var k in LobbyNetworkManager.PlayerAvatars.Keys.Where(k => !active.Contains(k)).ToList())
+                LobbyNetworkManager.PlayerAvatars.Remove(k);
+
             foreach (Player p in FindObjectsOfType<Player>())
             {
                 if (p == null || p.Object == null) continue;
@@ -199,7 +254,7 @@ public class HostMigrationManager : MonoBehaviour, INetworkRunnerCallbacks
             var t = runner.Shutdown();
             while (!t.IsCompleted) yield return null;
         }
-        SceneManager.LoadScene("Menu");
+        SceneManager.LoadScene(MENU_SCENE);
     }
 
     // ── Các callback không dùng ─────────────────────────────────────────────
@@ -207,9 +262,22 @@ public class HostMigrationManager : MonoBehaviour, INetworkRunnerCallbacks
     public void OnPlayerLeft(NetworkRunner runner, PlayerRef player) { }
     public void OnInput(NetworkRunner runner, NetworkInput input) { }
     public void OnInputMissing(NetworkRunner runner, PlayerRef player, NetworkInput input) { }
-    public void OnShutdown(NetworkRunner runner, ShutdownReason shutdownReason) { }
     public void OnConnectedToServer(NetworkRunner runner) { }
     public void OnDisconnectedFromServer(NetworkRunner runner, NetDisconnectReason reason) { }
+
+    // Runner đóng không phải do migrate / người dùng tự thoát (mất mạng, host đóng phòng không có token...)
+    // khi đang ở scene Game: không còn gì để chơi tiếp → về Menu thay vì kẹt trong game chết.
+    public void OnShutdown(NetworkRunner runner, ShutdownReason shutdownReason)
+    {
+        if (_migrating || runner != _current) return;
+        if (shutdownReason == ShutdownReason.Ok || shutdownReason == ShutdownReason.HostMigration) return;
+        if (SceneManager.GetActiveScene().name != GAME_SCENE) return;
+
+        Debug.LogWarning("[HostMigration] Runner shutdown (" + shutdownReason + ") in game → back to menu.");
+        IsResuming = false;
+        Failed?.Invoke();
+        SceneManager.LoadScene(MENU_SCENE);
+    }
     public void OnConnectRequest(NetworkRunner runner, NetworkRunnerCallbackArgs.ConnectRequest request, byte[] token) { }
     public void OnConnectFailed(NetworkRunner runner, NetAddress remoteAddress, NetConnectFailedReason reason) { }
     public void OnSessionListUpdated(NetworkRunner runner, List<SessionInfo> sessionList) { }

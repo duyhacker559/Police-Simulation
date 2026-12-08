@@ -74,6 +74,8 @@ public class PlayerUI : NetworkBehaviour
     [SerializeField] TMP_Text Interrogation_Log = null;
     [Tooltip("Các CanvasGroup bị ẩn (alpha = 0, không bấm được) trong lúc đang thẩm vấn, tự hiện lại khi đóng")]
     [SerializeField] List<CanvasGroup> HideWhileInterrogating = new List<CanvasGroup>();
+    [Tooltip("Các CanvasGroup bị ẩn khi màn hình Win hoặc Fallen đang hiện, tự hiện lại khi đóng. Đừng đưa chính Win/Fallen UI vào đây")]
+    [SerializeField] List<CanvasGroup> HideWhileEndScreen = new List<CanvasGroup>();
     [Tooltip("Ô nhập chat với NPC (cần ít nhất 2 từ). Có thể để trống nếu chưa dùng chat")]
     [SerializeField] TMPro.TMP_InputField Interrogation_Input = null;
     [SerializeField] UnityEngine.UI.Button Interrogation_SendButton = null;
@@ -87,8 +89,19 @@ public class PlayerUI : NetworkBehaviour
         "Confront with evidence",
         "Demand surrender",
         "End conversation",
-        "Need any help?"
+        "Need any help?",
+        "Do a favor for info",
+        "Threaten (-{threatCost} rep)",
+        "Threaten with prison (-{jailCost} rep)"
     };
+
+    // Dùng khi danh sách nhãn đã serialize trong scene còn ngắn (thiếu 3 nút ép khai: 5, 6, 7)
+    static readonly string[] DefaultInterrogationLabels =
+    {
+        "Ask about the crime", "Confront with evidence", "Demand surrender", "End conversation", "Need any help?",
+        "Do a favor for info", "Threaten (-{threatCost} rep)", "Threaten with prison (-{jailCost} rep)"
+    };
+    const int InterrogationButtonCount = 8;
 
     [Header("Sounds")]
     [SerializeField] public AudioSource audio_purchase;
@@ -219,7 +232,21 @@ public class PlayerUI : NetworkBehaviour
             Interrogation_Input.onSubmit.AddListener(_ => SendInterrogationChat());
         }
         if (Interrogation_SendButton != null) Interrogation_SendButton.onClick.AddListener(SendInterrogationChat);
+        if (Interrogation_ExitButton != null) Interrogation_ExitButton.onClick.AddListener(ExitInterrogation);
 
+        // Thiếu nút ép khai (5..7): nhân bản nút cuối cùng cùng chỗ cha, khỏi phải tạo tay trong prefab
+        if (Interrogation_Buttons.Count > 0 && Interrogation_Buttons[Interrogation_Buttons.Count - 1] != null)
+        {
+            var template = Interrogation_Buttons[Interrogation_Buttons.Count - 1];
+            while (Interrogation_Buttons.Count < InterrogationButtonCount)
+            {
+                var clone = Instantiate(template, template.transform.parent);
+                clone.name = "Interrogation_Button_" + Interrogation_Buttons.Count;
+                Interrogation_Buttons.Add(clone);
+            }
+        }
+
+        ReputationConfig repCfg = ReputationSystem.Config;
         for (int i = 0; i < Interrogation_Buttons.Count; i++)
         {
             var btn = Interrogation_Buttons[i];
@@ -228,12 +255,38 @@ public class PlayerUI : NetworkBehaviour
             int choice = i;
             btn.onClick.AddListener(() => InteractionHUD.Choose(choice));
 
-            if (i < Interrogation_ButtonLabels.Count && !string.IsNullOrEmpty(Interrogation_ButtonLabels[i]))
+            string text = i < Interrogation_ButtonLabels.Count && !string.IsNullOrEmpty(Interrogation_ButtonLabels[i])
+                ? Interrogation_ButtonLabels[i]
+                : (i < DefaultInterrogationLabels.Length ? DefaultInterrogationLabels[i] : null);
+            if (!string.IsNullOrEmpty(text))
             {
                 TMP_Text label = btn.GetComponentInChildren<TMP_Text>(true);
-                if (label != null) label.text = Interrogation_ButtonLabels[i];
+                if (label != null)
+                    label.text = text.Replace("{threatCost}", repCfg.threatCost.ToString())
+                                     .Replace("{jailCost}", repCfg.jailThreatCost.ToString());
             }
         }
+    }
+
+    [Tooltip("Nút thoát thẩm vấn (tuỳ chọn). Phím Esc cũng thoát")]
+    [SerializeField] UnityEngine.UI.Button Interrogation_ExitButton = null;
+
+    /// <summary>
+    /// Thoát thẩm vấn: báo host kết thúc hội thoại (NPC về Idle, không bị trừ uy tín) và đóng UI ngay trên máy này.
+    /// Gắn được vào onClick của một nút trong Inspector.
+    /// </summary>
+    public void ExitInterrogation()
+    {
+        if (!InteractionHUD.InterrogationOpen) return;
+
+        InteractionHUD.Choose(3);          // host: EndTalking → NPC thôi ở state Talking
+        InteractionHUD.Close();            // đóng UI ngay, khỏi đợi phản hồi từ host
+        if (Interrogation_Input != null)
+        {
+            Interrogation_Input.SetTextWithoutNotify("");
+            Interrogation_Input.DeactivateInputField();
+        }
+        ToggleIsChatting(false);
     }
 
     /// <summary>Gửi nội dung ô chat tới NPC đang thẩm vấn.</summary>
@@ -268,7 +321,8 @@ public class PlayerUI : NetworkBehaviour
             InteractPrompt_Text.gameObject.SetActive(show);
         }
 
-        SetInterrogationHiddenGroups(interrogationOpen);
+        _interrogationOpen = interrogationOpen;
+        RefreshHiddenGroups();
 
         if (Interrogation_UI != null && Interrogation_UI.activeSelf != interrogationOpen)
         {
@@ -294,38 +348,62 @@ public class PlayerUI : NetworkBehaviour
         }
     }
 
-    private bool _groupsHidden;
-    private readonly List<(float alpha, bool interactable, bool blocks)> _groupBackup = new List<(float, bool, bool)>();
+    private bool _interrogationOpen;
 
-    /// <summary>Ẩn / hiện các CanvasGroup trong HideWhileInterrogating. Lưu trạng thái cũ để trả lại đúng như trước khi ẩn.</summary>
-    private void SetInterrogationHiddenGroups(bool hide)
+    // CanvasGroup đang bị ẩn + trạng thái gốc để trả lại. Dùng chung cho cả 2 list nên group nằm trong
+    // cả hai list vẫn chỉ backup 1 lần (không lưu nhầm alpha = 0).
+    private readonly Dictionary<CanvasGroup, (float alpha, bool interactable, bool blocks)> _hiddenBackup
+        = new Dictionary<CanvasGroup, (float, bool, bool)>();
+    private readonly HashSet<CanvasGroup> _wantHidden = new HashSet<CanvasGroup>();
+    private readonly List<CanvasGroup> _restoreTmp = new List<CanvasGroup>();
+
+    /// <summary>
+    /// Ẩn / hiện CanvasGroup theo màn hình đang mở:
+    ///  - đang thẩm vấn → ẩn HideWhileInterrogating
+    ///  - Win hoặc Fallen đang hiện → ẩn HideWhileEndScreen
+    /// Hết lý do ẩn thì trả lại đúng trạng thái trước khi ẩn.
+    /// </summary>
+    private void RefreshHiddenGroups()
     {
-        if (hide == _groupsHidden) return;
-        _groupsHidden = hide;
+        bool endScreen = (Win_UI != null && Win_UI.gameObject.activeSelf)
+                      || (Fallen_UI != null && Fallen_UI.gameObject.activeSelf);
 
-        if (hide)
+        _wantHidden.Clear();
+        if (_interrogationOpen) AddGroups(HideWhileInterrogating);
+        if (endScreen) AddGroups(HideWhileEndScreen);
+
+        // Hiện lại những group không còn lý do bị ẩn
+        _restoreTmp.Clear();
+        foreach (var kv in _hiddenBackup)
+            if (kv.Key == null || !_wantHidden.Contains(kv.Key)) _restoreTmp.Add(kv.Key);
+
+        foreach (CanvasGroup g in _restoreTmp)
         {
-            _groupBackup.Clear();
-            foreach (CanvasGroup g in HideWhileInterrogating)
+            if (g != null)
             {
-                if (g == null) { _groupBackup.Add((1f, true, true)); continue; }
-                _groupBackup.Add((g.alpha, g.interactable, g.blocksRaycasts));
-                g.alpha = 0f;
-                g.interactable = false;
-                g.blocksRaycasts = false;
+                var b = _hiddenBackup[g];
+                g.alpha = b.alpha;
+                g.interactable = b.interactable;
+                g.blocksRaycasts = b.blocks;
             }
+            _hiddenBackup.Remove(g);
         }
-        else
+
+        // Ẩn những group mới
+        foreach (CanvasGroup g in _wantHidden)
         {
-            for (int i = 0; i < HideWhileInterrogating.Count && i < _groupBackup.Count; i++)
-            {
-                CanvasGroup g = HideWhileInterrogating[i];
-                if (g == null) continue;
-                g.alpha = _groupBackup[i].alpha;
-                g.interactable = _groupBackup[i].interactable;
-                g.blocksRaycasts = _groupBackup[i].blocks;
-            }
+            if (_hiddenBackup.ContainsKey(g)) continue;
+            _hiddenBackup[g] = (g.alpha, g.interactable, g.blocksRaycasts);
+            g.alpha = 0f;
+            g.interactable = false;
+            g.blocksRaycasts = false;
         }
+    }
+
+    private void AddGroups(List<CanvasGroup> list)
+    {
+        foreach (CanvasGroup g in list)
+            if (g != null) _wantHidden.Add(g);
     }
 
     private void OnDestroy()
@@ -759,6 +837,7 @@ public class PlayerUI : NetworkBehaviour
     public void WIN_Game()
     {
         Win_UI.gameObject.SetActive(true);
+        RefreshHiddenGroups();
     }
 
     public void BuyItem(int amount)
@@ -886,6 +965,12 @@ public class PlayerUI : NetworkBehaviour
     void LateUpdate()
     {
         if (_inventoryDirty) RebuildInventory();
+
+        // Esc thoát thẩm vấn. Để ở LateUpdate: PauseMenu.Update (cùng frame) còn thấy InterrogationOpen = true nên không mở menu tạm dừng
+        if (InteractionHUD.InterrogationOpen && Input.GetKeyDown(KeyCode.Escape)) ExitInterrogation();
+
+        // Win / Fallen bật tắt ở nhiều chỗ khác nhau → kiểm tra mỗi frame (rẻ: chỉ so sánh bool)
+        RefreshHiddenGroups();
     }
 
     /// <summary>Item nào được hiển thị trong inventory.</summary>

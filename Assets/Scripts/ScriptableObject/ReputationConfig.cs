@@ -19,6 +19,16 @@ public class ReputationConfig : ScriptableObject
     [Header("Dân thường")]
     public int civilianThreatPenalty = 2;      // đe doạ dân thường khi thẩm vấn
 
+    [Header("Ép khai đầu mối (thẩm vấn tội phạm — tiêu uy tín để NPC khai ra một đầu mối)")]
+    [Tooltip("Uy tín phải trả cho mỗi lần Đe doạ (trả dù thành công hay không; không đủ uy tín thì không dùng được)")]
+    public int threatCost = 3;
+    [Range(0f, 1f)] public float threatChance = 0.6f;          // tỉ lệ khai khi đe doạ (trước khi trừ độ lì lợm)
+    [Tooltip("Uy tín phải trả cho mỗi lần dọa tống vào ngục")]
+    public int jailThreatCost = 8;
+    [Range(0f, 1f)] public float jailThreatChance = 0.95f;     // tỉ lệ khai khi dọa tống ngục (trước khi trừ độ lì lợm)
+    [Tooltip("Độ lì lợm (Bravery 0..1) của NPC nhân với hệ số này rồi TRỪ vào tỉ lệ khai")]
+    [Range(0f, 1f)] public float pressureBraveryResist = 0.5f;
+
     [Header("Nhân chứng (NPC down nằm ngoài đường)")]
     public float witnessInterval = 3f;         // nhịp kiểm tra
     public int witnessPenalty = 2;             // trừ MỘT lần duy nhất khi có người phát hiện xác (sau đó hiện marker + nhiệm vụ, không trừ lặp lại)

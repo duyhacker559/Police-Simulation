@@ -66,6 +66,18 @@ public class PlayerRegistry : NetworkBehaviour, IPlayerLeft
         Rpc_Submit(nick, classIndex);
     }
 
+    /// <summary>Host: xoá slot của người không còn trong phòng (dùng sau host migration).</summary>
+    public void PruneInactive(System.Collections.Generic.ICollection<PlayerRef> active)
+    {
+        if (!HasStateAuthority) return;
+
+        var stale = new System.Collections.Generic.List<PlayerRef>();
+        foreach (var pair in Players)
+            if (!active.Contains(pair.Key)) stale.Add(pair.Key);
+
+        foreach (var p in stale) Players.Remove(p);
+    }
+
     public bool TryGet(PlayerRef player, out LobbyPlayerData data)
     {
         return Players.TryGet(player, out data);
@@ -115,9 +127,37 @@ public class PlayerRegistry : NetworkBehaviour, IPlayerLeft
     {
         Players.Set(info.Source, new LobbyPlayerData
         {
-            Nick = nick,
+            Nick = MakeUniqueNick(nick.ToString(), info.Source),
             ClassIndex = Mathf.Max(0, classIndex)
         });
+    }
+
+    // Host: nick trùng (không phân biệt hoa thường) với người khác thì thêm hậu tố " (2)", " (3)"...
+    // Người đang gửi lại nick của chính mình không bị tính là trùng.
+    private string MakeUniqueNick(string nick, PlayerRef owner)
+    {
+        nick = (nick ?? "").Trim();
+        if (nick.Length == 0) nick = "Player";
+
+        string candidate = nick;
+        for (int n = 2; IsNickTaken(candidate, owner); n++)
+        {
+            string suffix = " (" + n + ")";
+            // NetworkString<_32>: tối đa 32 ký tự, cắt phần tên để chừa chỗ cho hậu tố
+            int keep = Mathf.Min(nick.Length, 32 - suffix.Length);
+            candidate = nick.Substring(0, keep) + suffix;
+        }
+        return candidate;
+    }
+
+    private bool IsNickTaken(string nick, PlayerRef owner)
+    {
+        foreach (var pair in Players)
+        {
+            if (pair.Key == owner) continue;
+            if (string.Equals(pair.Value.Nick.ToString(), nick, StringComparison.OrdinalIgnoreCase)) return true;
+        }
+        return false;
     }
 
     private void NotifyChanged()
