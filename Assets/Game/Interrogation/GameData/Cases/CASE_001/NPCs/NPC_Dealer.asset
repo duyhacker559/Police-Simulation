@@ -211,6 +211,102 @@ MonoBehaviour:
     coverStoryConditions:
       anyOf: []
     coverStoryContradictions: []
+  - knowledgeId: F018
+    caseId: CASE_001
+    fact: {fileID: 11400000, guid: 864eb3ccaf30bcd4a905d8d0161501fd, type: 2}
+    knowledgeType: 0
+    certainty: 1
+    personalBelief: 
+    disclosures:
+    - disclosureId: DLR_F018_FULL
+      level: 3
+      useCanonicalContent: 1
+      content: 
+      searchAliases: []
+      conditions:
+        anyOf:
+        - allOf:
+          - type: 0
+            negate: 0
+            threshold: 0
+            evidence: {fileID: 0}
+            targetNPC: {fileID: 0}
+            requiredStageId: 
+            deal: {fileID: 0}
+            fact: {fileID: 0}
+            minimumDisclosureLevel: 1
+            requiredAbilityId: 
+            requiredObjectiveId: 
+            requiredLocationId: 
+            requiredInteractionId: 
+    coverStory: 
+    coverStoryConditions:
+      anyOf: []
+    coverStoryContradictions: []
+  - knowledgeId: F019
+    caseId: CASE_001
+    fact: {fileID: 11400000, guid: 87c9612c20d51cc448653f1f53b8214e, type: 2}
+    knowledgeType: 0
+    certainty: 1
+    personalBelief: 
+    disclosures:
+    - disclosureId: DLR_F019_FULL
+      level: 3
+      useCanonicalContent: 1
+      content: 
+      searchAliases: []
+      conditions:
+        anyOf:
+        - allOf:
+          - type: 0
+            negate: 0
+            threshold: 0
+            evidence: {fileID: 0}
+            targetNPC: {fileID: 0}
+            requiredStageId: 
+            deal: {fileID: 0}
+            fact: {fileID: 0}
+            minimumDisclosureLevel: 1
+            requiredAbilityId: 
+            requiredObjectiveId: 
+            requiredLocationId: 
+            requiredInteractionId: 
+    coverStory: 
+    coverStoryConditions:
+      anyOf: []
+    coverStoryContradictions: []
+  - knowledgeId: F020
+    caseId: CASE_001
+    fact: {fileID: 11400000, guid: 56ee4c459f6995242ad0c8276dbe86f7, type: 2}
+    knowledgeType: 0
+    certainty: 1
+    personalBelief: 
+    disclosures:
+    - disclosureId: DLR_F020_FULL
+      level: 3
+      useCanonicalContent: 1
+      content: 
+      searchAliases: []
+      conditions:
+        anyOf:
+        - allOf:
+          - type: 0
+            negate: 0
+            threshold: 0
+            evidence: {fileID: 0}
+            targetNPC: {fileID: 0}
+            requiredStageId: 
+            deal: {fileID: 0}
+            fact: {fileID: 0}
+            minimumDisclosureLevel: 1
+            requiredAbilityId: 
+            requiredObjectiveId: 
+            requiredLocationId: 
+            requiredInteractionId: 
+    coverStory: 
+    coverStoryConditions:
+      anyOf: []
+    coverStoryContradictions: []
   initiative: 0
   preferredBenefits: 02000000
   availableDeals:

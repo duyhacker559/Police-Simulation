@@ -301,6 +301,102 @@ MonoBehaviour:
           requiredLocationId: 
           requiredInteractionId: 
     coverStoryContradictions: []
+  - knowledgeId: F027
+    caseId: CASE_001
+    fact: {fileID: 11400000, guid: eab2ff7848dd45d4995190c0bf0dc8ae, type: 2}
+    knowledgeType: 0
+    certainty: 1
+    personalBelief: 
+    disclosures:
+    - disclosureId: WIFE_F027_FULL
+      level: 3
+      useCanonicalContent: 1
+      content: 
+      searchAliases: []
+      conditions:
+        anyOf:
+        - allOf:
+          - type: 0
+            negate: 0
+            threshold: 0
+            evidence: {fileID: 0}
+            targetNPC: {fileID: 0}
+            requiredStageId: 
+            deal: {fileID: 0}
+            fact: {fileID: 0}
+            minimumDisclosureLevel: 1
+            requiredAbilityId: 
+            requiredObjectiveId: 
+            requiredLocationId: 
+            requiredInteractionId: 
+    coverStory: 
+    coverStoryConditions:
+      anyOf: []
+    coverStoryContradictions: []
+  - knowledgeId: F028
+    caseId: CASE_001
+    fact: {fileID: 11400000, guid: 6d53f9cc016df5a42a4b13e11c66e0b2, type: 2}
+    knowledgeType: 0
+    certainty: 1
+    personalBelief: 
+    disclosures:
+    - disclosureId: WIFE_F028_FULL
+      level: 3
+      useCanonicalContent: 1
+      content: 
+      searchAliases: []
+      conditions:
+        anyOf:
+        - allOf:
+          - type: 0
+            negate: 0
+            threshold: 0
+            evidence: {fileID: 0}
+            targetNPC: {fileID: 0}
+            requiredStageId: 
+            deal: {fileID: 0}
+            fact: {fileID: 0}
+            minimumDisclosureLevel: 1
+            requiredAbilityId: 
+            requiredObjectiveId: 
+            requiredLocationId: 
+            requiredInteractionId: 
+    coverStory: 
+    coverStoryConditions:
+      anyOf: []
+    coverStoryContradictions: []
+  - knowledgeId: F029
+    caseId: CASE_001
+    fact: {fileID: 11400000, guid: 0f3d3473cef3111459e36540c8936999, type: 2}
+    knowledgeType: 0
+    certainty: 1
+    personalBelief: 
+    disclosures:
+    - disclosureId: WIFE_F029_FULL
+      level: 3
+      useCanonicalContent: 1
+      content: 
+      searchAliases: []
+      conditions:
+        anyOf:
+        - allOf:
+          - type: 0
+            negate: 0
+            threshold: 0
+            evidence: {fileID: 0}
+            targetNPC: {fileID: 0}
+            requiredStageId: 
+            deal: {fileID: 0}
+            fact: {fileID: 0}
+            minimumDisclosureLevel: 1
+            requiredAbilityId: 
+            requiredObjectiveId: 
+            requiredLocationId: 
+            requiredInteractionId: 
+    coverStory: 
+    coverStoryConditions:
+      anyOf: []
+    coverStoryContradictions: []
   initiative: 0
   preferredBenefits: 0400000003000000
   availableDeals:

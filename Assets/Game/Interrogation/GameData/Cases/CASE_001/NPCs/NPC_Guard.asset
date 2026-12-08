@@ -57,9 +57,9 @@ MonoBehaviour:
       conditions:
         anyOf:
         - allOf:
-          - type: 3
+          - type: 0
             negate: 0
-            threshold: 10
+            threshold: 0
             evidence: {fileID: 0}
             targetNPC: {fileID: 0}
             requiredStageId: 
@@ -90,9 +90,9 @@ MonoBehaviour:
       conditions:
         anyOf:
         - allOf:
-          - type: 3
+          - type: 0
             negate: 0
-            threshold: 10
+            threshold: 0
             evidence: {fileID: 0}
             targetNPC: {fileID: 0}
             requiredStageId: 
@@ -124,10 +124,92 @@ MonoBehaviour:
             requiredObjectiveId: 
             requiredLocationId: 
             requiredInteractionId: 
+    coverStory: 
+    coverStoryConditions:
+      anyOf: []
+    coverStoryContradictions: []
+  - knowledgeId: F021
+    caseId: CASE_001
+    fact: {fileID: 11400000, guid: 7fb8448d3f6ddf64c876583e80805555, type: 2}
+    knowledgeType: 0
+    certainty: 1
+    personalBelief: 
+    disclosures:
+    - disclosureId: GRD_F021_FULL
+      level: 3
+      useCanonicalContent: 1
+      content: 
+      searchAliases: []
+      conditions:
+        anyOf:
         - allOf:
-          - type: 3
+          - type: 0
             negate: 0
-            threshold: 70
+            threshold: 0
+            evidence: {fileID: 0}
+            targetNPC: {fileID: 0}
+            requiredStageId: 
+            deal: {fileID: 0}
+            fact: {fileID: 0}
+            minimumDisclosureLevel: 1
+            requiredAbilityId: 
+            requiredObjectiveId: 
+            requiredLocationId: 
+            requiredInteractionId: 
+    coverStory: 
+    coverStoryConditions:
+      anyOf: []
+    coverStoryContradictions: []
+  - knowledgeId: F022
+    caseId: CASE_001
+    fact: {fileID: 11400000, guid: 8462a86961311e24d86d37d27a8ed58a, type: 2}
+    knowledgeType: 0
+    certainty: 1
+    personalBelief: 
+    disclosures:
+    - disclosureId: GRD_F022_FULL
+      level: 3
+      useCanonicalContent: 1
+      content: 
+      searchAliases: []
+      conditions:
+        anyOf:
+        - allOf:
+          - type: 0
+            negate: 0
+            threshold: 0
+            evidence: {fileID: 0}
+            targetNPC: {fileID: 0}
+            requiredStageId: 
+            deal: {fileID: 0}
+            fact: {fileID: 0}
+            minimumDisclosureLevel: 1
+            requiredAbilityId: 
+            requiredObjectiveId: 
+            requiredLocationId: 
+            requiredInteractionId: 
+    coverStory: 
+    coverStoryConditions:
+      anyOf: []
+    coverStoryContradictions: []
+  - knowledgeId: F023
+    caseId: CASE_001
+    fact: {fileID: 11400000, guid: 3d3aa6a8d08b1994d8004415b7a3dc9b, type: 2}
+    knowledgeType: 0
+    certainty: 1
+    personalBelief: 
+    disclosures:
+    - disclosureId: GRD_F023_FULL
+      level: 3
+      useCanonicalContent: 1
+      content: 
+      searchAliases: []
+      conditions:
+        anyOf:
+        - allOf:
+          - type: 0
+            negate: 0
+            threshold: 0
             evidence: {fileID: 0}
             targetNPC: {fileID: 0}
             requiredStageId: 

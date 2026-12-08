@@ -219,12 +219,12 @@ public static class InterrogationSystemPrefabGenerator
             BuildOverlayWindow(canvasGo.transform, ui, font);
 
         // Unobtrusive quick-spawn test button at top-right corner
-        ui.quickSpawnNpcsButton = CreateButton("QuickSpawnCaseNpcsButton", canvasGo.transform, "Spawn Case Test (F9)", BgButton, font, 15);
+        ui.quickSpawnNpcsButton = CreateButton("QuickSpawnCaseNpcsButton", canvasGo.transform, "Spawn All NPC & Evidence (F9)", BgButton, font, 14);
         RectTransform spRt = ui.quickSpawnNpcsButton.GetComponent<RectTransform>();
         spRt.anchorMin = new Vector2(1f, 1f);
         spRt.anchorMax = new Vector2(1f, 1f);
         spRt.pivot = new Vector2(1f, 1f);
-        spRt.offsetMin = new Vector2(-210f, -54f);
+        spRt.offsetMin = new Vector2(-280f, -54f);
         spRt.offsetMax = new Vector2(-16f, -14f);
 
             GameObject savedPrefab = PrefabUtility.SaveAsPrefabAsset(root, PrefabPath);
@@ -258,7 +258,7 @@ public static class InterrogationSystemPrefabGenerator
         ui.modeBadgeText = CreateText("ModeBadgeText", header.transform, "[Street Citizen]", 15, font, new Color(0.55f, 0.85f, 1f), FontStyles.Bold);
         SetRect(ui.modeBadgeText.rectTransform, new Vector2(0.45f, 0.45f), new Vector2(0.88f, 1f), new Vector2(4f, 0f), new Vector2(-8f, -4f));
 
-        ui.statsText = CreateText("StatsText", header.transform, "Fear: 0 | Trust: 0", 15, font, new Color(0.95f, 0.88f, 0.65f));
+        ui.statsText = CreateText("StatsText", header.transform, "Cash: $0  |  Strategy: -", 15, font, new Color(0.95f, 0.88f, 0.65f));
         SetRect(ui.statsText.rectTransform, new Vector2(0f, 0f), new Vector2(0.88f, 0.46f), new Vector2(16f, 4f), new Vector2(-8f, 0f));
 
         ui.closeButton = CreateButton("CloseButton", header.transform, "X", BgDanger, font, 18);

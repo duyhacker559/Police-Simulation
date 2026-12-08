@@ -178,15 +178,9 @@ namespace Game.Interrogation
 
                 int? effectiveProposedPrice = proposedDealPrice ?? intentResult.proposedPrice;
 
-                // Step 2: Deterministic Psychology
-                _psychologyEngine.ApplyTurnImpact(
-                    profile,
-                    npcState,
-                    intentResult.intent,
-                    presentedEvidence,
-                    isNewlyPresentedEvidence,
-                    out float appliedFearDelta,
-                    out float appliedTrustDelta);
+                // Step 2: Psychology disabled in live flow (evidence & deals govern progression directly)
+                float appliedFearDelta = 0f;
+                float appliedTrustDelta = 0f;
 
                 // Step 3: Deterministic Negotiation (defer Money deduction until popup confirmation)
                 var ruleContext = new RuleContext(CaseState, npcState, session);

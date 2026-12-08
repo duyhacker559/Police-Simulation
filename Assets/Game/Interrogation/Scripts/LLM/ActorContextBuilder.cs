@@ -35,9 +35,7 @@ namespace Game.Interrogation
                 ? decision.selectedStrategy
                 : (profile.behaviorSettings != null ? profile.behaviorSettings.defaultStrategy : DialogueStrategy.Evade);
 
-            string emotion = decision != null && !string.IsNullOrWhiteSpace(decision.derivedEmotion)
-                ? decision.derivedEmotion
-                : DeriveEmotion(profile, fear, trust);
+            string emotion = "neutral";
 
             var context = new ActorContext
             {

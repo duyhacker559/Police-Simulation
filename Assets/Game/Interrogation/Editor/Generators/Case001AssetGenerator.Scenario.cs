@@ -91,6 +91,31 @@ namespace Game.Interrogation.Editor
             AddFact("F013", "Boss Attends the Transaction", FactCategory.Event, "The boss will personally attend the upcoming transaction in person.", 1.0f, new[] { "boss", "transaction", "sting" });
             AddFact("F014", "Documents Prove Money Laundering", FactCategory.Financial, "The records recovered from the safe prove a large-scale money laundering scheme.", 1.0f, new[] { "money laundering", "financial", "documents" });
 
+            // Distractor / ambient facts (3 per NPC) to ground casual/small-talk queries in Hybrid RAG and reduce hallucinations
+            AddFact("F015", "Informant Alley Routine", FactCategory.GeneralKnowledge, "The informant usually hangs out near the bus stop behind the corner noodle stall, sleeps late, and plays cards in the afternoon.", 0.35f, new[] { "hangout", "noodle", "cards", "routine", "alley", "bus", "an uong", "choi bai", "cho o", "hang ngay", "quen" });
+            AddFact("F016", "Informant Motorbike Brawl", FactCategory.Event, "Last week the informant argued with a motorbike taxi driver over a small debt and still complains about a bruised shoulder.", 0.32f, new[] { "argument", "shoulder", "taxi", "debt", "brawl", "xe om", "cai nhau", "dau vai", "no tien", "danh nhau" });
+            AddFact("F017", "Informant Port Patrol Rumor", FactCategory.GeneralKnowledge, "The informant heard dock workers complaining that night patrols near the old harbor have gotten stricter recently.", 0.30f, new[] { "harbor", "dock", "patrol", "rumor", "port", "cang", "tuan tra", "tin don", "ban dem" });
+
+            AddFact("F018", "Dealer Daytime Cover", FactCategory.GeneralKnowledge, "The dealer tells his neighbors that he earns a living reselling imported motorbike parts and secondhand phones.", 0.35f, new[] { "cover", "job", "parts", "phone", "neighbor", "nghe nghiep", "phu tung", "dien thoai", "ban ngay", "hang xom" });
+            AddFact("F019", "Dealer Coffee Habit", FactCategory.GeneralKnowledge, "Every morning the dealer drinks iced black coffee at the street kiosk and often forgets to lock his delivery motorbike.", 0.32f, new[] { "coffee", "kiosk", "motorbike", "morning", "habit", "ca phe", "xe may", "buoi sang", "thoi quen" });
+            AddFact("F020", "Dealer Landlord Dispute", FactCategory.Event, "The dealer has been arguing with his apartment landlord over overdue rent and complaints about loud music after midnight.", 0.30f, new[] { "landlord", "rent", "apartment", "music", "noise", "chu nha", "tien nha", "nhac to", "phong tro" });
+
+            AddFact("F021", "Guard Shift Schedule", FactCategory.GeneralKnowledge, "The warehouse guard works the 8 PM to 6 AM night shift at the front gate and spends slow hours watching football clips on his phone.", 0.38f, new[] { "shift", "schedule", "night", "football", "gate", "ca truc", "gio lam", "bong da", "ban dem", "cong" });
+            AddFact("F022", "Guard Stray Dog", FactCategory.GeneralKnowledge, "The guard regularly feeds a limping stray dog outside the warehouse fence using leftover rice packed in a plastic container.", 0.30f, new[] { "dog", "stray", "fence", "rice", "food", "cho hoang", "hang rao", "com thua", "cho an" });
+            AddFact("F023", "Guard Flickering Floodlight", FactCategory.GeneralKnowledge, "The guard keeps complaining that the floodlight above the warehouse side gate has been flickering for two weeks awaiting repair.", 0.34f, new[] { "light", "floodlight", "broken", "gate", "repair", "den", "hong", "nhap nhay", "sua chua", "cong phu" });
+
+            AddFact("F024", "Accountant Work Routine", FactCategory.GeneralKnowledge, "The accountant commutes by bus at 7:30 AM every morning, works at a cluttered corner desk, and always eats lunch alone.", 0.35f, new[] { "commute", "bus", "desk", "lunch", "routine", "xe buyt", "ban lam viec", "an trua", "thoi quen", "di lam" });
+            AddFact("F025", "Accountant Son Piano", FactCategory.Relationship, "The accountant has an eight-year-old son in elementary school who takes piano lessons every Saturday morning.", 0.34f, new[] { "son", "child", "school", "piano", "saturday", "con trai", "hoc dan", "tieu hoc", "thu bay", "gia dinh" });
+            AddFact("F026", "Accountant Herbal Tea", FactCategory.GeneralKnowledge, "Because of mild insomnia, the accountant avoids office coffee and keeps herbal tea packets in his desk drawer.", 0.30f, new[] { "tea", "coffee", "insomnia", "drawer", "sleep", "tra", "ca phe", "mat ngu", "ngan keo" });
+
+            AddFact("F027", "Wife Boutique Shopping", FactCategory.GeneralKnowledge, "The boss's wife spends most weekday afternoons at downtown spas, hair salons, and designer clothing boutiques.", 0.35f, new[] { "spa", "salon", "shopping", "boutique", "afternoon", "mua sam", "lam dep", "quan ao", "buoi chieu" });
+            AddFact("F028", "Wife Charity Gala", FactCategory.Event, "The boss's wife insists she attended a charity dinner at the Riverside Hotel on Thursday evening before returning home late.", 0.32f, new[] { "charity", "dinner", "hotel", "thursday", "alibi", "tu thien", "tiec", "khach san", "thu nam", "ngoai pham" });
+            AddFact("F029", "Wife Marriage Distance", FactCategory.Relationship, "The boss's wife claims her husband rarely comes home before midnight and sleeps in a separate guest bedroom most nights.", 0.36f, new[] { "husband", "marriage", "bedroom", "midnight", "home", "chong", "hon nhan", "phong rieng", "nua dem", "ve muon" });
+
+            AddFact("F030", "Bodyguard Gym Training", FactCategory.GeneralKnowledge, "The bodyguard trains with heavy weights for two hours every morning at a basement boxing gym and once worked as a nightclub bouncer.", 0.35f, new[] { "gym", "boxing", "weights", "bouncer", "training", "tap ta", "vo thuat", "bao ke", "tap luyen", "qua khu" });
+            AddFact("F031", "Bodyguard Forearm Scar", FactCategory.GeneralKnowledge, "The bodyguard has an old knife scar on his left forearm from a bar brawl five years ago before he started working for the boss.", 0.32f, new[] { "scar", "arm", "knife", "bar", "fight", "vet seo", "canh tay", "dao", "quan bar", "danh nhau" });
+            AddFact("F032", "Bodyguard Car Wash", FactCategory.GeneralKnowledge, "The bodyguard washes the boss's black sedan twice a week near the highway overpass and never lets anyone else drive it.", 0.30f, new[] { "car", "sedan", "wash", "highway", "driver", "xe hoi", "rua xe", "quoc lo", "lai xe" });
+
             return map;
         }
 
@@ -266,14 +291,7 @@ namespace Game.Interrogation.Editor
                     new DialogueExample { exampleId = "GUARD_EX_1", strategy = DialogueStrategy.Evade, playerPrompt = "What shady business happens in this warehouse?", npcResponse = "I just watch the front gate for a paycheck. Whatever goes on inside isn't my business." }
                 };
 
-                var cameraAccessCond = new ConditionSet
-                {
-                    anyOf = new List<ConditionGroup>
-                    {
-                        new ConditionGroup { allOf = new List<ConditionData> { new ConditionData { type = ConditionType.DealFulfilled, deal = deals["D003"] } } },
-                        new ConditionGroup { allOf = new List<ConditionData> { new ConditionData { type = ConditionType.MinimumTrust, threshold = 70f } } }
-                    }
-                };
+                var cameraAccessCond = DealFulfilledSet(deals["D003"]);
 
                 n.knowledge = new List<KnowledgeEntry>
                 {
@@ -285,7 +303,7 @@ namespace Game.Interrogation.Editor
                         knowledgeType = KnowledgeType.DirectKnowledge,
                         disclosures = new List<DisclosureEntry>
                         {
-                            new DisclosureEntry { disclosureId = "GRD_F003_FULL", level = DisclosureLevel.Full, useCanonicalContent = true, conditions = ConditionSet.FromSingleGroup(new ConditionData { type = ConditionType.MinimumTrust, threshold = 10f }) }
+                            new DisclosureEntry { disclosureId = "GRD_F003_FULL", level = DisclosureLevel.Full, useCanonicalContent = true, conditions = ConditionSet.Always() }
                         }
                     },
                     new KnowledgeEntry
@@ -296,10 +314,13 @@ namespace Game.Interrogation.Editor
                         knowledgeType = KnowledgeType.Witnessed,
                         disclosures = new List<DisclosureEntry>
                         {
-                            new DisclosureEntry { disclosureId = "GRD_F004_HINT", level = DisclosureLevel.Hint, content = "Someone brought crates into the warehouse that night; the CCTV recorder probably still has it.", conditions = ConditionSet.FromSingleGroup(new ConditionData { type = ConditionType.MinimumTrust, threshold = 10f }) },
+                            new DisclosureEntry { disclosureId = "GRD_F004_HINT", level = DisclosureLevel.Hint, content = "Someone brought crates into the warehouse that night; the CCTV recorder probably still has it.", conditions = ConditionSet.Always() },
                             new DisclosureEntry { disclosureId = "GRD_F004_FULL", level = DisclosureLevel.Full, useCanonicalContent = true, conditions = cameraAccessCond }
                         }
-                    }
+                    },
+                    new KnowledgeEntry { knowledgeId = "F021", caseId = "CASE_001", fact = facts["F021"], knowledgeType = KnowledgeType.DirectKnowledge, disclosures = new List<DisclosureEntry> { new DisclosureEntry { disclosureId = "GRD_F021_FULL", level = DisclosureLevel.Full, useCanonicalContent = true, conditions = ConditionSet.Always() } } },
+                    new KnowledgeEntry { knowledgeId = "F022", caseId = "CASE_001", fact = facts["F022"], knowledgeType = KnowledgeType.DirectKnowledge, disclosures = new List<DisclosureEntry> { new DisclosureEntry { disclosureId = "GRD_F022_FULL", level = DisclosureLevel.Full, useCanonicalContent = true, conditions = ConditionSet.Always() } } },
+                    new KnowledgeEntry { knowledgeId = "F023", caseId = "CASE_001", fact = facts["F023"], knowledgeType = KnowledgeType.DirectKnowledge, disclosures = new List<DisclosureEntry> { new DisclosureEntry { disclosureId = "GRD_F023_FULL", level = DisclosureLevel.Full, useCanonicalContent = true, conditions = ConditionSet.Always() } } }
                 };
             });
 
@@ -327,12 +348,10 @@ namespace Game.Interrogation.Editor
                 };
 
                 ConditionSet accSafeCond = ConditionSet.FromSingleGroup(
-                    new ConditionData { type = ConditionType.MinimumTrust, threshold = 55f },
                     new ConditionData { type = ConditionType.DealAccepted, deal = deals["D004"] });
 
                 ConditionSet accFollowupCond = ConditionSet.FromSingleGroup(
                     new ConditionData { type = ConditionType.FactDiscovered, fact = facts["F007"], minimumDisclosureLevel = DisclosureLevel.Hint },
-                    new ConditionData { type = ConditionType.MinimumTrust, threshold = 65f },
                     new ConditionData { type = ConditionType.DealAccepted, deal = deals["D004"] });
 
                 ConditionSet notAccSafe = ConditionSet.FromSingleGroup(
@@ -350,7 +369,7 @@ namespace Game.Interrogation.Editor
                         coverStoryConditions = notAccSafe,
                         disclosures = new List<DisclosureEntry>
                         {
-                            new DisclosureEntry { disclosureId = "ACC_F007_HINT", level = DisclosureLevel.Hint, content = "The boss has a private place in his office where he hides sensitive records.", conditions = ConditionSet.FromSingleGroup(new ConditionData { type = ConditionType.MinimumTrust, threshold = 35f }) },
+                            new DisclosureEntry { disclosureId = "ACC_F007_HINT", level = DisclosureLevel.Hint, content = "The boss has a private place in his office where he hides sensitive records.", conditions = ConditionSet.Always() },
                             new DisclosureEntry { disclosureId = "ACC_F007_FULL", level = DisclosureLevel.Full, useCanonicalContent = true, conditions = accSafeCond }
                         }
                     },
@@ -389,7 +408,10 @@ namespace Game.Interrogation.Editor
                         {
                             new DisclosureEntry { disclosureId = "ACC_F010_FULL", level = DisclosureLevel.Full, useCanonicalContent = true, conditions = accFollowupCond }
                         }
-                    }
+                    },
+                    new KnowledgeEntry { knowledgeId = "F024", caseId = "CASE_001", fact = facts["F024"], knowledgeType = KnowledgeType.DirectKnowledge, disclosures = new List<DisclosureEntry> { new DisclosureEntry { disclosureId = "ACC_F024_FULL", level = DisclosureLevel.Full, useCanonicalContent = true, conditions = ConditionSet.Always() } } },
+                    new KnowledgeEntry { knowledgeId = "F025", caseId = "CASE_001", fact = facts["F025"], knowledgeType = KnowledgeType.DirectKnowledge, disclosures = new List<DisclosureEntry> { new DisclosureEntry { disclosureId = "ACC_F025_FULL", level = DisclosureLevel.Full, useCanonicalContent = true, conditions = ConditionSet.Always() } } },
+                    new KnowledgeEntry { knowledgeId = "F026", caseId = "CASE_001", fact = facts["F026"], knowledgeType = KnowledgeType.DirectKnowledge, disclosures = new List<DisclosureEntry> { new DisclosureEntry { disclosureId = "ACC_F026_FULL", level = DisclosureLevel.Full, useCanonicalContent = true, conditions = ConditionSet.Always() } } }
                 };
             });
 
@@ -493,7 +515,10 @@ namespace Game.Interrogation.Editor
                         {
                             new DisclosureEntry { disclosureId = "BG_F013_FULL", level = DisclosureLevel.Full, useCanonicalContent = true, conditions = bgTransCond }
                         }
-                    }
+                    },
+                    new KnowledgeEntry { knowledgeId = "F030", caseId = "CASE_001", fact = facts["F030"], knowledgeType = KnowledgeType.DirectKnowledge, disclosures = new List<DisclosureEntry> { new DisclosureEntry { disclosureId = "BG_F030_FULL", level = DisclosureLevel.Full, useCanonicalContent = true, conditions = ConditionSet.Always() } } },
+                    new KnowledgeEntry { knowledgeId = "F031", caseId = "CASE_001", fact = facts["F031"], knowledgeType = KnowledgeType.DirectKnowledge, disclosures = new List<DisclosureEntry> { new DisclosureEntry { disclosureId = "BG_F031_FULL", level = DisclosureLevel.Full, useCanonicalContent = true, conditions = ConditionSet.Always() } } },
+                    new KnowledgeEntry { knowledgeId = "F032", caseId = "CASE_001", fact = facts["F032"], knowledgeType = KnowledgeType.DirectKnowledge, disclosures = new List<DisclosureEntry> { new DisclosureEntry { disclosureId = "BG_F032_FULL", level = DisclosureLevel.Full, useCanonicalContent = true, conditions = ConditionSet.Always() } } }
                 };
             });
 
@@ -564,7 +589,10 @@ namespace Game.Interrogation.Editor
                             new DisclosureEntry { disclosureId = "DLR_F006_PARTIAL", level = DisclosureLevel.Partial, content = "That bodyguard frequently comes and goes from a shell company office downtown.", conditions = e002Presented },
                             new DisclosureEntry { disclosureId = "DLR_F006_FULL", level = DisclosureLevel.Full, useCanonicalContent = true, conditions = e002Presented }
                         }
-                    }
+                    },
+                    new KnowledgeEntry { knowledgeId = "F018", caseId = "CASE_001", fact = facts["F018"], knowledgeType = KnowledgeType.DirectKnowledge, disclosures = new List<DisclosureEntry> { new DisclosureEntry { disclosureId = "DLR_F018_FULL", level = DisclosureLevel.Full, useCanonicalContent = true, conditions = ConditionSet.Always() } } },
+                    new KnowledgeEntry { knowledgeId = "F019", caseId = "CASE_001", fact = facts["F019"], knowledgeType = KnowledgeType.DirectKnowledge, disclosures = new List<DisclosureEntry> { new DisclosureEntry { disclosureId = "DLR_F019_FULL", level = DisclosureLevel.Full, useCanonicalContent = true, conditions = ConditionSet.Always() } } },
+                    new KnowledgeEntry { knowledgeId = "F020", caseId = "CASE_001", fact = facts["F020"], knowledgeType = KnowledgeType.DirectKnowledge, disclosures = new List<DisclosureEntry> { new DisclosureEntry { disclosureId = "DLR_F020_FULL", level = DisclosureLevel.Full, useCanonicalContent = true, conditions = ConditionSet.Always() } } }
                 };
             });
 
@@ -600,7 +628,10 @@ namespace Game.Interrogation.Editor
                             new DisclosureEntry { disclosureId = "INF_F001_HINT", level = DisclosureLevel.Hint, content = "I know the guy pushing around here, but a little cash helps jog my memory.", conditions = ConditionSet.Always() },
                             new DisclosureEntry { disclosureId = "INF_F001_FULL", level = DisclosureLevel.Full, useCanonicalContent = true, conditions = DealFulfilledSet(deals["D001"]) }
                         }
-                    }
+                    },
+                    new KnowledgeEntry { knowledgeId = "F015", caseId = "CASE_001", fact = facts["F015"], knowledgeType = KnowledgeType.DirectKnowledge, disclosures = new List<DisclosureEntry> { new DisclosureEntry { disclosureId = "INF_F015_FULL", level = DisclosureLevel.Full, useCanonicalContent = true, conditions = ConditionSet.Always() } } },
+                    new KnowledgeEntry { knowledgeId = "F016", caseId = "CASE_001", fact = facts["F016"], knowledgeType = KnowledgeType.DirectKnowledge, disclosures = new List<DisclosureEntry> { new DisclosureEntry { disclosureId = "INF_F016_FULL", level = DisclosureLevel.Full, useCanonicalContent = true, conditions = ConditionSet.Always() } } },
+                    new KnowledgeEntry { knowledgeId = "F017", caseId = "CASE_001", fact = facts["F017"], knowledgeType = KnowledgeType.DirectKnowledge, disclosures = new List<DisclosureEntry> { new DisclosureEntry { disclosureId = "INF_F017_FULL", level = DisclosureLevel.Full, useCanonicalContent = true, conditions = ConditionSet.Always() } } }
                 };
             });
 
@@ -700,7 +731,10 @@ namespace Game.Interrogation.Editor
                             new DisclosureEntry { disclosureId = "WIFE_F011_PARTIAL", level = DisclosureLevel.Partial, content = "I can give you the password if you guarantee my private life stays out of the press.", conditions = wifeE004Ready },
                             new DisclosureEntry { disclosureId = "WIFE_F011_FULL", level = DisclosureLevel.Full, useCanonicalContent = true, conditions = wifePasswordCond }
                         }
-                    }
+                    },
+                    new KnowledgeEntry { knowledgeId = "F027", caseId = "CASE_001", fact = facts["F027"], knowledgeType = KnowledgeType.DirectKnowledge, disclosures = new List<DisclosureEntry> { new DisclosureEntry { disclosureId = "WIFE_F027_FULL", level = DisclosureLevel.Full, useCanonicalContent = true, conditions = ConditionSet.Always() } } },
+                    new KnowledgeEntry { knowledgeId = "F028", caseId = "CASE_001", fact = facts["F028"], knowledgeType = KnowledgeType.DirectKnowledge, disclosures = new List<DisclosureEntry> { new DisclosureEntry { disclosureId = "WIFE_F028_FULL", level = DisclosureLevel.Full, useCanonicalContent = true, conditions = ConditionSet.Always() } } },
+                    new KnowledgeEntry { knowledgeId = "F029", caseId = "CASE_001", fact = facts["F029"], knowledgeType = KnowledgeType.DirectKnowledge, disclosures = new List<DisclosureEntry> { new DisclosureEntry { disclosureId = "WIFE_F029_FULL", level = DisclosureLevel.Full, useCanonicalContent = true, conditions = ConditionSet.Always() } } }
                 };
             });
 
@@ -767,22 +801,16 @@ namespace Game.Interrogation.Editor
                 d.initiative = NegotiationInitiative.Either;
                 d.benefitType = DealBenefitType.Money;
                 d.triggerKeywords = new List<string> { "camera", "money", "cash", "pay", "cctv" };
-                d.offerDescription = "Pay the warehouse guard (or reach Trust >= 70) to unlock warehouse CCTV access.";
+                d.offerDescription = "Pay the warehouse guard to unlock warehouse CCTV access.";
                 d.initialPrice = 300;
                 d.minimumPrice = 200;
                 d.maximumPrice = 400;
                 d.allowCounterOffer = true;
-                var acceptOrTrust = new ConditionSet
-                {
-                    anyOf = new List<ConditionGroup>
-                    {
-                        new ConditionGroup { allOf = new List<ConditionData> { new ConditionData { type = ConditionType.HasCurrency, threshold = 300 } } },
-                        new ConditionGroup { allOf = new List<ConditionData> { new ConditionData { type = ConditionType.MinimumTrust, threshold = 70f } } }
-                    }
-                };
+                ConditionSet guardCashCond = ConditionSet.FromSingleGroup(
+                    new ConditionData { type = ConditionType.HasCurrency, threshold = 300 });
                 d.triggerConditions = ConditionSet.Always();
-                d.acceptanceConditions = acceptOrTrust;
-                d.fulfillmentConditions = acceptOrTrust;
+                d.acceptanceConditions = guardCashCond;
+                d.fulfillmentConditions = guardCashCond;
                 d.authorizedFacts = new List<CaseFactSO> { facts["F003"], facts["F004"] };
                 d.rewards = new List<GameplayEffect> { new GameplayEffect { effectType = GameplayEffectType.UnlockInteraction, targetId = "INT_WAREHOUSE_CAMERA", description = "Unlock warehouse CCTV extraction interaction." } };
             });

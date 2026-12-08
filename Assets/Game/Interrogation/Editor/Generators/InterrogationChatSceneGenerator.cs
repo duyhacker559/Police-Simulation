@@ -178,7 +178,7 @@ namespace Game.Interrogation.Editor
             view.npcDropdown = CreateDropdown("NPCDropdown", stack, font);
             AddSized(view.npcDropdown.gameObject, 38f);
 
-            view.npcStatsText = CreateText("NPCStatsText", stack, "Fear: 0 | Trust: 0", 15, font, TextPrimary);
+            view.npcStatsText = CreateText("NPCStatsText", stack, "Cash: $0  |  Strategy: -", 15, font, TextPrimary);
             AddSized(view.npcStatsText.gameObject, 66f);
 
             view.currencyAndSaveText = CreateText("CurrencySaveText", stack, "Save: SAVE_A | Currency: 0", 15, font, TextPrimary);

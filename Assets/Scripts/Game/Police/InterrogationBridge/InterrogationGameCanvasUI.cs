@@ -184,7 +184,7 @@ public sealed class InterrogationGameCanvasUI : MonoBehaviour
         if (isAiMode)
         {
             if (modeBadgeText != null) modeBadgeText.text = $"[AI Suspect: {profileId}]";
-            if (statsText != null) statsText.text = $"Fear: {fear:0.#}/100  |  Trust: {trust:0.#}/100  |  Cash: ${currency}  |  {emotion} ({strategy})";
+            if (statsText != null) statsText.text = $"Cash: ${currency}  |  Strategy: {strategy}";
             if (dealStatusText != null) dealStatusText.text = dealSummary ?? string.Empty;
             if (statusText != null) statusText.text = "Ready";
 

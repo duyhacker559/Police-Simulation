@@ -149,14 +149,16 @@ namespace Game.Interrogation.Tests
 
             var caseState = CaseState.CreateFromCase(case001, "SAVE_A");
             NPCState accState = caseState.NPCStates["NPC_ACCOUNTANT"];
-            var gate = new DisclosureEngine(repo);
+            var gate = new DisclosureEngine(repo, new RAGSettingsData { maxCaseDocuments = 12 });
 
-            // Stage 1: Initial Trust=15, D004 not accepted, E004 not collected -> CoverStory authorized, F007 locked, E004 denied, SAVE_B denied
+            // Stage 1: Initial state (D004 not accepted, E004 not collected) -> CoverStory authorized, F007 Hint only (Full locked), E004 denied, SAVE_B denied
             var ctx1 = new RuleContext(caseState, accState);
             AuthorizedContext auth1 = gate.Authorize(candidates, ctx1);
 
             Assert.IsTrue(auth1.authorizedCoverStories.Contains("I only handle standard routine bookkeeping."));
-            Assert.IsFalse(auth1.allowedClaims.Exists(c => c.factId == "F007"));
+            AllowedClaim f007Hint = auth1.allowedClaims.Find(c => c.factId == "F007");
+            Assert.IsNotNull(f007Hint);
+            Assert.AreEqual(DisclosureLevel.Hint, f007Hint.disclosureLevel);
             Assert.IsFalse(auth1.allowedClaims.Exists(c => c.factId == "F011"));
             Assert.IsFalse(auth1.allowedClaims.Exists(c => c.claimId.Contains("E004")));
             Assert.IsTrue(auth1.authorizedMemorySnippets.Contains("Player asked about family in SAVE_A."));
@@ -164,27 +166,19 @@ namespace Game.Interrogation.Tests
             Assert.IsTrue(auth1.deniedDocumentIds.Contains("FORGED_ACC_F011"));
             Assert.IsTrue(auth1.deniedDocumentIds.Contains("MEM_SAVE_B"));
 
-            // Stage 2: Trust=40 -> F007 Hint unlocked, Full still locked
-            accState.SetTrust(40f);
-            AuthorizedContext auth2 = gate.Authorize(candidates, new RuleContext(caseState, accState));
-            AllowedClaim f007Hint = auth2.allowedClaims.Find(c => c.factId == "F007");
-            Assert.IsNotNull(f007Hint);
-            Assert.AreEqual(DisclosureLevel.Hint, f007Hint.disclosureLevel);
-
-            // Stage 3: Trust=60 + D004 Accepted + E004 collected (not yet F010 discovered)
-            accState.SetTrust(60f);
+            // Stage 2: D004 Accepted + E004 collected (not yet F010 discovered)
             caseState.DealStates["D004"].Accept(0);
             caseState.CollectEvidence("E004");
-            AuthorizedContext auth3 = gate.Authorize(candidates, new RuleContext(caseState, accState));
+            AuthorizedContext auth2 = gate.Authorize(candidates, new RuleContext(caseState, accState));
 
             // F007 must supersede Hint with Full (single claim for F007)
-            List<AllowedClaim> f007Claims = auth3.allowedClaims.FindAll(c => c.factId == "F007");
+            List<AllowedClaim> f007Claims = auth2.allowedClaims.FindAll(c => c.factId == "F007");
             Assert.AreEqual(1, f007Claims.Count);
             Assert.AreEqual(DisclosureLevel.Full, f007Claims[0].disclosureLevel);
 
             // E004 STAGE_UNIDENTIFIED allowed, STAGE_IDENTIFIED denied until F010 discovered
-            Assert.IsTrue(auth3.allowedClaims.Exists(c => c.claimId == "CASE_001_EVIDENCE_E004_STAGE_UNIDENTIFIED"));
-            Assert.IsFalse(auth3.allowedClaims.Exists(c => c.claimId == "CASE_001_EVIDENCE_E004_STAGE_IDENTIFIED"));
+            Assert.IsTrue(auth2.allowedClaims.Exists(c => c.claimId == "CASE_001_EVIDENCE_E004_STAGE_UNIDENTIFIED"));
+            Assert.IsFalse(auth2.allowedClaims.Exists(c => c.claimId == "CASE_001_EVIDENCE_E004_STAGE_IDENTIFIED"));
 
             // Forged F011 still denied even at Fear=100, Trust=100
             accState.SetFear(100f);
@@ -233,7 +227,7 @@ namespace Game.Interrogation.Tests
             Assert.AreEqual(55f, ctx.psychology.fear);
             Assert.AreEqual(10f, ctx.psychology.trust);
             Assert.AreEqual(DialogueStrategy.Deny, ctx.strategy);
-            Assert.AreEqual("nervous", ctx.emotion);
+            Assert.AreEqual("neutral", ctx.emotion);
             Assert.AreEqual("I have nothing to do with the boss's business.", ctx.authorizedCoverStory);
             Assert.AreEqual(1, ctx.relevantMemories.Count);
             Assert.AreEqual(1, ctx.recentConversation.Count);
