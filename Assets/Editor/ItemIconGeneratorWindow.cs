@@ -290,10 +290,21 @@ public class ItemIconGeneratorWindow : EditorWindow
             return;
         }
 
+        bool iconModel = IsIconModel(sourcePrefab);
+        if (iconModel && selectedItem.icon == null)
+        {
+            previewMessage = "Model thuần icon (ItemIconModel): sprite lấy từ Item.icon nhưng Icon đang trống. Gán Icon cho item (không thể tạo Icon từ chính model này).";
+            previewMessageType = MessageType.Warning;
+            Repaint();
+            return;
+        }
+
         try
         {
-            previewTexture = RenderPrefabToTexture(sourcePrefab, PreviewDisplaySize);
-            previewMessage = $"Preview source: {sourcePrefab.name}";
+            previewTexture = RenderPrefabToTexture(sourcePrefab, PreviewDisplaySize, selectedItem);
+            previewMessage = iconModel
+                ? $"Model thuần icon ({sourcePrefab.name}): đang hiển thị Icon có sẵn của item — không cần Generate."
+                : $"Preview source: {sourcePrefab.name}";
             previewMessageType = MessageType.Info;
         }
         catch (Exception exception)
@@ -364,6 +375,8 @@ public class ItemIconGeneratorWindow : EditorWindow
                 Item item = items[i];
                 if (skipItemsWithIcon && item.icon != null)
                     continue;
+                if (IsIconModel(GetSourcePrefab(item)))
+                    continue;   // model thuần icon: Icon do người làm gán tay, không đồng bộ từ PNG đã tạo
 
                 string path = GetIconAssetPath(item);
                 Sprite sprite = AssetDatabase.LoadAssetAtPath<Sprite>(path);
@@ -434,7 +447,8 @@ public class ItemIconGeneratorWindow : EditorWindow
                 if (cancel)
                     break;
 
-                if ((skipItemsWithIcon && item.icon != null) || GetSourcePrefab(item) == null)
+                GameObject batchSource = GetSourcePrefab(item);
+                if ((skipItemsWithIcon && item.icon != null) || batchSource == null || IsIconModel(batchSource))
                 {
                     skippedCount++;
                     continue;
@@ -456,7 +470,7 @@ public class ItemIconGeneratorWindow : EditorWindow
         Debug.Log($"Item Icon Generator ({typeLabel}): generated {generatedCount}, skipped {skippedCount}, failed {failedCount}.");
         EditorUtility.DisplayDialog(
             "Item Icon Generation Complete",
-            $"Type: {typeLabel}\nGenerated: {generatedCount}\nSkipped (no prefab / already has icon): {skippedCount}\nFailed: {failedCount}\nOutput: {outputFolder}",
+            $"Type: {typeLabel}\nGenerated: {generatedCount}\nSkipped (no prefab / already has icon / icon model): {skippedCount}\nFailed: {failedCount}\nOutput: {outputFolder}",
             "OK");
     }
 
@@ -479,11 +493,23 @@ public class ItemIconGeneratorWindow : EditorWindow
             return false;
         }
 
+        // Model thuần icon: hình của model chính là Item.icon → tạo icon từ model là vòng tròn, không làm
+        if (IsIconModel(sourcePrefab))
+        {
+            Debug.Log($"Item Icon Generator: '{item.name}' dùng model thuần icon (ItemIconModel) — dùng Icon có sẵn, bỏ qua.", item);
+            if (showDialog)
+                EditorUtility.DisplayDialog(
+                    "Model thuần icon",
+                    $"{item.name} dùng model thuần icon (ItemIconModel): hình của model lấy từ Item.icon nên không cần / không thể tạo icon từ model.\n\nHãy gán Icon thủ công cho item.",
+                    "OK");
+            return false;
+        }
+
         byte[] pngBytes;
         Texture2D renderedTexture = null;
         try
         {
-            renderedTexture = RenderPrefabToTexture(sourcePrefab, imageSize);
+            renderedTexture = RenderPrefabToTexture(sourcePrefab, imageSize, item);
             pngBytes = renderedTexture.EncodeToPNG();
         }
         catch (Exception exception)
@@ -581,6 +607,12 @@ public class ItemIconGeneratorWindow : EditorWindow
         }
     }
 
+    /// <summary>Prefab chỉ là khung hiển thị Item.icon (có ItemIconModel): sprite chỉ có lúc chạy, nên không render trực tiếp được.</summary>
+    private static bool IsIconModel(GameObject prefab)
+    {
+        return prefab != null && prefab.GetComponentInChildren<ItemIconModel>(true) != null;
+    }
+
     private bool EnsureOutputFolder()
     {
         outputFolder = (outputFolder ?? string.Empty).Replace('\\', '/').TrimEnd('/');
@@ -612,7 +644,7 @@ public class ItemIconGeneratorWindow : EditorWindow
     // ─────────────────────────────────────────────────────────────────────────
     // Render (hỗ trợ nền trong suốt thật sự qua RenderTexture RGBA32)
     // ─────────────────────────────────────────────────────────────────────────
-    private Texture2D RenderPrefabToTexture(GameObject prefab, int requestedSize)
+    private Texture2D RenderPrefabToTexture(GameObject prefab, int requestedSize, Item owner = null)
     {
         if (prefab == null)
             throw new ArgumentNullException(nameof(prefab));
@@ -666,6 +698,7 @@ public class ItemIconGeneratorWindow : EditorWindow
 
             instance.name = prefab.name + "__PreviewInstance__";
             instance.hideFlags = HideFlags.HideAndDontSave;
+            ItemIconModel.Apply(instance, owner);   // model thuần icon: gán sprite từ Item.icon trước khi đo bounds
             instance.transform.rotation = Quaternion.Euler(modelRotation) * instance.transform.rotation;
 
             preview.AddSingleGO(instance);

@@ -337,6 +337,33 @@ public class PlayerInventory : NetworkBehaviour
         }
     }
 
+    /// <summary>
+    /// Host: rải toàn bộ đồ trong túi xuống đất quanh người chơi (dùng khi người chơi thoát phòng,
+    /// để đồ/bằng chứng không biến mất theo). Client gọi sẽ bị bỏ qua.
+    /// </summary>
+    public void DropEverything()
+    {
+        if (Object == null || !Object.HasStateAuthority || GameManager.Instance == null) return;
+
+        foreach (ItemInstance it in Items.ToArray())
+        {
+            if (it == null || it.itemRef == null) continue;
+
+            Vector3 pos = transform.position + (Vector3)(Random.insideUnitCircle * 0.8f);
+
+            if (it.IsStackable)
+            {
+                if (it.amount > 0)
+                    GameManager.Instance.SpawnItem(it.itemRef, it.amount, pos, Quaternion.identity);
+            }
+            else
+            {
+                GameManager.SpawnItem(it, pos, Quaternion.identity);
+            }
+        }
+        Items.Clear();
+    }
+
     public void DropItem(ItemInstance item, int amount)
     {
         if (item == null || !Items.Contains(item)) return;
@@ -645,6 +672,7 @@ public class PlayerInventory : NetworkBehaviour
 
                         // Minor Case (Contraband): nhặt hàng cấm = tịch thu, cộng vào tiến độ vụ án
                         MinorCaseSystem.OnItemCollected(item.GetComponent<NetworkObject>().Id, player);
+                        MajorCaseSystem.OnItemCollected(item.GetComponent<NetworkObject>().Id, player);   // Major Case: item đầu mối trên đất
 
                         string json = new ItemInstanceSender(itemData).ToJson();
                         AddItem(itemData);
@@ -1285,14 +1313,14 @@ public class PlayerInventory : NetworkBehaviour
     private bool CanStartReload()
     {
         return !player.HandsBusy && holdingItem != null && holdingItem.itemRef
-            && holdingItem.itemRef.canShoot && holdingItem.amount > 0
+            && holdingItem.itemRef.canShoot && !holdingItem.itemRef.isConsumable && holdingItem.amount > 0   // item tiêu hao (ném...) không có băng đạn để nạp
             && !holdingItem.reloading && holdingItem.ammo < holdingItem.itemRef.clipSize;
     }
 
     private bool CanFinishReload()
     {
         return holdingItem != null && holdingItem.itemRef
-            && holdingItem.itemRef.canShoot && holdingItem.amount > 0
+            && holdingItem.itemRef.canShoot && !holdingItem.itemRef.isConsumable && holdingItem.amount > 0
             && holdingItem.reloading && atkCooldown <= 0f
             && player.CurrentMana >= holdingItem.itemRef.reload_manaConsume;
     }

@@ -69,6 +69,34 @@ public class NpcData : ScriptableObject
     public float speed = 2.5f;           // đi dạo
     public float runSpeed = 5f;          // chạy trốn / truy sát
 
+    [Header("Scale theo LoopCount (chỉ tính lúc NPC spawn, loop 1 = chỉ số gốc)")]
+    [Tooltip("Máu cộng thêm cố định cho mỗi loop sau loop 1. Ví dụ 20 → loop 3 = máu gốc + 40")]
+    public float healthPerLoop = 0f;
+    [Tooltip("Máu cộng thêm theo % máu gốc cho mỗi loop sau loop 1. Ví dụ 0.1 → loop 3 = máu gốc × 1.2. Cộng dồn với Health Per Loop")]
+    [Min(0f)] public float healthPercentPerLoop = 0f;
+    [Tooltip("Giáp cộng thêm mỗi loop sau loop 1")]
+    public float armorPerLoop = 0f;
+    [Tooltip("Phòng thủ cộng thêm mỗi loop sau loop 1 (làm tròn)")]
+    public float defensePerLoop = 0f;
+    [Tooltip("Chỉ scale tối đa tới loop này (0 = không giới hạn). Tránh NPC quá trâu ở loop rất cao")]
+    [Min(0)] public int maxScaleLoop = 0;
+
+    /// <summary>Số loop được tính scale: loop 1 → 0; bị chặn bởi maxScaleLoop.</summary>
+    private int ScaleSteps(int loop)
+    {
+        int l = Mathf.Max(1, loop);
+        if (maxScaleLoop > 0) l = Mathf.Min(l, maxScaleLoop);
+        return l - 1;
+    }
+
+    public int ScaledHealth(int loop)
+    {
+        int n = ScaleSteps(loop);
+        return Mathf.Max(1, Mathf.RoundToInt(health * (1f + healthPercentPerLoop * n) + healthPerLoop * n));
+    }
+    public float ScaledArmor(int loop) => Mathf.Max(0f, armor + armorPerLoop * ScaleSteps(loop));
+    public int ScaledDefense(int loop) => Mathf.Max(0, defense + Mathf.RoundToInt(defensePerLoop * ScaleSteps(loop)));
+
     [Header("Weapon (main hand, cố định — chỉ rút ra khi bị đe doạ)")]
     public Item weapon;
     public float attackRange = 6f;

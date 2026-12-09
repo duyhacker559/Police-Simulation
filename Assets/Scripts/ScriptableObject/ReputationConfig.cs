@@ -9,7 +9,10 @@ public class ReputationConfig : ScriptableObject
 {
     [Header("Range")]
     public int startReputation = 0;
-    public int minReputation = -100;
+    public int minReputation = -500;
+    [Tooltip("Uy tín xuống tới mức này (hoặc thấp hơn) là THUA cả ván. Tắt bằng cách đặt rất thấp / bỏ tick Reputation Game Over")]
+    public int gameOverReputation = -500;
+    public bool reputationGameOver = true;
     public int maxReputation = 1000;
 
     [Header("Daily income (tiền cho mỗi người chơi mỗi ngày mới)")]

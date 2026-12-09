@@ -220,7 +220,15 @@ public class Player : NetworkBehaviour, IStunnable, IPromptSource
     [Tooltip("Khi mở inventory / shop / thẩm vấn: camera không bám chuột nữa. Bật = từ từ về giữa người chơi, tắt = giữ nguyên độ lệch hiện tại")]
     [SerializeField] private bool recenterLookWhenMenuOpen = false;
 
+    [Tooltip("Camera dịch về hướng đang chạy: độ lệch = vận tốc × giá trị này (giây dẫn trước). Bù lại độ trễ khi camera làm mượt, để hướng chạy không bị che. 0 = tắt")]
+    [SerializeField] private float moveLookAheadTime = 0.35f;
+    [Tooltip("Độ lệch tối đa của camera theo hướng chạy (đơn vị thế giới)")]
+    [SerializeField] private float moveLookAheadMax = 3f;
+    [Tooltip("Tốc độ camera chuyển độ lệch theo hướng chạy (thấp = êm hơn khi bắt đầu / dừng chạy)")]
+    [SerializeField] private float moveLookSmooth = 4f;
+
     private Vector2 currentLookOffset = Vector2.zero;
+    private Vector2 currentMoveOffset = Vector2.zero;
 
     [Header("Animation Transforms")]
     [SerializeField] private Transform model;
@@ -669,9 +677,13 @@ public class Player : NetworkBehaviour, IStunnable, IPromptSource
         if (IsDriving) CurrentVehicle.SnapToDriver(VisualPosition);
     }
 
+    private Vector3 _camShakeOffset;
+
     private void UpdateCamera(Vector2 pos, float dt)
     {
         if (cam == null) return;
+
+        cam.transform.position -= _camShakeOffset;   // gỡ độ rung frame trước để nội suy camera không bị nhiễm rung
 
         Vector3 mouseWorld = cam.ScreenToWorldPoint(Input.mousePosition);
         Vector2 toMouse = (Vector2)mouseWorld - pos;
@@ -688,8 +700,19 @@ public class Player : NetworkBehaviour, IStunnable, IPromptSource
             currentLookOffset = Vector2.Lerp(currentLookOffset, Vector2.zero, 1f - Mathf.Exp(-lookSmooth * dt));
         }
 
-        Vector3 targetCamPos = new Vector3(pos.x + currentLookOffset.x, pos.y + currentLookOffset.y, -10f);
+        // Dịch camera về hướng đang chạy (cộng với lệch theo chuột). Dùng vận tốc hiển thị đã nội suy nên mượt cả khi lag mạng.
+        Vector2 moveTarget = moveLookAheadTime > 0f
+            ? Vector2.ClampMagnitude(_visualVelocity * moveLookAheadTime, moveLookAheadMax)
+            : Vector2.zero;
+        currentMoveOffset = Vector2.Lerp(currentMoveOffset, moveTarget, 1f - Mathf.Exp(-moveLookSmooth * dt));
+
+        Vector2 totalOffset = Vector2.ClampMagnitude(currentLookOffset + currentMoveOffset, lookAheadDistance + moveLookAheadMax);
+        Vector3 targetCamPos = new Vector3(pos.x + totalOffset.x, pos.y + totalOffset.y, -10f);
         cam.transform.position = Vector3.Lerp(cam.transform.position, targetCamPos, 1f - Mathf.Exp(-10f * dt));
+
+        // Rung camera (vụ nổ của AreaAttack...): cộng sau nội suy, frame sau gỡ ra ở đầu hàm
+        _camShakeOffset = (Vector3)CameraShake.Sample(dt);
+        cam.transform.position += _camShakeOffset;
 
         if (cam.orthographic)
             cam.orthographicSize = Mathf.Lerp(cam.orthographicSize, vision, 1f - Mathf.Exp(-zoomSpeed * dt));
@@ -739,7 +762,7 @@ public class Player : NetworkBehaviour, IStunnable, IPromptSource
         lookDir = angle;
 
         // Mang NPC / lái xe: tay thả xuôi theo hướng người nhìn (trái / phải), không xoay theo chuột
-        float handAngle = HandsBusy ? (inverse > 0f ? 0f : 180f) : angle + (currentSwing + swingOffset) * -1f;
+        float handAngle = HandsBusy ? (inverse > 0f ? 0f : 180f) : angle + (currentSwing + swingOffset) * -1f * inverse;
 
         Quaternion handPre_Rotation = Quaternion.Lerp(
             hand_rotation.rotation,
@@ -1005,8 +1028,8 @@ public class Player : NetworkBehaviour, IStunnable, IPromptSource
         _heldBuilt = true;
 
         // Render: model trên tay đọc từ Held Item Data
-        HeldModelR = BuildHeldModel(itemR, data != null ? data.HeldModelR : null, data != null ? data.heldModelOffset : Vector2.zero);
-        HeldModelL = BuildHeldModel(itemL, data != null ? data.model_L : null, data != null ? data.heldModelOffset_L : Vector2.zero);
+        HeldModelR = BuildHeldModel(itemR, data != null ? data.HeldModelR : null, data != null ? data.heldModelOffset : Vector2.zero, data);
+        HeldModelL = BuildHeldModel(itemL, data != null ? data.model_L : null, data != null ? data.heldModelOffset_L : Vector2.zero, data);
 
         // Animation: clip của Held Item Data ghi đè clip base trong layer Item.
         // Item thiếu holdAnimation thì dùng holdAnimation của Empty Hand để tay không bị đứng yên.
@@ -1022,7 +1045,7 @@ public class Player : NetworkBehaviour, IStunnable, IPromptSource
 
     private bool _heldBuilt;
 
-    private static Transform BuildHeldModel(Transform slot, GameObject prefab, Vector2 offset)
+    private static Transform BuildHeldModel(Transform slot, GameObject prefab, Vector2 offset, Item owner)
     {
         if (slot == null) return null;
 
@@ -1031,6 +1054,7 @@ public class Player : NetworkBehaviour, IStunnable, IPromptSource
 
         GameObject go = Instantiate(prefab, slot);
         go.name = "Model";
+        ItemIconModel.Apply(go, owner);                  // model thuần icon: sprite lấy từ Item.icon
         go.transform.localPosition += (Vector3)offset;   // Item.heldModelOffset: dịch model khi root prefab không ở giữa
 
         // Vẽ sau (dưới) bàn tay nếu HandR/HandL có SpriteRenderer, như cách cũ

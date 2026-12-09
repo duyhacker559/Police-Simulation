@@ -14,22 +14,23 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: 0
   class_Name: Patrol
-  des: 
+  des: A balanced class
   icon: {fileID: 2087011921, guid: 46c7b7bf97e88b849ad519b4b13f40c0, type: 3}
   cash: 100
   health: 200
   mana: 150
   defense: 0
   armor: 50
+  armorStart: 0
   regenArmor: 0
-  speed: 2
+  speed: 3
   maxSpeed: 4
   feetStep: 2
-  range: 2
+  range: 3
   sprintSpeedMultiplier: 2
   sprintManaPerSecond: 10
   sprintMinMana: 10
-  manaRegenPerSecond: 10
+  manaRegenPerSecond: 20
   manaRegenDelay: 1
   aggroMultiplier: 1
   moraleDamageMultiplier: 1
@@ -49,6 +50,9 @@ MonoBehaviour:
     ammo: 0
     reloading: 0
     attachments: []
+    clueId: 
+    caseInfo: 
+    clueClaimed: 0
   - itemID: 0
     amount: 1
     holder: {fileID: 0}
@@ -57,3 +61,17 @@ MonoBehaviour:
     ammo: 0
     reloading: 0
     attachments: []
+    clueId: 
+    caseInfo: 
+    clueClaimed: 0
+  - itemID: 0
+    amount: 20
+    holder: {fileID: 0}
+    storage: {fileID: 0}
+    itemRef: {fileID: 11400000, guid: a3d736ff8804a714db118cda462d92d4, type: 2}
+    ammo: 2
+    reloading: 0
+    attachments: []
+    clueId: 
+    caseInfo: 
+    clueClaimed: 0

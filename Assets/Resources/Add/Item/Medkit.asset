@@ -15,14 +15,23 @@ MonoBehaviour:
   itemName: Medkit
   itemType: Consumable
   _itemType: 2
-  icon: {fileID: 6037597954384149974, guid: 3e12ebfb75208984e8eadc6e9c9d39b3, type: 3}
-  itemID: Medkit
-  itemDescription: 
+  icon: {fileID: -2909585256731250320, guid: f67148580ff758a40af0701c87fc32ab, type: 3}
+  itemID: Med_Medkit
+  itemDescription: Heal 100 HP
   inputKey: 101
-  model: {fileID: 1281956672415766616, guid: a17e56c5c0785244c95aae3838d32930, type: 3}
+  model: {fileID: 7465069643171081680, guid: 2d4c247812b2622419315db70c18302e, type: 3}
+  worldModelOffset: {x: 0, y: 0}
+  model_R: {fileID: 0}
+  model_L: {fileID: 0}
+  holdAnimation: {fileID: 0}
+  attackAnimation: {fileID: 0}
+  reloadAnimation: {fileID: 0}
+  equipAnimation: {fileID: 0}
+  heldModelOffset: {x: 0, y: 0}
+  heldModelOffset_L: {x: 0, y: 0}
   weight: 0
   canSell: 1
-  value: 20
+  value: 5
   amountThreshold: 1
   lifeTime: 2
   haveLifeTime: 1
@@ -38,6 +47,18 @@ MonoBehaviour:
   defense: 0
   range: 0
   speed: 0
+  passiveEffects:
+  - _show: 0
+    modify_ID: 
+    modify_Type: 0
+    modify_Des: 
+    modify_IntValue: 0
+    modify_FloatValue: 0
+    modify_BoolValue: 0
+    modify_StringValue: 
+    modify_Mode: 0
+  passiveDamageEffects: []
+  passiveRefreshTime: 1
   useOnDelete: 0
   isConsumable: 1
   effectDescription: Heal HP
@@ -45,13 +66,16 @@ MonoBehaviour:
   - _show: 0
     modify_ID: HP
     modify_Type: 0
-    modify_Des: + 200 HP
-    modify_IntValue: 200
+    modify_Des: + 100 HP
+    modify_IntValue: 100
     modify_FloatValue: 0
     modify_BoolValue: 0
     modify_StringValue: 
+    modify_Mode: 0
   isWeapon: 0
-  canAttack: 1
+  canAttack: 0
+  handOffset_X: 0
+  handOffset_Y: 0
   swing: 40
   recoil: 0
   swingOffset: 0
@@ -59,6 +83,8 @@ MonoBehaviour:
   cooldown: 1
   knockBack: 0
   knockBack_Duration: 1
+  stun: 0
+  moraleDamage: 0
   userKnockBack: 0
   userKnockBack_Duration: 1
   durability: 100
@@ -82,4 +108,7 @@ MonoBehaviour:
   projectile: {fileID: 0}
   projectileDat: {fileID: 0}
   projectilePath: 
+  isPetrolCan: 0
+  fuelAmount: 2
+  fillsTank: 0
   options: []

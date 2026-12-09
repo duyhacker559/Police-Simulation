@@ -47,13 +47,22 @@ public static class ReputationSystem
         if (actor != null) delta = actor.ScaleReputation(delta);
         if (delta == 0) return;
 
-        int next = Mathf.Clamp(Value + delta, Config.minReputation, Config.maxReputation);
+        // Sàn uy tín không được cao hơn ngưỡng thua, nếu không sẽ không bao giờ chạm tới ngưỡng
+        int floor = Config.reputationGameOver ? Mathf.Min(Config.minReputation, Config.gameOverReputation) : Config.minReputation;
+        int next = Mathf.Clamp(Value + delta, floor, Config.maxReputation);
         int applied = next - Value;
         if (applied == 0) return;
 
         Value = next;
         Changed?.Invoke(Value, applied, reason);
         GameManager.Instance.BroadcastReputation(Value, applied, reason ?? "");
+
+        // THUA khi uy tín cực thấp
+        if (Config.reputationGameOver && Value <= Config.gameOverReputation)
+        {
+            GameManager.Instance.NotifyAll("Your reputation has collapsed. The department is shutting you down.");
+            GameManager.Instance.TriggerGameOver();
+        }
     }
 
     /// <summary>Client: nhận giá trị từ host.</summary>

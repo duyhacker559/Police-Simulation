@@ -73,6 +73,7 @@ public class ItemObject : NetworkBehaviour, IPromptSource
         if (model.childCount == 0)
         {
             GameObject newModel = Instantiate(Data.itemRef.model, model);
+            ItemIconModel.Apply(newModel, Data.itemRef);   // model thuần icon: sprite lấy từ Item.icon
 
             // Item.worldModelOffset: dịch model khi render trên ItemObject (cần cho item Building có pivot lệch)
             newModel.transform.localPosition = (Vector3)Data.itemRef.worldModelOffset;
@@ -127,7 +128,9 @@ public class ItemObject : NetworkBehaviour, IPromptSource
                     if (heldPrefab != null)
                     {
                         foreach (Transform c in slot) Destroy(c.gameObject);
-                        item = Instantiate(heldPrefab, slot).transform;
+                        GameObject heldGo = Instantiate(heldPrefab, slot);
+                        ItemIconModel.Apply(heldGo, atk.heldItem);
+                        item = heldGo.transform;
                         item.localPosition = Vector3.zero;
                     }
                     else if (slot.childCount > 0) item = slot.GetChild(0);   // súng đặt sẵn trong model

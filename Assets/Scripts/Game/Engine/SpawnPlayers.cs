@@ -16,6 +16,10 @@ public class SpawnPlayers : MonoBehaviour, INetworkRunnerCallbacks
     private bool _spawned = false;
     private readonly HashSet<PlayerRef> _spawnedPlayers = new HashSet<PlayerRef>();
 
+    // Host: cash của người đã thoát, giữ theo nick để trả lại nếu họ vào lại phòng (PlayerRef mới).
+    // Không drop cash xuống đất để tránh bị nhặt mất / cố ý thoát để chuyển tiền.
+    private static readonly Dictionary<string, int> LeftCash = new Dictionary<string, int>();
+
     private void Awake()
     {
         _runner = FindObjectOfType<NetworkRunner>();
@@ -129,7 +133,7 @@ public class SpawnPlayers : MonoBehaviour, INetworkRunnerCallbacks
 
         Debug.Log($"[SpawnPlayers] Spawning player={player} nick={capturedNick} class={capturedClass}");
 
-        runner.Spawn(
+        NetworkObject spawned = runner.Spawn(
             playerPrefab, spawnPos, Quaternion.identity, player,
             (r, networkObject) =>
             {
@@ -141,12 +145,49 @@ public class SpawnPlayers : MonoBehaviour, INetworkRunnerCallbacks
                 }
             }
         );
+
+        // Vào lại phòng: trả cash đã giữ. Phải chờ vì Player.Spawned / tick đầu tiên áp cash mặc định của class.
+        if (spawned != null && LeftCash.TryGetValue(capturedNick, out int savedCash))
+        {
+            LeftCash.Remove(capturedNick);
+            yield return new WaitForSeconds(0.5f);
+            Player sp = spawned != null ? spawned.GetComponent<Player>() : null;
+            if (sp != null) sp.UpdateCash(savedCash);
+        }
+    }
+
+    // Host: người chơi thoát → drop đồ, giữ cash, gỡ Player (nếu không Player đứng im như ma trên map)
+    private void HandlePlayerLeft(NetworkRunner runner, PlayerRef left)
+    {
+        var active = new HashSet<PlayerRef>(runner.ActivePlayers);
+        active.Remove(left);
+
+        foreach (Player p in FindObjectsOfType<Player>())
+        {
+            if (p == null || p.Object == null || !p.Object.IsValid) continue;
+
+            PlayerRef auth = p.Object.InputAuthority;
+            if (auth != left && active.Contains(auth)) continue;
+
+            string nick = p.PlayerNick.ToString();
+            if (!string.IsNullOrEmpty(nick)) LeftCash[nick] = p.cash;
+
+            PlayerInventory inv = p.GetComponent<PlayerInventory>();
+            if (inv != null) inv.DropEverything();
+
+            Debug.Log($"[SpawnPlayers] Player '{nick}' left → dropped inventory, kept cash={p.cash}");
+            runner.Despawn(p.Object);
+        }
     }
 
     // --- Unused INetworkRunnerCallbacks stubs ---
     public void OnPlayerLeft(NetworkRunner runner, PlayerRef player)
     {
         _spawnedPlayers.Remove(player);
+
+        // Sau host migration thì HostMigrationManager lo việc dọn Player của host cũ
+        if (!runner.IsServer || HostMigrationManager.IsResuming) return;
+        HandlePlayerLeft(runner, player);
     }
     public void OnInput(NetworkRunner runner, NetworkInput input) { }
     public void OnInputMissing(NetworkRunner runner, PlayerRef player, NetworkInput input) { }

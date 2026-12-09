@@ -1,0 +1,96 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d95becf514a8fab4eba9261a56046be2, type: 3}
+  m_Name: Fuel_PetrolCan
+  m_EditorClassIdentifier: 
+  itemName: Petrol Can
+  itemType: QuestItem
+  _itemType: 3
+  icon: {fileID: 21300000, guid: 002d64f5ab25bf7438e76443cbf8ca0c, type: 3}
+  itemID: Fuel_PetrolCan
+  itemDescription: A petrol can to refill your vehile (4L)
+  inputKey: 101
+  model: {fileID: 1281956672415766616, guid: f611184b02a4f7a4ea9f993b8276a97a, type: 3}
+  worldModelOffset: {x: 0, y: 0}
+  model_R: {fileID: 0}
+  model_L: {fileID: 0}
+  holdAnimation: {fileID: 0}
+  attackAnimation: {fileID: 0}
+  reloadAnimation: {fileID: 0}
+  equipAnimation: {fileID: 0}
+  heldModelOffset: {x: 0, y: 0}
+  heldModelOffset_L: {x: 0, y: 0}
+  weight: 0
+  canSell: 0
+  value: 0
+  amountThreshold: 1
+  lifeTime: 2
+  haveLifeTime: 1
+  attack: {fileID: 0}
+  armor_modelType: 0
+  armor_Model: {fileID: 0}
+  armor_Sprite: {fileID: 0}
+  hide_Hair: 0
+  armorType: 0
+  wearSlot: 0
+  armor: 0
+  armor_regen: 0
+  defense: 0
+  range: 0
+  speed: 0
+  passiveEffects: []
+  passiveDamageEffects: []
+  passiveRefreshTime: 1
+  useOnDelete: 0
+  isConsumable: 0
+  effectDescription: 
+  consumeEffect: []
+  isWeapon: 0
+  canAttack: 0
+  handOffset_X: 0
+  handOffset_Y: 0
+  swing: 0
+  recoil: 0
+  swingOffset: 0
+  damage: 0
+  cooldown: 0
+  knockBack: 0
+  knockBack_Duration: 1
+  stun: 0
+  moraleDamage: 0
+  userKnockBack: 0
+  userKnockBack_Duration: 1
+  durability: 100
+  weaponType: 0
+  effects: []
+  canMelee: 0
+  hitbox: {fileID: 0}
+  hitboxData: {fileID: 0}
+  mele_manaConsume: 0
+  canShoot: 0
+  fireAmount: 1
+  maxAmmo: 1
+  spread: 0
+  bulletSpeed: 5
+  bulletLifetime: 5
+  shooting_manaConsume: 0
+  reload_manaConsume: 0
+  clipSize: 0
+  reload: 0
+  emit: 0
+  projectile: {fileID: 0}
+  projectileDat: {fileID: 0}
+  projectilePath: 
+  isPetrolCan: 1
+  fuelAmount: 4
+  fillsTank: 0
+  options: []

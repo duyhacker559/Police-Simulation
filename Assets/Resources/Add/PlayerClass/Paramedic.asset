@@ -19,17 +19,18 @@ MonoBehaviour:
   cash: 100
   health: 150
   mana: 150
-  defense: -5
+  defense: 0
   armor: 50
+  armorStart: 0
   regenArmor: 0
-  speed: 2
+  speed: 3
   maxSpeed: 4
   feetStep: 2
   range: 3
   sprintSpeedMultiplier: 2
   sprintManaPerSecond: 10
   sprintMinMana: 10
-  manaRegenPerSecond: 10
+  manaRegenPerSecond: 20
   manaRegenDelay: 1
   aggroMultiplier: 2
   moraleDamageMultiplier: 1
@@ -49,6 +50,9 @@ MonoBehaviour:
     ammo: 0
     reloading: 0
     attachments: []
+    clueId: 
+    caseInfo: 
+    clueClaimed: 0
   - itemID: 1
     amount: 2
     holder: {fileID: 0}
@@ -57,6 +61,9 @@ MonoBehaviour:
     ammo: 0
     reloading: 0
     attachments: []
+    clueId: 
+    caseInfo: 
+    clueClaimed: 0
   - itemID: 2
     amount: 2
     holder: {fileID: 0}
@@ -65,6 +72,9 @@ MonoBehaviour:
     ammo: 0
     reloading: 0
     attachments: []
+    clueId: 
+    caseInfo: 
+    clueClaimed: 0
   - itemID: 3
     amount: 100
     holder: {fileID: 0}
@@ -73,3 +83,6 @@ MonoBehaviour:
     ammo: 8
     reloading: 0
     attachments: []
+    clueId: 
+    caseInfo: 
+    clueClaimed: 0

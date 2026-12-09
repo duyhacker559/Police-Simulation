@@ -237,10 +237,39 @@ public class DayNightCycle2D : NetworkBehaviour
                 MinorCaseSystem.StartAtmRobbery(mc);
                 break;
 
+            case MinorCaseSubType.Investigation:
+                StartInvestigation(mc);
+                break;
+
             case MinorCaseSubType.Obtain:
                 Debug.LogWarning($"[DayNightCycle2D] Minor Case '{mc.CaseTitle}' (Obtain) không dùng trong DailyTask — NPC tự tạo khi người chơi chat \"Need any help?\" (cấu hình ở NpcData ▸ Side Quest).");
                 break;
         }
+    }
+
+    /// <summary>Investigation: chọn một Item Zone (District hoặc zone group) làm khu vực điều tra rồi giao cho MinorCaseSystem.</summary>
+    private void StartInvestigation(MinorCaseData mc)
+    {
+        List<Transform> zones;
+        if (mc.district != DistrictType.Any)
+        {
+            District d = District.Find(mc.district);
+            if (d == null) { Debug.LogWarning($"[DayNightCycle2D] Minor Case '{mc.CaseTitle}': không có District '{mc.district}' trong scene."); return; }
+            zones = d.itemZones;
+            if (zones == null || zones.Count == 0) { Debug.LogWarning($"[DayNightCycle2D] District '{d.DisplayName}' chưa có Item Zone nào (bấm + Item Zone ở inspector của khu)."); return; }
+        }
+        else
+        {
+            if (!ValidZoneGroup(mc.zoneGroup)) return;
+            zones = zoneGroups[mc.zoneGroup].ItemZone;
+            if (zones == null || zones.Count == 0) { Debug.LogWarning($"[DayNightCycle2D] zoneGroup {mc.zoneGroup} chưa có ItemZone."); return; }
+        }
+
+        Transform zone = zones[UnityEngine.Random.Range(0, zones.Count)];
+        BoxCollider2D box = zone != null ? zone.GetComponent<BoxCollider2D>() : null;
+        if (box == null) { Debug.LogWarning($"[DayNightCycle2D] Investigation '{mc.CaseTitle}': Item Zone '{(zone != null ? zone.name : "null")}' không có BoxCollider2D."); return; }
+
+        MinorCaseSystem.StartInvestigation(mc, box);
     }
 
     /// <summary>Contraband: rải `amount` món hàng cấm ngẫu nhiên trong ItemZone của zone group rồi giao cho MinorCaseSystem theo dõi.</summary>
@@ -371,6 +400,7 @@ public class DayNightCycle2D : NetworkBehaviour
             currentDay = 1;
             LoopCount  = 1;
             MinorCaseSystem.Reset();
+            MajorCaseSystem.Reset();
             hour       = 0;
             minute     = 0;
         }
@@ -383,6 +413,7 @@ public class DayNightCycle2D : NetworkBehaviour
         timeOfDay  += (24f / dayDuration) * Time.deltaTime * timeScale;
         DayDuration = dayDuration;
         MinorCaseSystem.Tick(Time.deltaTime);   // host: đếm giờ + kiểm tra tiến độ các vụ án nhỏ
+        MajorCaseSystem.Tick(Time.deltaTime);   // host: đếm giờ + giữ cây vụ án lớn ổn định
         int cycle = CycleLength;
         int newLoop = (Mathf.Max(1, currentDay) - 1) / cycle + 1;
         if (newLoop != LoopCount)

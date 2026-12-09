@@ -251,6 +251,7 @@ public class Building : NetworkBehaviour, IInteractable
     private static void CheckGameOver()
     {
         if (_gameOver || !EverRegistered) return;
+        if (GameManager.Instance == null || !GameManager.Instance.buildingsCollapseEndsGame) return;   // mặc định: chỉ thua khi uy tín cực thấp hoặc cả đội gục
         for (int i = 0; i < All.Count; i++)
             if (All[i] != null && !All[i].Collapsed) return;
 
@@ -387,7 +388,11 @@ public class Building : NetworkBehaviour, IInteractable
 
         if (action == InteractAction.Inspect)
         {
-            if (CanInspect(player)) MinorCaseSystem.OnBuildingInspected(this, player);
+            if (CanInspect(player))
+            {
+                MinorCaseSystem.OnBuildingInspected(this, player);
+                MajorCaseSystem.OnBuildingInspected(this, player);
+            }
             return;
         }
 

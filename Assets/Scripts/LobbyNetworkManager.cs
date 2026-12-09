@@ -35,6 +35,9 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
     [SerializeField] public Transform soloClassContainer;
     [SerializeField] public Button _startSoloBtn;
 
+    [Header("Loading Lobby")]
+    [SerializeField] public Animator loadingScreen;
+
     private readonly List<RoomEntryUI> _roomList = new List<RoomEntryUI>();
     private readonly List<RoomEntryUI> _playerList = new List<RoomEntryUI>();
 
@@ -565,6 +568,8 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
 
     public async void CreateRoom()
     {
+        loadingScreen.SetBool("Loading", true);
+
         string rawName = roomNameInput != null ? roomNameInput.text : null;
         Debug.Log($"[Action] CreateRoom(), input='{rawName}', _isTransitioning={_isTransitioning}");
 
@@ -572,9 +577,11 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
         if (string.IsNullOrWhiteSpace(rawName))
         {
             Debug.LogWarning("[Room] CreateRoom aborted: room name is empty.");
+            loadingScreen.SetBool("Loading", false);
+
             return;
         }
-
+        
         _isTransitioning = true;
         CloseSoloPanel();
         try
@@ -621,6 +628,8 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
         {
             _isTransitioning = false;
         }
+
+        loadingScreen.SetBool("Loading", false);
     }
 
     public async void LeaveRoom()

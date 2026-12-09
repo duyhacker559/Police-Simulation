@@ -258,7 +258,9 @@ public class Item : ScriptableObject
     public string projectilePath = "";
 
     /// <summary>Item không phải vũ khí tấn công: click khi cầm = dùng (consumable) / đặt xuống đất (Building). Chỉ nhận click 1 lần, không giữ chuột.</summary>
-    public bool IsClickUse => !canShoot && !canMelee;
+    // Item tiêu hao (isConsumable) luôn đi đường "dùng": cả loại có canShoot / canMelee (ném, bắn một lần...) — giống khi dùng ở hotkey 1-3.
+    // Trước đây chỉ item không có canShoot / canMelee mới dùng được ở slot Main / Secondary, loại còn lại bị coi là vũ khí (cần đạn) nên không dùng được.
+    public bool IsClickUse => isConsumable || (!canShoot && !canMelee);
 
     [Header("Fuel (Petrol Can)")]
     [Tooltip("Item là bình xăng: cầm trên tay (hoặc có trong túi, tuỳ Vehicle.refuelRequiresHolding) thì xe gần đó hiện prompt Refuel; xong mất 1 can. Click không làm gì. Nên bật isConsumable để stack")]

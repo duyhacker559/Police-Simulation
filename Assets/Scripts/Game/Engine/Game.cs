@@ -32,6 +32,7 @@ public class Game : MonoBehaviour
     public static EnemyData[] enemies;
 
     public static NpcData[] npcs;
+    public static MajorCaseData[] majorCases;
 
     /// <summary>Prefab xe (Resources/Add/Vehicle) — mỗi prefab có NetworkObject + Vehicle, tên prefab = ID xe.</summary>
     public static GameObject[] vehicles;
@@ -54,6 +55,8 @@ public class Game : MonoBehaviour
         foreach (Transform t in UnityEngine.Object.FindObjectsByType<Transform>(FindObjectsInactive.Include, FindObjectsSortMode.None))
         {
             if (!t.gameObject.scene.IsValid()) continue;
+            // Bỏ qua object entity (NPC/Player...) tình cờ trùng tên "Npc" — chỉ nhận folder thuần
+            if (t.GetComponent<Fusion.NetworkObject>() != null || t.GetComponent<Npc>() != null) continue;
             foreach (string n in names)
                 if (string.Equals(t.name, n, System.StringComparison.OrdinalIgnoreCase)) return t.gameObject;
         }
@@ -120,6 +123,7 @@ public class Game : MonoBehaviour
             Game.items = Resources.LoadAll<Item>("Add/Item");
             Game.enemies = Resources.LoadAll<EnemyData>("Add/Enemy");
             Game.npcs = Resources.LoadAll<NpcData>("Add/Npc");
+            Game.majorCases = Resources.LoadAll<MajorCaseData>("Add/MajorCase");   // kịch bản vụ án lớn: random 1 vụ khi game bắt đầu
             Game.npcGenders = Resources.LoadAll<NpcGenderProfile>("Add/NpcGender");
             Game.vehicles = LoadVehiclePrefabs();
             Game.player_Class = Resources.LoadAll<PlayerClass>("Add/PlayerClass");

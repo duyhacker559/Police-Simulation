@@ -28,5 +28,7 @@ MonoBehaviour:
   overrideTarget: 0
   targetMask: -1
   target: 0
+  aggro: 1
+  moraleDamage: 0
   overrideDeathAnim: 0
   deathAnim: 

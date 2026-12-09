@@ -14,6 +14,7 @@ public static class MinorCaseEditor
     private static readonly Color BrawlColor      = new Color(0.90f, 0.40f, 0.60f);
     private static readonly Color VandalismColor  = new Color(0.55f, 0.65f, 0.95f);
     private static readonly Color AtmColor        = new Color(0.95f, 0.85f, 0.30f);
+    private static readonly Color InvestigationColor = new Color(0.55f, 0.80f, 0.95f);
 
     public static Color ColorOf(MinorCaseSubType t)
     {
@@ -23,6 +24,7 @@ public static class MinorCaseEditor
             case MinorCaseSubType.Contraband: return ContrabandColor;
             case MinorCaseSubType.Vandalism:  return VandalismColor;
             case MinorCaseSubType.AtmRobbery: return AtmColor;
+            case MinorCaseSubType.Investigation: return InvestigationColor;
             default:                          return BrawlColor;
         }
     }
@@ -47,6 +49,8 @@ public static class MinorCaseEditor
                 return "Phá hoại: spawn kẻ phá hoại cạnh một Building (lọc theo loại: Camera / Vendor / Storage...). Chúng đập building → mỗi sát thương làm mất uy tín (xem ReputationConfig). Xong khi TẤT CẢ bị khống chế. Inspect building (phím X) để lấy item trong Building Items. Hết giờ: chúng bỏ đi.";
             case MinorCaseSubType.AtmRobbery:
                 return "Cướp ATM: băng cướp phá một Building loại ATM. Sau Rob Seconds mà chưa bị khống chế hết thì ATM bị cướp (trừ uy tín) và số còn lại bỏ chạy — phải bắt và nộp ở đồn. Inspect ATM để lấy item trong Building Items. Hết giờ: kẻ còn lại trốn thoát.";
+            case MinorCaseSubType.Investigation:
+                return "Điều tra: đầu mối nằm ở MỘT khu vực (Item Zone của District / zone group): item trên đất (nhặt), NPC gần đó (thẩm vấn: hỏi / nhờ vả / đe doạ tốn uy tín), Building (Inspect). HUD chỉ hiện \"Search for clues\". Đủ đầu mối → nghi phạm (Amount, chọn từ dân thường) lộ ra, đội phải bắt và nộp ở đồn. Hết nguồn đầu mối mà chưa đủ / hết giờ = thất bại.";
             default:
                 return "Ẩu đả: spawn nhóm NPC đứng gần nhau và đánh nhau liên tục. Xong khi TẤT CẢ đã bị khống chế (bắt / hạ gục / đang bị mang). Hết giờ: nhóm giải tán.";
         }
@@ -60,6 +64,7 @@ public static class MinorCaseEditor
             case MinorCaseSubType.Contraband: return "Contraband Amount";
             case MinorCaseSubType.Vandalism:  return "Vandals";
             case MinorCaseSubType.AtmRobbery: return "Robbers";
+            case MinorCaseSubType.Investigation: return "Suspects (revealed)";
             default:                          return "Brawlers (min 2)";
         }
     }
@@ -139,6 +144,22 @@ public static class MinorCaseEditor
                 if (!byDistrict) EditorGUILayout.PropertyField(mc.FindPropertyRelative("npcZone"), new GUIContent("NPC Zone (-1 = random)"));
                 break;
 
+            case MinorCaseSubType.Investigation:
+                EditorGUILayout.PropertyField(mc.FindPropertyRelative("cluesNeeded"), new GUIContent("Clues Needed"));
+                EditorGUILayout.PropertyField(mc.FindPropertyRelative("clueGroundAmount"), new GUIContent("Clues on Ground"));
+                if (mc.FindPropertyRelative("clueGroundAmount").intValue > 0)
+                    EditorGUILayout.PropertyField(mc.FindPropertyRelative("clueItems"), new GUIContent("Clue Items (item + weight)"));
+                EditorGUILayout.PropertyField(mc.FindPropertyRelative("clueWitnesses"), new GUIContent("Witnesses (nearby NPCs)"));
+                EditorGUILayout.PropertyField(mc.FindPropertyRelative("clueBuilding"), new GUIContent("Clue in Nearby Building"));
+                EditorGUILayout.PropertyField(mc.FindPropertyRelative("keepRunning"), new GUIContent("Suspects Keep Running"));
+                EditorGUILayout.PropertyField(mc.FindPropertyRelative("npcData"), new GUIContent("Extra Suspect NPC Data (trống = random)"));
+                if (!byDistrict)
+                {
+                    EditorGUILayout.PropertyField(mc.FindPropertyRelative("zoneGroup"), new GUIContent("Zone Group (ItemZone = khu vực điều tra)"));
+                    EditorGUILayout.PropertyField(mc.FindPropertyRelative("npcZone"), new GUIContent("NPC Zone (spawn thêm nghi phạm, -1 = random)"));
+                }
+                break;
+
             case MinorCaseSubType.Vandalism:
             case MinorCaseSubType.AtmRobbery:
                 EditorGUILayout.PropertyField(mc.FindPropertyRelative("npcData"), new GUIContent("NPC Data (trống = random, cần weapon)"));
@@ -201,6 +222,15 @@ public static class MinorCaseEditor
                     : "Scene cần Building đúng loại đã chọn (hoặc bất kỳ nếu bật Any Building).", MessageType.None);
                 break;
 
+            case MinorCaseSubType.Investigation:
+                int ground = mc.FindPropertyRelative("clueGroundAmount").intValue;
+                if (ground > 0 && !(mc.FindPropertyRelative("clueItems").objectReferenceValue is ItemGroup))
+                    EditorGUILayout.HelpBox("Clues on Ground > 0 nhưng chưa gán Clue Items — sẽ không có item đầu mối trên đất.", MessageType.Warning);
+                if (ground == 0 && mc.FindPropertyRelative("clueWitnesses").intValue == 0 && !mc.FindPropertyRelative("clueBuilding").boolValue)
+                    EditorGUILayout.HelpBox("Chưa có nguồn đầu mối nào (đất / nhân chứng / building) — vụ án sẽ không bắt đầu.", MessageType.Warning);
+                EditorGUILayout.HelpBox("Clues Needed tự giới hạn theo số nguồn thực sự tạo được. Cần Item Zone (District hoặc zone group) làm khu vực điều tra.", MessageType.None);
+                break;
+
             case MinorCaseSubType.Brawl:
                 SerializedProperty npc = mc.FindPropertyRelative("npcData");
                 if (npc.objectReferenceValue is NpcData nd && nd.weapon == null)
@@ -243,6 +273,11 @@ public static class MinorCaseEditor
         mc.FindPropertyRelative("keepAttacking").boolValue = true;
         mc.FindPropertyRelative("robSeconds").floatValue = 30f;
         mc.FindPropertyRelative("robbedReputationPenalty").intValue = 5;
+        mc.FindPropertyRelative("cluesNeeded").intValue = 2;
+        mc.FindPropertyRelative("clueGroundAmount").intValue = 2;
+        mc.FindPropertyRelative("clueItems").objectReferenceValue = null;
+        mc.FindPropertyRelative("clueWitnesses").intValue = 1;
+        mc.FindPropertyRelative("clueBuilding").boolValue = false;
     }
 }
 #endif

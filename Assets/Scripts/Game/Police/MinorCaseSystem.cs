@@ -14,6 +14,9 @@ using UnityEngine;
 ///               xong khi số bỏ chạy được nộp ở đồn. Inspect ATM để lấy item liên quan. Hết giờ: kẻ còn lại trốn thoát.
 ///  Brawl      — spawn nhóm NPC gần nhau, liên tục lao vào đánh nhau; xong khi TẤT CẢ đã bị khống chế (Surrender / Down / bị mang / đã nộp).
 ///               Hết giờ: nhóm giải tán (bỏ cờ tội phạm).
+///  Investigation — 2 giai đoạn. (1) "Search for clues": đầu mối nằm ở MỘT khu vực: item trên đất (nhặt), NPC gần đó (chat), Building (Inspect).
+///               HUD chỉ hiện "search for clues", không lộ nghi phạm. (2) Đủ đầu mối → nghi phạm lộ ra (chọn từ dân thường), như Pursuit:
+///               bắt và nộp ở đồn. Hết nguồn đầu mối mà chưa đủ / hết giờ = thất bại.
 ///
 /// Minimap: theo MinorCaseData.mapMarker, mục tiêu được đánh dấu qua MapMarkers (Entity = bám theo từng mục tiêu,
 /// Location = một điểm ở trung tâm). Pursuit còn có marker "Destination" tại đồn cảnh sát khi có nghi phạm đang bị giữ.
@@ -46,6 +49,12 @@ public static class MinorCaseSystem
         public float robTimer;       // AtmRobbery: giây thực còn lại tới khi cướp xong
         public int buildingMarker;
         public readonly HashSet<Npc> started = new HashSet<Npc>();   // Vandalism (keepAttacking = false): NPC đã được cho lao vào building
+
+        // Investigation
+        public readonly List<Npc> witnesses = new List<Npc>();   // nhân chứng chưa được hỏi (npcs chỉ chứa nghi phạm SAU khi lộ)
+        public int clues, cluesNeeded;
+        public Vector2 areaCenter;
+        public bool revealed;                                   // false = đang tìm đầu mối, true = đang bắt nghi phạm
     }
 
     private static readonly List<Case> cases = new List<Case>();
@@ -142,6 +151,206 @@ public static class MinorCaseSystem
         AddNpcMarkers(c, MapMarkerStyle.Danger);
         Begin(c, $"New case: {c.title}. {c.total} people are brawling — break it up.");
         // Đòn đánh đầu tiên được gán ở lần Tick kế tiếp (NPC cần một nhịp để khởi tạo xong)
+    }
+
+    // ── Investigation ───────────────────────────────────────────────────
+
+    /// <summary>`area` = khu vực điều tra (DayNightCycle2D chọn một Item Zone). Tạo các nguồn đầu mối quanh đó.</summary>
+    public static void StartInvestigation(MinorCaseData mc, BoxCollider2D area)
+    {
+        if (!IsHost || mc == null || area == null) return;
+
+        Case c = NewCase(mc);
+        Vector2 center = area.bounds.center;
+        string info = c.title.Length > 60 ? c.title.Substring(0, 60) : c.title;
+
+        // 1) Item đầu mối trên đất, rải trong khu vực
+        for (int i = 0; i < mc.clueGroundAmount; i++)
+        {
+            ItemInstance inst = RollItem(mc.clueItems, info);
+            if (inst == null) { Debug.LogWarning($"[MinorCase] '{c.title}' (Investigation): Clue Items không có món hợp lệ."); break; }
+            NetworkObject obj = GameManager.SpawnClueItem(inst, DayNightCycle2D.GetRandomPositionInBarrier(area, new Vector2(0.1f, 0.1f)));
+            if (obj != null) c.items.Add(obj.Id);
+        }
+
+        // 2) Nhân chứng: những dân thường gần khu vực nhất
+        if (mc.clueWitnesses > 0)
+        {
+            var pool = new List<Npc>();
+            foreach (Npc npc in Npc.All) if (IsFreeCivilian(npc)) pool.Add(npc);
+            pool.Sort((a, b) => ((Vector2)a.transform.position - center).sqrMagnitude
+                        .CompareTo(((Vector2)b.transform.position - center).sqrMagnitude));
+            for (int i = 0; i < mc.clueWitnesses && i < pool.Count; i++) c.witnesses.Add(pool[i]);
+        }
+
+        // 3) Building gần khu vực nhất giữ đầu mối (Inspect)
+        Building bld = null;
+        if (mc.clueBuilding)
+        {
+            float best = float.MaxValue;
+            foreach (Building b in Building.All)
+            {
+                if (b == null || !b.IsAlive || IsBuildingBusy(b)) continue;
+                float d = ((Vector2)b.transform.position - center).sqrMagnitude;
+                if (d < best) { best = d; bld = b; }
+            }
+        }
+
+        int sources = c.items.Count + c.witnesses.Count + (bld != null ? 1 : 0);
+        if (sources == 0)
+        {
+            Debug.LogWarning($"[MinorCase] '{c.title}' (Investigation): không tạo được nguồn đầu mối nào (cần Clue Items, NPC gần đó hoặc Building).");
+            return;
+        }
+
+        c.cluesNeeded = Mathf.Clamp(mc.cluesNeeded, 1, sources);
+        c.total = c.cluesNeeded;
+        c.areaCenter = center;
+        if (bld != null) { c.building = bld; bld.SetInspectable(true); }
+
+        AddInvestigationMarkers(c);
+        Begin(c, $"New case: {c.title}. Something is going on — search the area for clues to find out who is responsible.");
+    }
+
+    private static void AddInvestigationMarkers(Case c)
+    {
+        switch (c.data.mapMarker)
+        {
+            case MapMarkerMode.Entity:
+                AddItemMarkers(c);
+                foreach (Npc w in c.witnesses)
+                {
+                    int id = MapMarkers.AddEntity(w.Object, MapMarkerStyle.Objective);
+                    if (id != 0) c.npcMarkers[w] = id;
+                }
+                if (c.building != null && c.building.Object != null)
+                    c.buildingMarker = MapMarkers.AddEntity(c.building.Object, MapMarkerStyle.Objective);
+                break;
+
+            case MapMarkerMode.Location:
+                c.areaMarker = MapMarkers.AddLocation(c.areaCenter, MapMarkerStyle.Objective);
+                break;
+        }
+    }
+
+    /// <summary>Dân thường rảnh: có thể làm nhân chứng / bị lộ là nghi phạm.</summary>
+    private static bool IsFreeCivilian(Npc n)
+    {
+        if (!IsAlive(n) || n.IsCriminal || n.State != NpcState.Idle || n.CarrierId.IsValid) return false;
+        if (HasIncident(n)) return false;
+        foreach (Case c in cases)
+            if (c.npcs.Contains(n) || c.witnesses.Contains(n) || c.guards.Contains(n)) return false;
+        return true;
+    }
+
+    /// <summary>Nhận một đầu mối; đủ thì lộ nghi phạm ngay.</summary>
+    private static void GainClue(Case c, Player by, string toast)
+    {
+        c.clues++;
+        if (by != null && !string.IsNullOrEmpty(toast)) by.Rpc_Toast(toast);
+        if (c.clues >= c.cluesNeeded) Reveal(c);
+    }
+
+    /// <summary>NPC này là nhân chứng chưa khai của một vụ Investigation đang tìm đầu mối? (host)</summary>
+    public static bool IsWitness(Npc npc)
+    {
+        if (npc == null) return false;
+        foreach (Case c in cases)
+            if (c.data.subType == MinorCaseSubType.Investigation && !c.revealed && c.witnesses.Contains(npc)) return true;
+        return false;
+    }
+
+    /// <summary>Host (Npc gọi khi nhân chứng chịu khai — hỏi khéo / nhờ vả / ép bằng uy tín): ghi nhận đầu mối. true = đã ghi nhận.</summary>
+    public static bool OnWitnessTalked(Npc npc, Player by)
+    {
+        if (!IsHost || npc == null) return false;
+        foreach (Case c in cases)
+        {
+            if (c.data.subType != MinorCaseSubType.Investigation || c.revealed || !c.witnesses.Remove(npc)) continue;
+            RemoveNpcMarker(c, npc);
+            GainClue(c, by, $"{c.title}: {npc.DisplayName} gave you a clue.");
+            return true;
+        }
+        return false;
+    }
+
+    /// <summary>Đủ đầu mối: dọn nguồn đầu mối, chọn nghi phạm từ dân thường (thiếu thì spawn thêm) và chuyển sang truy bắt.</summary>
+    private static void Reveal(Case c)
+    {
+        if (c.revealed) return;
+        c.revealed = true;
+
+        NetworkRunner runner = GameManager.Instance.Runner;
+        RemoveAllMarkers(c);
+        ReleaseBuilding(c);
+        c.building = null;
+        foreach (NetworkId id in c.items)
+            if (runner.TryFindObject(id, out NetworkObject no)) runner.Despawn(no);   // đầu mối còn lại không còn cần
+        c.items.Clear();
+        c.witnesses.Clear();
+
+        int want = c.data.ScaledAmount(1);
+        var pool = new List<Npc>();
+        foreach (Npc npc in Npc.All) if (IsFreeCivilian(npc)) pool.Add(npc);
+
+        while (c.npcs.Count < want && pool.Count > 0)
+        {
+            int i = UnityEngine.Random.Range(0, pool.Count);
+            Npc suspect = pool[i];
+            pool.RemoveAt(i);
+            suspect.BecomeCriminal(PlainPackage);
+            c.npcs.Add(suspect);
+        }
+
+        // Không đủ dân thường để chọn: spawn thêm nghi phạm
+        NpcSpawner spawner = NpcSpawner.Instance;
+        while (c.npcs.Count < want && spawner != null)
+        {
+            Npc extra = spawner.SpawnWanted(c.data.npcData, ResolveNpcZone(spawner, c.data), PlainPackage);
+            if (extra == null) break;
+            c.npcs.Add(extra);
+        }
+
+        if (c.npcs.Count == 0)
+        {
+            Debug.LogWarning($"[MinorCase] '{c.title}' (Investigation): đủ đầu mối nhưng không có / không spawn được nghi phạm nào — huỷ vụ án.");
+            cases.Remove(c);
+            Notify($"{c.title}: the trail led nowhere.");
+            return;
+        }
+
+        c.total = c.npcs.Count;
+        c.done = 0;
+        c.lost = 0;
+        AddNpcMarkers(c, MapMarkerStyle.Suspect);
+
+        var names = new List<string>();
+        foreach (Npc n in c.npcs) names.Add(n.DisplayName);
+        Notify($"{c.title}: enough evidence! {string.Join(", ", names)} {(names.Count > 1 ? "are" : "is")} the culprit{(names.Count > 1 ? "s" : "")} — arrest and take them to the police station.");
+
+        foreach (Npc n in c.npcs) FleeFromPlayers(n);
+    }
+
+    private static void UpdateInvestigation(Case c)
+    {
+        if (c.revealed) { UpdatePursuit(c); return; }   // giai đoạn 2 giống Pursuit
+
+        // Nguồn đầu mối biến mất thì không còn nữa
+        NetworkRunner runner = GameManager.Instance.Runner;
+        for (int i = c.items.Count - 1; i >= 0; i--)
+            if (!runner.TryFindObject(c.items[i], out NetworkObject _)) { RemoveItemMarker(c, c.items[i]); c.items.RemoveAt(i); }
+        for (int i = c.witnesses.Count - 1; i >= 0; i--)
+            if (!IsAlive(c.witnesses[i]) || c.witnesses[i].State == NpcState.Down) { RemoveNpcMarker(c, c.witnesses[i]); c.witnesses.RemoveAt(i); }
+
+        bool buildingLeft = c.building != null && c.building.IsAlive && !c.inspectUsed;
+        int remaining = c.items.Count + c.witnesses.Count + (buildingLeft ? 1 : 0);
+
+        if (c.clues + remaining < c.cluesNeeded)
+        {
+            c.lost++;
+            Notify($"{c.title}: the trail went cold.");
+            Fail(c);
+        }
     }
 
     // ── Building: Vandalism / AtmRobbery ────────────────────────────────
@@ -264,6 +473,14 @@ public static class MinorCaseSystem
 
             c.inspectUsed = true;
             b.SetInspectable(false);
+
+            if (c.data.subType == MinorCaseSubType.Investigation)
+            {
+                if (c.revealed) return;
+                if (c.buildingMarker != 0) { MapMarkers.Remove(c.buildingMarker); c.buildingMarker = 0; }
+                GainClue(c, by, $"{c.title}: found a clue at the {b.displayName}.");
+                return;
+            }
 
             string info = c.title.Length > 60 ? c.title.Substring(0, 60) : c.title;
             var names = new List<string>();
@@ -498,7 +715,8 @@ public static class MinorCaseSystem
         {
             Case c = cases[i];
             bool pursuitLike = c.data.subType == MinorCaseSubType.Pursuit
-                            || (c.data.subType == MinorCaseSubType.AtmRobbery && c.robbed);
+                            || (c.data.subType == MinorCaseSubType.AtmRobbery && c.robbed)
+                            || (c.data.subType == MinorCaseSubType.Investigation && c.revealed);
             if (!pursuitLike) continue;
             if (!c.npcs.Remove(npc)) continue;
 
@@ -518,6 +736,13 @@ public static class MinorCaseSystem
         for (int i = cases.Count - 1; i >= 0; i--)
         {
             Case c = cases[i];
+            if (c.data.subType == MinorCaseSubType.Investigation)
+            {
+                if (c.revealed || !c.items.Remove(itemObject)) continue;
+                RemoveItemMarker(c, itemObject);
+                GainClue(c, by, $"{c.title}: clue found.");
+                return;
+            }
             if (c.data.subType != MinorCaseSubType.Contraband) continue;
             if (!c.items.Remove(itemObject)) continue;
 
@@ -567,6 +792,7 @@ public static class MinorCaseSystem
                 case MinorCaseSubType.Obtain:     UpdateObtain(c); break;
                 case MinorCaseSubType.Vandalism:  UpdateVandalism(c); break;
                 case MinorCaseSubType.AtmRobbery: UpdateAtmRobbery(c); break;
+                case MinorCaseSubType.Investigation: UpdateInvestigation(c); break;
             }
         }
     }
@@ -730,6 +956,7 @@ public static class MinorCaseSystem
             case MinorCaseSubType.Obtain:     return 3;
             case MinorCaseSubType.Vandalism:  return 4;
             case MinorCaseSubType.AtmRobbery: return 5;
+            case MinorCaseSubType.Investigation: return 8;   // giai đoạn tìm đầu mối; sau khi lộ nghi phạm dùng type 0 (Pursuit)
             default:                          return 0;
         }
     }
@@ -741,7 +968,7 @@ public static class MinorCaseSystem
         for (int i = 0; i < cases.Count && i < HudMaxEntries; i++)
         {
             Case c = cases[i];
-            int type = HudType(c.data.subType);
+            int type = c.data.subType == MinorCaseSubType.Investigation && c.revealed ? 0 : HudType(c.data.subType);
             int minutes = c.hoursLeft < 0f ? -1 : Mathf.CeilToInt(c.hoursLeft * 60f);
             string title = c.title.Replace('\t', ' ').Replace('\n', ' ');
             if (title.Length > 30) title = title.Substring(0, 30);   // giữ payload RPC nhỏ
@@ -772,7 +999,9 @@ public static class MinorCaseSystem
     {
         if (!cases.Contains(c)) return;
 
-        int remaining = c.data.subType == MinorCaseSubType.Contraband ? c.items.Count : c.npcs.Count;
+        int remaining = c.data.subType == MinorCaseSubType.Contraband ? c.items.Count
+                      : (c.data.subType == MinorCaseSubType.Investigation && !c.revealed) ? 1   // còn đang tìm đầu mối
+                      : c.npcs.Count;
         if (remaining > 0) return;
 
         if (c.lost > 0) Fail(c); else Succeed(c);
@@ -815,6 +1044,14 @@ public static class MinorCaseSystem
                     if (IsAlive(n)) runner.Despawn(n.Object);
                 break;
 
+            case MinorCaseSubType.Investigation:
+                // Chưa lộ: đầu mối còn trên đất biến mất. Đã lộ: nghi phạm còn lại trốn thoát
+                foreach (NetworkId id in c.items)
+                    if (runner.TryFindObject(id, out NetworkObject no)) runner.Despawn(no);
+                foreach (Npc n in c.npcs)
+                    if (IsAlive(n)) runner.Despawn(n.Object);
+                break;
+
             case MinorCaseSubType.Contraband:
                 // Hàng chưa tịch thu bị tẩu tán
                 foreach (NetworkId id in c.items)
@@ -839,6 +1076,7 @@ public static class MinorCaseSystem
         }
         c.npcs.Clear();
         c.items.Clear();
+        c.witnesses.Clear();
     }
 
     // ── Khu (District) ──────────────────────────────────────────────────

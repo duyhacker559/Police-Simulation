@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2f68b681d371ec4abe6e9044ecb1ebb, type: 3}
+  m_Name: MajorCase
+  m_EditorClassIdentifier: 
+  caseName: Tax evation
+  announcement: A major case has been opened. Follow the leads.
+  timeLimitHours: 0
+  failReputationPenalty: 30
+  rewardReputation: 100
+  nodes:
+  - id: Boss
+    title: Boss
+    kind: 0
+    requires: []
+    requiredCount: 0
+    evidenceName: 
+    hint: 
+    rewardReputation: 0
+    district: 0
+    npcZone: 0
+    mapMarker: 0
+    npcData: {fileID: 0}
+    methods: 2
+    askChance: 0
+    favorItem: {fileID: 0}
+    favorAmount: 0
+    lockedLine: 
+    revealLine: 
+    objectType: 0
+    anyBuilding: 0
+    buildingSubType: 0
+    groundItem: {fileID: 0}
+    minions: []
+    scaleMinionsWithPlayers: 0
+    revealAnnouncement: 
+    arrestReputation: 0

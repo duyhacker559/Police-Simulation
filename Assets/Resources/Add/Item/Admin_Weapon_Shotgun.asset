@@ -1,0 +1,180 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d95becf514a8fab4eba9261a56046be2, type: 3}
+  m_Name: Admin_Weapon_Shotgun
+  m_EditorClassIdentifier: 
+  itemName: Shotgun
+  itemType: Weapon
+  _itemType: 0
+  icon: {fileID: 21300000, guid: ae222e2798be79e419a3bd7af769ec01, type: 3}
+  itemID: Admin_Weapon_Shotgun
+  itemDescription: Admin Shotgun
+  inputKey: 101
+  model: {fileID: 7712177893306523388, guid: 9b05f05c7acfaab4b980039e03ea386d, type: 3}
+  worldModelOffset: {x: 0, y: 0}
+  model_R: {fileID: 0}
+  model_L: {fileID: 0}
+  holdAnimation: {fileID: 0}
+  attackAnimation: {fileID: 0}
+  reloadAnimation: {fileID: 0}
+  equipAnimation: {fileID: 0}
+  heldModelOffset: {x: 0, y: 0}
+  heldModelOffset_L: {x: 0, y: 0}
+  weight: 3
+  canSell: 0
+  value: 0
+  amountThreshold: 1
+  lifeTime: 2
+  haveLifeTime: 1
+  attack: {fileID: 0}
+  armor_modelType: 0
+  armor_Model: {fileID: 0}
+  armor_Sprite: {fileID: 0}
+  hide_Hair: 0
+  armorType: 0
+  wearSlot: 0
+  armor: 0
+  armor_regen: 5
+  defense: 50
+  range: 0
+  speed: 0
+  passiveEffects: []
+  passiveDamageEffects:
+  - _show: 1
+    timer: 0
+    tick: 2
+    lifeTime: 2
+    id: HealthRegeneration
+    power: 0
+    canStack: 0
+    canOveride: 1
+    icon: {fileID: -5355267046387244644, guid: 39fa8f0bd7ea8db4da961e105955ba23, type: 3}
+    displayName: 1
+    particleId: HealthRegen
+    effects:
+    - _show: 0
+      modify_ID: HP
+      modify_Type: 0
+      modify_Des: 
+      modify_IntValue: -5
+      modify_FloatValue: 0
+      modify_BoolValue: 0
+      modify_StringValue: 
+      modify_Mode: 0
+  - _show: 1
+    timer: 0
+    tick: 2
+    lifeTime: 2
+    id: StaminaRegeneration
+    power: 0
+    canStack: 0
+    canOveride: 1
+    icon: {fileID: -581214730, guid: 1e9fc56d80dcb504dbf2ae1bf0149637, type: 3}
+    displayName: 1
+    particleId: 
+    effects:
+    - _show: 0
+      modify_ID: MP
+      modify_Type: 0
+      modify_Des: 
+      modify_IntValue: -20
+      modify_FloatValue: 0
+      modify_BoolValue: 0
+      modify_StringValue: 
+      modify_Mode: 0
+  - _show: 1
+    timer: 0
+    tick: 2
+    lifeTime: 2
+    id: SpeedBoost
+    power: 0
+    canStack: 0
+    canOveride: 1
+    icon: {fileID: -7193077640334090067, guid: 61dac2dfbf4f4b940b7be86a9b3ad197, type: 3}
+    displayName: 1
+    particleId: 
+    effects:
+    - _show: 0
+      modify_ID: SpeedBoost
+      modify_Type: 0
+      modify_Des: 
+      modify_IntValue: 100
+      modify_FloatValue: 0
+      modify_BoolValue: 0
+      modify_StringValue: 
+      modify_Mode: 1
+  - _show: 1
+    timer: 0
+    tick: 2
+    lifeTime: 2
+    id: ArmorBoost
+    power: 1
+    canStack: 0
+    canOveride: 1
+    icon: {fileID: -8891073170446720262, guid: 5da5f5cb113e93d4fa3d43adf675b1aa, type: 3}
+    displayName: 1
+    particleId: 
+    effects:
+    - _show: 0
+      modify_ID: ArmorBoost
+      modify_Type: 0
+      modify_Des: 
+      modify_IntValue: 5
+      modify_FloatValue: 0
+      modify_BoolValue: 0
+      modify_StringValue: 
+      modify_Mode: 0
+  passiveRefreshTime: 1
+  useOnDelete: 0
+  isConsumable: 0
+  effectDescription: 
+  consumeEffect: []
+  isWeapon: 1
+  canAttack: 1
+  handOffset_X: 0.1
+  handOffset_Y: 0
+  swing: 0
+  recoil: -0.1
+  swingOffset: 0
+  damage: 25
+  cooldown: 0.2
+  knockBack: 1
+  knockBack_Duration: 1
+  stun: 0
+  moraleDamage: 0
+  userKnockBack: 0
+  userKnockBack_Duration: 1
+  durability: 999
+  weaponType: 1
+  effects: []
+  canMelee: 0
+  hitbox: {fileID: 0}
+  hitboxData: {fileID: 0}
+  mele_manaConsume: 0
+  canShoot: 1
+  fireAmount: 10
+  maxAmmo: 1
+  spread: 3
+  bulletSpeed: 40
+  bulletLifetime: 3
+  shooting_manaConsume: 0
+  reload_manaConsume: 1
+  clipSize: 8
+  reload: 1
+  emit: 10
+  projectile: {fileID: 7422263984037488310, guid: 0834809b8e8142f4f88bd62ad1d9c3ed, type: 3}
+  projectileDat: {fileID: 11400000, guid: 2530c16c3cf8e5b4abb0487138cd16ec, type: 2}
+  projectilePath: 
+  isPetrolCan: 0
+  fuelAmount: 2
+  fillsTank: 0
+  options: []

@@ -73,6 +73,11 @@ public class AreaAttack : MonoBehaviour
 
     public void Attack()
     {
+        // Rung camera (cục bộ mỗi máy): vùng đánh / vụ nổ chạy trên mọi máy nên mỗi máy tự rung theo khoảng cách của mình
+        AreaAttackItem sp = data.special;
+        if (sp != null && sp.shakeCamera)
+            CameraShake.Add(transform.position, sp.shakeIntensity, sp.shakeDuration, sp.shakeRadius);
+
         // Không lọc theo layer nữa: mọi collider chạm hitbox đều được xét, rồi lọc theo
         // HealthSystem + nhóm (TargetMask) → đánh được mọi thứ có health system.
         ContactFilter2D filter = new ContactFilter2D();

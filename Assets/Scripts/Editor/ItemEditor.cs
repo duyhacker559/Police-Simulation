@@ -20,6 +20,56 @@ public class ItemEditor : Editor
     private string _idCheckedFor;
     private readonly List<string> _duplicateIdAssets = new List<string>();
 
+    // ── Model thuần icon: prefab chỉ có SpriteRenderer + ItemIconModel, sprite lấy từ Item.icon lúc chạy ──
+    private void DrawIconModelHelper()
+    {
+        GameObject model = P("model").objectReferenceValue as GameObject;
+        bool iconModel = model != null && model.GetComponentInChildren<ItemIconModel>(true) != null;
+
+        if (iconModel)
+        {
+            if (P("icon").objectReferenceValue == null)
+                EditorGUILayout.HelpBox("Model này lấy sprite từ Icon của item, nhưng Icon đang trống — item sẽ không hiển thị.", MessageType.Warning);
+            else
+                EditorGUILayout.HelpBox("Model thuần icon: sprite lấy từ Icon của item (kích thước chỉnh ở Fit Size trên prefab).", MessageType.None);
+        }
+
+        if (GUILayout.Button(new GUIContent("Dùng Model thuần Icon", "Tạo (nếu chưa có) prefab ItemIconModel rồi gán vào ô Model")))
+            AssignIconModel();
+    }
+
+    private void AssignIconModel()
+    {
+        GameObject prefab = null;
+        foreach (string guid in AssetDatabase.FindAssets("ItemIconModel t:Prefab"))
+        {
+            string path = AssetDatabase.GUIDToAssetPath(guid);
+            if (System.IO.Path.GetFileNameWithoutExtension(path) != "ItemIconModel") continue;
+            prefab = AssetDatabase.LoadAssetAtPath<GameObject>(path);
+            if (prefab != null && prefab.GetComponent<ItemIconModel>() != null) break;
+            prefab = null;
+        }
+
+        if (prefab == null)
+        {
+            string dir = System.IO.Path.GetDirectoryName(AssetDatabase.GetAssetPath(target));
+            if (string.IsNullOrEmpty(dir)) dir = "Assets";
+            string path = AssetDatabase.GenerateUniqueAssetPath(dir.Replace('\\', '/') + "/ItemIconModel.prefab");
+
+            GameObject go = new GameObject("ItemIconModel", typeof(SpriteRenderer), typeof(ItemIconModel));
+            prefab = PrefabUtility.SaveAsPrefabAsset(go, path);
+            DestroyImmediate(go);
+            Debug.Log($"[ItemEditor] Đã tạo prefab model thuần icon: {path}", prefab);
+        }
+
+        SerializedProperty model = P("model");
+        if (model.objectReferenceValue != null && model.objectReferenceValue != prefab &&
+            !EditorUtility.DisplayDialog("Thay Model?", $"Item đã có Model '{model.objectReferenceValue.name}'. Thay bằng model thuần icon?", "Thay", "Giữ nguyên"))
+            return;
+
+        model.objectReferenceValue = prefab;
+    }
+
     private SerializedProperty P(string name)
     {
         return serializedObject.FindProperty(name);
@@ -261,6 +311,7 @@ public class ItemEditor : Editor
             F("model", "Model", "Model rơi ngoài thế giới (và model tay phải nếu Held Model R trống).");
             F("model_R", "Held Model R (ItemR)", "Trống = dùng Model.");
             F("model_L", "Held Model L (ItemL)", "Trống = tay trái không hiển thị gì.");
+            DrawIconModelHelper();
 
             EditorGUILayout.Space();
             EditorGUILayout.LabelField("World Model Offset (dịch model trên ItemObject)", EditorStyles.boldLabel);

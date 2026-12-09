@@ -29,6 +29,8 @@ public class MinorCaseHUD : MonoBehaviour
     [SerializeField] string obtainFormat = "{title}  {done}/{total} delivered";
     [SerializeField] string vandalismFormat = "{title}  {done}/{total} stopped";
     [SerializeField] string atmRobberyFormat = "{title}  {done}/{total} caught";
+    [Tooltip("Investigation, giai đoạn tìm đầu mối (không lộ nghi phạm). Token {done}/{total} = đầu mối đã có / cần, mặc định không hiện. Khi đủ đầu mối dòng chuyển sang Pursuit Format")]
+    [SerializeField] string investigationFormat = "{title}  Search for clues";
     [Tooltip("Sự cố: dân thường đã gục, cần đưa tới trạm y tế")]
     [SerializeField] string injuredFormat = "{title}  {total} to rescue";
     [Tooltip("Sự cố: dân thường bị tấn công khi đội ở xa, cần tới xem")]
@@ -94,6 +96,7 @@ public class MinorCaseHUD : MonoBehaviour
                 case 5:  fmt = atmRobberyFormat; break;
                 case 6:  fmt = injuredFormat; break;
                 case 7:  fmt = attackedFormat; break;
+                case 8:  fmt = investigationFormat; break;
                 default: fmt = pursuitFormat; break;
             }
             string text = fmt.Replace("{title}", e.title)

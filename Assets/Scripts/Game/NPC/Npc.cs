@@ -138,6 +138,8 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
     [Networked] public NetworkBool IsStunned { get; set; }   // để mọi máy phát anim Stunned
 
     //  Host-only 
+    /// <summary>Hệ số máu thêm lúc spawn (host đặt NGAY SAU khi spawn, trước Start). MajorCaseSystem dùng để trùm / tay sai trâu hơn theo loop, không đụng NpcData dùng chung.</summary>
+    public float HealthScale = 1f;
     public int ZoneIndex = -1;                               // zone NPC thuộc về (NpcSpawner.zones)
 
     // Hệ thống đầu mối (host)
@@ -264,7 +266,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
     public override void Spawned()
     {
         // Gắn vào folder ngay lúc spawn (như ItemObject / ClueObject), không đợi Start()
-        transform.SetParent(Game.NpcGroup);
+        transform.SetParent(Game.NpcGroup, true);
 
         data = Game.GetNpcData(NpcID.ToString());
         if (data == null) { Debug.LogError("[Npc] Unknown NpcID: " + NpcID); return; }
@@ -308,9 +310,11 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
 
             if (!HostMigrationManager.IsResuming)
             {
-                health.SetMaxHealth((int)data.health);
-                health.SetBaseDefense(data.defense);
-                health.SetBaseArmor(data.armor);
+                // Scale theo LoopCount lúc spawn (NpcData.healthPerLoop / healthPercentPerLoop / armorPerLoop / defensePerLoop)
+                int loop = DayNightCycle2D.LoopCount;
+                health.SetMaxHealth(Mathf.Max(1, Mathf.RoundToInt(data.ScaledHealth(loop) * HealthScale)));
+                health.SetBaseDefense(data.ScaledDefense(loop));
+                health.SetBaseArmor(data.ScaledArmor(loop));
                 health.calculateArmor(new List<ItemInstance>(), null);
             }
             wanderWait = Random.Range(data.wanderWait.x, data.wanderWait.y);
@@ -1088,7 +1092,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
         if (weaponBuilt || handItem == null || data == null || data.weapon == null || data.weapon.model == null) return;
         weaponBuilt = true;
         foreach (Transform c in handItem) Destroy(c.gameObject);
-        Instantiate(data.weapon.model, handItem);
+        ItemIconModel.Apply(Instantiate(data.weapon.model, handItem), data.weapon);   // model thuần icon
     }
 
     // Di chuyển (NavMesh dò đường, rb di chuyển)
@@ -1423,6 +1427,8 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
 
     private void StartTalking(Player p)
     {
+        MajorCaseSystem.OnTalkStarted(this, p);   // đầu mối vụ án lớn: ghi "đã gặp" lên HUD
+
         talker = p;
         SetState(NpcState.Talking);
         talker = p; // SetState từ state cũ không đụng talker mới
@@ -1465,9 +1471,24 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
     {
         if (State != NpcState.Talking || p != talker) return;
 
+        // Vụ án lớn (MajorCaseSystem): NPC đầu mối khai theo kịch bản cây (hỏi / nhờ vả / đe doạ / dọa tống ngục)
+        if ((choice == 0 || choice == 5 || choice == 6 || choice == 7)
+            && MajorCaseSystem.HandleInterrogation(this, p, choice, Bravery, out string majorReply))
+        {
+            Say(p, Fill(majorReply));
+            return;
+        }
+
         switch (choice)
         {
             case 0: // Hỏi về tội
+                if (MinorCaseSystem.IsWitness(this))
+                {
+                    // Nhân chứng của vụ điều tra: ngại dính vào chuyện, ít khi tự khai (cần nhờ vả hoặc gây áp lực)
+                    if (Random.value < Mathf.Clamp01(0.9f - Bravery * 0.6f) * 0.5f) { Say(p, Fill("...All right. I saw something.")); RevealClue(p); }
+                    else Say(p, Fill("I don't want any trouble. Maybe if you made it worth my while... or leaned on me a bit."));
+                    break;
+                }
                 if (!IsCriminal) { Say(p, Pick(data.denyLines, "I haven't done anything wrong.")); break; }
                 float chance = Mathf.Clamp01(data.revealChance + (Guilt / (float)Mathf.Max(1, detectThreshold)) * 0.5f);
                 if (Random.value < chance) Confess(p);
@@ -1577,11 +1598,19 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
     private bool _favorForInfo;   // quest Obtain hiện tại là giao dịch lấy thông tin: xong thì NPC khai một đầu mối
 
     /// <summary>Tội phạm còn đầu mối chưa lộ và chưa bị phát hiện → còn gì để khai.</summary>
-    private bool CanGiveInfo => IsCriminal && !detected && clues.Count > 0;
+    private bool CanGiveInfo => MinorCaseSystem.IsWitness(this) || (IsCriminal && !detected && clues.Count > 0);
 
     /// <summary>NPC khai ra một đầu mối (mặc định ngẫu nhiên): xoá đầu mối ngoài thế giới, nói câu khai, cộng điểm.</summary>
     private void RevealClue(Player p, ClueState hit = null)
     {
+        // Nhân chứng của vụ Investigation: khai thì vụ án nhận một đầu mối
+        if (MinorCaseSystem.IsWitness(this))
+        {
+            Say(p, Fill("I saw something suspicious around here..."));
+            MinorCaseSystem.OnWitnessTalked(this, p);
+            return;
+        }
+
         if (clues.Count == 0) return;
         if (hit == null) hit = clues[Random.Range(0, clues.Count)];
 
@@ -1595,7 +1624,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
     /// <summary>Host: người chơi đề nghị "làm việc giúp để đổi lấy thông tin". NPC ra điều kiện (đưa item); đưa đủ thì khai một đầu mối.</summary>
     private void HandleFavorForInfo(Player p)
     {
-        if (!IsCriminal) { Say(p, Pick(data.denyLines, "I don't know anything.")); return; }
+        if (!IsCriminal && !MinorCaseSystem.IsWitness(this)) { Say(p, Pick(data.denyLines, "I don't know anything.")); return; }
         if (!CanGiveInfo) { Say(p, "I've already told you everything I know."); return; }
 
         // Đang có quest xin item (do "Need any help?" tạo): đổi nó thành giao dịch, đưa item luôn nếu đủ
@@ -1627,7 +1656,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
     {
         ReputationConfig cfg = ReputationSystem.Config;
 
-        if (!IsCriminal)
+        if (!IsCriminal && !MinorCaseSystem.IsWitness(this))
         {
             Say(p, Pick(data.refuseLines, "Leave me alone!"), true);
             ReputationSystem.Add(-cfg.civilianThreatPenalty * (jail ? 2 : 1),
@@ -2038,6 +2067,11 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
 
     private void LateUpdate()
     {
+        // NetworkTransform (Sync Parent) hoặc Fusion có thể trả NPC về root sau Spawned() → luôn ép lại vào folder Npcs.
+        // worldPositionStays = true để không làm NPC nhảy vị trí.
+        Transform group = Game.NpcGroup;
+        if (group != null && transform.parent != group) transform.SetParent(group, true);
+
         SnapToVehicleSeat();
         UpdateOnTopDisplay();
         if (data == null || model == null) return;
@@ -2127,8 +2161,10 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
             if (!useRig && handItem != null && handItem.gameObject.activeSelf != armed) handItem.gameObject.SetActive(armed);
 
             float angle = Mathf.Atan2(handDir.y, handDir.x) * Mathf.Rad2Deg;
-            mainHand.rotation = Quaternion.Lerp(mainHand.rotation, Quaternion.Euler(0, 0, angle),
-                                                1f - Mathf.Exp(-14f * dt));
+            // Nằm gục / đầu hàng: về tư thế gốc ngay, không nội suy từ góc nhắm cũ
+            mainHand.rotation = Lying
+                ? Quaternion.Euler(0, 0, angle)
+                : Quaternion.Lerp(mainHand.rotation, Quaternion.Euler(0, 0, angle), 1f - Mathf.Exp(-14f * dt));
             mainHand.position = (Vector2)model.position + handDir * handRadius;
 
             Vector3 hs = mainHand.localScale;
@@ -2140,6 +2176,9 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
     /// <summary>Tay giống Player: CharacterAnimDriver lật theo hướng nhìn, xoay theo hướng nhắm, đặt recoil + handOffset của vũ khí.</summary>
     private void AnimateHandRig(float dt, bool armed)
     {
+        // Nằm gục / đầu hàng: tay về tư thế gốc ngay (không giữ góc nhắm, recoil, swing của lúc đang đánh / bắn)
+        if (Lying) { rig.ResetHand(facingRight); return; }
+
         float angle = Mathf.Atan2(handDir.y, handDir.x) * Mathf.Rad2Deg;
         rig.AimHand(angle, facingRight, dt);
     }

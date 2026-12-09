@@ -177,7 +177,7 @@ public class CharacterAnimDriver : MonoBehaviour
         Transform rotParent = handRotation.parent;
         bool parentMirrorsX = rotParent != null && rotParent.lossyScale.x < 0f;
 
-        float angle = aimAngle + (_currentSwing + (held != null ? held.swingOffset : 0f)) * -1f;
+        float angle = aimAngle + (_currentSwing + (held != null ? held.swingOffset : 0f)) * -1f * (facingRight ? 1f : -1f);
         if (parentMirrorsX) angle = 180f - angle;   // phản chiếu qua trục dọc để bù cha bị lật
 
         handRotation.rotation = Quaternion.Lerp(
@@ -188,6 +188,20 @@ public class CharacterAnimDriver : MonoBehaviour
         float offsetX = held != null ? held.handOffset_X : 0f;
         float offsetY = held != null ? held.handOffset_Y : 0f;
         handRecoil.localPosition = new Vector2(_recoilOffset + offsetX, offsetY);
+    }
+
+    /// <summary>
+    /// Đưa tay về tư thế gốc ngay lập tức (dùng khi nằm gục / đầu hàng): xoá recoil + swing, bỏ trigger đang chờ,
+    /// xoay tay về hướng nhìn mặc định (góc 0, không nội suy từ góc nhắm cũ).
+    /// </summary>
+    public void ResetHand(bool facingRight)
+    {
+        if (!HasHandRig) return;
+        _recoilOffset = 0f;
+        _currentSwing = 0f;
+        _targetSwing = 0f;
+        ResetHandTriggers();
+        AimHand(0f, facingRight, 0f, true);
     }
 
     // ── Body ────────────────────────────────────────────────────────────────
@@ -227,8 +241,8 @@ public class CharacterAnimDriver : MonoBehaviour
         HeldItemData = data;
         _heldBuilt = true;
 
-        HeldModelR = BuildHeldModel(itemR, data != null ? data.HeldModelR : null, data != null ? data.heldModelOffset : Vector2.zero);
-        HeldModelL = BuildHeldModel(itemL, data != null ? data.model_L : null, data != null ? data.heldModelOffset_L : Vector2.zero);
+        HeldModelR = BuildHeldModel(itemR, data != null ? data.HeldModelR : null, data != null ? data.heldModelOffset : Vector2.zero, data);
+        HeldModelL = BuildHeldModel(itemL, data != null ? data.model_L : null, data != null ? data.heldModelOffset_L : Vector2.zero, data);
 
         EnsureHandOverride();
         ApplyHandClips(data);
@@ -243,7 +257,7 @@ public class CharacterAnimDriver : MonoBehaviour
     public void PlayHandAttack() { PlayHandTrigger(HeldItemData != null ? HeldItemData.attackAnimation : null, handAttackTrigger); }
     public void PlayHandReload() { PlayHandTrigger(HeldItemData != null ? HeldItemData.reloadAnimation : null, handReloadTrigger); }
 
-    private static Transform BuildHeldModel(Transform slot, GameObject prefab, Vector2 offset)
+    private static Transform BuildHeldModel(Transform slot, GameObject prefab, Vector2 offset, Item owner)
     {
         if (slot == null) return null;
 
@@ -252,6 +266,7 @@ public class CharacterAnimDriver : MonoBehaviour
 
         GameObject go = Instantiate(prefab, slot);
         go.name = "Model";
+        ItemIconModel.Apply(go, owner);                  // model thuần icon: sprite lấy từ Item.icon
         go.transform.localPosition += (Vector3)offset;   // Item.heldModelOffset: dịch model khi root prefab không ở giữa
 
         // Vẽ sau (dưới) bàn tay nếu HandR/HandL có SpriteRenderer

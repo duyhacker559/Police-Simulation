@@ -12,6 +12,8 @@ public class GameManager : NetworkBehaviour
     public static GameManager Instance;
 
     public GameObject gameOverUI;
+    [Tooltip("Bật: tất cả Building sụp = thua (luật cũ). Tắt (mặc định): chỉ thua khi uy tín xuống ngưỡng gameOverReputation hoặc cả đội gục")]
+    public bool buildingsCollapseEndsGame = false;
     public GameObject damageIndicator;
     public GameObject healIndicator;
 
@@ -80,11 +82,174 @@ public class GameManager : NetworkBehaviour
     [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
     private void Rpc_CaseHud(string payload) { MinorCaseHUD.Apply(payload); }
 
+    // ── HUD vụ án lớn (MajorCaseHUD) ─────────────────────────────────────
+    // RPC có giới hạn kích thước → cắt payload theo dòng thành các mảnh ≤ MajorHudChunkBytes, client ghép lại rồi mới áp dụng.
+    private const int MajorHudChunkBytes = 300;
+
+    /// <summary>Host: đẩy bảng vụ án lớn xuống mọi máy cho MajorCaseHUD (payload rỗng = không có vụ án).</summary>
+    public void SyncMajorHud(string payload)
+    {
+        if (Runner == null || !Runner.IsServer) return;
+
+        var chunks = new System.Collections.Generic.List<string>();
+        if (!string.IsNullOrEmpty(payload))
+        {
+            var cur = new System.Text.StringBuilder();
+            foreach (string line in payload.Split('\n'))
+            {
+                int curBytes = System.Text.Encoding.UTF8.GetByteCount(cur.ToString());
+                int add = System.Text.Encoding.UTF8.GetByteCount(line) + 1;
+                if (cur.Length > 0 && curBytes + add > MajorHudChunkBytes) { chunks.Add(cur.ToString().TrimEnd('\n')); cur.Clear(); }
+                cur.Append(line).Append('\n');
+            }
+            if (cur.Length > 0) chunks.Add(cur.ToString().TrimEnd('\n'));
+        }
+        if (chunks.Count == 0) chunks.Add("");
+
+        for (int i = 0; i < chunks.Count; i++) Rpc_MajorHud(i, chunks.Count, chunks[i]);
+    }
+
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    private void Rpc_MajorHud(int part, int parts, string chunk) { MajorCaseHUD.ApplyChunk(part, parts, chunk); }
+
+    // Host: thua khi TẤT CẢ player đều nằm gục (fallen). Revive (medkit) trước khi người cuối gục thì ván tiếp tục.
+    private const float AllDownCheckInterval = 0.5f;
+    private float _nextAllDownCheck;
+
+    public override void FixedUpdateNetwork()
+    {
+        if (!Object.HasStateAuthority) return;
+        if (_winVoteActive) { UpdateWinVote(); return; }
+        if (_gameOver) return;
+        if (Time.time < _nextAllDownCheck) return;
+        _nextAllDownCheck = Time.time + AllDownCheckInterval;
+
+        if (AreAllPlayersDown()) TriggerGameOver();
+    }
+
+    private static bool AreAllPlayersDown()
+    {
+        Player[] players = FindObjectsByType<Player>(FindObjectsSortMode.None);
+        int alive = 0, total = 0;
+        foreach (Player p in players)
+        {
+            if (p == null || p.Object == null || !p.Object.IsValid) continue;
+            total++;
+            if (!p.fallen) alive++;
+        }
+        return total > 0 && alive == 0;
+    }
+
     public void TriggerGameOver()
     {
-        if (Runner == null || !Runner.IsServer || _gameOver) return;
+        if (Runner == null || !Runner.IsServer || _gameOver || _winVoteActive) return;   // đã thắng và đang vote thì không thua nữa
         _gameOver = true;
+        MajorCaseSystem.EndSession();
         Rpc_GameOver();
+    }
+
+    // ── Thắng: giải xong vụ án lớn → vote tiếp tục (vụ mới random) hay thôi ──────────────────
+    private const float WinVoteSeconds = 45f;
+    private bool _winVoteActive;
+    private float _winVoteEnd;
+    private float _nextVoteSync;
+    private readonly Dictionary<PlayerRef, bool> _winVotes = new Dictionary<PlayerRef, bool>();   // true = tiếp tục
+
+    /// <summary>Host (MajorCaseSystem gọi khi vụ án lớn được giải): mở màn thắng cho mọi máy và bắt đầu vote.</summary>
+    public void BeginWinVote(string caseTitle, string colorHex)
+    {
+        if (Runner == null || !Runner.IsServer || _gameOver || _winVoteActive) return;
+        _winVoteActive = true;
+        _winVotes.Clear();
+        _winVoteEnd = Time.time + WinVoteSeconds;
+        _nextVoteSync = 0f;
+        Rpc_ShowWin(caseTitle, colorHex, (int)WinVoteSeconds);
+    }
+
+    /// <summary>Máy nào cũng gọi được (nút trên màn thắng): gửi phiếu của mình lên host. Đổi ý được cho tới khi vote chốt.</summary>
+    public void CastWinVote(bool continuePlaying) { Rpc_CastWinVote(continuePlaying); }
+
+    [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
+    private void Rpc_CastWinVote(bool continuePlaying, RpcInfo info = default)
+    {
+        if (!_winVoteActive) return;
+        _winVotes[info.Source] = continuePlaying;
+        _nextVoteSync = 0f;   // đẩy kết quả mới ngay
+    }
+
+    private void UpdateWinVote()
+    {
+        // Người đã thoát thì bỏ phiếu của họ; số cử tri = người đang trong phòng
+        int total = 0, cont = 0, leave = 0;
+        foreach (PlayerRef p in Runner.ActivePlayers)
+        {
+            total++;
+            if (_winVotes.TryGetValue(p, out bool v)) { if (v) cont++; else leave++; }
+        }
+
+        float left = _winVoteEnd - Time.time;
+        bool allVoted = total > 0 && cont + leave >= total;
+        bool majorityContinue = cont * 2 > total;
+        bool majorityLeave = leave * 2 > total;
+        bool timeUp = left <= 0f;
+
+        if (majorityContinue || majorityLeave || allVoted || timeUp || total == 0)
+        {
+            // Hoà / không ai vote khi hết giờ → tiếp tục. Chỉ "thôi" khi số phiếu thôi nhiều hơn
+            bool goOn = leave <= cont;
+            if (majorityLeave) goOn = false;
+            ResolveWinVote(goOn);
+            return;
+        }
+
+        if (Time.time >= _nextVoteSync)
+        {
+            _nextVoteSync = Time.time + 1f;
+            Rpc_WinVoteState(cont, leave, total, Mathf.Max(0, Mathf.CeilToInt(left)));
+        }
+    }
+
+    private void ResolveWinVote(bool continuePlaying)
+    {
+        _winVoteActive = false;
+        _winVotes.Clear();
+        Rpc_HideWin();
+
+        if (continuePlaying)
+        {
+            NotifyAll("Continuing — a new major case is coming.");
+            MajorCaseSystem.ContinueAfterVote();
+        }
+        else
+        {
+            MajorCaseSystem.EndSession();
+            Rpc_EndSession();
+        }
+    }
+
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    private void Rpc_ShowWin(string caseTitle, string colorHex, int seconds) { MajorCaseWinUI.Show(caseTitle, colorHex, seconds); }
+
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    private void Rpc_WinVoteState(int cont, int leave, int total, int secondsLeft) { MajorCaseWinUI.UpdateVotes(cont, leave, total, secondsLeft); }
+
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    private void Rpc_HideWin() { MajorCaseWinUI.Hide(); }
+
+    /// <summary>Vote "thôi": mọi máy rời phòng và về menu (host rời sau cùng nhờ Shutdown chạy độc lập từng máy).</summary>
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    private void Rpc_EndSession() { StartCoroutine(ShutdownAndReturnToMenu()); }
+
+    private System.Collections.IEnumerator ShutdownAndReturnToMenu()
+    {
+        yield return new WaitForSeconds(0.5f);   // để RPC tới đủ mọi máy trước khi host đóng phòng
+        NetworkRunner runner = Runner;
+        if (runner != null)
+        {
+            var task = runner.Shutdown();
+            while (!task.IsCompleted) yield return null;
+        }
+        SceneManager.LoadScene("Menu");
     }
 
     [Rpc(RpcSources.StateAuthority, RpcTargets.All)]

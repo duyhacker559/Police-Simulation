@@ -15,7 +15,8 @@ public enum MinorCaseSubType
     Brawl,        // Ẩu đả: nhóm NPC lao vào đánh nhau, đội phải khống chế (bắt / hạ gục) hết
     Obtain,       // Xin item: NPC nhờ đưa một item (tạo tự động khi chat "Need any help?", KHÔNG dùng trong DailyTask)
     Vandalism,    // Phá hoại: NPC lao vào đập một Building (mỗi sát thương làm mất uy tín); đội khống chế hết kẻ phá hoại. Inspect building để lấy item liên quan
-    AtmRobbery    // Cướp ATM: băng cướp phá ATM, hết thời gian thì cuỗm tiền bỏ chạy; đội phải bắt và nộp ở đồn. Inspect ATM để lấy item liên quan
+    AtmRobbery,   // Cướp ATM: băng cướp phá ATM, hết thời gian thì cuỗm tiền bỏ chạy; đội phải bắt và nộp ở đồn. Inspect ATM để lấy item liên quan
+    Investigation // Điều tra: tìm đủ đầu mối tại một khu vực (hỏi NPC gần đó / Inspect building / nhặt item trên đất) để lộ ra nghi phạm, rồi bắt họ
 }
 
 /// <summary>Cách vụ án hiện mục tiêu trên minimap (xem MapMarkers).</summary>
@@ -115,6 +116,24 @@ public class MinorCaseData
 
     [Tooltip("AtmRobbery: uy tín bị trừ ngay khi ATM bị cướp xong (ngoài uy tín mất do ATM bị đập)")]
     [Min(0)] public int robbedReputationPenalty = 5;
+
+    // ── Investigation ────────────────────────────────────────────
+    // Vị trí điều tra = một Item Zone ngẫu nhiên của District (hoặc zoneGroup khi District = Any), giống Contraband.
+    // Amount = số nghi phạm bị lộ ra khi đủ đầu mối (chọn từ dân thường đang đi lại; thiếu thì spawn thêm).
+    [Tooltip("Investigation: số đầu mối cần có để lộ nghi phạm (tự giới hạn theo tổng số nguồn đầu mối thực sự tạo được)")]
+    [Min(1)] public int cluesNeeded = 2;
+
+    [Tooltip("Investigation: số món đầu mối nằm trên đất trong khu vực (bốc theo weight từ Clue Items). Nhặt = có đầu mối")]
+    [Min(0)] public int clueGroundAmount = 2;
+
+    [Tooltip("Investigation: item đầu mối nằm trên đất (item + weight)")]
+    public ItemGroup clueItems;
+
+    [Tooltip("Investigation: số NPC gần khu vực là nhân chứng. Thẩm vấn họ để lấy đầu mối: hỏi khéo (ít khi thành công), nhờ vả (đưa item) hoặc ép bằng uy tín (đe doạ / doạ tống vào ngục)")]
+    [Min(0)] public int clueWitnesses = 1;
+
+    [Tooltip("Investigation: một Building gần khu vực giữ đầu mối. Inspect building để lấy")]
+    public bool clueBuilding = false;
 
     /// <summary>Số lượng thực tế: amount (× số người chơi nếu bật scaleWithPlayers), không nhỏ hơn `min`.</summary>
     public int ScaledAmount(int min)

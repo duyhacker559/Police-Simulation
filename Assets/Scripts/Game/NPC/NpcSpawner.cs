@@ -86,6 +86,10 @@ public class NpcSpawner : MonoBehaviour
 
     private float _timer;
     private int _pendingZone = -1;
+    private bool _enqueuedOnce;
+
+    /// <summary>Host: true khi NPC của ván đã được sinh xong (đã xếp hàng đủ ít nhất một lượt và hàng đợi đã cạn). MajorCaseSystem chờ cờ này để mở vụ án lớn.</summary>
+    public bool InitialSpawnDone { get; private set; }
 
     private void Awake() { Instance = this; }
 
@@ -352,12 +356,14 @@ public class NpcSpawner : MonoBehaviour
         if (zones.Count == 0) return;
 
         DrainSpawnQueue();
+        if (_enqueuedOnce && _queue.Count == 0) InitialSpawnDone = true;
 
         _timer -= Time.deltaTime;
         if (_timer > 0f) return;
         _timer = interval;
 
         EnqueueMissing(DayNightCycle2D.LoopCount);
+        _enqueuedOnce = true;
     }
 
     /// <summary>Mỗi frame spawn tối đa `spawnsPerFrame` NPC trong hàng đợi.</summary>
@@ -529,6 +535,36 @@ public class NpcSpawner : MonoBehaviour
         GameManager.LastSpawnedNpc = null;
         _pendingZone = zoneIndex;
         bool ok = GameManager.SpawnNpc(data.ID, p, true, null, pkg);
+        _pendingZone = -1;
+        return ok ? GameManager.LastSpawnedNpc : null;
+    }
+
+    /// <summary>
+    /// Host (MajorCaseSystem): spawn một NPC VÔ TỘI ở zone `zone` (-1 = ngẫu nhiên) và TRẢ VỀ tham chiếu Npc (null nếu thất bại).
+    /// `near` có giá trị → NPC xuất hiện quanh điểm đó. Khác SpawnWanted: NPC không bị gán tội (dùng cho đầu mối / trùm chưa lộ diện).
+    /// </summary>
+    public Npc SpawnCivilian(NpcData data, int zone, Vector2? near = null)
+    {
+        var gm = GameManager.Instance;
+        if (gm == null || gm.Runner == null || !gm.Runner.IsServer || HostMigrationManager.IsResuming) return null;
+        if (zones.Count == 0) { Debug.LogWarning("[NpcSpawner] SpawnCivilian: chưa có zone nào."); return null; }
+
+        if (data == null) data = PickData(DayNightCycle2D.LoopCount);
+        if (data == null) { Debug.LogWarning("[NpcSpawner] SpawnCivilian: không có NpcData nào để spawn."); return null; }
+
+        int zoneIndex = (zone >= 0 && zone < zones.Count && zones[zone] != null) ? zone : Random.Range(0, zones.Count);
+        BoxCollider2D box = zones[zoneIndex];
+        if (box == null) return null;
+
+        Vector2 p = near.HasValue
+            ? near.Value + Random.insideUnitCircle * 1.5f
+            : DayNightCycle2D.GetRandomPositionInBarrier(box, new Vector2(0.2f, 0.2f));
+        if (NavMesh.SamplePosition(new Vector3(p.x, p.y, 0f), out NavMeshHit hit, 3f, NavMesh.AllAreas))
+            p = hit.position;
+
+        GameManager.LastSpawnedNpc = null;
+        _pendingZone = zoneIndex;
+        bool ok = GameManager.SpawnNpc(data.ID, p, null, null);
         _pendingZone = -1;
         return ok ? GameManager.LastSpawnedNpc : null;
     }
