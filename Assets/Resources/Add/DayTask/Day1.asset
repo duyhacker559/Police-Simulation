@@ -55,7 +55,6 @@ MonoBehaviour:
       clueItems: {fileID: 0}
       clueWitnesses: 1
       clueBuilding: 0
-    majorCase: {fileID: 0}
   - tag: 
     time: 7.2
     type: 3
@@ -98,7 +97,6 @@ MonoBehaviour:
       clueItems: {fileID: 0}
       clueWitnesses: 1
       clueBuilding: 0
-    majorCase: {fileID: 0}
   - tag: Tich thu
     time: 7.5
     type: 3
@@ -141,7 +139,6 @@ MonoBehaviour:
       clueItems: {fileID: 0}
       clueWitnesses: 1
       clueBuilding: 0
-    majorCase: {fileID: 0}
   - tag: 
     time: 8
     type: 3
@@ -184,47 +181,3 @@ MonoBehaviour:
       clueItems: {fileID: 0}
       clueWitnesses: 1
       clueBuilding: 0
-    majorCase: {fileID: 0}
-  - tag: 
-    time: 8
-    type: 4
-    zoneGroup: 0
-    enemyPackage: {fileID: 0}
-    itemPackage: {fileID: 0}
-    npcData: {fileID: 0}
-    crime: {fileID: 0}
-    amount: 1
-    npcZone: -1
-    minorCase:
-      subType: 0
-      caseName: 
-      announcement: 
-      mapMarker: 1
-      timeLimitHours: 0
-      rewardReputation: 10
-      failReputationPenalty: 5
-      district: 0
-      amount: 1
-      scaleWithPlayers: 0
-      npcZone: -1
-      npcData: {fileID: 0}
-      keepRunning: 1
-      contrabandGroup: {fileID: 0}
-      spawnGuards: 0
-      guardAmount: 1
-      guardNpcData: {fileID: 0}
-      contrabandItem: {fileID: 0}
-      zoneGroup: 0
-      anyBuilding: 1
-      buildingSubType: 1
-      buildingItems: {fileID: 0}
-      buildingItemAmount: 1
-      keepAttacking: 1
-      robSeconds: 30
-      robbedReputationPenalty: 5
-      cluesNeeded: 2
-      clueGroundAmount: 2
-      clueItems: {fileID: 0}
-      clueWitnesses: 1
-      clueBuilding: 0
-    majorCase: {fileID: 0}

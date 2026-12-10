@@ -315,11 +315,12 @@ public class PlayerInventory : NetworkBehaviour
     // ===================== Drop =====================
 
     [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
-    private void Rpc_DropItem(int id, int amount)
+    private void Rpc_DropItem(int id, int amount, bool placed = false)
     {
         ItemInstance item = GetItemInstanceFromID(id);
         if (item == null) return;
         if (item.IsStackable && amount <= 0) return;
+        if (placed && item.itemRef._itemType == ItemType.Building) HostPlayItemSound(item.itemRef);
 
         if (item.IsStackable)
         {
@@ -364,18 +365,18 @@ public class PlayerInventory : NetworkBehaviour
         Items.Clear();
     }
 
-    public void DropItem(ItemInstance item, int amount)
+    public void DropItem(ItemInstance item, int amount, bool placed = false)
     {
         if (item == null || !Items.Contains(item)) return;
 
         if (item.IsStackable)
         {
-            Rpc_DropItem(item.itemID, (int)Mathf.Min(amount, item.amount));
+            Rpc_DropItem(item.itemID, (int)Mathf.Min(amount, item.amount), placed);
         }
         else
         {
             // Không stack: luôn drop nguyên cái (amount của vũ khí là độ bền, có thể = 0 khi hỏng)
-            Rpc_DropItem(item.itemID, 1);
+            Rpc_DropItem(item.itemID, 1, placed);
         }
     }
 
@@ -392,11 +393,49 @@ public class PlayerInventory : NetworkBehaviour
         Rpc_UseItem(id, pos, look);
     }
 
+    /// <summary>Host: báo mọi peer phát useSound của item (Building đặt, Petrol Can đổ xăng).</summary>
+    public void HostPlayItemSound(Item it)
+    {
+        if (it == null || it.useSound == null || Object == null || !Object.HasStateAuthority) return;
+        Rpc_PlayItemSound(it.name);
+    }
+
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    private void Rpc_PlayItemSound(string itemName)
+    {
+        if (Game.items == null) return;
+        foreach (Item it in Game.items)
+            if (it != null && it.name == itemName) { if (it.useSound != null) StartCoroutine(PlayUseSound(it)); return; }
+    }
+
+    // Phát âm thanh dùng item sau delay; chạy trên mọi peer, 3D tại vị trí người chơi.
+    private System.Collections.IEnumerator PlayUseSound(Item it)
+    {
+        if (it.useSoundDelay > 0f) yield return new WaitForSeconds(it.useSoundDelay);
+
+        GameObject go = new GameObject("UseSound_" + it.name);
+        go.transform.position = new Vector3(transform.position.x, transform.position.y, 0f);
+        AudioSource src = go.AddComponent<AudioSource>();
+        src.clip = it.useSound;
+        src.volume = it.useSoundVolume;
+        src.pitch = 1f + Random.Range(-it.useSoundPitchJitter, it.useSoundPitchJitter);
+        src.spatialBlend = 1f;
+        src.rolloffMode = AudioRolloffMode.Linear;
+        src.minDistance = 1f;
+        src.maxDistance = it.useSoundMaxDistance;
+        src.dopplerLevel = 0f;
+        src.Play();
+        Destroy(go, it.useSound.length / Mathf.Max(0.1f, src.pitch) + 0.1f);
+    }
+
     [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
     private void Rpc_UseItem(int id, Vector3 pos, float look)
     {
         ItemInstance item = GetItemInstanceFromID(id);
         if (item == null) return;
+
+        if (item.itemRef.useSound != null)
+            StartCoroutine(PlayUseSound(item.itemRef));
 
         if (item.itemRef.canShoot)
         {
@@ -422,7 +461,27 @@ public class PlayerInventory : NetworkBehaviour
 
         if (!Object.HasStateAuthority) return;
 
-        foreach (Modify mod in item.itemRef.consumeEffect)
+        // Trừ số lượng ngay (chống spam trong lúc chờ), hiệu ứng có thể trễ theo useSoundDelay
+        Item itRef = item.itemRef;
+        if (itRef.delayEffectWithSound && itRef.useSoundDelay > 0f)
+            StartCoroutine(ApplyUseEffectsDelayed(itRef, itRef.useSoundDelay));
+        else
+            ApplyUseEffects(itRef);
+
+        item.amount -= 1;
+        SyncItem(item);
+    }
+
+    private System.Collections.IEnumerator ApplyUseEffectsDelayed(Item it, float delay)
+    {
+        yield return new WaitForSeconds(delay);
+        if (player == null || player.health == null) yield break;
+        ApplyUseEffects(it);
+    }
+
+    private void ApplyUseEffects(Item it)
+    {
+        foreach (Modify mod in it.consumeEffect)
         {
             switch (mod.modify_ID)
             {
@@ -440,13 +499,11 @@ public class PlayerInventory : NetworkBehaviour
             }
         }
 
-        foreach (DamageEffect effect in item.itemRef.effects.ToList<DamageEffect>())
+        foreach (DamageEffect effect in it.effects.ToList<DamageEffect>())
         {
             player.health.addEffect(effect);
         }
 
-        item.amount -= 1;
-        SyncItem(item);
     }
 
     public void UseItem(ItemInstance item)
@@ -504,6 +561,7 @@ public class PlayerInventory : NetworkBehaviour
         Item data = can.itemRef;
         can.amount--;
         SyncItem(can);
+        HostPlayItemSound(data);
         return data;
     }
 
@@ -1288,7 +1346,7 @@ public class PlayerInventory : NetworkBehaviour
         ItemInstance held = holdingItem;
         if (held != null && held.itemRef != null && held.itemRef.IsClickUse && held.amount > 0)
         {
-            if (held.itemRef._itemType == ItemType.Building) DropItem(held, 1);   // Building: đặt = thả đúng item đó xuống tại vị trí người chơi
+            if (held.itemRef._itemType == ItemType.Building) DropItem(held, 1, true);   // Building: đặt = thả đúng item đó xuống tại vị trí người chơi
             else UseItem(held);   // consumable → dùng; Petrol Can / quest item → không làm gì (Petrol Can chỉ mở prompt ở xe)
             return;
         }

@@ -40,6 +40,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7792239402247507019}
+  - component: {fileID: 3906775262099248263}
   m_Layer: 8
   m_Name: Model
   m_TagString: Untagged
@@ -64,6 +65,18 @@ Transform:
   - {fileID: 7825169665328433919}
   m_Father: {fileID: 4254438012286143499}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!210 &3906775262099248263
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 199345661936019562}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_SortAtRoot: 1
 --- !u!1 &597500807328720602
 GameObject:
   m_ObjectHideFlags: 0
@@ -126,7 +139,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 605374558413409725}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 1.0681486}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.02, y: 0.02, z: 0.02}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1763,6 +1776,7 @@ MonoBehaviour:
     RawValue: 0
   _IsStunned:
     RawValue: 0
+  HealthScale: 1
   ZoneIndex: -1
   cullOffscreenAnimators: 1
 --- !u!114 &362796210241203250
@@ -1845,6 +1859,9 @@ MonoBehaviour:
   markerSize: 0.09
   pinOffscreen: 1
   pulse: 1
+  showBase: 1
+  baseTarget: {fileID: 0}
+  baseScale: 0.6
   styles: []
 --- !u!1 &5323837441058585728
 GameObject:

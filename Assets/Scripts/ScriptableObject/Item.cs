@@ -202,6 +202,19 @@ public class Item : ScriptableObject
 
     public List<Modify> consumeEffect = new List<Modify>();
 
+    [Header("Use Sound (click-use)")]
+    [Tooltip("Âm thanh phát khi dùng item bằng chuột/hotkey. Mọi người chơi gần đó đều nghe (3D).")]
+    public AudioClip useSound;
+    [Tooltip("Số giây chờ trước khi phát useSound (vd. chờ animation uống/ăn).")]
+    [Min(0f)] public float useSoundDelay = 0f;
+    [Tooltip("Bật = hiệu ứng (HP/MP/AP, effects) cũng chỉ áp dụng sau useSoundDelay. Số lượng item vẫn trừ ngay khi bấm.")]
+    public bool delayEffectWithSound = false;
+    [Range(0f, 1f)] public float useSoundVolume = 1f;
+    [Tooltip("Pitch ngẫu nhiên ± giá trị này cho đỡ lặp.")]
+    [Range(0f, 0.5f)] public float useSoundPitchJitter = 0.05f;
+    [Tooltip("Khoảng cách nghe tối đa (unit).")]
+    [Min(1f)] public float useSoundMaxDistance = 15f;
+
     // Attack Stats
     public bool isWeapon = false;
     public bool canAttack = false;

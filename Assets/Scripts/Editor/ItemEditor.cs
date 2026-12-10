@@ -102,6 +102,7 @@ public class ItemEditor : Editor
         DrawPassive();
         DrawConsumable();
         DrawUsable();
+        DrawUseSound();
         DrawAttack();
 
         serializedObject.ApplyModifiedProperties();
@@ -440,6 +441,26 @@ public class ItemEditor : Editor
             EditorGUILayout.Space();
 
             DrawModifyList(P("consumeEffect"), "Effects");
+        });
+    }
+
+    // Âm thanh click-use: Consumable (dùng), Building (đặt xuống), Petrol Can (đổ xăng vào xe)
+    private void DrawUseSound()
+    {
+        bool consumable = P("isConsumable").boolValue;
+        bool building = P("_itemType").enumValueIndex == (int)ItemType.Building;
+        bool petrol = P("isPetrolCan").boolValue;
+        if (!consumable && !building && !petrol) return;
+
+        Section("usesound", "Use Sound", () =>
+        {
+            F("useSound", "Use Sound", "Consumable: lúc dùng. Building: lúc đặt. Petrol Can: lúc đổ xăng.");
+            F("useSoundDelay", "Delay (s)");
+            if (consumable && !petrol)
+                F("delayEffectWithSound", "Delay Effect Too", "Hiệu ứng HP/MP/AP cũng trễ theo Delay. Amount vẫn trừ ngay.");
+            F("useSoundVolume", "Volume");
+            F("useSoundPitchJitter", "Pitch Jitter");
+            F("useSoundMaxDistance", "Max Distance");
         });
     }
 

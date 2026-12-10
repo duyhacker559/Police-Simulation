@@ -824,6 +824,7 @@ GameObject:
   - component: {fileID: 3711743354331982780}
   - component: {fileID: 3595199087774813871}
   - component: {fileID: 3543210877317210760}
+  - component: {fileID: 5065329123372757585}
   m_Layer: 8
   m_Name: Model
   m_TagString: Untagged
@@ -931,6 +932,18 @@ MonoBehaviour:
   emitAmount: 1
   particle: {fileID: 354374558835119585}
   sound: {fileID: 0}
+--- !u!210 &5065329123372757585
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 4616651166299109669}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_SortAtRoot: 1
 --- !u!1 &4672802762381474583
 GameObject:
   m_ObjectHideFlags: 0

@@ -695,6 +695,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 5427629363357111448}
+  - component: {fileID: 7666765502966088049}
   m_Layer: 8
   m_Name: Model
   m_TagString: Untagged
@@ -719,6 +720,18 @@ Transform:
   - {fileID: 2530748894029160425}
   m_Father: {fileID: 8138368415595148989}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!210 &7666765502966088049
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1425884559670375057}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_SortAtRoot: 1
 --- !u!1 &1433285875759144142
 GameObject:
   m_ObjectHideFlags: 0
@@ -5319,6 +5332,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 4160576891993385584}
+  - component: {fileID: 1229080369715573350}
   m_Layer: 8
   m_Name: Model
   m_TagString: Untagged
@@ -5343,6 +5357,18 @@ Transform:
   - {fileID: 6663127175354682091}
   m_Father: {fileID: 2069592538031884498}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!210 &1229080369715573350
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8073066090408354423}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_SortAtRoot: 1
 --- !u!1 &8092187167674746704
 GameObject:
   m_ObjectHideFlags: 0
@@ -5982,6 +6008,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 1746914634989093470}
+  - component: {fileID: 5870604118416349376}
   m_Layer: 8
   m_Name: Model
   m_TagString: Untagged
@@ -6006,3 +6033,15 @@ Transform:
   - {fileID: 7156822227192888525}
   m_Father: {fileID: 781825764982515855}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!210 &5870604118416349376
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 9216640212044440795}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_SortAtRoot: 1

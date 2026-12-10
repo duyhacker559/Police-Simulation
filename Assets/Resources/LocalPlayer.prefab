@@ -5175,6 +5175,7 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 2064659270706072031}
+  - component: {fileID: 6544925441802907140}
   m_Layer: 8
   m_Name: Model
   m_TagString: Untagged
@@ -5199,6 +5200,18 @@ Transform:
   - {fileID: 4109639171606719291}
   m_Father: {fileID: 4254438012286143499}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!210 &6544925441802907140
+SortingGroup:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2284604061761796358}
+  m_Enabled: 1
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_SortAtRoot: 1
 --- !u!1 &3361095899137829558
 GameObject:
   m_ObjectHideFlags: 0
@@ -5682,7 +5695,7 @@ RectTransform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4372119301839287142}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 1.0681486}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 0.02, y: 0.02, z: 0.02}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -6140,6 +6153,9 @@ MonoBehaviour:
   lookAheadDistance: 10
   lookSmooth: 4
   recenterLookWhenMenuOpen: 0
+  moveLookAheadTime: 0.35
+  moveLookAheadMax: 3
+  moveLookSmooth: 4
   model: {fileID: 4864481813586382945}
   animator: {fileID: 5501494287118965083}
   hat: {fileID: 41911250967996244}

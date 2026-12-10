@@ -17,7 +17,7 @@ MonoBehaviour:
   _itemType: 2
   icon: {fileID: -2909585256731250320, guid: f67148580ff758a40af0701c87fc32ab, type: 3}
   itemID: Med_Medkit
-  itemDescription: Heal 100 HP
+  itemDescription: Heal 100 HP. Can be used to revive fallen ally.
   inputKey: 101
   model: {fileID: 7465069643171081680, guid: 2d4c247812b2622419315db70c18302e, type: 3}
   worldModelOffset: {x: 0, y: 0}

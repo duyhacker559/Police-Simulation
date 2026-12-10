@@ -13,24 +13,32 @@ MonoBehaviour:
   m_Name: MajorCase
   m_EditorClassIdentifier: 
   caseName: Tax evation
+  caseColor: {r: 0.7, g: 0.45, b: 0.95, a: 1}
+  bossMode: 0
   announcement: A major case has been opened. Follow the leads.
-  timeLimitHours: 0
-  failReputationPenalty: 30
+  startLocations: []
+  mustArrestAllSuspects: 0
+  minLoop: 1
+  extraMinionsPerLoop: 1
+  askChancePenaltyPerLoop: 0.04
+  bossHealthPercentPerLoop: 0.15
+  minionHealthPercentPerLoop: 0.1
   rewardReputation: 100
   nodes:
   - id: Boss
     title: Boss
-    kind: 0
+    kind: 2
     requires: []
     requiredCount: 0
+    startKnown: 0
+    reveals: []
+    revealZones: []
     evidenceName: 
-    hint: 
     rewardReputation: 0
-    district: 0
-    npcZone: 0
-    mapMarker: 0
+    zoneName: 
     npcData: {fileID: 0}
-    methods: 2
+    npcName: 
+    methods: 0
     askChance: 0
     favorItem: {fileID: 0}
     favorAmount: 0

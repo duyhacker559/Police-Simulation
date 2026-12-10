@@ -560,21 +560,34 @@ public class GameManager : NetworkBehaviour
     // Effect RPC — broadcast from server to all peers
     // -------------------------------------------------------------------------
 
+    /// <summary>Máy nào cũng gọi được: host phát thẳng cho mọi máy, client gửi yêu cầu lên host rồi host phát.</summary>
     public void SummonEffect(string id, Vector3 pos)
     {
-        if (Runner == null || !Runner.IsServer) return;
-        Debug.Log(id);
-        Rpc_SummonEffect(id, pos);
+        if (Runner == null || string.IsNullOrEmpty(id)) return;
+        if (Runner.IsServer) Rpc_SummonEffect(id, pos);
+        else Rpc_RequestEffect(id, pos);
     }
+
+    [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
+    private void Rpc_RequestEffect(string id, Vector3 pos) { Rpc_SummonEffect(id, pos); }
 
     [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
     public void Rpc_SummonEffect(string id, Vector3 pos)
     {
-        foreach (GameObject effect in Game.effects)
+        // Effect tìm theo TÊN prefab trong Resources/Add/Effect (Game.effects). Không thấy thì thử nạp trực tiếp rồi mới báo lỗi.
+        GameObject prefab = null;
+        if (Game.effects != null)
+            foreach (GameObject effect in Game.effects)
+                if (effect != null && effect.name == id) { prefab = effect; break; }
+        if (prefab == null) prefab = Resources.Load<GameObject>("Add/Effect/" + id);
+
+        if (prefab == null)
         {
-            if (effect.name == id)
-                Instantiate(effect, pos, Quaternion.identity, Game.g_projectiles.transform);
+            Debug.LogWarning($"[Effect] Không tìm thấy effect '{id}'. Prefab phải nằm trong Resources/Add/Effect (tên khớp với Anim Effect).");
+            return;
         }
+        Transform parent = Game.g_projectiles != null ? Game.g_projectiles.transform : null;
+        Instantiate(prefab, pos, Quaternion.identity, parent);
     }
 
     // -------------------------------------------------------------------------

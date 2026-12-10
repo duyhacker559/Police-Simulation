@@ -154,14 +154,26 @@ public class Projectile : MonoBehaviour
         transform.position = new Vector3(point.x, point.y, transform.position.z);
         if (rb != null) rb.linearVelocity = Vector2.zero;
 
-        ProjectileItem sp = itemData.special;
-        if (sp != null && sp.emitEffect && sp.animEffect != null && GameManager.Instance != null
-            && GameManager.Instance.Runner != null && GameManager.Instance.Runner.IsServer)
-        {
-            GameManager.Instance.SummonEffect(sp.animEffect.name, point);
-        }
-
+        EmitHitEffect(point);
         Destroy(gameObject);
+    }
+
+    /// <summary>
+    /// Sinh effect của asset đạn (ProjectileItem.emitEffect + animEffect) tại điểm trúng.
+    /// Đạn chỉ tồn tại ở máy của người bắn (có thể là client), nên máy nào cũng gọi được:
+    /// client gửi yêu cầu lên host, host phát cho mọi máy (GameManager.SummonEffect).
+    /// </summary>
+    private void EmitHitEffect(Vector2 point)
+    {
+        ProjectileItem sp = itemData != null ? itemData.special : null;
+        if (sp == null || !sp.emitEffect) return;
+        if (sp.animEffect == null)
+        {
+            Debug.LogWarning($"[Projectile] '{sp.name}': bật Emit Effect nhưng chưa gán Anim Effect.", sp);
+            return;
+        }
+        if (GameManager.Instance == null) return;
+        GameManager.Instance.SummonEffect(sp.animEffect.name, point);
     }
 
     private void OnDestroy()
@@ -214,11 +226,7 @@ public class Projectile : MonoBehaviour
             HitUtility.ApplyHit(health, itemData.damage, itemData.kb, itemData.stun,
                                 lookVT.normalized, itemData.effect, sp, itemData.attacker, itemData.moraleDamage);
 
-            if (sp != null && sp.emitEffect && GameManager.Instance != null
-                && GameManager.Instance.Runner != null && GameManager.Instance.Runner.IsServer)
-            {
-                GameManager.Instance.SummonEffect(sp.animEffect.name, rb.position);
-            }
+            EmitHitEffect(rb != null ? rb.position : (Vector2)transform.position);
 
             if (sp != null && sp.applyAll)
             {
