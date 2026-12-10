@@ -1,0 +1,1938 @@
+fileFormatVersion: 2
+guid: 5ea2532eee20ebe428c955b468115d04
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3248767572430690300
+    second: LibraryShop_0
+  - first:
+      213: 3379816362240439090
+    second: LibraryShop_1
+  - first:
+      213: -4977991815289346067
+    second: LibraryShop_2
+  - first:
+      213: -4448525565880481020
+    second: LibraryShop_3
+  - first:
+      213: 5724854875187897429
+    second: LibraryShop_4
+  - first:
+      213: -5493933927926007575
+    second: LibraryShop_5
+  - first:
+      213: -2090031936922052146
+    second: LibraryShop_6
+  - first:
+      213: -5741962136611118000
+    second: LibraryShop_7
+  - first:
+      213: -3198685248787413000
+    second: LibraryShop_8
+  - first:
+      213: -3998628475091419584
+    second: LibraryShop_9
+  - first:
+      213: -8891904560544247276
+    second: LibraryShop_10
+  - first:
+      213: -4907631322426289174
+    second: LibraryShop_11
+  - first:
+      213: 2294733227573468265
+    second: LibraryShop_12
+  - first:
+      213: 5084357231493600574
+    second: LibraryShop_13
+  - first:
+      213: -4224604176091986752
+    second: LibraryShop_14
+  - first:
+      213: -3057937514204081234
+    second: LibraryShop_15
+  - first:
+      213: 2424694274983546241
+    second: LibraryShop_16
+  - first:
+      213: -743622048337193421
+    second: LibraryShop_17
+  - first:
+      213: 4766277867057949059
+    second: LibraryShop_18
+  - first:
+      213: -2101861391016440118
+    second: LibraryShop_19
+  - first:
+      213: 9122212210697976261
+    second: LibraryShop_20
+  - first:
+      213: -9015426510762834316
+    second: LibraryShop_21
+  - first:
+      213: -2903099344007108979
+    second: LibraryShop_22
+  - first:
+      213: 7180503130370109712
+    second: LibraryShop_23
+  - first:
+      213: 4418856633493644619
+    second: LibraryShop_24
+  - first:
+      213: -8769984195999037861
+    second: LibraryShop_25
+  - first:
+      213: 2569552523189616118
+    second: LibraryShop_26
+  - first:
+      213: -3454017940388653885
+    second: LibraryShop_27
+  - first:
+      213: -2603093095960235355
+    second: LibraryShop_28
+  - first:
+      213: 6984516782147963662
+    second: LibraryShop_29
+  - first:
+      213: -1992925352919801863
+    second: LibraryShop_30
+  - first:
+      213: -788508695843759713
+    second: LibraryShop_31
+  - first:
+      213: 1215722199344220457
+    second: LibraryShop_32
+  - first:
+      213: 1699285978186856933
+    second: LibraryShop_33
+  - first:
+      213: 7958312093984836031
+    second: LibraryShop_34
+  - first:
+      213: 9162405931137349912
+    second: LibraryShop_35
+  - first:
+      213: 5527361253214454595
+    second: LibraryShop_36
+  - first:
+      213: 3138765837554731415
+    second: LibraryShop_37
+  - first:
+      213: -7362677945355587638
+    second: LibraryShop_38
+  - first:
+      213: -383323107708825551
+    second: LibraryShop_39
+  - first:
+      213: 8977186622949829253
+    second: LibraryShop_40
+  - first:
+      213: 6337229221345616335
+    second: LibraryShop_41
+  - first:
+      213: -9154210690424727576
+    second: LibraryShop_42
+  - first:
+      213: 271217239894915539
+    second: LibraryShop_43
+  - first:
+      213: -5553481851906537078
+    second: LibraryShop_44
+  - first:
+      213: -2752124437912608342
+    second: LibraryShop_45
+  - first:
+      213: -7212154771651159089
+    second: LibraryShop_46
+  - first:
+      213: -200238640037229635
+    second: LibraryShop_47
+  - first:
+      213: 5719929429980307762
+    second: LibraryShop_48
+  - first:
+      213: -3609756574519337776
+    second: LibraryShop_49
+  - first:
+      213: -6490815618291505724
+    second: LibraryShop_50
+  - first:
+      213: -89264372961622029
+    second: LibraryShop_51
+  - first:
+      213: -1830823626916438969
+    second: LibraryShop_52
+  - first:
+      213: -3262971587940010890
+    second: LibraryShop_53
+  - first:
+      213: -8961430580183452276
+    second: LibraryShop_54
+  - first:
+      213: 5681001084880179632
+    second: LibraryShop_55
+  - first:
+      213: -4797036900362851038
+    second: LibraryShop_56
+  - first:
+      213: 710957526746507458
+    second: LibraryShop_57
+  - first:
+      213: -7522975860605414171
+    second: LibraryShop_58
+  - first:
+      213: 5688651702488076507
+    second: LibraryShop_59
+  - first:
+      213: 1665099319737468918
+    second: LibraryShop_60
+  - first:
+      213: -7951934321326224382
+    second: LibraryShop_61
+  - first:
+      213: 913990596725399798
+    second: LibraryShop_62
+  - first:
+      213: -2022291573941743157
+    second: LibraryShop_63
+  - first:
+      213: -6556290616553041771
+    second: LibraryShop_64
+  - first:
+      213: -7454388366486787822
+    second: LibraryShop_65
+  - first:
+      213: -7465460866604403636
+    second: LibraryShop_66
+  - first:
+      213: -5371557571370237237
+    second: LibraryShop_67
+  - first:
+      213: -8607608425070023148
+    second: LibraryShop_68
+  - first:
+      213: -5442440670423726737
+    second: LibraryShop_69
+  - first:
+      213: -4963384558256073486
+    second: LibraryShop_70
+  - first:
+      213: 2226800572624266303
+    second: LibraryShop_71
+  - first:
+      213: 8627326814337786068
+    second: LibraryShop_72
+  - first:
+      213: 5155389531555779079
+    second: LibraryShop_73
+  - first:
+      213: -9153854368131585826
+    second: LibraryShop_74
+  - first:
+      213: -1568403475915775959
+    second: LibraryShop_75
+  - first:
+      213: -148771013353701611
+    second: LibraryShop_76
+  - first:
+      213: -3121567984261681787
+    second: LibraryShop_77
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: LibraryShop_5
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 915
+        width: 90
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e8f08e5330a1c3b0800000000000000
+      internalID: -5493933927926007575
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_6
+      rect:
+        serializedVersion: 2
+        x: 649
+        y: 920
+        width: 109
+        height: 103
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ec91a8ed607bef2e0800000000000000
+      internalID: -2090031936922052146
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_7
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 916
+        width: 104
+        height: 108
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0542d85ebd37050b0800000000000000
+      internalID: -5741962136611118000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_8
+      rect:
+        serializedVersion: 2
+        x: 963
+        y: 914
+        width: 40
+        height: 80
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f78ebda6bcfb93d0800000000000000
+      internalID: -3198685248787413000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_9
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 912
+        width: 105
+        height: 88
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04ef96966940288c0800000000000000
+      internalID: -3998628475091419584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_11
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 915
+        width: 55
+        height: 79
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae35332605794ebb0800000000000000
+      internalID: -4907631322426289174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_12
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 912
+        width: 118
+        height: 92
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 96c5dc366b788df10800000000000000
+      internalID: 2294733227573468265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_13
+      rect:
+        serializedVersion: 2
+        x: 527
+        y: 920
+        width: 99
+        height: 70
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e355d56c6f34f8640800000000000000
+      internalID: 5084357231493600574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_14
+      rect:
+        serializedVersion: 2
+        x: 916
+        y: 914
+        width: 42
+        height: 81
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c4c76f72e03f55c0800000000000000
+      internalID: -4224604176091986752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_15
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 784
+        width: 109
+        height: 82
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea3568058060095d0800000000000000
+      internalID: -3057937514204081234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_16
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 769
+        width: 114
+        height: 94
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18d4155b89e36a120800000000000000
+      internalID: 2424694274983546241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_17
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 785
+        width: 60
+        height: 90
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33696b9dfaf1ea5f0800000000000000
+      internalID: -743622048337193421
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_18
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 783
+        width: 85
+        height: 84
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 389abce9778352240800000000000000
+      internalID: 4766277867057949059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_19
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 788
+        width: 61
+        height: 75
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ace4b557330b4d2e0800000000000000
+      internalID: -2101861391016440118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_20
+      rect:
+        serializedVersion: 2
+        x: 668
+        y: 784
+        width: 71
+        height: 84
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c932609cab989e70800000000000000
+      internalID: 9122212210697976261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_21
+      rect:
+        serializedVersion: 2
+        x: 804
+        y: 785
+        width: 56
+        height: 81
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 476875faa55c2e280800000000000000
+      internalID: -9015426510762834316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_22
+      rect:
+        serializedVersion: 2
+        x: 928
+        y: 786
+        width: 65
+        height: 88
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8669c4278e16b7d0800000000000000
+      internalID: -2903099344007108979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_23
+      rect:
+        serializedVersion: 2
+        x: 23
+        y: 652
+        width: 84
+        height: 101
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0117a4a9d8546a360800000000000000
+      internalID: 7180503130370109712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_24
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 654
+        width: 83
+        height: 98
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b4564c032bee25d30800000000000000
+      internalID: 4418856633493644619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_25
+      rect:
+        serializedVersion: 2
+        x: 676
+        y: 752
+        width: 60
+        height: 35
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b5600bfc6d1ca4680800000000000000
+      internalID: -8769984195999037861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_26
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 656
+        width: 84
+        height: 74
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6fdfc60e762e8a320800000000000000
+      internalID: 2569552523189616118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_27
+      rect:
+        serializedVersion: 2
+        x: 278
+        y: 654
+        width: 83
+        height: 97
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c4de4fbbfcd010d0800000000000000
+      internalID: -3454017940388653885
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_28
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 654
+        width: 80
+        height: 94
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a2b40afe94ffdbd0800000000000000
+      internalID: -2603093095960235355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_29
+      rect:
+        serializedVersion: 2
+        x: 663
+        y: 651
+        width: 83
+        height: 94
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0b0faff10dfde060800000000000000
+      internalID: 6984516782147963662
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_30
+      rect:
+        serializedVersion: 2
+        x: 788
+        y: 647
+        width: 86
+        height: 83
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ff585353f4b754e0800000000000000
+      internalID: -1992925352919801863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_31
+      rect:
+        serializedVersion: 2
+        x: 919
+        y: 640
+        width: 82
+        height: 109
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f991de1d487ae05f0800000000000000
+      internalID: -788508695843759713
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_32
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 530
+        width: 102
+        height: 80
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 929087d26ec1fd010800000000000000
+      internalID: 1215722199344220457
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_33
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 524
+        width: 52
+        height: 103
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e931ad0893159710800000000000000
+      internalID: 1699285978186856933
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_34
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 526
+        width: 54
+        height: 98
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb949ad3faa917e60800000000000000
+      internalID: 7958312093984836031
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_35
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 525
+        width: 101
+        height: 99
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 819bf5d56a7672f70800000000000000
+      internalID: 9162405931137349912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_36
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 530
+        width: 86
+        height: 90
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3430b1b46c125bc40800000000000000
+      internalID: 5527361253214454595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_37
+      rect:
+        serializedVersion: 2
+        x: 664
+        y: 526
+        width: 82
+        height: 99
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 799c49c36e22f8b20800000000000000
+      internalID: 3138765837554731415
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_38
+      rect:
+        serializedVersion: 2
+        x: 787
+        y: 538
+        width: 90
+        height: 88
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acf2a77fa6382d990800000000000000
+      internalID: -7362677945355587638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_39
+      rect:
+        serializedVersion: 2
+        x: 918
+        y: 524
+        width: 85
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13011da1aa92eaaf0800000000000000
+      internalID: -383323107708825551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_41
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 119
+        height: 105
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc1e786966c52f750800000000000000
+      internalID: 6337229221345616335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_43
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 396
+        width: 106
+        height: 92
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d9f5e884ae83c300800000000000000
+      internalID: 271217239894915539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_44
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 397
+        width: 75
+        height: 88
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a894886eda11ee2b0800000000000000
+      internalID: -5553481851906537078
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_45
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 402
+        width: 104
+        height: 81
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa12c84b76d7ec9d0800000000000000
+      internalID: -2752124437912608342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_46
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 406
+        width: 79
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcb1892627749eb90800000000000000
+      internalID: -7212154771651159089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_47
+      rect:
+        serializedVersion: 2
+        x: 649
+        y: 414
+        width: 110
+        height: 62
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbb064e840c983df0800000000000000
+      internalID: -200238640037229635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_48
+      rect:
+        serializedVersion: 2
+        x: 690
+        y: 400
+        width: 28
+        height: 32
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2316746d285416f40800000000000000
+      internalID: 5719929429980307762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_49
+      rect:
+        serializedVersion: 2
+        x: 782
+        y: 402
+        width: 100
+        height: 80
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dcd422558197edc0800000000000000
+      internalID: -3609756574519337776
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_50
+      rect:
+        serializedVersion: 2
+        x: 907
+        y: 410
+        width: 107
+        height: 68
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c56d21c59dfbe5a0800000000000000
+      internalID: -6490815618291505724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_53
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 269
+        width: 105
+        height: 104
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 674b4a4f0a897b2d0800000000000000
+      internalID: -3262971587940010890
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_54
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 268
+        width: 72
+        height: 97
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c85b7d4fd5a92a380800000000000000
+      internalID: -8961430580183452276
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_55
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 270
+        width: 88
+        height: 86
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b154e03368f6de40800000000000000
+      internalID: 5681001084880179632
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_56
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 271
+        width: 104
+        height: 85
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22d6e6bda508d6db0800000000000000
+      internalID: -4797036900362851038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_57
+      rect:
+        serializedVersion: 2
+        x: 524
+        y: 268
+        width: 103
+        height: 88
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c8ad109a14ddd900800000000000000
+      internalID: 710957526746507458
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_58
+      rect:
+        serializedVersion: 2
+        x: 662
+        y: 268
+        width: 84
+        height: 97
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e496ce2055099790800000000000000
+      internalID: -7522975860605414171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_59
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 268
+        width: 53
+        height: 98
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd019b9659622fe40800000000000000
+      internalID: 5688651702488076507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_60
+      rect:
+        serializedVersion: 2
+        x: 906
+        y: 268
+        width: 107
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f742bc520f9b1710800000000000000
+      internalID: 1665099319737468918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_61
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 149
+        width: 118
+        height: 74
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20c0d1caddd05a190800000000000000
+      internalID: -7951934321326224382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_62
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 144
+        width: 97
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f06dddea952fac00800000000000000
+      internalID: 913990596725399798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_63
+      rect:
+        serializedVersion: 2
+        x: 278
+        y: 141
+        width: 84
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc1dfee27806fe3e0800000000000000
+      internalID: -2022291573941743157
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_64
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 158
+        width: 91
+        height: 69
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5901124cb606305a0800000000000000
+      internalID: -6556290616553041771
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_65
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 140
+        width: 108
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21920c59641bc8890800000000000000
+      internalID: -7454388366486787822
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_66
+      rect:
+        serializedVersion: 2
+        x: 670
+        y: 141
+        width: 69
+        height: 91
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c44f67145ea556890800000000000000
+      internalID: -7465460866604403636
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_67
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 142
+        width: 50
+        height: 98
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc2caeb39d46475b0800000000000000
+      internalID: -5371557571370237237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_68
+      rect:
+        serializedVersion: 2
+        x: 918
+        y: 140
+        width: 84
+        height: 106
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41eaa021eb1ab8880800000000000000
+      internalID: -8607608425070023148
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_69
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 28
+        width: 61
+        height: 63
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f654148ab019874b0800000000000000
+      internalID: -5442440670423726737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_70
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 0
+        width: 76
+        height: 115
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f4dc799a048e1bb0800000000000000
+      internalID: -4963384558256073486
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_71
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 0
+        width: 116
+        height: 101
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f34e7ec925f27ee10800000000000000
+      internalID: 2226800572624266303
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_72
+      rect:
+        serializedVersion: 2
+        x: 421
+        y: 30
+        width: 53
+        height: 62
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d06ec1370c6ab770800000000000000
+      internalID: 8627326814337786068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_73
+      rect:
+        serializedVersion: 2
+        x: 529
+        y: 14
+        width: 94
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 702562be67f9b8740800000000000000
+      internalID: 5155389531555779079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_74
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 0
+        width: 63
+        height: 114
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed8ebdd83f9f6f080800000000000000
+      internalID: -9153854368131585826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_75
+      rect:
+        serializedVersion: 2
+        x: 795
+        y: 13
+        width: 74
+        height: 101
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9206d813959eb3ae0800000000000000
+      internalID: -1568403475915775959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_76
+      rect:
+        serializedVersion: 2
+        x: 936
+        y: 58
+        width: 48
+        height: 50
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51f7d243d857fedf0800000000000000
+      internalID: -148771013353701611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: LibraryShop_77
+      rect:
+        serializedVersion: 2
+        x: 933
+        y: 0
+        width: 56
+        height: 55
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58da9d30576fda4d0800000000000000
+      internalID: -3121567984261681787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 45c761a9df8b57148993357e5d119863
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      LibraryShop_0: 3248767572430690300
+      LibraryShop_1: 3379816362240439090
+      LibraryShop_10: -8891904560544247276
+      LibraryShop_11: -4907631322426289174
+      LibraryShop_12: 2294733227573468265
+      LibraryShop_13: 5084357231493600574
+      LibraryShop_14: -4224604176091986752
+      LibraryShop_15: -3057937514204081234
+      LibraryShop_16: 2424694274983546241
+      LibraryShop_17: -743622048337193421
+      LibraryShop_18: 4766277867057949059
+      LibraryShop_19: -2101861391016440118
+      LibraryShop_2: -4977991815289346067
+      LibraryShop_20: 9122212210697976261
+      LibraryShop_21: -9015426510762834316
+      LibraryShop_22: -2903099344007108979
+      LibraryShop_23: 7180503130370109712
+      LibraryShop_24: 4418856633493644619
+      LibraryShop_25: -8769984195999037861
+      LibraryShop_26: 2569552523189616118
+      LibraryShop_27: -3454017940388653885
+      LibraryShop_28: -2603093095960235355
+      LibraryShop_29: 6984516782147963662
+      LibraryShop_3: -4448525565880481020
+      LibraryShop_30: -1992925352919801863
+      LibraryShop_31: -788508695843759713
+      LibraryShop_32: 1215722199344220457
+      LibraryShop_33: 1699285978186856933
+      LibraryShop_34: 7958312093984836031
+      LibraryShop_35: 9162405931137349912
+      LibraryShop_36: 5527361253214454595
+      LibraryShop_37: 3138765837554731415
+      LibraryShop_38: -7362677945355587638
+      LibraryShop_39: -383323107708825551
+      LibraryShop_4: 5724854875187897429
+      LibraryShop_40: 8977186622949829253
+      LibraryShop_41: 6337229221345616335
+      LibraryShop_42: -9154210690424727576
+      LibraryShop_43: 271217239894915539
+      LibraryShop_44: -5553481851906537078
+      LibraryShop_45: -2752124437912608342
+      LibraryShop_46: -7212154771651159089
+      LibraryShop_47: -200238640037229635
+      LibraryShop_48: 5719929429980307762
+      LibraryShop_49: -3609756574519337776
+      LibraryShop_5: -5493933927926007575
+      LibraryShop_50: -6490815618291505724
+      LibraryShop_51: -89264372961622029
+      LibraryShop_52: -1830823626916438969
+      LibraryShop_53: -3262971587940010890
+      LibraryShop_54: -8961430580183452276
+      LibraryShop_55: 5681001084880179632
+      LibraryShop_56: -4797036900362851038
+      LibraryShop_57: 710957526746507458
+      LibraryShop_58: -7522975860605414171
+      LibraryShop_59: 5688651702488076507
+      LibraryShop_6: -2090031936922052146
+      LibraryShop_60: 1665099319737468918
+      LibraryShop_61: -7951934321326224382
+      LibraryShop_62: 913990596725399798
+      LibraryShop_63: -2022291573941743157
+      LibraryShop_64: -6556290616553041771
+      LibraryShop_65: -7454388366486787822
+      LibraryShop_66: -7465460866604403636
+      LibraryShop_67: -5371557571370237237
+      LibraryShop_68: -8607608425070023148
+      LibraryShop_69: -5442440670423726737
+      LibraryShop_7: -5741962136611118000
+      LibraryShop_70: -4963384558256073486
+      LibraryShop_71: 2226800572624266303
+      LibraryShop_72: 8627326814337786068
+      LibraryShop_73: 5155389531555779079
+      LibraryShop_74: -9153854368131585826
+      LibraryShop_75: -1568403475915775959
+      LibraryShop_76: -148771013353701611
+      LibraryShop_77: -3121567984261681787
+      LibraryShop_8: -3198685248787413000
+      LibraryShop_9: -3998628475091419584
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

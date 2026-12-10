@@ -1,4 +1,4 @@
-namespace Game.Interrogation
+namespace PoliceInterrogation
 {
     public enum PsychologicalStatType
     {

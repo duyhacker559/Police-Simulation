@@ -1,0 +1,1804 @@
+fileFormatVersion: 2
+guid: 5d9aa3b5529d0bf4ea114b5181eacb56
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5919263328335696806
+    second: DVDShop_0
+  - first:
+      213: -1180281135654778602
+    second: DVDShop_1
+  - first:
+      213: 6325354436248373564
+    second: DVDShop_2
+  - first:
+      213: 9144695260675147740
+    second: DVDShop_3
+  - first:
+      213: 5431902359910765990
+    second: DVDShop_4
+  - first:
+      213: 5807234296376072605
+    second: DVDShop_5
+  - first:
+      213: -3690156263329734108
+    second: DVDShop_6
+  - first:
+      213: 306900984438608209
+    second: DVDShop_7
+  - first:
+      213: -2215918355907377313
+    second: DVDShop_8
+  - first:
+      213: -6311365767282177460
+    second: DVDShop_9
+  - first:
+      213: 5332683740086642958
+    second: DVDShop_10
+  - first:
+      213: 281601087110710371
+    second: DVDShop_11
+  - first:
+      213: -108101507257277992
+    second: DVDShop_12
+  - first:
+      213: -1786312993530371794
+    second: DVDShop_13
+  - first:
+      213: 9093531298417575380
+    second: DVDShop_14
+  - first:
+      213: -5560251666606702207
+    second: DVDShop_15
+  - first:
+      213: 81150929000067540
+    second: DVDShop_16
+  - first:
+      213: -3729565305992717717
+    second: DVDShop_17
+  - first:
+      213: -1574509011841285689
+    second: DVDShop_18
+  - first:
+      213: -6263733393385371718
+    second: DVDShop_19
+  - first:
+      213: -2973877168684201583
+    second: DVDShop_20
+  - first:
+      213: 2601456038565880774
+    second: DVDShop_21
+  - first:
+      213: 2694801677358997475
+    second: DVDShop_22
+  - first:
+      213: -3660906932850338310
+    second: DVDShop_23
+  - first:
+      213: 4879988121672435612
+    second: DVDShop_24
+  - first:
+      213: 4242395522800268291
+    second: DVDShop_25
+  - first:
+      213: 4030100276832802856
+    second: DVDShop_26
+  - first:
+      213: 6896106572265336246
+    second: DVDShop_27
+  - first:
+      213: 5101629141245764135
+    second: DVDShop_28
+  - first:
+      213: -1449806984933694930
+    second: DVDShop_29
+  - first:
+      213: 4775754605086416321
+    second: DVDShop_30
+  - first:
+      213: 6569676919788233424
+    second: DVDShop_31
+  - first:
+      213: -3644065129710204287
+    second: DVDShop_32
+  - first:
+      213: -2554305778288333699
+    second: DVDShop_33
+  - first:
+      213: 2024099778143225524
+    second: DVDShop_34
+  - first:
+      213: 2700888275341568769
+    second: DVDShop_35
+  - first:
+      213: 5165355160402169525
+    second: DVDShop_36
+  - first:
+      213: -4639419240946390613
+    second: DVDShop_37
+  - first:
+      213: -6077602648791284555
+    second: DVDShop_38
+  - first:
+      213: -6945685285156080945
+    second: DVDShop_39
+  - first:
+      213: 7533822233312573327
+    second: DVDShop_40
+  - first:
+      213: -1494548978936630837
+    second: DVDShop_41
+  - first:
+      213: 610859397120436665
+    second: DVDShop_42
+  - first:
+      213: -6024776547991669086
+    second: DVDShop_43
+  - first:
+      213: -5387171055415255113
+    second: DVDShop_44
+  - first:
+      213: 2531785884343499270
+    second: DVDShop_45
+  - first:
+      213: 2143802218213982782
+    second: DVDShop_46
+  - first:
+      213: 2125765352130775791
+    second: DVDShop_47
+  - first:
+      213: 1009985525469919789
+    second: DVDShop_48
+  - first:
+      213: 3501576757446584234
+    second: DVDShop_49
+  - first:
+      213: 1038164892712792208
+    second: DVDShop_50
+  - first:
+      213: 3023627973006436870
+    second: DVDShop_51
+  - first:
+      213: 2891615831830476880
+    second: DVDShop_52
+  - first:
+      213: -8894215896113256249
+    second: DVDShop_53
+  - first:
+      213: 7516587170225422693
+    second: DVDShop_54
+  - first:
+      213: 370758200041212331
+    second: DVDShop_55
+  - first:
+      213: -1072981506545872247
+    second: DVDShop_56
+  - first:
+      213: 8607948296584244142
+    second: DVDShop_57
+  - first:
+      213: -2045286280651141375
+    second: DVDShop_58
+  - first:
+      213: 4651310093906663181
+    second: DVDShop_59
+  - first:
+      213: -3252135801290252222
+    second: DVDShop_60
+  - first:
+      213: 9041866735608535105
+    second: DVDShop_61
+  - first:
+      213: 1720871909967436236
+    second: DVDShop_62
+  - first:
+      213: -2921559720481505172
+    second: DVDShop_63
+  - first:
+      213: 478969935450929475
+    second: DVDShop_64
+  - first:
+      213: 4086920217528174795
+    second: DVDShop_65
+  - first:
+      213: -6313847438132072893
+    second: DVDShop_66
+  - first:
+      213: -548312287137510165
+    second: DVDShop_67
+  - first:
+      213: 7593073726910489848
+    second: DVDShop_68
+  - first:
+      213: 6470450843842255658
+    second: DVDShop_69
+  - first:
+      213: -7486016979008161689
+    second: DVDShop_70
+  - first:
+      213: 6010983134876138996
+    second: DVDShop_71
+  - first:
+      213: 7177087860337325255
+    second: DVDShop_72
+  - first:
+      213: -2439518637061838094
+    second: DVDShop_73
+  - first:
+      213: -5103931406341878200
+    second: DVDShop_74
+  - first:
+      213: 6121338535350422529
+    second: DVDShop_75
+  - first:
+      213: 3345597366679543212
+    second: DVDShop_76
+  - first:
+      213: 3522866779629218513
+    second: DVDShop_77
+  - first:
+      213: -8540426710383533547
+    second: DVDShop_78
+  - first:
+      213: -4931707528964334697
+    second: DVDShop_79
+  - first:
+      213: -7767431971276327906
+    second: DVDShop_80
+  - first:
+      213: -6815768395342943890
+    second: DVDShop_81
+  - first:
+      213: 308653879645176024
+    second: DVDShop_82
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: DVDShop_0
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 911
+        width: 72
+        height: 111
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5ced8e4d5d8adda0800000000000000
+      internalID: -5919263328335696806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_1
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 907
+        width: 79
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 619c33e7f8cce9fe0800000000000000
+      internalID: -1180281135654778602
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_13
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 908
+        width: 67
+        height: 87
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e2125f2fbcdb537e0800000000000000
+      internalID: -1786312993530371794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_16
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 932
+        width: 105
+        height: 54
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d1fd38075e402100800000000000000
+      internalID: 81150929000067540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_17
+      rect:
+        serializedVersion: 2
+        x: 516
+        y: 929
+        width: 106
+        height: 59
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6adea14d1ced3cc0800000000000000
+      internalID: -3729565305992717717
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 782
+        width: 118
+        height: 80
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c18c855568362ae0800000000000000
+      internalID: -1574509011841285689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_19
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 784
+        width: 94
+        height: 91
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab743875aafb219a0800000000000000
+      internalID: -6263733393385371718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_20
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 784
+        width: 94
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1990feaa87aaab6d0800000000000000
+      internalID: -2973877168684201583
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_21
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 784
+        width: 94
+        height: 88
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c3a385eb7a3a1420800000000000000
+      internalID: 2601456038565880774
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_22
+      rect:
+        serializedVersion: 2
+        x: 529
+        y: 782
+        width: 95
+        height: 70
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ef1c1f09dbd56520800000000000000
+      internalID: 2694801677358997475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_23
+      rect:
+        serializedVersion: 2
+        x: 664
+        y: 780
+        width: 106
+        height: 92
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af5d0b77a88d13dc0800000000000000
+      internalID: -3660906932850338310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_24
+      rect:
+        serializedVersion: 2
+        x: 779
+        y: 782
+        width: 100
+        height: 78
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c974964675339b340800000000000000
+      internalID: 4879988121672435612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_25
+      rect:
+        serializedVersion: 2
+        x: 937
+        y: 786
+        width: 46
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 304b735304400ea30800000000000000
+      internalID: 4242395522800268291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_26
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 651
+        width: 100
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82892d179dacde730800000000000000
+      internalID: 4030100276832802856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_27
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 641
+        width: 88
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6bdac1de364e3bf50800000000000000
+      internalID: 6896106572265336246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_28
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 650
+        width: 96
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7222cb3aca0acc640800000000000000
+      internalID: 5101629141245764135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_29
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 653
+        width: 91
+        height: 101
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e22a5268a3041ebe0800000000000000
+      internalID: -1449806984933694930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_30
+      rect:
+        serializedVersion: 2
+        x: 549
+        y: 650
+        width: 55
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cd9c92a283e64240800000000000000
+      internalID: 4775754605086416321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_31
+      rect:
+        serializedVersion: 2
+        x: 659
+        y: 653
+        width: 90
+        height: 88
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d26f05d95e2c2b50800000000000000
+      internalID: 6569676919788233424
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_32
+      rect:
+        serializedVersion: 2
+        x: 786
+        y: 660
+        width: 92
+        height: 78
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18a4c35521ead6dc0800000000000000
+      internalID: -3644065129710204287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_33
+      rect:
+        serializedVersion: 2
+        x: 918
+        y: 658
+        width: 84
+        height: 78
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7c656d8d684d8cd0800000000000000
+      internalID: -2554305778288333699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_38
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 524
+        width: 95
+        height: 103
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b482d8679408aba0800000000000000
+      internalID: -6077602648791284555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_39
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 523
+        width: 96
+        height: 103
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc23d907808fb9f90800000000000000
+      internalID: -6945685285156080945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_40
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 531
+        width: 88
+        height: 85
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f873981c7638d8860800000000000000
+      internalID: 7533822233312573327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_41
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 522
+        width: 57
+        height: 104
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc13f034f9b424be0800000000000000
+      internalID: -1494548978936630837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_42
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 524
+        width: 72
+        height: 98
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b9a21d92653a7800800000000000000
+      internalID: 610859397120436665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_43
+      rect:
+        serializedVersion: 2
+        x: 653
+        y: 512
+        width: 102
+        height: 108
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a63ad576a1b36ca0800000000000000
+      internalID: -6024776547991669086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_44
+      rect:
+        serializedVersion: 2
+        x: 790
+        y: 525
+        width: 82
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7bf15b1b77cec35b0800000000000000
+      internalID: -5387171055415255113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_45
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 523
+        width: 79
+        height: 99
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60a74ab09d5b22320800000000000000
+      internalID: 2531785884343499270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_46
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 395
+        width: 109
+        height: 103
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e32c65552c050cd10800000000000000
+      internalID: 2143802218213982782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_47
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 397
+        width: 96
+        height: 98
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fea8691335c308d10800000000000000
+      internalID: 2125765352130775791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_48
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 396
+        width: 92
+        height: 101
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2abbe9fb70340e00800000000000000
+      internalID: 1009985525469919789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_49
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 396
+        width: 99
+        height: 91
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa72e5d3289189030800000000000000
+      internalID: 3501576757446584234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_50
+      rect:
+        serializedVersion: 2
+        x: 529
+        y: 396
+        width: 94
+        height: 87
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0907d60387d486e00800000000000000
+      internalID: 1038164892712792208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_51
+      rect:
+        serializedVersion: 2
+        x: 651
+        y: 395
+        width: 106
+        height: 109
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60aabff1f9516f920800000000000000
+      internalID: 3023627973006436870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_52
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 394
+        width: 61
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 058b6235745112820800000000000000
+      internalID: 2891615831830476880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_53
+      rect:
+        serializedVersion: 2
+        x: 915
+        y: 397
+        width: 89
+        height: 95
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c8698c14c5619480800000000000000
+      internalID: -8894215896113256249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_54
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 268
+        width: 66
+        height: 101
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5618b8ce438405860800000000000000
+      internalID: 7516587170225422693
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_55
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 290
+        width: 86
+        height: 59
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba9050b5e92352500800000000000000
+      internalID: 370758200041212331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_56
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 268
+        width: 52
+        height: 97
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98215c331010c11f0800000000000000
+      internalID: -1072981506545872247
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_57
+      rect:
+        serializedVersion: 2
+        x: 396
+        y: 257
+        width: 102
+        height: 98
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eab25de6e53957770800000000000000
+      internalID: 8607948296584244142
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_58
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 280
+        width: 80
+        height: 70
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10f0fc1d6fead93e0800000000000000
+      internalID: -2045286280651141375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_59
+      rect:
+        serializedVersion: 2
+        x: 668
+        y: 289
+        width: 71
+        height: 61
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d07de7ff2e5cc8040800000000000000
+      internalID: 4651310093906663181
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_60
+      rect:
+        serializedVersion: 2
+        x: 789
+        y: 267
+        width: 86
+        height: 104
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 240a3c228b71ed2d0800000000000000
+      internalID: -3252135801290252222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_61
+      rect:
+        serializedVersion: 2
+        x: 935
+        y: 266
+        width: 52
+        height: 103
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1481e52e3e92b7d70800000000000000
+      internalID: 9041866735608535105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_62
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 139
+        width: 62
+        height: 105
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc99e8172e3c1e710800000000000000
+      internalID: 1720871909967436236
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_63
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 138
+        width: 55
+        height: 105
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c604c9ec9e88477d0800000000000000
+      internalID: -2921559720481505172
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_64
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 172
+        width: 88
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 349f4ac5e94a5a600800000000000000
+      internalID: 478969935450929475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_65
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 137
+        width: 48
+        height: 105
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc8012fc848a7b830800000000000000
+      internalID: 4086920217528174795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_66
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 138
+        width: 64
+        height: 105
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34ea02c0535b068a0800000000000000
+      internalID: -6313847438132072893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_67
+      rect:
+        serializedVersion: 2
+        x: 662
+        y: 137
+        width: 84
+        height: 103
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: beccf2341e00468f0800000000000000
+      internalID: -548312287137510165
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_68
+      rect:
+        serializedVersion: 2
+        x: 784
+        y: 169
+        width: 95
+        height: 44
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f4e9d52354006960800000000000000
+      internalID: 7593073726910489848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_69
+      rect:
+        serializedVersion: 2
+        x: 908
+        y: 157
+        width: 105
+        height: 67
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2b18d3b2c8abc950800000000000000
+      internalID: 6470450843842255658
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_70
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 14
+        width: 90
+        height: 101
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 768fcaf58335c1890800000000000000
+      internalID: -7486016979008161689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_73
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 12
+        width: 76
+        height: 101
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2faebf689b6152ed0800000000000000
+      internalID: -2439518637061838094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_74
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 14
+        width: 97
+        height: 85
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84e480f7d613b29b0800000000000000
+      internalID: -5103931406341878200
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_75
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 16
+        width: 82
+        height: 78
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10cc87537fc53f450800000000000000
+      internalID: 6121338535350422529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_76
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 13
+        width: 81
+        height: 98
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cad9a6a4413fd6e20800000000000000
+      internalID: 3345597366679543212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_77
+      rect:
+        serializedVersion: 2
+        x: 654
+        y: 12
+        width: 101
+        height: 97
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dae2decbacb3e030800000000000000
+      internalID: 3522866779629218513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_78
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 10
+        width: 107
+        height: 90
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 512e451f72f4a7980800000000000000
+      internalID: -8540426710383533547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: DVDShop_79
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 14
+        width: 94
+        height: 99
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 79b16f7b12e0f8bb0800000000000000
+      internalID: -4931707528964334697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: b6b753d1b30e10d418250aa2a537aa5c
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      DVDShop_0: -5919263328335696806
+      DVDShop_1: -1180281135654778602
+      DVDShop_10: 5332683740086642958
+      DVDShop_11: 281601087110710371
+      DVDShop_12: -108101507257277992
+      DVDShop_13: -1786312993530371794
+      DVDShop_14: 9093531298417575380
+      DVDShop_15: -5560251666606702207
+      DVDShop_16: 81150929000067540
+      DVDShop_17: -3729565305992717717
+      DVDShop_18: -1574509011841285689
+      DVDShop_19: -6263733393385371718
+      DVDShop_2: 6325354436248373564
+      DVDShop_20: -2973877168684201583
+      DVDShop_21: 2601456038565880774
+      DVDShop_22: 2694801677358997475
+      DVDShop_23: -3660906932850338310
+      DVDShop_24: 4879988121672435612
+      DVDShop_25: 4242395522800268291
+      DVDShop_26: 4030100276832802856
+      DVDShop_27: 6896106572265336246
+      DVDShop_28: 5101629141245764135
+      DVDShop_29: -1449806984933694930
+      DVDShop_3: 9144695260675147740
+      DVDShop_30: 4775754605086416321
+      DVDShop_31: 6569676919788233424
+      DVDShop_32: -3644065129710204287
+      DVDShop_33: -2554305778288333699
+      DVDShop_34: 2024099778143225524
+      DVDShop_35: 2700888275341568769
+      DVDShop_36: 5165355160402169525
+      DVDShop_37: -4639419240946390613
+      DVDShop_38: -6077602648791284555
+      DVDShop_39: -6945685285156080945
+      DVDShop_4: 5431902359910765990
+      DVDShop_40: 7533822233312573327
+      DVDShop_41: -1494548978936630837
+      DVDShop_42: 610859397120436665
+      DVDShop_43: -6024776547991669086
+      DVDShop_44: -5387171055415255113
+      DVDShop_45: 2531785884343499270
+      DVDShop_46: 2143802218213982782
+      DVDShop_47: 2125765352130775791
+      DVDShop_48: 1009985525469919789
+      DVDShop_49: 3501576757446584234
+      DVDShop_5: 5807234296376072605
+      DVDShop_50: 1038164892712792208
+      DVDShop_51: 3023627973006436870
+      DVDShop_52: 2891615831830476880
+      DVDShop_53: -8894215896113256249
+      DVDShop_54: 7516587170225422693
+      DVDShop_55: 370758200041212331
+      DVDShop_56: -1072981506545872247
+      DVDShop_57: 8607948296584244142
+      DVDShop_58: -2045286280651141375
+      DVDShop_59: 4651310093906663181
+      DVDShop_6: -3690156263329734108
+      DVDShop_60: -3252135801290252222
+      DVDShop_61: 9041866735608535105
+      DVDShop_62: 1720871909967436236
+      DVDShop_63: -2921559720481505172
+      DVDShop_64: 478969935450929475
+      DVDShop_65: 4086920217528174795
+      DVDShop_66: -6313847438132072893
+      DVDShop_67: -548312287137510165
+      DVDShop_68: 7593073726910489848
+      DVDShop_69: 6470450843842255658
+      DVDShop_7: 306900984438608209
+      DVDShop_70: -7486016979008161689
+      DVDShop_71: 6010983134876138996
+      DVDShop_72: 7177087860337325255
+      DVDShop_73: -2439518637061838094
+      DVDShop_74: -5103931406341878200
+      DVDShop_75: 6121338535350422529
+      DVDShop_76: 3345597366679543212
+      DVDShop_77: 3522866779629218513
+      DVDShop_78: -8540426710383533547
+      DVDShop_79: -4931707528964334697
+      DVDShop_8: -2215918355907377313
+      DVDShop_80: -7767431971276327906
+      DVDShop_81: -6815768395342943890
+      DVDShop_82: 308653879645176024
+      DVDShop_9: -6311365767282177460
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

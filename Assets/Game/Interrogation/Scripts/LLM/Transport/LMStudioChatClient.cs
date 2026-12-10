@@ -6,7 +6,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
 
-namespace Game.Interrogation
+namespace PoliceInterrogation
 {
     /// <summary>
     /// OpenAI-compatible /v1/chat/completions client for LM Studio (Qwen 7B Instruct).

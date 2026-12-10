@@ -1,7 +1,7 @@
 using UnityEditor;
 using UnityEngine;
 
-namespace Game.Interrogation.Editor
+namespace PoliceInterrogation.Editor
 {
     /// <summary>
     /// Displays only the ConditionData fields relevant to the selected ConditionType.

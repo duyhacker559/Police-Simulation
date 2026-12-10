@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
-using Game.Interrogation;
 using UnityEngine;
 
 namespace PoliceInterrogation
@@ -48,7 +47,7 @@ namespace PoliceInterrogation
     }
 
     /// <summary>
-    /// Self-contained host-side RAG + LLM runner living inside Game.Interrogation.
+    /// Self-contained host-side RAG + LLM runner living inside PoliceInterrogation.
     /// Exposes a clean namespace (PoliceInterrogation) so Assembly-CSharp avoids any collision with class Game.
     /// </summary>
     public sealed class InterrogationSessionRunner : MonoBehaviour

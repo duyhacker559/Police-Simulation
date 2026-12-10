@@ -12,4 +12,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5fd7e3d9fa19027488754b5df14d57b8, type: 3}
   m_Name: CriminalPackageList
   m_EditorClassIdentifier: 
-  entries: []
+  entries:
+  - package: {fileID: 11400000, guid: 6389cc0ddeb0502479f6850a15411296, type: 2}
+    amount: 0

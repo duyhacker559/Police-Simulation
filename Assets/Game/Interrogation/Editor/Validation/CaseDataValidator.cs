@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 
-namespace Game.Interrogation.Editor
+namespace PoliceInterrogation.Editor
 {
     [Serializable]
     public class ValidationIssue

@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Game.Interrogation
+namespace PoliceInterrogation
 {
     /// <summary>
     /// Deterministic, fail-closed post-retrieval authorization gate.

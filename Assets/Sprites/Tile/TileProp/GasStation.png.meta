@@ -1,0 +1,2376 @@
+fileFormatVersion: 2
+guid: 543c475c57574c0479bc5a1d6bc787c5
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 7261031528891976355
+    second: GasStation_0
+  - first:
+      213: -6052462971617887225
+    second: GasStation_1
+  - first:
+      213: -7860517988639773806
+    second: GasStation_2
+  - first:
+      213: -4443232191706290061
+    second: GasStation_3
+  - first:
+      213: -2088444625244246966
+    second: GasStation_4
+  - first:
+      213: -8618425226221898288
+    second: GasStation_5
+  - first:
+      213: -3410168146026486287
+    second: GasStation_6
+  - first:
+      213: 2110223920551149498
+    second: GasStation_7
+  - first:
+      213: 8238050084753137277
+    second: GasStation_8
+  - first:
+      213: -4754159536903671867
+    second: GasStation_9
+  - first:
+      213: -5782293802656232535
+    second: GasStation_10
+  - first:
+      213: 6426447495710266195
+    second: GasStation_11
+  - first:
+      213: 6314654669181726824
+    second: GasStation_12
+  - first:
+      213: 297629852012280089
+    second: GasStation_13
+  - first:
+      213: -4243893673509514229
+    second: GasStation_14
+  - first:
+      213: -2759483694921414813
+    second: GasStation_15
+  - first:
+      213: 2990380714008282524
+    second: GasStation_16
+  - first:
+      213: -5383826874949355880
+    second: GasStation_17
+  - first:
+      213: 7770842719126211802
+    second: GasStation_18
+  - first:
+      213: -6288580845708453637
+    second: GasStation_19
+  - first:
+      213: 7473184682127632728
+    second: GasStation_20
+  - first:
+      213: 4289279872521452220
+    second: GasStation_21
+  - first:
+      213: -2391850203701576587
+    second: GasStation_22
+  - first:
+      213: 2471885295098163372
+    second: GasStation_23
+  - first:
+      213: 8548480207884461337
+    second: GasStation_24
+  - first:
+      213: -4264561995634348834
+    second: GasStation_25
+  - first:
+      213: -2187851251841493072
+    second: GasStation_26
+  - first:
+      213: -8598751241692729845
+    second: GasStation_27
+  - first:
+      213: 6208982306548307608
+    second: GasStation_28
+  - first:
+      213: -3960219062131770447
+    second: GasStation_29
+  - first:
+      213: -6744276040207757614
+    second: GasStation_30
+  - first:
+      213: 7302307053288173194
+    second: GasStation_31
+  - first:
+      213: -4398457278540856349
+    second: GasStation_32
+  - first:
+      213: -7684088702828188463
+    second: GasStation_33
+  - first:
+      213: 7805673449692757051
+    second: GasStation_34
+  - first:
+      213: -5455572854897532547
+    second: GasStation_35
+  - first:
+      213: 8679791213980078724
+    second: GasStation_36
+  - first:
+      213: -8927806046457730911
+    second: GasStation_37
+  - first:
+      213: -1941297447950962413
+    second: GasStation_38
+  - first:
+      213: 44484772809750974
+    second: GasStation_39
+  - first:
+      213: 1326878996150604006
+    second: GasStation_40
+  - first:
+      213: 4094433142136485683
+    second: GasStation_41
+  - first:
+      213: -3363121422872275060
+    second: GasStation_42
+  - first:
+      213: 1589359807266696579
+    second: GasStation_43
+  - first:
+      213: 3643941955861370328
+    second: GasStation_44
+  - first:
+      213: 7536785578617101989
+    second: GasStation_45
+  - first:
+      213: 8891704969096079982
+    second: GasStation_46
+  - first:
+      213: 6657672569969916703
+    second: GasStation_47
+  - first:
+      213: -3120164473359125188
+    second: GasStation_48
+  - first:
+      213: -807418925152841114
+    second: GasStation_49
+  - first:
+      213: 2935891307493083221
+    second: GasStation_50
+  - first:
+      213: 7000285330326081904
+    second: GasStation_51
+  - first:
+      213: 6937414453675139258
+    second: GasStation_52
+  - first:
+      213: -4513673689121816404
+    second: GasStation_53
+  - first:
+      213: -1338921556238299398
+    second: GasStation_54
+  - first:
+      213: 8378779582317772487
+    second: GasStation_55
+  - first:
+      213: 2940709072674013956
+    second: GasStation_56
+  - first:
+      213: 5531815920532258921
+    second: GasStation_57
+  - first:
+      213: 4485563672045047090
+    second: GasStation_58
+  - first:
+      213: -1144002241065025728
+    second: GasStation_59
+  - first:
+      213: -552635104075562749
+    second: GasStation_60
+  - first:
+      213: -8874327529803809229
+    second: GasStation_61
+  - first:
+      213: 2316034215509142392
+    second: GasStation_62
+  - first:
+      213: 4589255517204258821
+    second: GasStation_63
+  - first:
+      213: -547002939253617153
+    second: GasStation_64
+  - first:
+      213: -1228876686860154321
+    second: GasStation_65
+  - first:
+      213: 856916404902580678
+    second: GasStation_66
+  - first:
+      213: 1546479077220702675
+    second: GasStation_67
+  - first:
+      213: 2943983555302252781
+    second: GasStation_68
+  - first:
+      213: -907219797135956920
+    second: GasStation_69
+  - first:
+      213: 9200077234339091179
+    second: GasStation_70
+  - first:
+      213: 9153803645572433383
+    second: GasStation_71
+  - first:
+      213: 4776892189103760562
+    second: GasStation_72
+  - first:
+      213: -7695261750742344873
+    second: GasStation_73
+  - first:
+      213: -3363034153086233188
+    second: GasStation_74
+  - first:
+      213: 7473865267492555589
+    second: GasStation_75
+  - first:
+      213: -1684218629693048630
+    second: GasStation_76
+  - first:
+      213: -4250078848456659274
+    second: GasStation_77
+  - first:
+      213: 7510699944350174312
+    second: GasStation_78
+  - first:
+      213: 1664730992181160367
+    second: GasStation_79
+  - first:
+      213: 1537871331425062377
+    second: GasStation_80
+  - first:
+      213: 1066496811081373735
+    second: GasStation_81
+  - first:
+      213: -5448382738412257005
+    second: GasStation_82
+  - first:
+      213: 2390437003473571516
+    second: GasStation_83
+  - first:
+      213: 3785145939823495922
+    second: GasStation_84
+  - first:
+      213: 4316800956934917651
+    second: GasStation_85
+  - first:
+      213: -3667826473268547673
+    second: GasStation_86
+  - first:
+      213: -4369780976304338631
+    second: GasStation_87
+  - first:
+      213: -2175215636600218538
+    second: GasStation_88
+  - first:
+      213: -1891706128329102445
+    second: GasStation_89
+  - first:
+      213: -6470416722829369299
+    second: GasStation_90
+  - first:
+      213: -2024269933245176182
+    second: GasStation_91
+  - first:
+      213: 4364279740207319954
+    second: GasStation_92
+  - first:
+      213: -1351774724567483009
+    second: GasStation_93
+  - first:
+      213: -8033724862202850657
+    second: GasStation_94
+  - first:
+      213: 7792897779435682533
+    second: GasStation_95
+  - first:
+      213: 5554302439250455474
+    second: GasStation_96
+  - first:
+      213: -1668952787774090291
+    second: GasStation_97
+  - first:
+      213: 757214501732152793
+    second: GasStation_98
+  - first:
+      213: -4340177227479225938
+    second: GasStation_99
+  - first:
+      213: 4288876873837513444
+    second: GasStation_100
+  - first:
+      213: -6780858374792804230
+    second: GasStation_101
+  - first:
+      213: 5447831942373455443
+    second: GasStation_102
+  - first:
+      213: 5149638785971876082
+    second: GasStation_103
+  - first:
+      213: 2529993764910510827
+    second: GasStation_104
+  - first:
+      213: -2608874134166451946
+    second: GasStation_105
+  - first:
+      213: 2241244939709291316
+    second: GasStation_106
+  - first:
+      213: 5691360575795393153
+    second: GasStation_107
+  - first:
+      213: -9097036529165440205
+    second: GasStation_108
+  - first:
+      213: -8813940869255994320
+    second: GasStation_109
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GasStation_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 872
+        width: 105
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3aa848674bd54c460800000000000000
+      internalID: 7261031528891976355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_1
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 919
+        width: 82
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70cb280aef4510ca0800000000000000
+      internalID: -6052462971617887225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_2
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 919
+        width: 90
+        height: 105
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29bee804984d9e290800000000000000
+      internalID: -7860517988639773806
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_3
+      rect:
+        serializedVersion: 2
+        x: 394
+        y: 919
+        width: 111
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37824c6ecd77652c0800000000000000
+      internalID: -4443232191706290061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_4
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 919
+        width: 52
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4c2e3badaa5403e0800000000000000
+      internalID: -2088444625244246966
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_5
+      rect:
+        serializedVersion: 2
+        x: 686
+        y: 920
+        width: 42
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d537cb4be3356880800000000000000
+      internalID: -8618425226221898288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_6
+      rect:
+        serializedVersion: 2
+        x: 810
+        y: 919
+        width: 49
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f52db79326aca0d0800000000000000
+      internalID: -3410168146026486287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_7
+      rect:
+        serializedVersion: 2
+        x: 921
+        y: 922
+        width: 80
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abfbbfca975094d10800000000000000
+      internalID: 2110223920551149498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_8
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 772
+        width: 104
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7e569fa7ee635270800000000000000
+      internalID: 8238050084753137277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_9
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 791
+        width: 82
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5cf225df615d50eb0800000000000000
+      internalID: -4754159536903671867
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_10
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 799
+        width: 37
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ab8bb12c6a21cfa0800000000000000
+      internalID: -5782293802656232535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_11
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 799
+        width: 28
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3535285d2f35f2950800000000000000
+      internalID: 6426447495710266195
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_12
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 799
+        width: 37
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 860b6d317f822a750800000000000000
+      internalID: 6314654669181726824
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_13
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 799
+        width: 38
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9197eb306c4612400800000000000000
+      internalID: 297629852012280089
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_14
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 791
+        width: 76
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0410f56039aa15c0800000000000000
+      internalID: -4243893673509514229
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_15
+      rect:
+        serializedVersion: 2
+        x: 667
+        y: 790
+        width: 74
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3670ab8233854b9d0800000000000000
+      internalID: -2759483694921414813
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_16
+      rect:
+        serializedVersion: 2
+        x: 806
+        y: 791
+        width: 55
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9584a96a67ff7920800000000000000
+      internalID: 2990380714008282524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_17
+      rect:
+        serializedVersion: 2
+        x: 925
+        y: 787
+        width: 67
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 89631726bfdc845b0800000000000000
+      internalID: -5383826874949355880
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_18
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 717
+        width: 76
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adcc2f6084497db60800000000000000
+      internalID: 7770842719126211802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_19
+      rect:
+        serializedVersion: 2
+        x: 287
+        y: 659
+        width: 66
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bf8d8360a097ab8a0800000000000000
+      internalID: -6288580845708453637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_20
+      rect:
+        serializedVersion: 2
+        x: 411
+        y: 674
+        width: 41
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 859ab1fafd516b760800000000000000
+      internalID: 7473184682127632728
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_21
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 675
+        width: 35
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cbabfd78155968b30800000000000000
+      internalID: 4289279872521452220
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_22
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 675
+        width: 19
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57cfb6c89e07eced0800000000000000
+      internalID: -2391850203701576587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_23
+      rect:
+        serializedVersion: 2
+        x: 566
+        y: 675
+        width: 19
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca076db4496ed4220800000000000000
+      internalID: 2471885295098163372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_24
+      rect:
+        serializedVersion: 2
+        x: 594
+        y: 675
+        width: 46
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9152960157d42a670800000000000000
+      internalID: 8548480207884461337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_25
+      rect:
+        serializedVersion: 2
+        x: 673
+        y: 675
+        width: 17
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: edc6597a57b31d4c0800000000000000
+      internalID: -4264561995634348834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_26
+      rect:
+        serializedVersion: 2
+        x: 718
+        y: 676
+        width: 19
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0b71890d0e033a1e0800000000000000
+      internalID: -2187851251841493072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_27
+      rect:
+        serializedVersion: 2
+        x: 791
+        y: 675
+        width: 80
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0ea4f6cd491ba880800000000000000
+      internalID: -8598751241692729845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_28
+      rect:
+        serializedVersion: 2
+        x: 959
+        y: 687
+        width: 43
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8965f7ed28cba2650800000000000000
+      internalID: 6208982306548307608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_29
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 695
+        width: 79
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1bbb7e0ceb97a09c0800000000000000
+      internalID: -3960219062131770447
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_33
+      rect:
+        serializedVersion: 2
+        x: 20
+        y: 554
+        width: 89
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dc655d6902ac5590800000000000000
+      internalID: -7684088702828188463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_34
+      rect:
+        serializedVersion: 2
+        x: 154
+        y: 669
+        width: 76
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3c72a175a2535c60800000000000000
+      internalID: 7805673449692757051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_35
+      rect:
+        serializedVersion: 2
+        x: 155
+        y: 539
+        width: 40
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d71a191b469e944b0800000000000000
+      internalID: -5455572854897532547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_36
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 539
+        width: 48
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 482d6d12f10d47870800000000000000
+      internalID: 8679791213980078724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_37
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 539
+        width: 38
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a86d49c3bf0a1480800000000000000
+      internalID: -8927806046457730911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_38
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 534
+        width: 91
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 311b28ba1402f05e0800000000000000
+      internalID: -1941297447950962413
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_39
+      rect:
+        serializedVersion: 2
+        x: 546
+        y: 539
+        width: 64
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb93d394aaa0e9000800000000000000
+      internalID: 44484772809750974
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_40
+      rect:
+        serializedVersion: 2
+        x: 685
+        y: 534
+        width: 37
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e0db79ba650a6210800000000000000
+      internalID: 1326878996150604006
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_41
+      rect:
+        serializedVersion: 2
+        x: 786
+        y: 542
+        width: 91
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 337b1a1ef3952d830800000000000000
+      internalID: 4094433142136485683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_42
+      rect:
+        serializedVersion: 2
+        x: 918
+        y: 687
+        width: 35
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c87113d62eac351d0800000000000000
+      internalID: -3363121422872275060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_43
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 535
+        width: 79
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38d2a6ce25a8e0610800000000000000
+      internalID: 1589359807266696579
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_45
+      rect:
+        serializedVersion: 2
+        x: 198
+        y: 541
+        width: 31
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ae52c95d8a089860800000000000000
+      internalID: 7536785578617101989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_49
+      rect:
+        serializedVersion: 2
+        x: 19
+        y: 402
+        width: 101
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6625655f3c87bc4f0800000000000000
+      internalID: -807418925152841114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_50
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 407
+        width: 94
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5584842d6916eb820800000000000000
+      internalID: 2935891307493083221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_51
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 403
+        width: 81
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 071d6783b62062160800000000000000
+      internalID: 7000285330326081904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_52
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 404
+        width: 84
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab0a7fa80b5a64060800000000000000
+      internalID: 6937414453675139258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_53
+      rect:
+        serializedVersion: 2
+        x: 542
+        y: 407
+        width: 69
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca00ed7b1b53c51c0800000000000000
+      internalID: -4513673689121816404
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_54
+      rect:
+        serializedVersion: 2
+        x: 663
+        y: 404
+        width: 82
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: afe8d4240f13b6de0800000000000000
+      internalID: -1338921556238299398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_55
+      rect:
+        serializedVersion: 2
+        x: 793
+        y: 403
+        width: 80
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ceb85f23a7674470800000000000000
+      internalID: 8378779582317772487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_56
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 403
+        width: 81
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 403c080325f7fc820800000000000000
+      internalID: 2940709072674013956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_67
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 276
+        width: 74
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d95052f682367510800000000000000
+      internalID: 1546479077220702675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_68
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 277
+        width: 82
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: de0e16612712bd820800000000000000
+      internalID: 2943983555302252781
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_69
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 268
+        width: 79
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8446282b668e863f0800000000000000
+      internalID: -907219797135956920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_70
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 264
+        width: 85
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be290f2208d3daf70800000000000000
+      internalID: 9200077234339091179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_71
+      rect:
+        serializedVersion: 2
+        x: 534
+        y: 277
+        width: 84
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e5450eaae7d80f70800000000000000
+      internalID: 9153803645572433383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_72
+      rect:
+        serializedVersion: 2
+        x: 662
+        y: 277
+        width: 84
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b42edd032eea4240800000000000000
+      internalID: 4776892189103760562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_73
+      rect:
+        serializedVersion: 2
+        x: 806
+        y: 277
+        width: 48
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75b1a5d7530f43590800000000000000
+      internalID: -7695261750742344873
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_74
+      rect:
+        serializedVersion: 2
+        x: 856
+        y: 324
+        width: 5
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c95d9c1814a1451d0800000000000000
+      internalID: -3363034153086233188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_75
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 276
+        width: 52
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54b0600dcd088b760800000000000000
+      internalID: 7473865267492555589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_85
+      rect:
+        serializedVersion: 2
+        x: 38
+        y: 149
+        width: 52
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 31e0c24599b58eb30800000000000000
+      internalID: 4316800956934917651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_86
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 224
+        width: 11
+        height: 4
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7afed0b6143491dc0800000000000000
+      internalID: -3667826473268547673
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_87
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 151
+        width: 42
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 939ce19aa5b6b53c0800000000000000
+      internalID: -4369780976304338631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_88
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 149
+        width: 51
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65c919e37e410d1e0800000000000000
+      internalID: -2175215636600218538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_89
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 149
+        width: 97
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39ba3898c4f4fb5e0800000000000000
+      internalID: -1891706128329102445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_90
+      rect:
+        serializedVersion: 2
+        x: 662
+        y: 149
+        width: 83
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d202207b5467436a0800000000000000
+      internalID: -6470416722829369299
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_91
+      rect:
+        serializedVersion: 2
+        x: 791
+        y: 149
+        width: 82
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a86ea63883958e3e0800000000000000
+      internalID: -2024269933245176182
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_92
+      rect:
+        serializedVersion: 2
+        x: 927
+        y: 149
+        width: 66
+        height: 78
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29bcd7ffc49019c30800000000000000
+      internalID: 4364279740207319954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_93
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 188
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7dbdcdcc088d3de0800000000000000
+      internalID: -1351774724567483009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_94
+      rect:
+        serializedVersion: 2
+        x: 320
+        y: 147
+        width: 39
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f92dc256dc9728090800000000000000
+      internalID: -8033724862202850657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_95
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 155
+        width: 44
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5eab13aed3fe52c60800000000000000
+      internalID: 7792897779435682533
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_96
+      rect:
+        serializedVersion: 2
+        x: 464
+        y: 158
+        width: 5
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bbeb9af3a8d41d40800000000000000
+      internalID: 5554302439250455474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_97
+      rect:
+        serializedVersion: 2
+        x: 519
+        y: 155
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc3d3d13840b6d8e0800000000000000
+      internalID: -1668952787774090291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_98
+      rect:
+        serializedVersion: 2
+        x: 515
+        y: 153
+        width: 4
+        height: 4
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d5f482d39a228a00800000000000000
+      internalID: 757214501732152793
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_99
+      rect:
+        serializedVersion: 2
+        x: 524
+        y: 152
+        width: 4
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea96cdd8ec794c3c0800000000000000
+      internalID: -4340177227479225938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_100
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 29
+        width: 105
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 24, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ea09761bc6258b30800000000000000
+      internalID: 4288876873837513444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_102
+      rect:
+        serializedVersion: 2
+        x: 165
+        y: 31
+        width: 54
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3563239a9469a9b40800000000000000
+      internalID: 5447831942373455443
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_103
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 0
+        width: 61
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f07d6f1131377740800000000000000
+      internalID: 5149638785971876082
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_104
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 26
+        width: 43
+        height: 63
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be2b179bce75c1320800000000000000
+      internalID: 2529993764910510827
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_105
+      rect:
+        serializedVersion: 2
+        x: 527
+        y: 0
+        width: 90
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 619cd412cca6bcbd0800000000000000
+      internalID: -2608874134166451946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_106
+      rect:
+        serializedVersion: 2
+        x: 665
+        y: 25
+        width: 78
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43b9306e5608a1f10800000000000000
+      internalID: 2241244939709291316
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_107
+      rect:
+        serializedVersion: 2
+        x: 790
+        y: 36
+        width: 84
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18272f02a46cbfe40800000000000000
+      internalID: 5691360575795393153
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GasStation_108
+      rect:
+        serializedVersion: 2
+        x: 902
+        y: 26
+        width: 122
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33b67529975d0c180800000000000000
+      internalID: -9097036529165440205
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5ba84932264b83245840d533bbf7702a
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      GasStation_0: 7261031528891976355
+      GasStation_1: -6052462971617887225
+      GasStation_10: -5782293802656232535
+      GasStation_100: 4288876873837513444
+      GasStation_101: -6780858374792804230
+      GasStation_102: 5447831942373455443
+      GasStation_103: 5149638785971876082
+      GasStation_104: 2529993764910510827
+      GasStation_105: -2608874134166451946
+      GasStation_106: 2241244939709291316
+      GasStation_107: 5691360575795393153
+      GasStation_108: -9097036529165440205
+      GasStation_109: -8813940869255994320
+      GasStation_11: 6426447495710266195
+      GasStation_110: -1415883500
+      GasStation_111: -127626147
+      GasStation_12: 6314654669181726824
+      GasStation_13: 297629852012280089
+      GasStation_14: -4243893673509514229
+      GasStation_15: -2759483694921414813
+      GasStation_16: 2990380714008282524
+      GasStation_17: -5383826874949355880
+      GasStation_18: 7770842719126211802
+      GasStation_19: -6288580845708453637
+      GasStation_2: -7860517988639773806
+      GasStation_20: 7473184682127632728
+      GasStation_21: 4289279872521452220
+      GasStation_22: -2391850203701576587
+      GasStation_23: 2471885295098163372
+      GasStation_24: 8548480207884461337
+      GasStation_25: -4264561995634348834
+      GasStation_26: -2187851251841493072
+      GasStation_27: -8598751241692729845
+      GasStation_28: 6208982306548307608
+      GasStation_29: -3960219062131770447
+      GasStation_3: -4443232191706290061
+      GasStation_30: -6744276040207757614
+      GasStation_31: 7302307053288173194
+      GasStation_32: -4398457278540856349
+      GasStation_33: -7684088702828188463
+      GasStation_34: 7805673449692757051
+      GasStation_35: -5455572854897532547
+      GasStation_36: 8679791213980078724
+      GasStation_37: -8927806046457730911
+      GasStation_38: -1941297447950962413
+      GasStation_39: 44484772809750974
+      GasStation_4: -2088444625244246966
+      GasStation_40: 1326878996150604006
+      GasStation_41: 4094433142136485683
+      GasStation_42: -3363121422872275060
+      GasStation_43: 1589359807266696579
+      GasStation_44: 3643941955861370328
+      GasStation_45: 7536785578617101989
+      GasStation_46: 8891704969096079982
+      GasStation_47: 6657672569969916703
+      GasStation_48: -3120164473359125188
+      GasStation_49: -807418925152841114
+      GasStation_5: -8618425226221898288
+      GasStation_50: 2935891307493083221
+      GasStation_51: 7000285330326081904
+      GasStation_52: 6937414453675139258
+      GasStation_53: -4513673689121816404
+      GasStation_54: -1338921556238299398
+      GasStation_55: 8378779582317772487
+      GasStation_56: 2940709072674013956
+      GasStation_57: 5531815920532258921
+      GasStation_58: 4485563672045047090
+      GasStation_59: -1144002241065025728
+      GasStation_6: -3410168146026486287
+      GasStation_60: -552635104075562749
+      GasStation_61: -8874327529803809229
+      GasStation_62: 2316034215509142392
+      GasStation_63: 4589255517204258821
+      GasStation_64: -547002939253617153
+      GasStation_65: -1228876686860154321
+      GasStation_66: 856916404902580678
+      GasStation_67: 1546479077220702675
+      GasStation_68: 2943983555302252781
+      GasStation_69: -907219797135956920
+      GasStation_7: 2110223920551149498
+      GasStation_70: 9200077234339091179
+      GasStation_71: 9153803645572433383
+      GasStation_72: 4776892189103760562
+      GasStation_73: -7695261750742344873
+      GasStation_74: -3363034153086233188
+      GasStation_75: 7473865267492555589
+      GasStation_76: -1684218629693048630
+      GasStation_77: -4250078848456659274
+      GasStation_78: 7510699944350174312
+      GasStation_79: 1664730992181160367
+      GasStation_8: 8238050084753137277
+      GasStation_80: 1537871331425062377
+      GasStation_81: 1066496811081373735
+      GasStation_82: -5448382738412257005
+      GasStation_83: 2390437003473571516
+      GasStation_84: 3785145939823495922
+      GasStation_85: 4316800956934917651
+      GasStation_86: -3667826473268547673
+      GasStation_87: -4369780976304338631
+      GasStation_88: -2175215636600218538
+      GasStation_89: -1891706128329102445
+      GasStation_9: -4754159536903671867
+      GasStation_90: -6470416722829369299
+      GasStation_91: -2024269933245176182
+      GasStation_92: 4364279740207319954
+      GasStation_93: -1351774724567483009
+      GasStation_94: -8033724862202850657
+      GasStation_95: 7792897779435682533
+      GasStation_96: 5554302439250455474
+      GasStation_97: -1668952787774090291
+      GasStation_98: 757214501732152793
+      GasStation_99: -4340177227479225938
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -2,7 +2,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Game.Interrogation
+namespace PoliceInterrogation
 {
     /// <summary>
     /// Deterministic psychological update engine computing Fear and Trust deltas (0-100).

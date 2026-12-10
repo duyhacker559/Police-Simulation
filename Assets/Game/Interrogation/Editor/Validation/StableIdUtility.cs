@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 
-namespace Game.Interrogation.Editor
+namespace PoliceInterrogation.Editor
 {
     /// <summary>
     /// Explicit Editor utility for scanning, generating, and repairing stable GameDataSO IDs.

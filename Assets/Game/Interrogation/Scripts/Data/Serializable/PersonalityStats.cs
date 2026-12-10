@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace Game.Interrogation
+namespace PoliceInterrogation
 {
     /// <summary>
     /// Simplified static personality statistics of an NPC.

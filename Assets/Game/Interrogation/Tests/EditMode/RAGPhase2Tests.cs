@@ -6,11 +6,11 @@ using System.Net.Http;
 using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
-using Game.Interrogation.Editor;
+using PoliceInterrogation.Editor;
 using NUnit.Framework;
 using UnityEngine;
 
-namespace Game.Interrogation.Tests
+namespace PoliceInterrogation.Tests
 {
     public class RAGPhase2Tests
     {

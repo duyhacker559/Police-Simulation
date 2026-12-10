@@ -1,6 +1,6 @@
 using System;
 
-namespace Game.Interrogation
+namespace PoliceInterrogation
 {
     /// <summary>
     /// Plain serializable retrieval/indexing document generated from ScriptableObject assets.

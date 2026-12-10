@@ -4,7 +4,7 @@ using System.Text;
 using TMPro;
 using UnityEngine;
 
-namespace Game.Interrogation.UI
+namespace PoliceInterrogation.UI
 {
     /// <summary>
     /// Standard uGUI Canvas view for interactive LLM interrogation chat testing.

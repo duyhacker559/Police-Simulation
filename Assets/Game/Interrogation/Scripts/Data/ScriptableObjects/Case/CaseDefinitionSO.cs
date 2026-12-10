@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Game.Interrogation
+namespace PoliceInterrogation
 {
     [CreateAssetMenu(fileName = "Case001", menuName = "Interrogation/Case Definition")]
     public class CaseDefinitionSO : GameDataSO

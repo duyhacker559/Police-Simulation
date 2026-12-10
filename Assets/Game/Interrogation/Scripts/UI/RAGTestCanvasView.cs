@@ -3,7 +3,7 @@ using System.Text;
 using TMPro;
 using UnityEngine;
 
-namespace Game.Interrogation.UI
+namespace PoliceInterrogation.UI
 {
     /// <summary>
     /// Standard uGUI Canvas presenter for RAGQueryTestHarness.

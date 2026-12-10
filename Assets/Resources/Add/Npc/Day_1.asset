@@ -19,12 +19,17 @@ MonoBehaviour:
   weightPerLoop: 0
   minLoop: 1
   maxWeight: 0
-  health: 150
+  health: 100
   armor: 0
   defense: 0
   speed: 2.5
   runSpeed: 4
-  weapon: {fileID: 0}
+  healthPerLoop: 0
+  healthPercentPerLoop: 0.2
+  armorPerLoop: 0
+  defensePerLoop: 0
+  maxScaleLoop: 0
+  weapon: {fileID: 11400000, guid: 9c6679bb3d8c5af428be8b6e96bf590e, type: 2}
   attackRange: 2
   bravery: 0
   braveryBonusRange: 0
@@ -40,6 +45,7 @@ MonoBehaviour:
   fleeDistance: 12
   aggroLoseTime: 8
   loseSightRange: 15
+  interrogationProfileId: 
   revealChance: 0.25
   aggroOnConfess: 0.6
   fleeChanceOnConfess: 0.4

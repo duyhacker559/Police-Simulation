@@ -1,4 +1,4 @@
-namespace Game.Interrogation
+namespace PoliceInterrogation
 {
     /// <summary>
     /// Read-only runtime evaluation context passed to ConditionEvaluator.

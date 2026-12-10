@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
 
-namespace Game.Interrogation
+namespace PoliceInterrogation
 {
     /// <summary>
     /// Vietnamese-aware keyword and BM25 matcher operating on RAGDocument.searchText and RAGDocument.keywords.

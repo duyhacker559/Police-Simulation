@@ -109,6 +109,16 @@ public class MajorCaseData : ScriptableObject
         [Tooltip("Câu NPC nói khi chịu khai (đây là chỗ nên nhắc tới người / nơi tiếp theo)")]
         [TextArea(1, 2)] public string revealLine = "Alright... I'll tell you what I know.";
 
+        [Header("AI Chat (Informant / Boss / Suspect)")]
+        [Tooltip("Bật: NPC của node này chat bằng AI (RAG + LLM) thay cho kịch bản Ask/Favor/Threaten cố định")]
+        public bool aiChat = false;
+        [Tooltip("NPCProfileSO của NPC này: tính cách, văn phong, kiến thức, deal. Kéo asset vào đây, ID sẽ tự điền")]
+        public PoliceInterrogation.NPCProfileSO aiProfile;
+        [Tooltip("ID của NPCProfileSO (vd NPC_GUARD). Tự điền khi kéo aiProfile vào; có thể sửa tay nếu không dùng aiProfile")]
+        public string aiProfileId = "";
+        [Tooltip("Node XONG khi người chơi đã khai thác ĐỦ các fact này (ID của CaseFactSO) qua chat AI. Trống = node không tự xong nhờ AI (vẫn dùng Methods bên trên)")]
+        public List<string> completeOnFactIds = new List<string>();
+
         [Header("WorldObject")]
         public MajorObjectType objectType = MajorObjectType.Building;
         [Tooltip("Building: bật = building bất kỳ; tắt = chỉ loại bên dưới")]
@@ -131,6 +141,12 @@ public class MajorCaseData : ScriptableObject
         public bool IsNpc => kind != MajorNodeKind.WorldObject;
         public bool IsCriminalFromStart => kind == MajorNodeKind.Suspect;
 
+        /// <summary>Node là NPC, bật AI chat và đã có ID profile → NPC này chat được bằng AI.</summary>
+        public bool UsesAi => IsNpc && aiChat && !string.IsNullOrWhiteSpace(aiProfileId);
+        public string AiProfileId => string.IsNullOrWhiteSpace(aiProfileId) ? "" : aiProfileId.Trim();
+        /// <summary>Node tự xong khi đủ fact được khai thác qua chat AI.</summary>
+        public bool CompletesByAiFacts => UsesAi && completeOnFactIds != null && completeOnFactIds.Count > 0;
+
         /// <summary>Số node con cần xong để node này mở.</summary>
         public int NeededChildren
         {
@@ -151,6 +167,10 @@ public class MajorCaseData : ScriptableObject
     public MajorBossMode bossMode = MajorBossMode.Known;
     [Tooltip("Thông báo khi vụ án bắt đầu (KHÔNG chỉ chỗ cụ thể — người chơi tự điều tra)")]
     [TextArea(1, 3)] public string announcement = "A major case has been opened.";
+
+    [Header("AI Chat")]
+    [Tooltip("CaseDefinitionSO chứa fact / bằng chứng / deal / NPC profile cho các node bật AI Chat. Bắt buộc khi có node bật AI Chat")]
+    public PoliceInterrogation.CaseDefinitionSO aiCase;
 
     [Header("Điểm xuất phát")]
     [Tooltip("Các địa điểm (tên GameObject của zone trong NpcSpawner.zones) hiện sẵn trên HUD + minimap lúc bắt đầu")]
@@ -186,6 +206,25 @@ public class MajorCaseData : ScriptableObject
     {
         if (string.IsNullOrEmpty(id)) return null;
         foreach (Node n in nodes) if (n != null && n.id == id) return n;
+        return null;
+    }
+
+    /// <summary>Có ít nhất một node bật AI Chat.</summary>
+    public bool HasAiNodes
+    {
+        get
+        {
+            foreach (Node n in nodes) if (n != null && n.UsesAi) return true;
+            return false;
+        }
+    }
+
+    /// <summary>Tìm node theo ID NPCProfileSO (dùng khi NPC bắt đầu chat để biết thuộc node nào). Null nếu không có.</summary>
+    public Node FindByAiProfile(string profileId)
+    {
+        if (string.IsNullOrWhiteSpace(profileId)) return null;
+        string key = profileId.Trim();
+        foreach (Node n in nodes) if (n != null && n.UsesAi && n.AiProfileId == key) return n;
         return null;
     }
 
@@ -234,7 +273,7 @@ public class MajorCaseData : ScriptableObject
             switch (n.kind)
             {
                 case MajorNodeKind.Informant:
-                    if (n.methods == MajorUnlockMethod.None) errors.Add($"'{n.id}' (Informant): chưa chọn cách làm NPC khai (Methods) — không bao giờ khai được.");
+                    if (n.methods == MajorUnlockMethod.None && !n.CompletesByAiFacts) errors.Add($"'{n.id}' (Informant): chưa chọn cách làm NPC khai (Methods) — không bao giờ khai được.");
                     if (n.methods == MajorUnlockMethod.Favor && n.favorItem == null)
                         errors.Add($"'{n.id}' (Informant): chỉ cho phép Favor nhưng chưa gán Favor Item.");
                     break;
@@ -248,6 +287,8 @@ public class MajorCaseData : ScriptableObject
                     break;
             }
         }
+
+        ValidateAi(errors);
 
         // Chu trình trong requires
         var state = new Dictionary<string, int>();   // 1 = đang duyệt, 2 = xong
@@ -264,6 +305,64 @@ public class MajorCaseData : ScriptableObject
                     errors.Add($"'{n.id}' không nằm trong cây của Boss (không node nào requires nó) — node thừa.");
         }
         return errors;
+    }
+
+    /// <summary>Kiểm tra dữ liệu AI Chat (tham chiếu SO trực tiếp, không cần reflection).</summary>
+    private void ValidateAi(List<string> errors)
+    {
+        var profileIds = new HashSet<string>();
+        bool anyAi = false;
+
+        foreach (Node n in nodes)
+        {
+            if (n == null || string.IsNullOrWhiteSpace(n.id)) continue;
+
+            if (n.aiChat && !n.IsNpc)
+            {
+                errors.Add($"'{n.id}' (WorldObject): không có NPC nên không bật được AI Chat.");
+                continue;
+            }
+            if (!n.aiChat)
+            {
+                if (n.completeOnFactIds != null && n.completeOnFactIds.Count > 0)
+                    errors.Add($"'{n.id}': có Complete On Fact Ids nhưng chưa bật AI Chat.");
+                continue;
+            }
+
+            anyAi = true;
+            if (string.IsNullOrWhiteSpace(n.aiProfileId))
+            {
+                errors.Add($"'{n.id}': bật AI Chat nhưng chưa có AI Profile / AI Profile Id.");
+                continue;
+            }
+            if (!profileIds.Add(n.AiProfileId))
+                errors.Add($"'{n.id}': AI Profile Id '{n.AiProfileId}' đã được node khác dùng (mỗi NPC một profile).");
+
+            if (n.completeOnFactIds != null)
+                foreach (string f in n.completeOnFactIds)
+                    if (string.IsNullOrWhiteSpace(f)) { errors.Add($"'{n.id}': Complete On Fact Ids có phần tử trống."); break; }
+        }
+
+        if (!anyAi) return;
+        if (aiCase == null) { errors.Add("Có node bật AI Chat nhưng chưa gán AI Case (CaseDefinitionSO)."); return; }
+
+        var caseNpcIds = new HashSet<string>();
+        if (aiCase.npcs != null)
+            foreach (var p in aiCase.npcs) if (p != null && !string.IsNullOrWhiteSpace(p.Id)) caseNpcIds.Add(p.Id.Trim());
+        var caseFactIds = new HashSet<string>();
+        if (aiCase.facts != null)
+            foreach (var f in aiCase.facts) if (f != null && !string.IsNullOrWhiteSpace(f.Id)) caseFactIds.Add(f.Id.Trim());
+
+        foreach (Node n in nodes)
+        {
+            if (n == null || !n.UsesAi) continue;
+            if (!caseNpcIds.Contains(n.AiProfileId))
+                errors.Add($"'{n.id}': NPC profile '{n.AiProfileId}' không có trong danh sách NPC của AI Case '{aiCase.name}'.");
+            if (n.completeOnFactIds != null)
+                foreach (string f in n.completeOnFactIds)
+                    if (!string.IsNullOrWhiteSpace(f) && !caseFactIds.Contains(f.Trim()))
+                        errors.Add($"'{n.id}': fact '{f}' không có trong AI Case '{aiCase.name}'.");
+        }
     }
 
     private void FindCycle(string id, Dictionary<string, int> state, List<string> errors)
@@ -285,6 +384,14 @@ public class MajorCaseData : ScriptableObject
 #if UNITY_EDITOR
     private void OnValidate()
     {
+        // Kéo NPCProfileSO vào node → tự điền aiProfileId (không ghi đè khi asset chưa có ID)
+        foreach (Node n in nodes)
+        {
+            if (n == null || n.aiProfile == null) continue;
+            string id = n.aiProfile.Id;
+            if (!string.IsNullOrWhiteSpace(id) && n.aiProfileId != id) n.aiProfileId = id;
+        }
+
         foreach (string e in Validate()) Debug.LogWarning($"[MajorCase] '{name}': {e}", this);
     }
 #endif

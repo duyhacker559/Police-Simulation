@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Game.Interrogation
+namespace PoliceInterrogation
 {
     [CreateAssetMenu(fileName = "AISettings", menuName = "Interrogation/AI Settings")]
     public class AISettingsSO : GameDataSO

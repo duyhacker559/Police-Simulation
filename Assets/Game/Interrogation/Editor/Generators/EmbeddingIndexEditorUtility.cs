@@ -3,7 +3,7 @@ using System.Threading;
 using UnityEditor;
 using UnityEngine;
 
-namespace Game.Interrogation.Editor
+namespace PoliceInterrogation.Editor
 {
     /// <summary>
     /// Editor helper to build and persist BGE-M3 embeddings for the active CaseDefinitionSO via LM Studio.

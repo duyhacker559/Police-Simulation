@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 
-namespace Game.Interrogation.Editor
+namespace PoliceInterrogation.Editor
 {
     [CustomEditor(typeof(GameDataSO), true)]
     public class GameDataSOInspector : UnityEditor.Editor

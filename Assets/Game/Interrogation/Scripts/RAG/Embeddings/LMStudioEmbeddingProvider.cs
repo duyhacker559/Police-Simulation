@@ -6,7 +6,7 @@ using System.Threading;
 using System.Threading.Tasks;
 using UnityEngine;
 
-namespace Game.Interrogation
+namespace PoliceInterrogation
 {
     /// <summary>
     /// LM Studio / OpenAI-compatible /v1/embeddings client configured for BGE-M3 (or any configured model).

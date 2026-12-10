@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Game.Interrogation
+namespace PoliceInterrogation
 {
     [Serializable]
     public class SessionTurnSummary

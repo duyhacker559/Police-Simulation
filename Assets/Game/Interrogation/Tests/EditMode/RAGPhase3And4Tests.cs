@@ -2,11 +2,11 @@ using System;
 using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
-using Game.Interrogation.Editor;
+using PoliceInterrogation.Editor;
 using NUnit.Framework;
 using UnityEngine;
 
-namespace Game.Interrogation.Tests
+namespace PoliceInterrogation.Tests
 {
     public class RAGPhase3And4Tests
     {

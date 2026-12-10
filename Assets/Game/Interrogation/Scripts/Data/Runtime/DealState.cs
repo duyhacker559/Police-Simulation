@@ -1,6 +1,6 @@
 using System;
 
-namespace Game.Interrogation
+namespace PoliceInterrogation
 {
     /// <summary>
     /// Runtime negotiation state for a single DealSO within a case playthrough.

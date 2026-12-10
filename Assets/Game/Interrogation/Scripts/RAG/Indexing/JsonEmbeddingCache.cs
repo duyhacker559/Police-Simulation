@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 
-namespace Game.Interrogation
+namespace PoliceInterrogation
 {
     /// <summary>
     /// Persistent JSON cache for EmbeddingRecord entries keyed by (documentId, contentHash, modelId, indexVersion).

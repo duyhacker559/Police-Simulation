@@ -1,5 +1,5 @@
 using System.IO;
-using Game.Interrogation.UI;
+using PoliceInterrogation.UI;
 using TMPro;
 using UnityEditor;
 using UnityEditor.SceneManagement;
@@ -8,7 +8,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.InputSystem.UI;
 using UnityEngine.SceneManagement;
 
-namespace Game.Interrogation.Editor
+namespace PoliceInterrogation.Editor
 {
     /// <summary>
     /// Creates and opens the standalone uGUI Canvas LLM Chat Test Scene

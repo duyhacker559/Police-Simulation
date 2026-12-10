@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Security.Cryptography;
 using System.Text;
 
-namespace Game.Interrogation
+namespace PoliceInterrogation
 {
     /// <summary>
     /// Builds deterministic, permission-tagged atomic RAGDocument records from NPCProfileSO, CaseFactSO, and EvidenceSO.

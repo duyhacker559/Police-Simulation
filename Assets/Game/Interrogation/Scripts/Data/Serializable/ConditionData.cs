@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace Game.Interrogation
+namespace PoliceInterrogation
 {
     /// <summary>
     /// Single deterministic, side-effect-free condition predicate.

@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Game.Interrogation
+namespace PoliceInterrogation
 {
     /// <summary>
     /// OR-of-ANDs condition set: succeeds when at least one non-empty ConditionGroup in anyOf passes.

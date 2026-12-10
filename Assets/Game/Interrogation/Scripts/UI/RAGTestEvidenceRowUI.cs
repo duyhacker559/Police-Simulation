@@ -2,7 +2,7 @@ using System;
 using TMPro;
 using UnityEngine;
 
-namespace Game.Interrogation.UI
+namespace PoliceInterrogation.UI
 {
     /// <summary>
     /// Row widget inside the Canvas state simulator representing one EvidenceSO item.

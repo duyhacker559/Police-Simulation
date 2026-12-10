@@ -9,7 +9,7 @@ using System.Threading.Tasks;
 using NUnit.Framework;
 using UnityEngine;
 
-namespace Game.Interrogation.Tests
+namespace PoliceInterrogation.Tests
 {
     public class LLMIntegrationTests
     {

@@ -1,6 +1,6 @@
 using System;
 
-namespace Game.Interrogation
+namespace PoliceInterrogation
 {
     /// <summary>
     /// Lightweight vector math helpers for L2 normalization and cosine similarity.

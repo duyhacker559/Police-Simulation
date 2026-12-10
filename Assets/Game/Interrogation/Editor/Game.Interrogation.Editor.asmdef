@@ -1,6 +1,6 @@
 {
   "name": "Game.Interrogation.Editor",
-  "rootNamespace": "Game.Interrogation.Editor",
+  "rootNamespace": "PoliceInterrogation.Editor",
   "references": [
     "Game.Interrogation",
     "UnityEngine.UI",

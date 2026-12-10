@@ -1,6 +1,6 @@
 using UnityEngine;
 
-namespace Game.Interrogation
+namespace PoliceInterrogation
 {
     /// <summary>
     /// Base ScriptableObject for all authored interrogation and investigation data assets.

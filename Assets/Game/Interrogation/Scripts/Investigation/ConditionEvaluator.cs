@@ -1,7 +1,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace Game.Interrogation
+namespace PoliceInterrogation
 {
     /// <summary>
     /// Deterministic, side-effect-free evaluator for ConditionData, ConditionGroup (AND), and ConditionSet (OR-of-ANDs).

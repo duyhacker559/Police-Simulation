@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace Game.Interrogation
+namespace PoliceInterrogation
 {
     public sealed class InterrogationTurnResult
     {

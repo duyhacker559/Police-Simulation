@@ -1,0 +1,1932 @@
+fileFormatVersion: 2
+guid: ac4f9ec2c0cfd0a41b302b71a4e3ba13
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8155504174781055063
+    second: ClothesShop_0
+  - first:
+      213: -8008404721787076375
+    second: ClothesShop_1
+  - first:
+      213: -1371231869344760965
+    second: ClothesShop_2
+  - first:
+      213: 3205992571095005095
+    second: ClothesShop_3
+  - first:
+      213: 8738925684381252316
+    second: ClothesShop_4
+  - first:
+      213: 8871849343638388162
+    second: ClothesShop_5
+  - first:
+      213: -5672948703917325435
+    second: ClothesShop_6
+  - first:
+      213: 4134520795824173756
+    second: ClothesShop_7
+  - first:
+      213: -4940517102238090952
+    second: ClothesShop_8
+  - first:
+      213: -3259613028792475762
+    second: ClothesShop_9
+  - first:
+      213: -1300008592732271528
+    second: ClothesShop_10
+  - first:
+      213: -7958648966224646828
+    second: ClothesShop_11
+  - first:
+      213: -8867434985869202344
+    second: ClothesShop_12
+  - first:
+      213: -8917537691466262053
+    second: ClothesShop_13
+  - first:
+      213: -579895518144559831
+    second: ClothesShop_14
+  - first:
+      213: 1362944027828810920
+    second: ClothesShop_15
+  - first:
+      213: -1559110172301288405
+    second: ClothesShop_16
+  - first:
+      213: -2095337321968948113
+    second: ClothesShop_17
+  - first:
+      213: -5848597310620034431
+    second: ClothesShop_18
+  - first:
+      213: 1759685250994289860
+    second: ClothesShop_19
+  - first:
+      213: -8155772881624417795
+    second: ClothesShop_20
+  - first:
+      213: 5584248369912409476
+    second: ClothesShop_21
+  - first:
+      213: 2862430864477384959
+    second: ClothesShop_22
+  - first:
+      213: -3830329569495911891
+    second: ClothesShop_23
+  - first:
+      213: -3387455250397268189
+    second: ClothesShop_24
+  - first:
+      213: -290746414524542084
+    second: ClothesShop_25
+  - first:
+      213: -9206031152470195992
+    second: ClothesShop_26
+  - first:
+      213: -8570357287950462410
+    second: ClothesShop_27
+  - first:
+      213: 8414216658143041675
+    second: ClothesShop_28
+  - first:
+      213: -6766496212246229902
+    second: ClothesShop_29
+  - first:
+      213: 7768138674952089549
+    second: ClothesShop_30
+  - first:
+      213: 5087546519421778635
+    second: ClothesShop_31
+  - first:
+      213: -6726574786576121154
+    second: ClothesShop_32
+  - first:
+      213: -3893283564643941954
+    second: ClothesShop_33
+  - first:
+      213: 4755477732915770841
+    second: ClothesShop_34
+  - first:
+      213: 6382636939947570576
+    second: ClothesShop_35
+  - first:
+      213: 3678410495227215895
+    second: ClothesShop_36
+  - first:
+      213: 6173231899973591965
+    second: ClothesShop_37
+  - first:
+      213: -8949020525261398637
+    second: ClothesShop_38
+  - first:
+      213: -3494375350920919298
+    second: ClothesShop_39
+  - first:
+      213: 1439898717062921338
+    second: ClothesShop_40
+  - first:
+      213: -6547150551381736156
+    second: ClothesShop_41
+  - first:
+      213: -4687251066468970757
+    second: ClothesShop_42
+  - first:
+      213: -3374009967729587620
+    second: ClothesShop_43
+  - first:
+      213: 703215982808467342
+    second: ClothesShop_44
+  - first:
+      213: -8078212243007142752
+    second: ClothesShop_45
+  - first:
+      213: -2826361825872550281
+    second: ClothesShop_46
+  - first:
+      213: -3655423026295957213
+    second: ClothesShop_47
+  - first:
+      213: 2294419474449037339
+    second: ClothesShop_48
+  - first:
+      213: -2107324413528698566
+    second: ClothesShop_49
+  - first:
+      213: -5302102910503745742
+    second: ClothesShop_50
+  - first:
+      213: -7058148102716589149
+    second: ClothesShop_51
+  - first:
+      213: 4521211892343050930
+    second: ClothesShop_52
+  - first:
+      213: -218866296563274710
+    second: ClothesShop_53
+  - first:
+      213: -6271703581120085475
+    second: ClothesShop_54
+  - first:
+      213: 2013935329869615800
+    second: ClothesShop_55
+  - first:
+      213: -2783202240430197061
+    second: ClothesShop_56
+  - first:
+      213: 3071416994050695580
+    second: ClothesShop_57
+  - first:
+      213: 3071776119079195085
+    second: ClothesShop_58
+  - first:
+      213: 8931193139551004666
+    second: ClothesShop_59
+  - first:
+      213: -2389276991880370502
+    second: ClothesShop_60
+  - first:
+      213: -3500462676860040003
+    second: ClothesShop_61
+  - first:
+      213: 4098445651227186691
+    second: ClothesShop_62
+  - first:
+      213: -7612485191700700835
+    second: ClothesShop_63
+  - first:
+      213: -6220304065434046051
+    second: ClothesShop_64
+  - first:
+      213: -9049677174007205282
+    second: ClothesShop_65
+  - first:
+      213: 950859394375614123
+    second: ClothesShop_66
+  - first:
+      213: 2654025912621991529
+    second: ClothesShop_67
+  - first:
+      213: 3148351200851716703
+    second: ClothesShop_68
+  - first:
+      213: 5041267231471108918
+    second: ClothesShop_69
+  - first:
+      213: 6630491729494376362
+    second: ClothesShop_70
+  - first:
+      213: -8648524019060737889
+    second: ClothesShop_71
+  - first:
+      213: 1067419623854825805
+    second: ClothesShop_72
+  - first:
+      213: 4704829933841285405
+    second: ClothesShop_73
+  - first:
+      213: -3855516161223342154
+    second: ClothesShop_74
+  - first:
+      213: 8336364428654095759
+    second: ClothesShop_75
+  - first:
+      213: -2122422939762372233
+    second: ClothesShop_76
+  - first:
+      213: 7309608512865936573
+    second: ClothesShop_77
+  - first:
+      213: 1438050283002625293
+    second: ClothesShop_78
+  - first:
+      213: -3644995054324478608
+    second: ClothesShop_79
+  - first:
+      213: 477456102469062787
+    second: ClothesShop_80
+  - first:
+      213: 6810245992410758663
+    second: ClothesShop_81
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 100
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: ClothesShop_5
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 904
+        width: 64
+        height: 120
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2cd395419f32f1b70800000000000000
+      internalID: 8871849343638388162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_6
+      rect:
+        serializedVersion: 2
+        x: 525
+        y: 915
+        width: 102
+        height: 109
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 583cef9d533a541b0800000000000000
+      internalID: -5672948703917325435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_7
+      rect:
+        serializedVersion: 2
+        x: 651
+        y: 910
+        width: 104
+        height: 114
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb2b09712c4c06930800000000000000
+      internalID: 4134520795824173756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_8
+      rect:
+        serializedVersion: 2
+        x: 807
+        y: 905
+        width: 50
+        height: 119
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8393b5a1fd1cf6bb0800000000000000
+      internalID: -4940517102238090952
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_9
+      rect:
+        serializedVersion: 2
+        x: 911
+        y: 903
+        width: 94
+        height: 104
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8fd691783783c2d0800000000000000
+      internalID: -3259613028792475762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_12
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 903
+        width: 97
+        height: 101
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85c256eacda80f480800000000000000
+      internalID: -8867434985869202344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_14
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 914
+        width: 104
+        height: 80
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9250722491cc3f7f0800000000000000
+      internalID: -579895518144559831
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_15
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 914
+        width: 104
+        height: 81
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a4f9734f562ae210800000000000000
+      internalID: 1362944027828810920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 780
+        width: 120
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2c984e0f8dec5ae0800000000000000
+      internalID: -1559110172301288405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_17
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 780
+        width: 110
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6c2c67aecddbe2e0800000000000000
+      internalID: -2095337321968948113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_18
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 780
+        width: 105
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 18a1032bbbb95dea0800000000000000
+      internalID: -5848597310620034431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_19
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 768
+        width: 111
+        height: 98
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cc320e9968ab6810800000000000000
+      internalID: 1759685250994289860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_20
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 780
+        width: 86
+        height: 91
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: df9330a76cfd0de80800000000000000
+      internalID: -8155772881624417795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_21
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 780
+        width: 88
+        height: 91
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48dee2a4e4c3f7d40800000000000000
+      internalID: 5584248369912409476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_22
+      rect:
+        serializedVersion: 2
+        x: 782
+        y: 782
+        width: 102
+        height: 94
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff0f94794b569b720800000000000000
+      internalID: 2862430864477384959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_23
+      rect:
+        serializedVersion: 2
+        x: 913
+        y: 787
+        width: 93
+        height: 84
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d22758dec8fe7dac0800000000000000
+      internalID: -3830329569495911891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_24
+      rect:
+        serializedVersion: 2
+        x: 39
+        y: 656
+        width: 50
+        height: 92
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 327f983b5675df0d0800000000000000
+      internalID: -3387455250397268189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_25
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 656
+        width: 61
+        height: 92
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c73db8a2daf07fbf0800000000000000
+      internalID: -290746414524542084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_26
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 650
+        width: 55
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e085d5417b9d3080800000000000000
+      internalID: -9206031152470195992
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_27
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 655
+        width: 48
+        height: 84
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 632588d4479ff0980800000000000000
+      internalID: -8570357287950462410
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_28
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 651
+        width: 49
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b885acb587d45c470800000000000000
+      internalID: 8414216658143041675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_29
+      rect:
+        serializedVersion: 2
+        x: 681
+        y: 648
+        width: 45
+        height: 109
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27c890f9b839812a0800000000000000
+      internalID: -6766496212246229902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_30
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 658
+        width: 62
+        height: 88
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcf2e7ea7f8fdcb60800000000000000
+      internalID: 7768138674952089549
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_31
+      rect:
+        serializedVersion: 2
+        x: 931
+        y: 657
+        width: 59
+        height: 82
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bcaf86cba989a9640800000000000000
+      internalID: 5087546519421778635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_32
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 524
+        width: 120
+        height: 94
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb2080bded766a2a0800000000000000
+      internalID: -6726574786576121154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_33
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 527
+        width: 110
+        height: 84
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb10887b93748f9c0800000000000000
+      internalID: -3893283564643941954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_34
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 524
+        width: 104
+        height: 10
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d579bf6dc9def140800000000000000
+      internalID: 4755477732915770841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_35
+      rect:
+        serializedVersion: 2
+        x: 264
+        y: 522
+        width: 111
+        height: 88
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0957cdfea7ea39850800000000000000
+      internalID: 6382636939947570576
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_36
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 526
+        width: 58
+        height: 82
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 710461a3bd65c0330800000000000000
+      internalID: 3678410495227215895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_37
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 526
+        width: 86
+        height: 92
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d932902b4b9bba550800000000000000
+      internalID: 6173231899973591965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_38
+      rect:
+        serializedVersion: 2
+        x: 675
+        y: 532
+        width: 57
+        height: 70
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39d5d180f31bec380800000000000000
+      internalID: -8949020525261398637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_39
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 526
+        width: 76
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef64a70e12c718fc0800000000000000
+      internalID: -3494375350920919298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_40
+      rect:
+        serializedVersion: 2
+        x: 921
+        y: 524
+        width: 77
+        height: 104
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a7c7317114c8bf310800000000000000
+      internalID: 1439898717062921338
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_41
+      rect:
+        serializedVersion: 2
+        x: 25
+        y: 394
+        width: 79
+        height: 108
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42583e50349d325a0800000000000000
+      internalID: -6547150551381736156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_43
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 389
+        width: 118
+        height: 122
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5ac9d48fcb1d21d0800000000000000
+      internalID: -3374009967729587620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_44
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 396
+        width: 65
+        height: 110
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e870da7e53352c900800000000000000
+      internalID: 703215982808467342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_45
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 397
+        width: 110
+        height: 101
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a40953e3cc64ef80800000000000000
+      internalID: -8078212243007142752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_46
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 407
+        width: 105
+        height: 68
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7766422e4eeb6c8d0800000000000000
+      internalID: -2826361825872550281
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_47
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 407
+        width: 61
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32998d5ff14554dc0800000000000000
+      internalID: -3655423026295957213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_48
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 401
+        width: 77
+        height: 90
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b18f54c0b5a67df10800000000000000
+      internalID: 2294419474449037339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_49
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 407
+        width: 77
+        height: 69
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a311d196c9741c2e0800000000000000
+      internalID: -2107324413528698566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_53
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 274
+        width: 97
+        height: 91
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2c6a0c434e66fcf0800000000000000
+      internalID: -218866296563274710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_54
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 269
+        width: 101
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d12cac662de66f8a0800000000000000
+      internalID: -6271703581120085475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_55
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 276
+        width: 96
+        height: 83
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b2dc71238fe2fb10800000000000000
+      internalID: 2013935329869615800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_56
+      rect:
+        serializedVersion: 2
+        x: 800
+        y: 276
+        width: 62
+        height: 83
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb63611fe441069d0800000000000000
+      internalID: -2783202240430197061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_59
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 274
+        width: 58
+        height: 79
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af7e75747d8f1fb70800000000000000
+      internalID: 8931193139551004666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_60
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 270
+        width: 101
+        height: 85
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab6e4fc1c3597ded0800000000000000
+      internalID: -2389276991880370502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_61
+      rect:
+        serializedVersion: 2
+        x: 524
+        y: 281
+        width: 105
+        height: 67
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dbc8e3cddbbdb6fc0800000000000000
+      internalID: -3500462676860040003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_62
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 281
+        width: 81
+        height: 69
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30614a4fa9a90e830800000000000000
+      internalID: 4098445651227186691
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_63
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 138
+        width: 62
+        height: 106
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5122c20d050b5690800000000000000
+      internalID: -7612485191700700835
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_64
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 141
+        width: 90
+        height: 104
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d91b2e8b86a0da9a0800000000000000
+      internalID: -6220304065434046051
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_65
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 140
+        width: 87
+        height: 104
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e52f657be86196280800000000000000
+      internalID: -9049677174007205282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_66
+      rect:
+        serializedVersion: 2
+        x: 414
+        y: 138
+        width: 70
+        height: 106
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: baef911d491223d00800000000000000
+      internalID: 950859394375614123
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_67
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 141
+        width: 88
+        height: 97
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9660482818ef4d420800000000000000
+      internalID: 2654025912621991529
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_68
+      rect:
+        serializedVersion: 2
+        x: 673
+        y: 142
+        width: 61
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5ae0fa8cb031bb20800000000000000
+      internalID: 3148351200851716703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_69
+      rect:
+        serializedVersion: 2
+        x: 791
+        y: 142
+        width: 81
+        height: 101
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63307a556dd26f540800000000000000
+      internalID: 5041267231471108918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_71
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 141
+        width: 99
+        height: 97
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f98737cf9354af780800000000000000
+      internalID: -8648524019060737889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_72
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 0
+        width: 120
+        height: 113
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d41e5221e7c30de00800000000000000
+      internalID: 1067419623854825805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_73
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 14
+        width: 68
+        height: 98
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d110c37c5e9ea4140800000000000000
+      internalID: 4704829933841285405
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_74
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 11
+        width: 31
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b741809a747e7ac0800000000000000
+      internalID: -3855516161223342154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_75
+      rect:
+        serializedVersion: 2
+        x: 283
+        y: 110
+        width: 12
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8d2128a747b0b370800000000000000
+      internalID: 8336364428654095759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_76
+      rect:
+        serializedVersion: 2
+        x: 339
+        y: 0
+        width: 32
+        height: 114
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 771d254d493ab82e0800000000000000
+      internalID: -2122422939762372233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_77
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 7
+        width: 54
+        height: 109
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db4ab88e632f07560800000000000000
+      internalID: 7309608512865936573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_78
+      rect:
+        serializedVersion: 2
+        x: 916
+        y: 12
+        width: 87
+        height: 104
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d0d758ffc1bf4f310800000000000000
+      internalID: 1438050283002625293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_79
+      rect:
+        serializedVersion: 2
+        x: 525
+        y: 0
+        width: 110
+        height: 98
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07d0fe26f406a6dc0800000000000000
+      internalID: -3644995054324478608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_80
+      rect:
+        serializedVersion: 2
+        x: 645
+        y: 12
+        width: 111
+        height: 94
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 380d287abc340a600800000000000000
+      internalID: 477456102469062787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ClothesShop_81
+      rect:
+        serializedVersion: 2
+        x: 781
+        y: 12
+        width: 102
+        height: 96
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70ebbaad5aad28e50800000000000000
+      internalID: 6810245992410758663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 4707fd9cb4e506c4a84d81d8595f2133
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      ClothesShop_0: -8155504174781055063
+      ClothesShop_1: -8008404721787076375
+      ClothesShop_10: -1300008592732271528
+      ClothesShop_11: -7958648966224646828
+      ClothesShop_12: -8867434985869202344
+      ClothesShop_13: -8917537691466262053
+      ClothesShop_14: -579895518144559831
+      ClothesShop_15: 1362944027828810920
+      ClothesShop_16: -1559110172301288405
+      ClothesShop_17: -2095337321968948113
+      ClothesShop_18: -5848597310620034431
+      ClothesShop_19: 1759685250994289860
+      ClothesShop_2: -1371231869344760965
+      ClothesShop_20: -8155772881624417795
+      ClothesShop_21: 5584248369912409476
+      ClothesShop_22: 2862430864477384959
+      ClothesShop_23: -3830329569495911891
+      ClothesShop_24: -3387455250397268189
+      ClothesShop_25: -290746414524542084
+      ClothesShop_26: -9206031152470195992
+      ClothesShop_27: -8570357287950462410
+      ClothesShop_28: 8414216658143041675
+      ClothesShop_29: -6766496212246229902
+      ClothesShop_3: 3205992571095005095
+      ClothesShop_30: 7768138674952089549
+      ClothesShop_31: 5087546519421778635
+      ClothesShop_32: -6726574786576121154
+      ClothesShop_33: -3893283564643941954
+      ClothesShop_34: 4755477732915770841
+      ClothesShop_35: 6382636939947570576
+      ClothesShop_36: 3678410495227215895
+      ClothesShop_37: 6173231899973591965
+      ClothesShop_38: -8949020525261398637
+      ClothesShop_39: -3494375350920919298
+      ClothesShop_4: 8738925684381252316
+      ClothesShop_40: 1439898717062921338
+      ClothesShop_41: -6547150551381736156
+      ClothesShop_42: -4687251066468970757
+      ClothesShop_43: -3374009967729587620
+      ClothesShop_44: 703215982808467342
+      ClothesShop_45: -8078212243007142752
+      ClothesShop_46: -2826361825872550281
+      ClothesShop_47: -3655423026295957213
+      ClothesShop_48: 2294419474449037339
+      ClothesShop_49: -2107324413528698566
+      ClothesShop_5: 8871849343638388162
+      ClothesShop_50: -5302102910503745742
+      ClothesShop_51: -7058148102716589149
+      ClothesShop_52: 4521211892343050930
+      ClothesShop_53: -218866296563274710
+      ClothesShop_54: -6271703581120085475
+      ClothesShop_55: 2013935329869615800
+      ClothesShop_56: -2783202240430197061
+      ClothesShop_57: 3071416994050695580
+      ClothesShop_58: 3071776119079195085
+      ClothesShop_59: 8931193139551004666
+      ClothesShop_6: -5672948703917325435
+      ClothesShop_60: -2389276991880370502
+      ClothesShop_61: -3500462676860040003
+      ClothesShop_62: 4098445651227186691
+      ClothesShop_63: -7612485191700700835
+      ClothesShop_64: -6220304065434046051
+      ClothesShop_65: -9049677174007205282
+      ClothesShop_66: 950859394375614123
+      ClothesShop_67: 2654025912621991529
+      ClothesShop_68: 3148351200851716703
+      ClothesShop_69: 5041267231471108918
+      ClothesShop_7: 4134520795824173756
+      ClothesShop_70: 6630491729494376362
+      ClothesShop_71: -8648524019060737889
+      ClothesShop_72: 1067419623854825805
+      ClothesShop_73: 4704829933841285405
+      ClothesShop_74: -3855516161223342154
+      ClothesShop_75: 8336364428654095759
+      ClothesShop_76: -2122422939762372233
+      ClothesShop_77: 7309608512865936573
+      ClothesShop_78: 1438050283002625293
+      ClothesShop_79: -3644995054324478608
+      ClothesShop_8: -4940517102238090952
+      ClothesShop_80: 477456102469062787
+      ClothesShop_81: 6810245992410758663
+      ClothesShop_9: -3259613028792475762
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

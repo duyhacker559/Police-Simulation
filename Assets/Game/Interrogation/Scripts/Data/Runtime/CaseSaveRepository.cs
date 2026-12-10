@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using System.IO;
 using UnityEngine;
 
-namespace Game.Interrogation
+namespace PoliceInterrogation
 {
     /// <summary>
     /// JSON persistence for CaseState plus runtime MemoryRecord and TestimonyRecord lists per SaveGameId.

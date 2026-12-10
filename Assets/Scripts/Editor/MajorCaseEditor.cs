@@ -63,6 +63,21 @@ public class MajorCaseEditor : Editor
             if (n.revealZones.Count > 0) parts.Add("địa điểm: " + string.Join(", ", n.revealZones));
             sb.AppendLine($"  {n.Title} ({n.id}) → " + string.Join(" | ", parts));
         }
+
+        sb.AppendLine();
+        sb.AppendLine("NPC CHAT AI (node bật AI Chat):");
+        sb.AppendLine("  AI Case: " + (data.aiCase != null ? data.aiCase.name : "(chưa gán)"));
+        bool anyAi = false;
+        foreach (var n in data.nodes)
+        {
+            if (n == null || !n.aiChat) continue;
+            anyAi = true;
+            string done = n.CompletesByAiFacts
+                ? "xong khi khai thác: " + string.Join(", ", n.completeOnFactIds)
+                : "xong theo Methods (Ask/Favor/...)";
+            sb.AppendLine($"  {n.Title} ({n.id}, {n.kind}) → profile '{n.aiProfileId}' | {done}");
+        }
+        if (!anyAi) sb.AppendLine("  (chưa có node nào)");
         EditorGUILayout.HelpBox(sb.ToString(), MessageType.None);
     }
 

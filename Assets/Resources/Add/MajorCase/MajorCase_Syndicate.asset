@@ -1,0 +1,336 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c2f68b681d371ec4abe6e9044ecb1ebb, type: 3}
+  m_Name: MajorCase_Syndicate
+  m_EditorClassIdentifier: 
+  caseName: 'Syndicate: Drug Ring & Money Laundering'
+  caseColor: {r: 0.7, g: 0.45, b: 0.95, a: 1}
+  bossMode: 0
+  announcement: A drug ring is operating in the city. Find the street informant and
+    follow the trail to the boss.
+  aiCase: {fileID: 0}
+  startLocations:
+  - Mall Street
+  mustArrestAllSuspects: 0
+  minLoop: 1
+  extraMinionsPerLoop: 1
+  askChancePenaltyPerLoop: 0.04
+  bossHealthPercentPerLoop: 0.15
+  minionHealthPercentPerLoop: 0.1
+  rewardReputation: 80
+  nodes:
+  - id: informant
+    title: Street Informant
+    kind: 0
+    requires: []
+    requiredCount: 0
+    startKnown: 1
+    reveals:
+    - dealer
+    revealZones:
+    - Zone_Outskirts
+    evidenceName: 'Informant: dealer on the outskirts'
+    rewardReputation: 5
+    zoneName: Zone_Street
+    npcData: {fileID: 0}
+    npcName: Street Informant
+    methods: 13
+    askChance: 0.55
+    favorItem: {fileID: 0}
+    favorAmount: 1
+    lockedLine: Do I look like a snitch? Move along.
+    revealLine: Fine. The dealer works the outskirts. Ask around there, but you didn't
+      hear it from me.
+    aiChat: 0
+    aiProfile: {fileID: 0}
+    aiProfileId: 
+    completeOnFactIds: []
+    objectType: 0
+    anyBuilding: 0
+    buildingSubType: 1
+    groundItem: {fileID: 0}
+    minions: []
+    scaleMinionsWithPlayers: 0
+    revealAnnouncement: 
+    arrestReputation: 30
+  - id: dealer
+    title: Dealer
+    kind: 0
+    requires:
+    - informant
+    requiredCount: 0
+    startKnown: 0
+    reveals:
+    - guard
+    revealZones:
+    - Zone_Warehouse
+    evidenceName: 'Dealer: warehouse location'
+    rewardReputation: 5
+    zoneName: Zone_Outskirts
+    npcData: {fileID: 0}
+    npcName: Dealer
+    methods: 13
+    askChance: 0.35
+    favorItem: {fileID: 0}
+    favorAmount: 1
+    lockedLine: I don't talk to strangers. Who sent you?
+    revealLine: Alright! The goods are staged in a warehouse. Night guard at the
+      gate, he sees everything.
+    aiChat: 0
+    aiProfile: {fileID: 0}
+    aiProfileId: 
+    completeOnFactIds: []
+    objectType: 0
+    anyBuilding: 0
+    buildingSubType: 1
+    groundItem: {fileID: 0}
+    minions: []
+    scaleMinionsWithPlayers: 0
+    revealAnnouncement: 
+    arrestReputation: 30
+  - id: guard
+    title: Warehouse Guard
+    kind: 0
+    requires:
+    - dealer
+    requiredCount: 0
+    startKnown: 0
+    reveals:
+    - accountant
+    revealZones:
+    - Zone_Downtown
+    evidenceName: 'Guard: warehouse CCTV testimony'
+    rewardReputation: 5
+    zoneName: Zone_Warehouse
+    npcData: {fileID: 0}
+    npcName: Warehouse Guard
+    methods: 13
+    askChance: 0.35
+    favorItem: {fileID: 0}
+    favorAmount: 1
+    lockedLine: Private property. Nothing to see here.
+    revealLine: The cameras caught a man hauling crates every night. The books are
+      done by an accountant downtown.
+    aiChat: 0
+    aiProfile: {fileID: 0}
+    aiProfileId: 
+    completeOnFactIds: []
+    objectType: 0
+    anyBuilding: 0
+    buildingSubType: 1
+    groundItem: {fileID: 0}
+    minions: []
+    scaleMinionsWithPlayers: 0
+    revealAnnouncement: 
+    arrestReputation: 30
+  - id: cctv
+    title: Warehouse Camera
+    kind: 1
+    requires:
+    - dealer
+    requiredCount: 0
+    startKnown: 0
+    reveals: []
+    revealZones:
+    - Zone_Office
+    evidenceName: Warehouse CCTV footage
+    rewardReputation: 5
+    zoneName: Zone_Warehouse
+    npcData: {fileID: 0}
+    npcName: 
+    methods: 15
+    askChance: 0.35
+    favorItem: {fileID: 0}
+    favorAmount: 1
+    lockedLine: I've got nothing to say to you. Not without proof.
+    revealLine: Alright... I'll tell you what I know.
+    aiChat: 0
+    aiProfile: {fileID: 0}
+    aiProfileId: 
+    completeOnFactIds: []
+    objectType: 0
+    anyBuilding: 0
+    buildingSubType: 1
+    groundItem: {fileID: 0}
+    minions: []
+    scaleMinionsWithPlayers: 0
+    revealAnnouncement: 
+    arrestReputation: 30
+  - id: accountant
+    title: Accountant
+    kind: 0
+    requires:
+    - guard
+    - cctv
+    requiredCount: 0
+    startKnown: 0
+    reveals:
+    - wife
+    - bodyguard
+    revealZones:
+    - Zone_Residence
+    evidenceName: 'Accountant: the safe and who holds the password'
+    rewardReputation: 5
+    zoneName: Zone_Downtown
+    npcData: {fileID: 0}
+    npcName: Accountant
+    methods: 13
+    askChance: 0.3
+    favorItem: {fileID: 0}
+    favorAmount: 1
+    lockedLine: I just keep numbers. I know nothing about any warehouse.
+    revealLine: The ledgers are in a safe at his office. Only his wife knows the
+      password. His bodyguard knows more than he says.
+    aiChat: 0
+    aiProfile: {fileID: 0}
+    aiProfileId: 
+    completeOnFactIds: []
+    objectType: 0
+    anyBuilding: 0
+    buildingSubType: 1
+    groundItem: {fileID: 0}
+    minions: []
+    scaleMinionsWithPlayers: 0
+    revealAnnouncement: 
+    arrestReputation: 30
+  - id: wife
+    title: Boss's Wife
+    kind: 0
+    requires:
+    - accountant
+    requiredCount: 0
+    startKnown: 0
+    reveals: []
+    revealZones: []
+    evidenceName: Safe password
+    rewardReputation: 5
+    zoneName: Zone_Residence
+    npcData: {fileID: 0}
+    npcName: Boss's Wife
+    methods: 13
+    askChance: 0.3
+    favorItem: {fileID: 0}
+    favorAmount: 1
+    lockedLine: My husband's business is none of my concern.
+    revealLine: I'll give you the password. I'm done being kept in the dark.
+    aiChat: 0
+    aiProfile: {fileID: 0}
+    aiProfileId: 
+    completeOnFactIds: []
+    objectType: 0
+    anyBuilding: 0
+    buildingSubType: 1
+    groundItem: {fileID: 0}
+    minions: []
+    scaleMinionsWithPlayers: 0
+    revealAnnouncement: 
+    arrestReputation: 30
+  - id: bodyguard
+    title: Bodyguard
+    kind: 0
+    requires:
+    - accountant
+    requiredCount: 0
+    startKnown: 0
+    reveals: []
+    revealZones: []
+    evidenceName: 'Bodyguard: time and place of the next deal'
+    rewardReputation: 5
+    zoneName: Zone_Office
+    npcData: {fileID: 0}
+    npcName: Bodyguard
+    methods: 13
+    askChance: 0.25
+    favorItem: {fileID: 0}
+    favorAmount: 1
+    lockedLine: Back off. I don't talk to cops.
+    revealLine: The next deal is tonight. The boss will be there in person.
+    aiChat: 0
+    aiProfile: {fileID: 0}
+    aiProfileId: 
+    completeOnFactIds: []
+    objectType: 0
+    anyBuilding: 0
+    buildingSubType: 1
+    groundItem: {fileID: 0}
+    minions: []
+    scaleMinionsWithPlayers: 0
+    revealAnnouncement: 
+    arrestReputation: 30
+  - id: safe
+    title: Office Safe
+    kind: 1
+    requires:
+    - wife
+    requiredCount: 0
+    startKnown: 0
+    reveals: []
+    revealZones: []
+    evidenceName: Financial ledgers (money laundering proof)
+    rewardReputation: 10
+    zoneName: Zone_Office
+    npcData: {fileID: 0}
+    npcName: 
+    methods: 15
+    askChance: 0.35
+    favorItem: {fileID: 0}
+    favorAmount: 1
+    lockedLine: I've got nothing to say to you. Not without proof.
+    revealLine: Alright... I'll tell you what I know.
+    aiChat: 0
+    aiProfile: {fileID: 0}
+    aiProfileId: 
+    completeOnFactIds: []
+    objectType: 0
+    anyBuilding: 0
+    buildingSubType: 3
+    groundItem: {fileID: 0}
+    minions: []
+    scaleMinionsWithPlayers: 0
+    revealAnnouncement: 
+    arrestReputation: 30
+  - id: boss
+    title: The Boss
+    kind: 2
+    requires:
+    - safe
+    - bodyguard
+    requiredCount: 0
+    startKnown: 1
+    reveals: []
+    revealZones: []
+    evidenceName: Boss exposed
+    rewardReputation: 0
+    zoneName: Zone_Office
+    npcData: {fileID: 0}
+    npcName: Mr. Kane
+    methods: 15
+    askChance: 0.35
+    favorItem: {fileID: 0}
+    favorAmount: 1
+    lockedLine: I've got nothing to say to you. Not without proof.
+    revealLine: Alright... I'll tell you what I know.
+    aiChat: 0
+    aiProfile: {fileID: 0}
+    aiProfileId: 
+    completeOnFactIds: []
+    objectType: 0
+    anyBuilding: 0
+    buildingSubType: 1
+    groundItem: {fileID: 0}
+    minions:
+    - npcData: {fileID: 0}
+      amount: 3
+    scaleMinionsWithPlayers: 1
+    revealAnnouncement: '{name} has been exposed. He is at the next deal with his
+      crew. Move in.'
+    arrestReputation: 40

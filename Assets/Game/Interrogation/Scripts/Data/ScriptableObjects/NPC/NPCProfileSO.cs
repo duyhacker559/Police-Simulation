@@ -1,7 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 
-namespace Game.Interrogation
+namespace PoliceInterrogation
 {
     [CreateAssetMenu(fileName = "NPC_", menuName = "Interrogation/NPC Profile")]
     public class NPCProfileSO : GameDataSO

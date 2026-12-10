@@ -1,7 +1,7 @@
 using System;
 using UnityEngine;
 
-namespace Game.Interrogation
+namespace PoliceInterrogation
 {
     /// <summary>
     /// Dynamic psychological attributes containing strictly Fear and Trust.

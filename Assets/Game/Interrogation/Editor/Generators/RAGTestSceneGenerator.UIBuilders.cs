@@ -1,8 +1,8 @@
-using Game.Interrogation.UI;
+using PoliceInterrogation.UI;
 using TMPro;
 using UnityEngine;
 
-namespace Game.Interrogation.Editor
+namespace PoliceInterrogation.Editor
 {
     public static partial class RAGTestSceneGenerator
     {
