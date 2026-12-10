@@ -57,6 +57,12 @@ MonoBehaviour:
   - Hmm, I see.
   - Interesting. Anything else?
   - I'm just minding my own business.
+  requestChance: 1
+  itemRequests: []
+  noRequestLines:
+  - I'm fine, thank you.
+  fulfilledLines:
+  - Thanks again for the help!
   hitPenalty: 1
   downPenalty: 10
   rescueReputation: 8

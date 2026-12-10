@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df8160ea6616dcc44b2753ed6fc3b133, type: 3}
+  m_Name: F032
+  m_EditorClassIdentifier: 
+  id: F032
+  dataVersion: 1
+  displayTitle: Bodyguard Car Wash
+  designerNotes: 
+  factTitle: Bodyguard Car Wash
+  category: 6
+  content: The bodyguard washes the boss's black sedan twice a week near the highway
+    overpass and never lets anyone else drive it.
+  keywords:
+  - car
+  - sedan
+  - wash
+  - highway
+  - driver
+  - xe hoi
+  - rua xe
+  - quoc lo
+  - lai xe
+  searchAliases: []
+  importance: 0.3
+  indexable: 1
+  structuredValue:
+    valueType: 0
+    key: 
+    exactValue: 
+    requiredForCompletion: 0
+    isConfigured: 0

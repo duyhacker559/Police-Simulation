@@ -313,6 +313,102 @@ MonoBehaviour:
     coverStoryConditions:
       anyOf: []
     coverStoryContradictions: []
+  - knowledgeId: F030
+    caseId: CASE_001
+    fact: {fileID: 11400000, guid: b39c5b37794d9e7458492581fb505290, type: 2}
+    knowledgeType: 0
+    certainty: 1
+    personalBelief: 
+    disclosures:
+    - disclosureId: BG_F030_FULL
+      level: 3
+      useCanonicalContent: 1
+      content: 
+      searchAliases: []
+      conditions:
+        anyOf:
+        - allOf:
+          - type: 0
+            negate: 0
+            threshold: 0
+            evidence: {fileID: 0}
+            targetNPC: {fileID: 0}
+            requiredStageId: 
+            deal: {fileID: 0}
+            fact: {fileID: 0}
+            minimumDisclosureLevel: 1
+            requiredAbilityId: 
+            requiredObjectiveId: 
+            requiredLocationId: 
+            requiredInteractionId: 
+    coverStory: 
+    coverStoryConditions:
+      anyOf: []
+    coverStoryContradictions: []
+  - knowledgeId: F031
+    caseId: CASE_001
+    fact: {fileID: 11400000, guid: cce028643a39ce945b853e70be929b2b, type: 2}
+    knowledgeType: 0
+    certainty: 1
+    personalBelief: 
+    disclosures:
+    - disclosureId: BG_F031_FULL
+      level: 3
+      useCanonicalContent: 1
+      content: 
+      searchAliases: []
+      conditions:
+        anyOf:
+        - allOf:
+          - type: 0
+            negate: 0
+            threshold: 0
+            evidence: {fileID: 0}
+            targetNPC: {fileID: 0}
+            requiredStageId: 
+            deal: {fileID: 0}
+            fact: {fileID: 0}
+            minimumDisclosureLevel: 1
+            requiredAbilityId: 
+            requiredObjectiveId: 
+            requiredLocationId: 
+            requiredInteractionId: 
+    coverStory: 
+    coverStoryConditions:
+      anyOf: []
+    coverStoryContradictions: []
+  - knowledgeId: F032
+    caseId: CASE_001
+    fact: {fileID: 11400000, guid: 7ce354418beb3b549830d5a42a506cf9, type: 2}
+    knowledgeType: 0
+    certainty: 1
+    personalBelief: 
+    disclosures:
+    - disclosureId: BG_F032_FULL
+      level: 3
+      useCanonicalContent: 1
+      content: 
+      searchAliases: []
+      conditions:
+        anyOf:
+        - allOf:
+          - type: 0
+            negate: 0
+            threshold: 0
+            evidence: {fileID: 0}
+            targetNPC: {fileID: 0}
+            requiredStageId: 
+            deal: {fileID: 0}
+            fact: {fileID: 0}
+            minimumDisclosureLevel: 1
+            requiredAbilityId: 
+            requiredObjectiveId: 
+            requiredLocationId: 
+            requiredInteractionId: 
+    coverStory: 
+    coverStoryConditions:
+      anyOf: []
+    coverStoryContradictions: []
   initiative: 0
   preferredBenefits: 0300000002000000
   availableDeals:

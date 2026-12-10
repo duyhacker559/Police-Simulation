@@ -202,8 +202,8 @@ namespace Game.Interrogation.UI
             string npcName = harness?.SelectedNPC?.DisplayName ?? result.NPCId;
             string fallbackTag = result.Response.usedFallback ? " <color=#FF9966>[FALLBACK]</color>" : string.Empty;
             _chatLog.AppendLine(
-                $"<color=#FFE082><b>[{npcName}]</b></color> ({result.Decision.selectedStrategy} | {result.Decision.derivedEmotion}){fallbackTag}: {result.Response.npcReply}\n" +
-                $"<size=13><color=#9AA6B2>   dFear: {result.AppliedFearDelta:+0.#;-0.#;0} | dTrust: {result.AppliedTrustDelta:+0.#;-0.#;0} | Intent: {result.Intent.intent}</color></size>\n");
+                $"<color=#FFE082><b>[{npcName}]</b></color> ({result.Decision.selectedStrategy}){fallbackTag}: {result.Response.npcReply}\n" +
+                $"<size=13><color=#9AA6B2>   Intent: {result.Intent.intent}</color></size>\n");
             UpdateTranscriptUI();
             RenderInspector(result);
             CheckPendingMoneyDealPopup(result);
@@ -351,7 +351,6 @@ namespace Game.Interrogation.UI
                     NPCState ns = harness.CaseState.GetOrCreateNPCState(npc);
                     npcStatsText.text =
                         $"<b>{npc.DisplayName}</b>\n" +
-                        $"Fear: {ns.Fear:0.#}/100  |  Trust: {ns.Trust:0.#}/100\n" +
                         $"Last Strategy: {ns.PreviousDialogueStrategy} | Turns: {ns.InteractionCount}";
                 }
 

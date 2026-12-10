@@ -59,9 +59,9 @@ MonoBehaviour:
       conditions:
         anyOf:
         - allOf:
-          - type: 3
+          - type: 0
             negate: 0
-            threshold: 35
+            threshold: 0
             evidence: {fileID: 0}
             targetNPC: {fileID: 0}
             requiredStageId: 
@@ -80,19 +80,6 @@ MonoBehaviour:
       conditions:
         anyOf:
         - allOf:
-          - type: 3
-            negate: 0
-            threshold: 55
-            evidence: {fileID: 0}
-            targetNPC: {fileID: 0}
-            requiredStageId: 
-            deal: {fileID: 0}
-            fact: {fileID: 0}
-            minimumDisclosureLevel: 1
-            requiredAbilityId: 
-            requiredObjectiveId: 
-            requiredLocationId: 
-            requiredInteractionId: 
           - type: 8
             negate: 0
             threshold: 0
@@ -139,19 +126,6 @@ MonoBehaviour:
       conditions:
         anyOf:
         - allOf:
-          - type: 3
-            negate: 0
-            threshold: 55
-            evidence: {fileID: 0}
-            targetNPC: {fileID: 0}
-            requiredStageId: 
-            deal: {fileID: 0}
-            fact: {fileID: 0}
-            minimumDisclosureLevel: 1
-            requiredAbilityId: 
-            requiredObjectiveId: 
-            requiredLocationId: 
-            requiredInteractionId: 
           - type: 8
             negate: 0
             threshold: 0
@@ -199,19 +173,6 @@ MonoBehaviour:
       conditions:
         anyOf:
         - allOf:
-          - type: 3
-            negate: 0
-            threshold: 55
-            evidence: {fileID: 0}
-            targetNPC: {fileID: 0}
-            requiredStageId: 
-            deal: {fileID: 0}
-            fact: {fileID: 0}
-            minimumDisclosureLevel: 1
-            requiredAbilityId: 
-            requiredObjectiveId: 
-            requiredLocationId: 
-            requiredInteractionId: 
           - type: 8
             negate: 0
             threshold: 0
@@ -241,19 +202,6 @@ MonoBehaviour:
             requiredStageId: 
             deal: {fileID: 0}
             fact: {fileID: 11400000, guid: dc300f35bd342984fb53bb04aa55f749, type: 2}
-            minimumDisclosureLevel: 1
-            requiredAbilityId: 
-            requiredObjectiveId: 
-            requiredLocationId: 
-            requiredInteractionId: 
-          - type: 3
-            negate: 0
-            threshold: 65
-            evidence: {fileID: 0}
-            targetNPC: {fileID: 0}
-            requiredStageId: 
-            deal: {fileID: 0}
-            fact: {fileID: 0}
             minimumDisclosureLevel: 1
             requiredAbilityId: 
             requiredObjectiveId: 
@@ -304,9 +252,41 @@ MonoBehaviour:
             requiredObjectiveId: 
             requiredLocationId: 
             requiredInteractionId: 
-          - type: 3
+          - type: 8
             negate: 0
-            threshold: 65
+            threshold: 0
+            evidence: {fileID: 0}
+            targetNPC: {fileID: 0}
+            requiredStageId: 
+            deal: {fileID: 11400000, guid: 145065117b1f4254894541f55bde1440, type: 2}
+            fact: {fileID: 0}
+            minimumDisclosureLevel: 1
+            requiredAbilityId: 
+            requiredObjectiveId: 
+            requiredLocationId: 
+            requiredInteractionId: 
+    coverStory: 
+    coverStoryConditions:
+      anyOf: []
+    coverStoryContradictions: []
+  - knowledgeId: F024
+    caseId: CASE_001
+    fact: {fileID: 11400000, guid: 9c45480e849cb5c4e893bdfc07eedc50, type: 2}
+    knowledgeType: 0
+    certainty: 1
+    personalBelief: 
+    disclosures:
+    - disclosureId: ACC_F024_FULL
+      level: 3
+      useCanonicalContent: 1
+      content: 
+      searchAliases: []
+      conditions:
+        anyOf:
+        - allOf:
+          - type: 0
+            negate: 0
+            threshold: 0
             evidence: {fileID: 0}
             targetNPC: {fileID: 0}
             requiredStageId: 
@@ -317,13 +297,64 @@ MonoBehaviour:
             requiredObjectiveId: 
             requiredLocationId: 
             requiredInteractionId: 
-          - type: 8
+    coverStory: 
+    coverStoryConditions:
+      anyOf: []
+    coverStoryContradictions: []
+  - knowledgeId: F025
+    caseId: CASE_001
+    fact: {fileID: 11400000, guid: 85491b34393a4da45b76a578cc0aef07, type: 2}
+    knowledgeType: 0
+    certainty: 1
+    personalBelief: 
+    disclosures:
+    - disclosureId: ACC_F025_FULL
+      level: 3
+      useCanonicalContent: 1
+      content: 
+      searchAliases: []
+      conditions:
+        anyOf:
+        - allOf:
+          - type: 0
             negate: 0
             threshold: 0
             evidence: {fileID: 0}
             targetNPC: {fileID: 0}
             requiredStageId: 
-            deal: {fileID: 11400000, guid: 145065117b1f4254894541f55bde1440, type: 2}
+            deal: {fileID: 0}
+            fact: {fileID: 0}
+            minimumDisclosureLevel: 1
+            requiredAbilityId: 
+            requiredObjectiveId: 
+            requiredLocationId: 
+            requiredInteractionId: 
+    coverStory: 
+    coverStoryConditions:
+      anyOf: []
+    coverStoryContradictions: []
+  - knowledgeId: F026
+    caseId: CASE_001
+    fact: {fileID: 11400000, guid: 2c6c4cfff3464184f8920e3cb6a9570c, type: 2}
+    knowledgeType: 0
+    certainty: 1
+    personalBelief: 
+    disclosures:
+    - disclosureId: ACC_F026_FULL
+      level: 3
+      useCanonicalContent: 1
+      content: 
+      searchAliases: []
+      conditions:
+        anyOf:
+        - allOf:
+          - type: 0
+            negate: 0
+            threshold: 0
+            evidence: {fileID: 0}
+            targetNPC: {fileID: 0}
+            requiredStageId: 
+            deal: {fileID: 0}
             fact: {fileID: 0}
             minimumDisclosureLevel: 1
             requiredAbilityId: 

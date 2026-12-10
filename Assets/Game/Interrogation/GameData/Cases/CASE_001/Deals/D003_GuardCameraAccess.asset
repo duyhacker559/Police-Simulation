@@ -26,8 +26,7 @@ MonoBehaviour:
   - cash
   - pay
   - cctv
-  offerDescription: Pay the warehouse guard (or reach Trust >= 70) to unlock warehouse
-    CCTV access.
+  offerDescription: Pay the warehouse guard to unlock warehouse CCTV access.
   initialPrice: 300
   minimumPrice: 200
   maximumPrice: 400
@@ -64,40 +63,12 @@ MonoBehaviour:
         requiredObjectiveId: 
         requiredLocationId: 
         requiredInteractionId: 
-    - allOf:
-      - type: 3
-        negate: 0
-        threshold: 70
-        evidence: {fileID: 0}
-        targetNPC: {fileID: 0}
-        requiredStageId: 
-        deal: {fileID: 0}
-        fact: {fileID: 0}
-        minimumDisclosureLevel: 1
-        requiredAbilityId: 
-        requiredObjectiveId: 
-        requiredLocationId: 
-        requiredInteractionId: 
   fulfillmentConditions:
     anyOf:
     - allOf:
       - type: 11
         negate: 0
         threshold: 300
-        evidence: {fileID: 0}
-        targetNPC: {fileID: 0}
-        requiredStageId: 
-        deal: {fileID: 0}
-        fact: {fileID: 0}
-        minimumDisclosureLevel: 1
-        requiredAbilityId: 
-        requiredObjectiveId: 
-        requiredLocationId: 
-        requiredInteractionId: 
-    - allOf:
-      - type: 3
-        negate: 0
-        threshold: 70
         evidence: {fileID: 0}
         targetNPC: {fileID: 0}
         requiredStageId: 

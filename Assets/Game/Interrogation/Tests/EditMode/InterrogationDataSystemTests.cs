@@ -283,9 +283,9 @@ namespace Game.Interrogation.Tests
             Assert.IsNotNull(case001);
             Assert.IsNotNull(first.AISettingsAsset);
 
-            // Migration counts preserved
+            // Migration counts preserved (14 core facts + 18 distractor facts)
             Assert.AreEqual(6, case001.npcs.Count);
-            Assert.AreEqual(14, case001.facts.Count);
+            Assert.AreEqual(32, case001.facts.Count);
             Assert.AreEqual(6, case001.evidence.Count);
             Assert.AreEqual(6, case001.deals.Count);
 

@@ -14,7 +14,7 @@ namespace Game.Interrogation
     {
         private const string DefaultSystemPrompt =
             "You roleplay an NPC during a police interrogation.\n" +
-            "Express ONLY facts inside allowedClaims or authorizedCoverStory, matching the NPC's pronouns, speechStyle, emotion, and maxResponseSentences.\n" +
+            "Express ONLY facts inside allowedClaims or authorizedCoverStory, matching the NPC's pronouns, speechStyle, and maxResponseSentences.\n" +
             "If dealDirective has directiveType 'fulfilled_and_rewarded', confirm the deal AND reveal the facts in allowedClaims.\n" +
             "If dealDirective has directiveType 'propose_offer' or 'counter_offer', clearly state the offer and price.\n" +
             "Never invent suspects, evidence, locations, passwords, or deals. Output ONLY valid JSON: {\"npcReply\": string, \"citedClaimIds\": string[]}.";
@@ -23,9 +23,7 @@ namespace Game.Interrogation
         private class ActorPromptPayloadDto
         {
             public ActorPersonaInfo npc = null;
-            public ActorPsychologyInfo psychology = null;
             public string strategy = string.Empty;
-            public string emotion = string.Empty;
             public List<AllowedClaim> allowedClaims = null;
             public string authorizedCoverStory = string.Empty;
             public DealDirectiveDto dealDirective = null;
@@ -99,9 +97,7 @@ namespace Game.Interrogation
             var payload = new ActorPromptPayloadDto
             {
                 npc = context.npc,
-                psychology = context.psychology,
                 strategy = context.strategy.ToString(),
-                emotion = context.emotion ?? "guarded",
                 allowedClaims = context.allowedClaims ?? new List<AllowedClaim>(),
                 authorizedCoverStory = context.authorizedCoverStory ?? string.Empty,
                 relevantMemories = context.relevantMemories ?? new List<string>(),

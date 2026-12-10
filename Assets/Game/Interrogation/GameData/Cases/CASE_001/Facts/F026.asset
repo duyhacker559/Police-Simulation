@@ -1,0 +1,41 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df8160ea6616dcc44b2753ed6fc3b133, type: 3}
+  m_Name: F026
+  m_EditorClassIdentifier: 
+  id: F026
+  dataVersion: 1
+  displayTitle: Accountant Herbal Tea
+  designerNotes: 
+  factTitle: Accountant Herbal Tea
+  category: 6
+  content: Because of mild insomnia, the accountant avoids office coffee and keeps
+    herbal tea packets in his desk drawer.
+  keywords:
+  - tea
+  - coffee
+  - insomnia
+  - drawer
+  - sleep
+  - tra
+  - ca phe
+  - mat ngu
+  - ngan keo
+  searchAliases: []
+  importance: 0.3
+  indexable: 1
+  structuredValue:
+    valueType: 0
+    key: 
+    exactValue: 
+    requiredForCompletion: 0
+    isConfigured: 0

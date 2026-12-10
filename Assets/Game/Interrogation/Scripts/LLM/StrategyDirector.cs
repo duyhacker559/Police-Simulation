@@ -136,30 +136,13 @@ namespace Game.Interrogation
                 }
             }
 
-            // Apply fear & trust curve modulation
-            float fearMult = settings.fearResponseCurve != null
-                ? settings.fearResponseCurve.Evaluate(Mathf.Clamp01(npcState.Fear / 100f))
-                : 1f;
-            float trustMult = settings.trustResponseCurve != null
-                ? settings.trustResponseCurve.Evaluate(Mathf.Clamp01(npcState.Trust / 100f))
-                : 1f;
-
-            if (hasAnyClaim && (npcState.Fear >= 50f || npcState.Trust >= 50f))
-            {
-                float coopBonus = Mathf.Max(fearMult, trustMult);
-                Boost(scores, DialogueStrategy.AnswerTruth, coopBonus);
-                Boost(scores, DialogueStrategy.PartialDisclosure, coopBonus);
-                Boost(scores, DialogueStrategy.FullDisclosure, coopBonus);
-                Boost(scores, DialogueStrategy.GiveHint, coopBonus);
-            }
-
             if (intentResult != null && intentResult.needsClarification && !hasAnyClaim && dealDirective == null)
             {
                 Boost(scores, DialogueStrategy.Evade, 1.5f);
             }
 
             DialogueStrategy best = PickBestStrategy(scores, settings.defaultStrategy);
-            string emotion = ActorContextBuilder.DeriveEmotion(profile, npcState.Fear, npcState.Trust);
+            string emotion = "neutral";
 
             return new DirectorDecision
             {

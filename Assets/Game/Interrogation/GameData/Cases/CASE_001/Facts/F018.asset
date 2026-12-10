@@ -1,0 +1,42 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: df8160ea6616dcc44b2753ed6fc3b133, type: 3}
+  m_Name: F018
+  m_EditorClassIdentifier: 
+  id: F018
+  dataVersion: 1
+  displayTitle: Dealer Daytime Cover
+  designerNotes: 
+  factTitle: Dealer Daytime Cover
+  category: 6
+  content: The dealer tells his neighbors that he earns a living reselling imported
+    motorbike parts and secondhand phones.
+  keywords:
+  - cover
+  - job
+  - parts
+  - phone
+  - neighbor
+  - nghe nghiep
+  - phu tung
+  - dien thoai
+  - ban ngay
+  - hang xom
+  searchAliases: []
+  importance: 0.35
+  indexable: 1
+  structuredValue:
+    valueType: 0
+    key: 
+    exactValue: 
+    requiredForCompletion: 0
+    isConfigured: 0
