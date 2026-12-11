@@ -1,0 +1,2340 @@
+fileFormatVersion: 2
+guid: cb3d0294dda9c804797540e448edd118
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6174581970296600388
+    second: StoragePlace_0
+  - first:
+      213: -3680121408824240802
+    second: StoragePlace_1
+  - first:
+      213: -5873046593360967262
+    second: StoragePlace_2
+  - first:
+      213: 1779535599459127258
+    second: StoragePlace_3
+  - first:
+      213: 5752397106055441156
+    second: StoragePlace_4
+  - first:
+      213: 7323984371084952295
+    second: StoragePlace_5
+  - first:
+      213: -6470370422421727199
+    second: StoragePlace_6
+  - first:
+      213: -1024230737976031692
+    second: StoragePlace_7
+  - first:
+      213: -8671474084745214753
+    second: StoragePlace_8
+  - first:
+      213: 2246545741014584418
+    second: StoragePlace_9
+  - first:
+      213: -2428887968595702499
+    second: StoragePlace_10
+  - first:
+      213: -825910215572338808
+    second: StoragePlace_11
+  - first:
+      213: 5094275762282361630
+    second: StoragePlace_12
+  - first:
+      213: -5629657386952072450
+    second: StoragePlace_13
+  - first:
+      213: -953872793917057177
+    second: StoragePlace_14
+  - first:
+      213: -6205056421193361084
+    second: StoragePlace_15
+  - first:
+      213: 7877994975514404909
+    second: StoragePlace_16
+  - first:
+      213: 2354099325254453389
+    second: StoragePlace_17
+  - first:
+      213: -4400407554285490208
+    second: StoragePlace_18
+  - first:
+      213: -1056296758444405156
+    second: StoragePlace_19
+  - first:
+      213: -3205005748156949908
+    second: StoragePlace_20
+  - first:
+      213: -8834601493818764354
+    second: StoragePlace_21
+  - first:
+      213: 2466401361680132097
+    second: StoragePlace_22
+  - first:
+      213: -3831100336714062175
+    second: StoragePlace_23
+  - first:
+      213: -4116207666076459689
+    second: StoragePlace_24
+  - first:
+      213: -8235235290131897742
+    second: StoragePlace_25
+  - first:
+      213: -2304816133123445305
+    second: StoragePlace_26
+  - first:
+      213: -5088728416758999291
+    second: StoragePlace_27
+  - first:
+      213: 499193187240113883
+    second: StoragePlace_28
+  - first:
+      213: -8780061797896295614
+    second: StoragePlace_29
+  - first:
+      213: 1385771315141951269
+    second: StoragePlace_30
+  - first:
+      213: 6380489260331178366
+    second: StoragePlace_31
+  - first:
+      213: -7728638434855241547
+    second: StoragePlace_32
+  - first:
+      213: 811594926285617245
+    second: StoragePlace_33
+  - first:
+      213: -3873188691401323642
+    second: StoragePlace_34
+  - first:
+      213: -1386637906381533436
+    second: StoragePlace_35
+  - first:
+      213: -1101210030080462988
+    second: StoragePlace_36
+  - first:
+      213: 5219926848118552070
+    second: StoragePlace_37
+  - first:
+      213: -4598480329927092133
+    second: StoragePlace_38
+  - first:
+      213: 3136204679822992278
+    second: StoragePlace_39
+  - first:
+      213: -2404323116054542139
+    second: StoragePlace_40
+  - first:
+      213: -7907159392745840807
+    second: StoragePlace_41
+  - first:
+      213: 774342369516427761
+    second: StoragePlace_42
+  - first:
+      213: -5338447025842949767
+    second: StoragePlace_43
+  - first:
+      213: -6976933595695593696
+    second: StoragePlace_44
+  - first:
+      213: 1816168643417709848
+    second: StoragePlace_45
+  - first:
+      213: 1717590183199172274
+    second: StoragePlace_46
+  - first:
+      213: 8604320585199422865
+    second: StoragePlace_47
+  - first:
+      213: 7434258967526057066
+    second: StoragePlace_48
+  - first:
+      213: 479508475600798059
+    second: StoragePlace_49
+  - first:
+      213: -5794127223690673290
+    second: StoragePlace_50
+  - first:
+      213: 642377256914967073
+    second: StoragePlace_51
+  - first:
+      213: -2517659983392835352
+    second: StoragePlace_52
+  - first:
+      213: 3753437619016393739
+    second: StoragePlace_53
+  - first:
+      213: 5701339229920226111
+    second: StoragePlace_54
+  - first:
+      213: 1658075970502188571
+    second: StoragePlace_55
+  - first:
+      213: -928703852161548348
+    second: StoragePlace_56
+  - first:
+      213: -1915653270599548555
+    second: StoragePlace_57
+  - first:
+      213: -6304581890691238388
+    second: StoragePlace_58
+  - first:
+      213: 1217688032775221429
+    second: StoragePlace_59
+  - first:
+      213: -8025317645261170644
+    second: StoragePlace_60
+  - first:
+      213: 8789548101130514664
+    second: StoragePlace_61
+  - first:
+      213: -1187237794908387240
+    second: StoragePlace_62
+  - first:
+      213: -1973373019535309628
+    second: StoragePlace_63
+  - first:
+      213: 1054132522998491232
+    second: StoragePlace_64
+  - first:
+      213: 8581435587828040805
+    second: StoragePlace_65
+  - first:
+      213: -7146964493556550574
+    second: StoragePlace_66
+  - first:
+      213: -6057542261042766906
+    second: StoragePlace_67
+  - first:
+      213: 8617472774640339014
+    second: StoragePlace_68
+  - first:
+      213: -6306776276518494442
+    second: StoragePlace_69
+  - first:
+      213: -7781062010112331836
+    second: StoragePlace_70
+  - first:
+      213: -3258045052760996939
+    second: StoragePlace_71
+  - first:
+      213: 6744190388136085021
+    second: StoragePlace_72
+  - first:
+      213: 5509377618366199642
+    second: StoragePlace_73
+  - first:
+      213: 1346485861490245850
+    second: StoragePlace_74
+  - first:
+      213: 6509829147375553686
+    second: StoragePlace_75
+  - first:
+      213: 2388029419777807950
+    second: StoragePlace_76
+  - first:
+      213: 1611370126720332071
+    second: StoragePlace_77
+  - first:
+      213: -7194148784991189900
+    second: StoragePlace_78
+  - first:
+      213: -7683678454681965139
+    second: StoragePlace_79
+  - first:
+      213: 607037202709571644
+    second: StoragePlace_80
+  - first:
+      213: -4432088898347842184
+    second: StoragePlace_81
+  - first:
+      213: 3597050479491279477
+    second: StoragePlace_82
+  - first:
+      213: -6618504105143710616
+    second: StoragePlace_83
+  - first:
+      213: -8635428420386806087
+    second: StoragePlace_84
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: StoragePlace_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 894
+        width: 263
+        height: 130
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb880ff896a7f4aa0800000000000000
+      internalID: -6174581970296600388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_1
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 902
+        width: 121
+        height: 122
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5598b8a3159decc0800000000000000
+      internalID: -3680121408824240802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_2
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 942
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a9c6657d3fbe7ea0800000000000000
+      internalID: -5873046593360967262
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_3
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 897
+        width: 95
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adf4ce6033e22b810800000000000000
+      internalID: 1779535599459127258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_4
+      rect:
+        serializedVersion: 2
+        x: 531
+        y: 931
+        width: 21
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40b6b61c0be94df40800000000000000
+      internalID: 5752397106055441156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_5
+      rect:
+        serializedVersion: 2
+        x: 563
+        y: 931
+        width: 24
+        height: 53
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e2080b3bf404a560800000000000000
+      internalID: 7323984371084952295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_6
+      rect:
+        serializedVersion: 2
+        x: 598
+        y: 930
+        width: 23
+        height: 55
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 128db5ed160a436a0800000000000000
+      internalID: -6470370422421727199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_7
+      rect:
+        serializedVersion: 2
+        x: 652
+        y: 925
+        width: 102
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43607e6029339c1f0800000000000000
+      internalID: -1024230737976031692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_8
+      rect:
+        serializedVersion: 2
+        x: 785
+        y: 928
+        width: 95
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd481cb634cb8a780800000000000000
+      internalID: -8671474084745214753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_9
+      rect:
+        serializedVersion: 2
+        x: 876
+        y: 897
+        width: 137
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26c47d0e2755d2f10800000000000000
+      internalID: 2246545741014584418
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 787
+        width: 123
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1d02a8e24bda4ed0800000000000000
+      internalID: -2428887968595702499
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_11
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 790
+        width: 89
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 887c178e807c984f0800000000000000
+      internalID: -825910215572338808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_12
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 790
+        width: 91
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e13f8bea0d082b640800000000000000
+      internalID: 5094275762282361630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_13
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 781
+        width: 54
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef2619b0f607fd1b0800000000000000
+      internalID: -5629657386952072450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_14
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 788
+        width: 88
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7671aad6fb923c2f0800000000000000
+      internalID: -953872793917057177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_15
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 790
+        width: 88
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 449538b8f0633e9a0800000000000000
+      internalID: -6205056421193361084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_16
+      rect:
+        serializedVersion: 2
+        x: 787
+        y: 789
+        width: 90
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2829d9d0b2445d60800000000000000
+      internalID: 7877994975514404909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_17
+      rect:
+        serializedVersion: 2
+        x: 925
+        y: 781
+        width: 70
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8847cf1dd07ba020800000000000000
+      internalID: 2354099325254453389
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 604
+        width: 21
+        height: 133
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ef2edbc4ac9ee2c0800000000000000
+      internalID: -4400407554285490208
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_19
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 723
+        width: 10
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5e4687d1b74751f0800000000000000
+      internalID: -1056296758444405156
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_20
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 665
+        width: 85
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6a150eb0488583d0800000000000000
+      internalID: -3205005748156949908
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_21
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 517
+        width: 83
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb31cc4cfb0356580800000000000000
+      internalID: -8834601493818764354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_22
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 665
+        width: 86
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 108eb7c88fa6a3220800000000000000
+      internalID: 2466401361680132097
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_23
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 531
+        width: 87
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a66743ba8235dac0800000000000000
+      internalID: -3831100336714062175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_24
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 661
+        width: 102
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75dd5c1bfea40e6c0800000000000000
+      internalID: -4116207666076459689
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_25
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 534
+        width: 75
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2726de1c22196bd80800000000000000
+      internalID: -8235235290131897742
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_26
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 530
+        width: 92
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cd669830f5a300e0800000000000000
+      internalID: -2304816133123445305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_27
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 659
+        width: 85
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 507d4a857743169b0800000000000000
+      internalID: -5088728416758999291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_28
+      rect:
+        serializedVersion: 2
+        x: 534
+        y: 659
+        width: 87
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bd6fdb71f8d7de600800000000000000
+      internalID: 499193187240113883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_29
+      rect:
+        serializedVersion: 2
+        x: 535
+        y: 538
+        width: 81
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24be9664054f62680800000000000000
+      internalID: -8780061797896295614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_30
+      rect:
+        serializedVersion: 2
+        x: 655
+        y: 653
+        width: 100
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52f36f24baf3b3310800000000000000
+      internalID: 1385771315141951269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_31
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 533
+        width: 88
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e791c3f4d2d0c8850800000000000000
+      internalID: 6380489260331178366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_32
+      rect:
+        serializedVersion: 2
+        x: 783
+        y: 652
+        width: 101
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b8b505aa4c5eb490800000000000000
+      internalID: -7728638434855241547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_33
+      rect:
+        serializedVersion: 2
+        x: 790
+        y: 530
+        width: 83
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5873c2194d534b00800000000000000
+      internalID: 811594926285617245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_34
+      rect:
+        serializedVersion: 2
+        x: 909
+        y: 652
+        width: 102
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 68bc6fcf76baf3ac0800000000000000
+      internalID: -3873188691401323642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_35
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 526
+        width: 94
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40f890ebb2ca1cce0800000000000000
+      internalID: -1386637906381533436
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_36
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 514
+        width: 18
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47fe4f5ef47b7b0f0800000000000000
+      internalID: -1101210030080462988
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_37
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 565
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60671afdfc7e07840800000000000000
+      internalID: 5219926848118552070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_38
+      rect:
+        serializedVersion: 2
+        x: 36
+        y: 393
+        width: 55
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b581314f08aee20c0800000000000000
+      internalID: -4598480329927092133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_39
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 384
+        width: 60
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69364cb3a89068b20800000000000000
+      internalID: 3136204679822992278
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_40
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 378
+        width: 56
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c80f465dd022aed0800000000000000
+      internalID: -2404323116054542139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_41
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 390
+        width: 97
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95f9dfc1d60244290800000000000000
+      internalID: -7907159392745840807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_42
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 397
+        width: 80
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f99f8d48440fba00800000000000000
+      internalID: 774342369516427761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_43
+      rect:
+        serializedVersion: 2
+        x: 669
+        y: 398
+        width: 72
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 971f36cd6b60ae5b0800000000000000
+      internalID: -5338447025842949767
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_44
+      rect:
+        serializedVersion: 2
+        x: 790
+        y: 397
+        width: 84
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 027431f2cd3fc2f90800000000000000
+      internalID: -6976933595695593696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_45
+      rect:
+        serializedVersion: 2
+        x: 914
+        y: 411
+        width: 92
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81d9d1b32c3543910800000000000000
+      internalID: 1816168643417709848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_46
+      rect:
+        serializedVersion: 2
+        x: 47
+        y: 398
+        width: 13
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b6e843eb2b16d710800000000000000
+      internalID: 1717590183199172274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_47
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 234
+        width: 115
+        height: 126
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19d846e0cffa86770800000000000000
+      internalID: 8604320585199422865
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_48
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 272
+        width: 79
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a6427af742bcb2760800000000000000
+      internalID: 7434258967526057066
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_49
+      rect:
+        serializedVersion: 2
+        x: 291
+        y: 234
+        width: 95
+        height: 136
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6189f20b6e87a600800000000000000
+      internalID: 479508475600798059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_50
+      rect:
+        serializedVersion: 2
+        x: 391
+        y: 260
+        width: 105
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6734f781dff179fa0800000000000000
+      internalID: -5794127223690673290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_51
+      rect:
+        serializedVersion: 2
+        x: 524
+        y: 261
+        width: 94
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12ad43236be2ae800800000000000000
+      internalID: 642377256914967073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_52
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 288
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e877a095997f0dd0800000000000000
+      internalID: -2517659983392835352
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_53
+      rect:
+        serializedVersion: 2
+        x: 675
+        y: 272
+        width: 59
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b046f00c0a3e61430800000000000000
+      internalID: 3753437619016393739
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_54
+      rect:
+        serializedVersion: 2
+        x: 782
+        y: 275
+        width: 101
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3be46792d93f1f40800000000000000
+      internalID: 5701339229920226111
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_55
+      rect:
+        serializedVersion: 2
+        x: 913
+        y: 274
+        width: 42
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1ed4607f4ba20710800000000000000
+      internalID: 1658075970502188571
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_56
+      rect:
+        serializedVersion: 2
+        x: 955
+        y: 274
+        width: 50
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cfbf5654c49c13f0800000000000000
+      internalID: -928703852161548348
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_57
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 140
+        width: 94
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 571491dff7b3a65e0800000000000000
+      internalID: -1915653270599548555
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_58
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 240
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c06fcfb6c20a188a0800000000000000
+      internalID: -6304581890691238388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_59
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 181
+        width: 11
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b0bfc070d816e010800000000000000
+      internalID: 1217688032775221429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_60
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 128
+        width: 95
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c2898802f1850a090800000000000000
+      internalID: -8025317645261170644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_61
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 139
+        width: 100
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e0f710dd6fbaf970800000000000000
+      internalID: 8789548101130514664
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_62
+      rect:
+        serializedVersion: 2
+        x: 363
+        y: 196
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 858419a0485168fe0800000000000000
+      internalID: -1187237794908387240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_63
+      rect:
+        serializedVersion: 2
+        x: 367
+        y: 198
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4c40241b1bb2d94e0800000000000000
+      internalID: -1973373019535309628
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_64
+      rect:
+        serializedVersion: 2
+        x: 375
+        y: 142
+        width: 122
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 068e283d1f701ae00800000000000000
+      internalID: 1054132522998491232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_65
+      rect:
+        serializedVersion: 2
+        x: 535
+        y: 145
+        width: 82
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 564c2636332671770800000000000000
+      internalID: 8581435587828040805
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_66
+      rect:
+        serializedVersion: 2
+        x: 668
+        y: 142
+        width: 70
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2547b3bc8a1e0dc90800000000000000
+      internalID: -7146964493556550574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_67
+      rect:
+        serializedVersion: 2
+        x: 769
+        y: 158
+        width: 109
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cb11a668694feba0800000000000000
+      internalID: -6057542261042766906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_68
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 140
+        width: 68
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 648890ac4d9679770800000000000000
+      internalID: 8617472774640339014
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_69
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 158
+        width: 12
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61f11482464d978a0800000000000000
+      internalID: -6306776276518494442
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_70
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 146
+        width: 12
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4cfa7ffd35d140490800000000000000
+      internalID: -7781062010112331836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_71
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 129
+        width: 14
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5b346ff494919c2d0800000000000000
+      internalID: -3258045052760996939
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_72
+      rect:
+        serializedVersion: 2
+        x: 10
+        y: 143
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d16847efc6d289d50800000000000000
+      internalID: 6744190388136085021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_73
+      rect:
+        serializedVersion: 2
+        x: 683
+        y: 136
+        width: 25
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a57743401cd357c40800000000000000
+      internalID: 5509377618366199642
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_74
+      rect:
+        serializedVersion: 2
+        x: 879
+        y: 95
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad0463dc1cdafa210800000000000000
+      internalID: 1346485861490245850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_75
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 87
+        width: 34
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69ccdc57e1f875a50800000000000000
+      internalID: 6509829147375553686
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_76
+      rect:
+        serializedVersion: 2
+        x: 17
+        y: 0
+        width: 76
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e46d90fda1cf32120800000000000000
+      internalID: 2388029419777807950
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_77
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 16
+        width: 40
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72177d4c79cbc5610800000000000000
+      internalID: 1611370126720332071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_78
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 17
+        width: 56
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 474ca49dbcf392c90800000000000000
+      internalID: -7194148784991189900
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_79
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 17
+        width: 90
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dadeb54c7271e5590800000000000000
+      internalID: -7683678454681965139
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_80
+      rect:
+        serializedVersion: 2
+        x: 529
+        y: 0
+        width: 95
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3863f0ae11ac6800800000000000000
+      internalID: 607037202709571644
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_81
+      rect:
+        serializedVersion: 2
+        x: 676
+        y: 0
+        width: 59
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 875460111ae0e72c0800000000000000
+      internalID: -4432088898347842184
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_82
+      rect:
+        serializedVersion: 2
+        x: 799
+        y: 0
+        width: 63
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57ae9356a5a4be130800000000000000
+      internalID: 3597050479491279477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_83
+      rect:
+        serializedVersion: 2
+        x: 916
+        y: 37
+        width: 107
+        height: 49
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86cc17c25995624a0800000000000000
+      internalID: -6618504105143710616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: StoragePlace_84
+      rect:
+        serializedVersion: 2
+        x: 671
+        y: 14
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b62887aa9bc82880800000000000000
+      internalID: -8635428420386806087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      StoragePlace_0: -6174581970296600388
+      StoragePlace_1: -3680121408824240802
+      StoragePlace_10: -2428887968595702499
+      StoragePlace_11: -825910215572338808
+      StoragePlace_12: 5094275762282361630
+      StoragePlace_13: -5629657386952072450
+      StoragePlace_14: -953872793917057177
+      StoragePlace_15: -6205056421193361084
+      StoragePlace_16: 7877994975514404909
+      StoragePlace_17: 2354099325254453389
+      StoragePlace_18: -4400407554285490208
+      StoragePlace_19: -1056296758444405156
+      StoragePlace_2: -5873046593360967262
+      StoragePlace_20: -3205005748156949908
+      StoragePlace_21: -8834601493818764354
+      StoragePlace_22: 2466401361680132097
+      StoragePlace_23: -3831100336714062175
+      StoragePlace_24: -4116207666076459689
+      StoragePlace_25: -8235235290131897742
+      StoragePlace_26: -2304816133123445305
+      StoragePlace_27: -5088728416758999291
+      StoragePlace_28: 499193187240113883
+      StoragePlace_29: -8780061797896295614
+      StoragePlace_3: 1779535599459127258
+      StoragePlace_30: 1385771315141951269
+      StoragePlace_31: 6380489260331178366
+      StoragePlace_32: -7728638434855241547
+      StoragePlace_33: 811594926285617245
+      StoragePlace_34: -3873188691401323642
+      StoragePlace_35: -1386637906381533436
+      StoragePlace_36: -1101210030080462988
+      StoragePlace_37: 5219926848118552070
+      StoragePlace_38: -4598480329927092133
+      StoragePlace_39: 3136204679822992278
+      StoragePlace_4: 5752397106055441156
+      StoragePlace_40: -2404323116054542139
+      StoragePlace_41: -7907159392745840807
+      StoragePlace_42: 774342369516427761
+      StoragePlace_43: -5338447025842949767
+      StoragePlace_44: -6976933595695593696
+      StoragePlace_45: 1816168643417709848
+      StoragePlace_46: 1717590183199172274
+      StoragePlace_47: 8604320585199422865
+      StoragePlace_48: 7434258967526057066
+      StoragePlace_49: 479508475600798059
+      StoragePlace_5: 7323984371084952295
+      StoragePlace_50: -5794127223690673290
+      StoragePlace_51: 642377256914967073
+      StoragePlace_52: -2517659983392835352
+      StoragePlace_53: 3753437619016393739
+      StoragePlace_54: 5701339229920226111
+      StoragePlace_55: 1658075970502188571
+      StoragePlace_56: -928703852161548348
+      StoragePlace_57: -1915653270599548555
+      StoragePlace_58: -6304581890691238388
+      StoragePlace_59: 1217688032775221429
+      StoragePlace_6: -6470370422421727199
+      StoragePlace_60: -8025317645261170644
+      StoragePlace_61: 8789548101130514664
+      StoragePlace_62: -1187237794908387240
+      StoragePlace_63: -1973373019535309628
+      StoragePlace_64: 1054132522998491232
+      StoragePlace_65: 8581435587828040805
+      StoragePlace_66: -7146964493556550574
+      StoragePlace_67: -6057542261042766906
+      StoragePlace_68: 8617472774640339014
+      StoragePlace_69: -6306776276518494442
+      StoragePlace_7: -1024230737976031692
+      StoragePlace_70: -7781062010112331836
+      StoragePlace_71: -3258045052760996939
+      StoragePlace_72: 6744190388136085021
+      StoragePlace_73: 5509377618366199642
+      StoragePlace_74: 1346485861490245850
+      StoragePlace_75: 6509829147375553686
+      StoragePlace_76: 2388029419777807950
+      StoragePlace_77: 1611370126720332071
+      StoragePlace_78: -7194148784991189900
+      StoragePlace_79: -7683678454681965139
+      StoragePlace_8: -8671474084745214753
+      StoragePlace_80: 607037202709571644
+      StoragePlace_81: -4432088898347842184
+      StoragePlace_82: 3597050479491279477
+      StoragePlace_83: -6618504105143710616
+      StoragePlace_84: -8635428420386806087
+      StoragePlace_9: 2246545741014584418
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

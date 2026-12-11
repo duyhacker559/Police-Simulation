@@ -1,0 +1,2080 @@
+fileFormatVersion: 2
+guid: d0d39d4049fc6aa48aee9c7e8cefdeb6
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5159538686922767073
+    second: Hotel_0
+  - first:
+      213: -7743440821625544694
+    second: Hotel_1
+  - first:
+      213: 3629434071520791815
+    second: Hotel_2
+  - first:
+      213: -878606032494377762
+    second: Hotel_3
+  - first:
+      213: 4156846362041992174
+    second: Hotel_4
+  - first:
+      213: 2229997111727895705
+    second: Hotel_5
+  - first:
+      213: -2139712056945607645
+    second: Hotel_6
+  - first:
+      213: -4245006101983214114
+    second: Hotel_7
+  - first:
+      213: 2865633751206539280
+    second: Hotel_8
+  - first:
+      213: -7141196246000005536
+    second: Hotel_9
+  - first:
+      213: -1759979611406537313
+    second: Hotel_10
+  - first:
+      213: 9042050712424830736
+    second: Hotel_11
+  - first:
+      213: -4330379560946791888
+    second: Hotel_12
+  - first:
+      213: -2420284570334868759
+    second: Hotel_13
+  - first:
+      213: 2498435392812871135
+    second: Hotel_14
+  - first:
+      213: 1202790206512494287
+    second: Hotel_15
+  - first:
+      213: 8859574627631356935
+    second: Hotel_16
+  - first:
+      213: -7485981169663852131
+    second: Hotel_17
+  - first:
+      213: 3260161519332289557
+    second: Hotel_18
+  - first:
+      213: -6908081811730711346
+    second: Hotel_19
+  - first:
+      213: -4305923648333471332
+    second: Hotel_20
+  - first:
+      213: 8997015302825711047
+    second: Hotel_21
+  - first:
+      213: 2441278012683619440
+    second: Hotel_22
+  - first:
+      213: 2441655805263894392
+    second: Hotel_23
+  - first:
+      213: 6839818634714845538
+    second: Hotel_24
+  - first:
+      213: 8411146141120027466
+    second: Hotel_25
+  - first:
+      213: 5741402559473829300
+    second: Hotel_26
+  - first:
+      213: 3841610588077487608
+    second: Hotel_27
+  - first:
+      213: 4388952694308562285
+    second: Hotel_28
+  - first:
+      213: 932371164259227322
+    second: Hotel_29
+  - first:
+      213: -1428957902247680745
+    second: Hotel_30
+  - first:
+      213: -3042466013784213166
+    second: Hotel_31
+  - first:
+      213: -3387147093794553288
+    second: Hotel_32
+  - first:
+      213: -6535659325177143532
+    second: Hotel_33
+  - first:
+      213: 7884723922903233786
+    second: Hotel_34
+  - first:
+      213: 7876086659122799383
+    second: Hotel_35
+  - first:
+      213: -4566934809001977789
+    second: Hotel_36
+  - first:
+      213: 827900526465948758
+    second: Hotel_37
+  - first:
+      213: -1980933954839395345
+    second: Hotel_38
+  - first:
+      213: 551850827253587507
+    second: Hotel_39
+  - first:
+      213: -7624941448656080919
+    second: Hotel_40
+  - first:
+      213: 2105415437347935766
+    second: Hotel_41
+  - first:
+      213: 1862627024452166808
+    second: Hotel_42
+  - first:
+      213: 9061942482922171792
+    second: Hotel_43
+  - first:
+      213: 894362072950639595
+    second: Hotel_44
+  - first:
+      213: 2645135335425789330
+    second: Hotel_45
+  - first:
+      213: -7563645543848262548
+    second: Hotel_46
+  - first:
+      213: 7352431079866918269
+    second: Hotel_47
+  - first:
+      213: -3963377095803041859
+    second: Hotel_48
+  - first:
+      213: 3891751097736424883
+    second: Hotel_49
+  - first:
+      213: -5683659392927694829
+    second: Hotel_50
+  - first:
+      213: -1038420920692940561
+    second: Hotel_51
+  - first:
+      213: -5356889958318668155
+    second: Hotel_52
+  - first:
+      213: -1065344893986856054
+    second: Hotel_53
+  - first:
+      213: -7495075770992490791
+    second: Hotel_54
+  - first:
+      213: -1513309681307884912
+    second: Hotel_55
+  - first:
+      213: 7680388615128409667
+    second: Hotel_56
+  - first:
+      213: 2768816032059319090
+    second: Hotel_57
+  - first:
+      213: 5342512016295427619
+    second: Hotel_58
+  - first:
+      213: -1668234685437415354
+    second: Hotel_59
+  - first:
+      213: 3078675559831593836
+    second: Hotel_60
+  - first:
+      213: 2490157887927047363
+    second: Hotel_61
+  - first:
+      213: -6997297670244700119
+    second: Hotel_62
+  - first:
+      213: -1777460736483311996
+    second: Hotel_63
+  - first:
+      213: -3555740387969937092
+    second: Hotel_64
+  - first:
+      213: -6465469416661754241
+    second: Hotel_65
+  - first:
+      213: 4325616089102220100
+    second: Hotel_66
+  - first:
+      213: -8361282051384449138
+    second: Hotel_67
+  - first:
+      213: -1029927083756847584
+    second: Hotel_68
+  - first:
+      213: 1614920012390788241
+    second: Hotel_69
+  - first:
+      213: 8106382125802139719
+    second: Hotel_70
+  - first:
+      213: 585898503489894392
+    second: Hotel_71
+  - first:
+      213: 8443397392238384667
+    second: Hotel_72
+  - first:
+      213: -223082345615040987
+    second: Hotel_73
+  - first:
+      213: 1462570241139248448
+    second: Hotel_74
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Hotel_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 896
+        width: 121
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f15451196e2a568b0800000000000000
+      internalID: -5159538686922767073
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_1
+      rect:
+        serializedVersion: 2
+        x: 57
+        y: 1011
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0020c76995c98490800000000000000
+      internalID: -7743440821625544694
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_2
+      rect:
+        serializedVersion: 2
+        x: 139
+        y: 909
+        width: 117
+        height: 115
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70d42b8fe075e5230800000000000000
+      internalID: 3629434071520791815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_3
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 896
+        width: 109
+        height: 128
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed448afe7709ec3f0800000000000000
+      internalID: -878606032494377762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_4
+      rect:
+        serializedVersion: 2
+        x: 652
+        y: 904
+        width: 105
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee3436b0eb510b930800000000000000
+      internalID: 4156846362041992174
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_5
+      rect:
+        serializedVersion: 2
+        x: 767
+        y: 916
+        width: 113
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99430bede8a82fe10800000000000000
+      internalID: 2229997111727895705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_6
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 925
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32cf22c88373e42e0800000000000000
+      internalID: -2139712056945607645
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_7
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 897
+        width: 115
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ed5cce5f075b615c0800000000000000
+      internalID: -4245006101983214114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_8
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 910
+        width: 53
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0103905c6b6c4c720800000000000000
+      internalID: 2865633751206539280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_9
+      rect:
+        serializedVersion: 2
+        x: 905
+        y: 932
+        width: 110
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06e01d599df55ec90800000000000000
+      internalID: -7141196246000005536
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 781
+        width: 120
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9dee224edb4397e0800000000000000
+      internalID: -1759979611406537313
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_11
+      rect:
+        serializedVersion: 2
+        x: 166
+        y: 780
+        width: 63
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01756235731db7d70800000000000000
+      internalID: 9042050712424830736
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_12
+      rect:
+        serializedVersion: 2
+        x: 258
+        y: 757
+        width: 117
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03a872f8bb667e3c0800000000000000
+      internalID: -4330379560946791888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_13
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 794
+        width: 92
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9eac4d9a10c696ed0800000000000000
+      internalID: -2420284570334868759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_14
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 780
+        width: 57
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fddefd2a0c93ca220800000000000000
+      internalID: 2498435392812871135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_15
+      rect:
+        serializedVersion: 2
+        x: 649
+        y: 795
+        width: 111
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc6fe76f15b21b010800000000000000
+      internalID: 1202790206512494287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_16
+      rect:
+        serializedVersion: 2
+        x: 781
+        y: 796
+        width: 100
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70cd70d0f2883fa70800000000000000
+      internalID: 8859574627631356935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_17
+      rect:
+        serializedVersion: 2
+        x: 918
+        y: 777
+        width: 84
+        height: 109
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d914ce2e9c37c1890800000000000000
+      internalID: -7485981169663852131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_18
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 643
+        width: 120
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 51ce236f0ab6e3d20800000000000000
+      internalID: 3260161519332289557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_19
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 688
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecc347c51309120a0800000000000000
+      internalID: -6908081811730711346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_20
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 652
+        width: 119
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c91212f61494e34c0800000000000000
+      internalID: -4305923648333471332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_21
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 652
+        width: 86
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c51eabefb1dbdc70800000000000000
+      internalID: 8997015302825711047
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_22
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 653
+        width: 51
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07c8af70b6921e120800000000000000
+      internalID: 2441278012683619440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_23
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 647
+        width: 99
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8775688b40182e120800000000000000
+      internalID: 2441655805263894392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_24
+      rect:
+        serializedVersion: 2
+        x: 685
+        y: 650
+        width: 40
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26196423fcaebee50800000000000000
+      internalID: 6839818634714845538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_25
+      rect:
+        serializedVersion: 2
+        x: 808
+        y: 648
+        width: 49
+        height: 109
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4b5b57e9d46ab470800000000000000
+      internalID: 8411146141120027466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_26
+      rect:
+        serializedVersion: 2
+        x: 926
+        y: 652
+        width: 68
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b5c4f5653f8daf40800000000000000
+      internalID: 5741402559473829300
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_27
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 496
+        width: 119
+        height: 148
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f5fcb3e974205530800000000000000
+      internalID: 3841610588077487608
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_28
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 504
+        width: 92
+        height: 124
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d656148c831b8ec30800000000000000
+      internalID: 4388952694308562285
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_29
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 524
+        width: 69
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab61d7c42a270fc00800000000000000
+      internalID: 932371164259227322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_30
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 519
+        width: 84
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7152a8ddb525b2ce0800000000000000
+      internalID: -1428957902247680745
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_31
+      rect:
+        serializedVersion: 2
+        x: 524
+        y: 518
+        width: 104
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2597137b74df6c5d0800000000000000
+      internalID: -3042466013784213166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_32
+      rect:
+        serializedVersion: 2
+        x: 669
+        y: 527
+        width: 72
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 83201600aaf6ef0d0800000000000000
+      internalID: -3387147093794553288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_33
+      rect:
+        serializedVersion: 2
+        x: 793
+        y: 528
+        width: 79
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41fd8dd987cac45a0800000000000000
+      internalID: -6535659325177143532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_34
+      rect:
+        serializedVersion: 2
+        x: 916
+        y: 522
+        width: 88
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af4fba002aa2c6d60800000000000000
+      internalID: 7884723922903233786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_35
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 503
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7132531561b7d4d60800000000000000
+      internalID: 7876086659122799383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_36
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 402
+        width: 136
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3481215ecfcfe90c0800000000000000
+      internalID: -4566934809001977789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_37
+      rect:
+        serializedVersion: 2
+        x: 121
+        y: 448
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 65c9c55742b4d7b00800000000000000
+      internalID: 827900526465948758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_38
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 385
+        width: 88
+        height: 117
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe3c942401f4284e0800000000000000
+      internalID: -1980933954839395345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_39
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 390
+        width: 94
+        height: 111
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33e947f476198a700800000000000000
+      internalID: 551850827253587507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_40
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 398
+        width: 48
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9efa3bfa624ce2690800000000000000
+      internalID: -7624941448656080919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_41
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 402
+        width: 80
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6165fbf6f20f73d10800000000000000
+      internalID: 2105415437347935766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_42
+      rect:
+        serializedVersion: 2
+        x: 669
+        y: 404
+        width: 71
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 894a38df86169d910800000000000000
+      internalID: 1862627024452166808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_43
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 419
+        width: 105
+        height: 51
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09de89d0dac72cd70800000000000000
+      internalID: 9061942482922171792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_44
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 394
+        width: 69
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: beb0eca1199696c00800000000000000
+      internalID: 894362072950639595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_45
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 235
+        width: 100
+        height: 119
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29d43e2b29865b420800000000000000
+      internalID: 2645135335425789330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_46
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 268
+        width: 110
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6445f7a378880790800000000000000
+      internalID: -7563645543848262548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_47
+      rect:
+        serializedVersion: 2
+        x: 261
+        y: 262
+        width: 115
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d75620fbc15190660800000000000000
+      internalID: 7352431079866918269
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_48
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 266
+        width: 64
+        height: 105
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db78dbdb7814ff8c0800000000000000
+      internalID: -3963377095803041859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_49
+      rect:
+        serializedVersion: 2
+        x: 543
+        y: 266
+        width: 66
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3bde0d60107420630800000000000000
+      internalID: 3891751097736424883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_50
+      rect:
+        serializedVersion: 2
+        x: 662
+        y: 270
+        width: 84
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3108b3c35e59f11b0800000000000000
+      internalID: -5683659392927694829
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_51
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 274
+        width: 112
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe063c6aca9c691f0800000000000000
+      internalID: -1038420920692940561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_52
+      rect:
+        serializedVersion: 2
+        x: 913
+        y: 263
+        width: 101
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5860f8507f088a5b0800000000000000
+      internalID: -5356889958318668155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_53
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 228
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8323ae96722731f0800000000000000
+      internalID: -1065344893986856054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_54
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 136
+        width: 117
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d60b510c442cf790800000000000000
+      internalID: -7495075770992490791
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_55
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 140
+        width: 89
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 092eb7adcd4affae0800000000000000
+      internalID: -1513309681307884912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_56
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 141
+        width: 105
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 346eea5c0c8369a60800000000000000
+      internalID: 7680388615128409667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_57
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 144
+        width: 101
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2336d47e28fcc6620800000000000000
+      internalID: 2768816032059319090
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_58
+      rect:
+        serializedVersion: 2
+        x: 915
+        y: 147
+        width: 50
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32e7b8b7f5a642a40800000000000000
+      internalID: 5342512016295427619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_59
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 147
+        width: 82
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 640748c646d39d8e0800000000000000
+      internalID: -1668234685437415354
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_60
+      rect:
+        serializedVersion: 2
+        x: 652
+        y: 144
+        width: 98
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6360723c17a9ba20800000000000000
+      internalID: 3078675559831593836
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_61
+      rect:
+        serializedVersion: 2
+        x: 777
+        y: 150
+        width: 109
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c45788d761de8220800000000000000
+      internalID: 2490157887927047363
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_62
+      rect:
+        serializedVersion: 2
+        x: 964
+        y: 135
+        width: 59
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 920756997da94ee90800000000000000
+      internalID: -6997297670244700119
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_63
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 128
+        height: 118
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48e35b7a0e03557e0800000000000000
+      internalID: -1777460736483311996
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_64
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 105
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c31da8dc4f877aec0800000000000000
+      internalID: -3555740387969937092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_65
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 106
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7e59b132d90646a0800000000000000
+      internalID: -6465469416661754241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_66
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 12
+        width: 73
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44bf6a93aeca70c30800000000000000
+      internalID: 4325616089102220100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_67
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 110
+        width: 11
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e8761643642c6fb80800000000000000
+      internalID: -8361282051384449138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_68
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 12
+        width: 86
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02e7e1c26c6f4b1f0800000000000000
+      internalID: -1029927083756847584
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_69
+      rect:
+        serializedVersion: 2
+        x: 542
+        y: 0
+        width: 76
+        height: 116
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 19ce83fe139596610800000000000000
+      internalID: 1614920012390788241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_70
+      rect:
+        serializedVersion: 2
+        x: 879
+        y: 95
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 740330e0897af7070800000000000000
+      internalID: 8106382125802139719
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_71
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 12
+        width: 75
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f7b2fea597812800800000000000000
+      internalID: 585898503489894392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_72
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 0
+        width: 108
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1614d57139fc2570800000000000000
+      internalID: 8443397392238384667
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_73
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 0
+        width: 50
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 52e54f1e9c377ecf0800000000000000
+      internalID: -223082345615040987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Hotel_74
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 18
+        width: 42
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04d8922a2e71c4410800000000000000
+      internalID: 1462570241139248448
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Hotel_0: -5159538686922767073
+      Hotel_1: -7743440821625544694
+      Hotel_10: -1759979611406537313
+      Hotel_11: 9042050712424830736
+      Hotel_12: -4330379560946791888
+      Hotel_13: -2420284570334868759
+      Hotel_14: 2498435392812871135
+      Hotel_15: 1202790206512494287
+      Hotel_16: 8859574627631356935
+      Hotel_17: -7485981169663852131
+      Hotel_18: 3260161519332289557
+      Hotel_19: -6908081811730711346
+      Hotel_2: 3629434071520791815
+      Hotel_20: -4305923648333471332
+      Hotel_21: 8997015302825711047
+      Hotel_22: 2441278012683619440
+      Hotel_23: 2441655805263894392
+      Hotel_24: 6839818634714845538
+      Hotel_25: 8411146141120027466
+      Hotel_26: 5741402559473829300
+      Hotel_27: 3841610588077487608
+      Hotel_28: 4388952694308562285
+      Hotel_29: 932371164259227322
+      Hotel_3: -878606032494377762
+      Hotel_30: -1428957902247680745
+      Hotel_31: -3042466013784213166
+      Hotel_32: -3387147093794553288
+      Hotel_33: -6535659325177143532
+      Hotel_34: 7884723922903233786
+      Hotel_35: 7876086659122799383
+      Hotel_36: -4566934809001977789
+      Hotel_37: 827900526465948758
+      Hotel_38: -1980933954839395345
+      Hotel_39: 551850827253587507
+      Hotel_4: 4156846362041992174
+      Hotel_40: -7624941448656080919
+      Hotel_41: 2105415437347935766
+      Hotel_42: 1862627024452166808
+      Hotel_43: 9061942482922171792
+      Hotel_44: 894362072950639595
+      Hotel_45: 2645135335425789330
+      Hotel_46: -7563645543848262548
+      Hotel_47: 7352431079866918269
+      Hotel_48: -3963377095803041859
+      Hotel_49: 3891751097736424883
+      Hotel_5: 2229997111727895705
+      Hotel_50: -5683659392927694829
+      Hotel_51: -1038420920692940561
+      Hotel_52: -5356889958318668155
+      Hotel_53: -1065344893986856054
+      Hotel_54: -7495075770992490791
+      Hotel_55: -1513309681307884912
+      Hotel_56: 7680388615128409667
+      Hotel_57: 2768816032059319090
+      Hotel_58: 5342512016295427619
+      Hotel_59: -1668234685437415354
+      Hotel_6: -2139712056945607645
+      Hotel_60: 3078675559831593836
+      Hotel_61: 2490157887927047363
+      Hotel_62: -6997297670244700119
+      Hotel_63: -1777460736483311996
+      Hotel_64: -3555740387969937092
+      Hotel_65: -6465469416661754241
+      Hotel_66: 4325616089102220100
+      Hotel_67: -8361282051384449138
+      Hotel_68: -1029927083756847584
+      Hotel_69: 1614920012390788241
+      Hotel_7: -4245006101983214114
+      Hotel_70: 8106382125802139719
+      Hotel_71: 585898503489894392
+      Hotel_72: 8443397392238384667
+      Hotel_73: -223082345615040987
+      Hotel_74: 1462570241139248448
+      Hotel_8: 2865633751206539280
+      Hotel_9: -7141196246000005536
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

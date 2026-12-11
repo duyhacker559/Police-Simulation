@@ -1,0 +1,2288 @@
+fileFormatVersion: 2
+guid: 8cee02fc1a7b046449b16e06f30383d0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -881209447595267150
+    second: Fastfood_0
+  - first:
+      213: 7605106385822835548
+    second: Fastfood_1
+  - first:
+      213: 4951910850707236730
+    second: Fastfood_2
+  - first:
+      213: 5300918099962203591
+    second: Fastfood_3
+  - first:
+      213: 6720467232389141103
+    second: Fastfood_4
+  - first:
+      213: -3195737935203015240
+    second: Fastfood_5
+  - first:
+      213: 4457246381902559957
+    second: Fastfood_6
+  - first:
+      213: 1279374294739104327
+    second: Fastfood_7
+  - first:
+      213: -2907281924924241749
+    second: Fastfood_8
+  - first:
+      213: 6569133041851600808
+    second: Fastfood_9
+  - first:
+      213: -757883406619932763
+    second: Fastfood_10
+  - first:
+      213: -5136469530189909199
+    second: Fastfood_11
+  - first:
+      213: -3833625535469227913
+    second: Fastfood_12
+  - first:
+      213: 3226596231485465488
+    second: Fastfood_13
+  - first:
+      213: 2463037252818267905
+    second: Fastfood_14
+  - first:
+      213: -4550414699353404532
+    second: Fastfood_15
+  - first:
+      213: 3573720976913876556
+    second: Fastfood_16
+  - first:
+      213: 1214924293283537505
+    second: Fastfood_17
+  - first:
+      213: 248470823915552847
+    second: Fastfood_18
+  - first:
+      213: -5045615423349551671
+    second: Fastfood_19
+  - first:
+      213: -5984125157983303892
+    second: Fastfood_20
+  - first:
+      213: -1866727586366926282
+    second: Fastfood_21
+  - first:
+      213: -9070038145155591116
+    second: Fastfood_22
+  - first:
+      213: -7200366771641432453
+    second: Fastfood_23
+  - first:
+      213: -4448726508272804743
+    second: Fastfood_24
+  - first:
+      213: -6698145689149276475
+    second: Fastfood_25
+  - first:
+      213: -2480833425554289936
+    second: Fastfood_26
+  - first:
+      213: -6462770873908134895
+    second: Fastfood_27
+  - first:
+      213: 5964405146309703868
+    second: Fastfood_28
+  - first:
+      213: -3689416080725697678
+    second: Fastfood_29
+  - first:
+      213: -3244884052169088325
+    second: Fastfood_30
+  - first:
+      213: -5123398617027444494
+    second: Fastfood_31
+  - first:
+      213: 2672248653188966734
+    second: Fastfood_32
+  - first:
+      213: -5665391352155179513
+    second: Fastfood_33
+  - first:
+      213: 4648813746731076619
+    second: Fastfood_34
+  - first:
+      213: -3798950350144450538
+    second: Fastfood_35
+  - first:
+      213: -2038064451975960158
+    second: Fastfood_36
+  - first:
+      213: 2578089580474668568
+    second: Fastfood_37
+  - first:
+      213: -4622317166512628235
+    second: Fastfood_38
+  - first:
+      213: 5396466992637603219
+    second: Fastfood_39
+  - first:
+      213: -626587115016290783
+    second: Fastfood_40
+  - first:
+      213: 771300675637499845
+    second: Fastfood_41
+  - first:
+      213: 777933286761761193
+    second: Fastfood_42
+  - first:
+      213: 5074632104112441017
+    second: Fastfood_43
+  - first:
+      213: 385316245599083646
+    second: Fastfood_44
+  - first:
+      213: 8511800611292370399
+    second: Fastfood_45
+  - first:
+      213: 6088442412965286866
+    second: Fastfood_46
+  - first:
+      213: -4711355743660700056
+    second: Fastfood_47
+  - first:
+      213: 1778033835584156666
+    second: Fastfood_48
+  - first:
+      213: -4392265444985730149
+    second: Fastfood_49
+  - first:
+      213: 3103863578074433435
+    second: Fastfood_50
+  - first:
+      213: -7172163250995656518
+    second: Fastfood_51
+  - first:
+      213: 3755070036970706007
+    second: Fastfood_52
+  - first:
+      213: -4608036806483073837
+    second: Fastfood_53
+  - first:
+      213: 1720522121402835099
+    second: Fastfood_54
+  - first:
+      213: -1403990798518618025
+    second: Fastfood_55
+  - first:
+      213: 946214264701626366
+    second: Fastfood_56
+  - first:
+      213: 1135039313603985803
+    second: Fastfood_57
+  - first:
+      213: -4167310287501770323
+    second: Fastfood_58
+  - first:
+      213: -1071200905132790612
+    second: Fastfood_59
+  - first:
+      213: 2817035882776254428
+    second: Fastfood_60
+  - first:
+      213: -414932738406088459
+    second: Fastfood_61
+  - first:
+      213: 7687882209082165112
+    second: Fastfood_62
+  - first:
+      213: 6939859031528396522
+    second: Fastfood_63
+  - first:
+      213: 2917557026445027784
+    second: Fastfood_64
+  - first:
+      213: -2116859817119512127
+    second: Fastfood_65
+  - first:
+      213: 3436498185541470274
+    second: Fastfood_66
+  - first:
+      213: 5800139709784068787
+    second: Fastfood_67
+  - first:
+      213: -8202160767233465282
+    second: Fastfood_68
+  - first:
+      213: -6515400136089554979
+    second: Fastfood_69
+  - first:
+      213: 2807535397690008305
+    second: Fastfood_70
+  - first:
+      213: 4192954392006581913
+    second: Fastfood_71
+  - first:
+      213: -1111748243303316970
+    second: Fastfood_72
+  - first:
+      213: 6981431033831242378
+    second: Fastfood_73
+  - first:
+      213: 4291314050350392407
+    second: Fastfood_74
+  - first:
+      213: -2972541400287352444
+    second: Fastfood_75
+  - first:
+      213: -2315228048705731057
+    second: Fastfood_76
+  - first:
+      213: -411034147091665656
+    second: Fastfood_77
+  - first:
+      213: 1789693781939427055
+    second: Fastfood_78
+  - first:
+      213: 2455835517088383398
+    second: Fastfood_79
+  - first:
+      213: 4822548560516306245
+    second: Fastfood_80
+  - first:
+      213: -7455231000872187370
+    second: Fastfood_81
+  - first:
+      213: 1016178512693691075
+    second: Fastfood_82
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Fastfood_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 896
+        width: 117
+        height: 109
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2bbad5f1da055c3f0800000000000000
+      internalID: -881209447595267150
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_1
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 902
+        width: 17
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c53660ed6f3ca8960800000000000000
+      internalID: 7605106385822835548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_2
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 927
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a77aecfaea8b8b440800000000000000
+      internalID: 4951910850707236730
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_3
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 909
+        width: 47
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7cd8fab2de4a09940800000000000000
+      internalID: 5300918099962203591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_4
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 910
+        width: 91
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f62153f5755e34d50800000000000000
+      internalID: 6720467232389141103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_5
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 913
+        width: 99
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b5ebf8974576a3d0800000000000000
+      internalID: -3195737935203015240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_6
+      rect:
+        serializedVersion: 2
+        x: 538
+        y: 915
+        width: 76
+        height: 109
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5da72b508f15bdd30800000000000000
+      internalID: 4457246381902559957
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_7
+      rect:
+        serializedVersion: 2
+        x: 674
+        y: 910
+        width: 60
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 742b0b4842041c110800000000000000
+      internalID: 1279374294739104327
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_8
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 909
+        width: 72
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba80af22e7247a7d0800000000000000
+      internalID: -2907281924924241749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_9
+      rect:
+        serializedVersion: 2
+        x: 919
+        y: 920
+        width: 81
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8af88d162bf3a2b50800000000000000
+      internalID: 6569133041851600808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_10
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 895
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a7814f9e057b75f0800000000000000
+      internalID: -757883406619932763
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_11
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 899
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 133b96d2d2897b8b0800000000000000
+      internalID: -5136469530189909199
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_12
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 889
+        width: 9
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7707d7c03e93ccac0800000000000000
+      internalID: -3833625535469227913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 821
+        width: 27
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0932e436d2c27cc20800000000000000
+      internalID: 3226596231485465488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_14
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 776
+        width: 133
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 10f69cae4577e2220800000000000000
+      internalID: 2463037252818267905
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_15
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 781
+        width: 105
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8b0358a0fda9d0c0800000000000000
+      internalID: -4550414699353404532
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_16
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 790
+        width: 48
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c46405b4b48689130800000000000000
+      internalID: 3573720976913876556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_17
+      rect:
+        serializedVersion: 2
+        x: 419
+        y: 787
+        width: 55
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 162682235374cd010800000000000000
+      internalID: 1214924293283537505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_18
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 786
+        width: 67
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f40098cd5eeb27300800000000000000
+      internalID: 248470823915552847
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_19
+      rect:
+        serializedVersion: 2
+        x: 654
+        y: 796
+        width: 99
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9cd840a518f5af9b0800000000000000
+      internalID: -5045615423349551671
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_20
+      rect:
+        serializedVersion: 2
+        x: 801
+        y: 781
+        width: 64
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c274de2cfdd14fca0800000000000000
+      internalID: -5984125157983303892
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_21
+      rect:
+        serializedVersion: 2
+        x: 908
+        y: 808
+        width: 98
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6325d2a862d0816e0800000000000000
+      internalID: -1866727586366926282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_22
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 653
+        width: 63
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43412c2bc50c02280800000000000000
+      internalID: -9070038145155591116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_23
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 659
+        width: 104
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7649c30298231c90800000000000000
+      internalID: -7200366771641432453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_24
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 685
+        width: 104
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97c1983afc2f242c0800000000000000
+      internalID: -4448726508272804743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_25
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 658
+        width: 105
+        height: 78
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ce7178ebf76b03a0800000000000000
+      internalID: -6698145689149276475
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_26
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 673
+        width: 41
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0facbeab42f429dd0800000000000000
+      internalID: -2480833425554289936
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_27
+      rect:
+        serializedVersion: 2
+        x: 569
+        y: 668
+        width: 55
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 11cf6f3a120af46a0800000000000000
+      internalID: -6462770873908134895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_28
+      rect:
+        serializedVersion: 2
+        x: 682
+        y: 663
+        width: 44
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb83d4a31e2d5c250800000000000000
+      internalID: 5964405146309703868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_29
+      rect:
+        serializedVersion: 2
+        x: 805
+        y: 659
+        width: 55
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27b1bb73f9f8cccc0800000000000000
+      internalID: -3689416080725697678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_30
+      rect:
+        serializedVersion: 2
+        x: 917
+        y: 667
+        width: 87
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb2a12d852bd7f2d0800000000000000
+      internalID: -3244884052169088325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_31
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 532
+        width: 120
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f00a5d4a1806e8b0800000000000000
+      internalID: -5123398617027444494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_32
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 529
+        width: 89
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e4928dcedfbb51520800000000000000
+      internalID: 2672248653188966734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_33
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 537
+        width: 102
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 706783de49c7061b0800000000000000
+      internalID: -5665391352155179513
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_34
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 539
+        width: 112
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0ccbd0e877e38040800000000000000
+      internalID: 4648813746731076619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_35
+      rect:
+        serializedVersion: 2
+        x: 550
+        y: 531
+        width: 52
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6105b44c8ca674bc0800000000000000
+      internalID: -3798950350144450538
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_36
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 533
+        width: 97
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a92f96dd2757b3e0800000000000000
+      internalID: -2038064451975960158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_37
+      rect:
+        serializedVersion: 2
+        x: 785
+        y: 539
+        width: 95
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 816145b60d637c320800000000000000
+      internalID: 2578089580474668568
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_38
+      rect:
+        serializedVersion: 2
+        x: 929
+        y: 542
+        width: 61
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5fd13d2f60b3adfb0800000000000000
+      internalID: -4622317166512628235
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_39
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 398
+        width: 105
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39de84a532a14ea40800000000000000
+      internalID: 5396466992637603219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_40
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 421
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12efd94b65aed47f0800000000000000
+      internalID: -626587115016290783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_41
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 397
+        width: 60
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c75462c0e534ba00800000000000000
+      internalID: 771300675637499845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_42
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 404
+        width: 60
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a90360e336cbca00800000000000000
+      internalID: 777933286761761193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_43
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 400
+        width: 64
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b64a6b1307bc6640800000000000000
+      internalID: 5074632104112441017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_44
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 406
+        width: 88
+        height: 78
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7cde19751be85500800000000000000
+      internalID: 385316245599083646
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_45
+      rect:
+        serializedVersion: 2
+        x: 674
+        y: 397
+        width: 60
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd5d80bfe8dff1670800000000000000
+      internalID: 8511800611292370399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_46
+      rect:
+        serializedVersion: 2
+        x: 794
+        y: 411
+        width: 76
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d3d73cdd1e7e7450800000000000000
+      internalID: 6088442412965286866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_47
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 412
+        width: 73
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86e8b98b9e6ed9eb0800000000000000
+      internalID: -4711355743660700056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 384
+        width: 28
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: af37e906a58dca810800000000000000
+      internalID: 1778033835584156666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_49
+      rect:
+        serializedVersion: 2
+        x: 9
+        y: 388
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9b076859d98b03c0800000000000000
+      internalID: -4392265444985730149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_50
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 252
+        width: 124
+        height: 121
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b974662ba73231b20800000000000000
+      internalID: 3103863578074433435
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_51
+      rect:
+        serializedVersion: 2
+        x: 144
+        y: 280
+        width: 97
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab80b41e58b577c90800000000000000
+      internalID: -7172163250995656518
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_52
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 269
+        width: 85
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7541a5cad40bc1430800000000000000
+      internalID: 3755070036970706007
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_53
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 273
+        width: 99
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d4a6ad50f6fc00c0800000000000000
+      internalID: -4608036806483073837
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_54
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 278
+        width: 96
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b90ea62f0c580e710800000000000000
+      internalID: 1720522121402835099
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_55
+      rect:
+        serializedVersion: 2
+        x: 655
+        y: 269
+        width: 89
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7587162bec5048ce0800000000000000
+      internalID: -1403990798518618025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_56
+      rect:
+        serializedVersion: 2
+        x: 786
+        y: 273
+        width: 92
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef7a2f84cd0a12d00800000000000000
+      internalID: 946214264701626366
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_57
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 275
+        width: 96
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b810875fd3870cf00800000000000000
+      internalID: 1135039313603985803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_58
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 138
+        width: 105
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da140a47f5dba26c0800000000000000
+      internalID: -4167310287501770323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_59
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 200
+        width: 15
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cacab76c3745221f0800000000000000
+      internalID: -1071200905132790612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_60
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 201
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd75868c53f181720800000000000000
+      internalID: 2817035882776254428
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_61
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 206
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f000a17fdcdd3af0800000000000000
+      internalID: -414932738406088459
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_62
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 140
+        width: 89
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87743631328d0ba60800000000000000
+      internalID: 7687882209082165112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_63
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 140
+        width: 101
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae6598d25055f4060800000000000000
+      internalID: 6939859031528396522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_64
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 142
+        width: 88
+        height: 86
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c9633d58ae3d7820800000000000000
+      internalID: 2917557026445027784
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_65
+      rect:
+        serializedVersion: 2
+        x: 531
+        y: 140
+        width: 89
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c90b4146376f92e0800000000000000
+      internalID: -2116859817119512127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_66
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 108
+        width: 90
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 248497474e4e0bf20800000000000000
+      internalID: 3436498185541470274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_67
+      rect:
+        serializedVersion: 2
+        x: 792
+        y: 158
+        width: 83
+        height: 65
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b21159e55c3e7050800000000000000
+      internalID: 5800139709784068787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_68
+      rect:
+        serializedVersion: 2
+        x: 905
+        y: 147
+        width: 95
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3467663d321c2e80800000000000000
+      internalID: -8202160767233465282
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_69
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 170
+        width: 5
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddfa9d6a816a495a0800000000000000
+      internalID: -6515400136089554979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_70
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 166
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f2e5a9b19e56f620800000000000000
+      internalID: 2807535397690008305
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_71
+      rect:
+        serializedVersion: 2
+        x: 15
+        y: 173
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99e57f6edcd503a30800000000000000
+      internalID: 4192954392006581913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_72
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 165
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 612cd3eecd64290f0800000000000000
+      internalID: -1111748243303316970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_73
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 116
+        height: 105
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8a366b398603e060800000000000000
+      internalID: 6981431033831242378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_74
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 28
+        width: 66
+        height: 78
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75427c6746fcd8b30800000000000000
+      internalID: 4291314050350392407
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_75
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 17
+        width: 49
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 489eabb78596fb6d0800000000000000
+      internalID: -2972541400287352444
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_76
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 24
+        width: 49
+        height: 74
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f06cfd63b58aedfd0800000000000000
+      internalID: -2315228048705731057
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_77
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 17
+        width: 61
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80dab08fe96bb4af0800000000000000
+      internalID: -411034147091665656
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_78
+      rect:
+        serializedVersion: 2
+        x: 682
+        y: 23
+        width: 55
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe69931330546d810800000000000000
+      internalID: 1789693781939427055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_79
+      rect:
+        serializedVersion: 2
+        x: 802
+        y: 0
+        width: 59
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a147d62461e41220800000000000000
+      internalID: 2455835517088383398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_80
+      rect:
+        serializedVersion: 2
+        x: 879
+        y: 95
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 54555a56d522de240800000000000000
+      internalID: 4822548560516306245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_81
+      rect:
+        serializedVersion: 2
+        x: 943
+        y: 16
+        width: 33
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61a888a77e2b98890800000000000000
+      internalID: -7455231000872187370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Fastfood_82
+      rect:
+        serializedVersion: 2
+        x: 318
+        y: 15
+        width: 47
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c20e7d29f03a1e00800000000000000
+      internalID: 1016178512693691075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Fastfood_0: -881209447595267150
+      Fastfood_1: 7605106385822835548
+      Fastfood_10: -757883406619932763
+      Fastfood_11: -5136469530189909199
+      Fastfood_12: -3833625535469227913
+      Fastfood_13: 3226596231485465488
+      Fastfood_14: 2463037252818267905
+      Fastfood_15: -4550414699353404532
+      Fastfood_16: 3573720976913876556
+      Fastfood_17: 1214924293283537505
+      Fastfood_18: 248470823915552847
+      Fastfood_19: -5045615423349551671
+      Fastfood_2: 4951910850707236730
+      Fastfood_20: -5984125157983303892
+      Fastfood_21: -1866727586366926282
+      Fastfood_22: -9070038145155591116
+      Fastfood_23: -7200366771641432453
+      Fastfood_24: -4448726508272804743
+      Fastfood_25: -6698145689149276475
+      Fastfood_26: -2480833425554289936
+      Fastfood_27: -6462770873908134895
+      Fastfood_28: 5964405146309703868
+      Fastfood_29: -3689416080725697678
+      Fastfood_3: 5300918099962203591
+      Fastfood_30: -3244884052169088325
+      Fastfood_31: -5123398617027444494
+      Fastfood_32: 2672248653188966734
+      Fastfood_33: -5665391352155179513
+      Fastfood_34: 4648813746731076619
+      Fastfood_35: -3798950350144450538
+      Fastfood_36: -2038064451975960158
+      Fastfood_37: 2578089580474668568
+      Fastfood_38: -4622317166512628235
+      Fastfood_39: 5396466992637603219
+      Fastfood_4: 6720467232389141103
+      Fastfood_40: -626587115016290783
+      Fastfood_41: 771300675637499845
+      Fastfood_42: 777933286761761193
+      Fastfood_43: 5074632104112441017
+      Fastfood_44: 385316245599083646
+      Fastfood_45: 8511800611292370399
+      Fastfood_46: 6088442412965286866
+      Fastfood_47: -4711355743660700056
+      Fastfood_48: 1778033835584156666
+      Fastfood_49: -4392265444985730149
+      Fastfood_5: -3195737935203015240
+      Fastfood_50: 3103863578074433435
+      Fastfood_51: -7172163250995656518
+      Fastfood_52: 3755070036970706007
+      Fastfood_53: -4608036806483073837
+      Fastfood_54: 1720522121402835099
+      Fastfood_55: -1403990798518618025
+      Fastfood_56: 946214264701626366
+      Fastfood_57: 1135039313603985803
+      Fastfood_58: -4167310287501770323
+      Fastfood_59: -1071200905132790612
+      Fastfood_6: 4457246381902559957
+      Fastfood_60: 2817035882776254428
+      Fastfood_61: -414932738406088459
+      Fastfood_62: 7687882209082165112
+      Fastfood_63: 6939859031528396522
+      Fastfood_64: 2917557026445027784
+      Fastfood_65: -2116859817119512127
+      Fastfood_66: 3436498185541470274
+      Fastfood_67: 5800139709784068787
+      Fastfood_68: -8202160767233465282
+      Fastfood_69: -6515400136089554979
+      Fastfood_7: 1279374294739104327
+      Fastfood_70: 2807535397690008305
+      Fastfood_71: 4192954392006581913
+      Fastfood_72: -1111748243303316970
+      Fastfood_73: 6981431033831242378
+      Fastfood_74: 4291314050350392407
+      Fastfood_75: -2972541400287352444
+      Fastfood_76: -2315228048705731057
+      Fastfood_77: -411034147091665656
+      Fastfood_78: 1789693781939427055
+      Fastfood_79: 2455835517088383398
+      Fastfood_8: -2907281924924241749
+      Fastfood_80: 4822548560516306245
+      Fastfood_81: -7455231000872187370
+      Fastfood_82: 1016178512693691075
+      Fastfood_9: 6569133041851600808
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

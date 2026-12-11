@@ -1471,7 +1471,7 @@ MonoBehaviour:
   defensePerLevel: 1
   inspectKey: 101
   inspectHoldTime: 1
-  dispenserItems: {fileID: 0}
+  dispenserItems: {fileID: 11400000, guid: b01fe6711b9bb85439f2a6336d4b1a73, type: 2}
   dispenserAmount: 1
   dispenserRefillUnit: 0
   dispenserRefillTime: 6

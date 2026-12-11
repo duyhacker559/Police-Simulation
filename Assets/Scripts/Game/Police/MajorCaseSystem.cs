@@ -56,6 +56,8 @@ public static class MajorCaseSystem
         public readonly List<string> knownZones = new List<string>();
         public readonly Dictionary<string, int> zoneMarkers = new Dictionary<string, int>();
         public readonly List<string> evidence = new List<string>();
+        public readonly List<string> evidenceFrom = new List<string>();   // nguồn của từng bằng chứng (tên NPC / vật thể), song song với evidence
+        public readonly List<int> evidenceKind = new List<int>();         // 0 = lời khai (NPC), 1 = vật thể
         public bool crewSpawned;        // tay sai của trùm đã được spawn (chỉ một lần)
         public int bossMarker;          // marker Entity chỉ thẳng vào trùm (Known, sau khi lộ tội)
     }
@@ -285,6 +287,8 @@ public static class MajorCaseSystem
 
         string label = ns.def.EvidenceLabel;
         r.evidence.Add(label);
+        r.evidenceFrom.Add(ns.def.IsNpc && IsAlive(ns.npc) ? ns.npc.DisplayName : ns.def.Title);
+        r.evidenceKind.Add(ns.def.IsNpc ? 0 : 1);
         Notify($"{r.title}: evidence obtained — {label}.");
         if (ns.def.rewardReputation != 0) ReputationSystem.Add(ns.def.rewardReputation, "Lead followed: " + ns.def.Title, by);
 
@@ -917,17 +921,21 @@ public static class MajorCaseSystem
         {
             if (!ns.known || !ns.def.IsNpc) continue;
             string name = Clean(IsAlive(ns.npc) ? ns.npc.DisplayName : ns.def.Title, 18);
-            string zone = Clean(ns.zoneName, 16);
+            string zone = Clean(ns.zoneName, 22);   // cùng độ dài với dòng L để HUD gom người theo địa điểm
 
             if (ns.def.kind == MajorNodeKind.Informant)
                 sb.Append("C\t").Append(name).Append('\t').Append(zone).Append('\t')
-                  .Append(ns.status == NodeStatus.Done ? 2 : (ns.talked ? 1 : 0)).Append('\n');
+                  .Append(ns.status == NodeStatus.Done ? 2 : (ns.talked ? 1 : 0)).Append('\t')
+                  .Append(ns.status == NodeStatus.Done ? Clean(ns.def.revealLine, 80) : "").Append('\n');
             else
                 sb.Append("S\t").Append(name).Append('\t').Append(zone).Append('\t').Append(ns.arrested ? 1 : 0).Append('\t')
                   .Append(!unknown && ns.def.kind == MajorNodeKind.Boss ? 1 : 0).Append('\n');
         }
 
-        foreach (string e in r.evidence) sb.Append("E\t").Append(Clean(e, 24)).Append('\n');
+        for (int i = 0; i < r.evidence.Count; i++)
+            sb.Append("E\t").Append(Clean(r.evidence[i], 24)).Append('\t')
+              .Append(i < r.evidenceFrom.Count ? Clean(r.evidenceFrom[i], 18) : "").Append('\t')
+              .Append(i < r.evidenceKind.Count ? r.evidenceKind[i] : 0).Append('\n');
         return sb.ToString().TrimEnd('\n');
     }
 

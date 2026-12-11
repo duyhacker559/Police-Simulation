@@ -1,0 +1,2214 @@
+fileFormatVersion: 2
+guid: a96de8f6b225cb3448add840e0c78d64
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 148667690201121254
+    second: Dining_0
+  - first:
+      213: 8508469534585880639
+    second: Dining_1
+  - first:
+      213: 5070052300081007307
+    second: Dining_2
+  - first:
+      213: 2484325771177251070
+    second: Dining_3
+  - first:
+      213: -6853049839557969021
+    second: Dining_4
+  - first:
+      213: 7515317531915270349
+    second: Dining_5
+  - first:
+      213: -861384003973783297
+    second: Dining_6
+  - first:
+      213: -2592051494857789466
+    second: Dining_7
+  - first:
+      213: 7592832513622350989
+    second: Dining_8
+  - first:
+      213: -8538590005765397641
+    second: Dining_9
+  - first:
+      213: -232979334361781678
+    second: Dining_10
+  - first:
+      213: -2737138846658062432
+    second: Dining_11
+  - first:
+      213: 2573387421536818911
+    second: Dining_12
+  - first:
+      213: 7996726258089347701
+    second: Dining_13
+  - first:
+      213: -3947052756956407780
+    second: Dining_14
+  - first:
+      213: 8890753641414673807
+    second: Dining_15
+  - first:
+      213: 5319610380948076011
+    second: Dining_16
+  - first:
+      213: 8757612749601189357
+    second: Dining_17
+  - first:
+      213: 4260419457760918955
+    second: Dining_18
+  - first:
+      213: -5005796494711071511
+    second: Dining_19
+  - first:
+      213: 2593250046147909840
+    second: Dining_20
+  - first:
+      213: 2614312977265954800
+    second: Dining_21
+  - first:
+      213: -6369927565097770202
+    second: Dining_22
+  - first:
+      213: 2862388807634126619
+    second: Dining_23
+  - first:
+      213: 6307161467553273452
+    second: Dining_24
+  - first:
+      213: 4012366622534283183
+    second: Dining_25
+  - first:
+      213: -4501520044082493858
+    second: Dining_26
+  - first:
+      213: 7600588724217456734
+    second: Dining_27
+  - first:
+      213: 1646041536558827293
+    second: Dining_28
+  - first:
+      213: 1949887454739537291
+    second: Dining_29
+  - first:
+      213: -6727281356470308681
+    second: Dining_30
+  - first:
+      213: 3498458966206392238
+    second: Dining_31
+  - first:
+      213: -7493137437664767726
+    second: Dining_32
+  - first:
+      213: 4396198006168627350
+    second: Dining_33
+  - first:
+      213: -620492710087752930
+    second: Dining_34
+  - first:
+      213: -7263586619628378171
+    second: Dining_35
+  - first:
+      213: 1527018971679708021
+    second: Dining_36
+  - first:
+      213: -1784136985774891896
+    second: Dining_37
+  - first:
+      213: -8435811468353920196
+    second: Dining_38
+  - first:
+      213: -3554025540393470505
+    second: Dining_39
+  - first:
+      213: 3318154011259732284
+    second: Dining_40
+  - first:
+      213: 4183521661651714785
+    second: Dining_41
+  - first:
+      213: 5209697579407322862
+    second: Dining_42
+  - first:
+      213: 3135517386860356516
+    second: Dining_43
+  - first:
+      213: -7643954044294264891
+    second: Dining_44
+  - first:
+      213: -1382429988954194187
+    second: Dining_45
+  - first:
+      213: 2058946378411207815
+    second: Dining_46
+  - first:
+      213: -4553098091170084426
+    second: Dining_47
+  - first:
+      213: 3429073000537840589
+    second: Dining_48
+  - first:
+      213: 7936177458711982783
+    second: Dining_49
+  - first:
+      213: -1192288638876612511
+    second: Dining_50
+  - first:
+      213: -2218361240443635295
+    second: Dining_51
+  - first:
+      213: -5954188979663846002
+    second: Dining_52
+  - first:
+      213: -51529666881941380
+    second: Dining_53
+  - first:
+      213: 1806587410087103048
+    second: Dining_54
+  - first:
+      213: -181926567783991588
+    second: Dining_55
+  - first:
+      213: -2743251434475966344
+    second: Dining_56
+  - first:
+      213: 3176861394659816807
+    second: Dining_57
+  - first:
+      213: 6975426551711406056
+    second: Dining_58
+  - first:
+      213: -5224414804580417446
+    second: Dining_59
+  - first:
+      213: 3968448420071891780
+    second: Dining_60
+  - first:
+      213: -1725249115458575470
+    second: Dining_61
+  - first:
+      213: 9049953106953778769
+    second: Dining_62
+  - first:
+      213: -4322229102001709331
+    second: Dining_63
+  - first:
+      213: 7961854416456343721
+    second: Dining_64
+  - first:
+      213: -6552809522570063252
+    second: Dining_65
+  - first:
+      213: 4441628752342814687
+    second: Dining_66
+  - first:
+      213: -4413678933544132945
+    second: Dining_67
+  - first:
+      213: -1236589457597718566
+    second: Dining_68
+  - first:
+      213: 2770769410417026872
+    second: Dining_69
+  - first:
+      213: 6339194424274358649
+    second: Dining_70
+  - first:
+      213: -5109380773898119086
+    second: Dining_71
+  - first:
+      213: 2757438389876596563
+    second: Dining_72
+  - first:
+      213: -6600140622040067015
+    second: Dining_73
+  - first:
+      213: 4533642601167981917
+    second: Dining_74
+  - first:
+      213: 1109056746598241067
+    second: Dining_75
+  - first:
+      213: 2578009144478500938
+    second: Dining_76
+  - first:
+      213: -3314769108182696261
+    second: Dining_77
+  - first:
+      213: 7121606287672612735
+    second: Dining_78
+  - first:
+      213: -2727496030016519383
+    second: Dining_79
+  - first:
+      213: -6777892989358589284
+    second: Dining_80
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: Dining_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 908
+        width: 110
+        height: 116
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e104000a7c201200800000000000000
+      internalID: 148667690201121254
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_1
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 910
+        width: 68
+        height: 86
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f30893f36f7241670800000000000000
+      internalID: 8508469534585880639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_2
+      rect:
+        serializedVersion: 2
+        x: 294
+        y: 909
+        width: 51
+        height: 86
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bca0bf264b17c5640800000000000000
+      internalID: 5070052300081007307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_3
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 910
+        width: 87
+        height: 90
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef05e5950291a7220800000000000000
+      internalID: 2484325771177251070
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_4
+      rect:
+        serializedVersion: 2
+        x: 552
+        y: 909
+        width: 52
+        height: 113
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38b791dda7315e0a0800000000000000
+      internalID: -6853049839557969021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_5
+      rect:
+        serializedVersion: 2
+        x: 650
+        y: 909
+        width: 108
+        height: 78
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc833183a75cb4860800000000000000
+      internalID: 7515317531915270349
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_6
+      rect:
+        serializedVersion: 2
+        x: 783
+        y: 909
+        width: 98
+        height: 79
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff060fbefcfbb04f0800000000000000
+      internalID: -861384003973783297
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_7
+      rect:
+        serializedVersion: 2
+        x: 907
+        y: 926
+        width: 106
+        height: 65
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ef2b7116ee270cd0800000000000000
+      internalID: -2592051494857789466
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_8
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 776
+        width: 118
+        height: 98
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8c1f7d41f82f5960800000000000000
+      internalID: 7592832513622350989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_9
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 794
+        width: 108
+        height: 69
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77327af01a5d08980800000000000000
+      internalID: -8538590005765397641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_10
+      rect:
+        serializedVersion: 2
+        x: 278
+        y: 788
+        width: 83
+        height: 74
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25aeb5f978a44ccf0800000000000000
+      internalID: -232979334361781678
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_11
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 777
+        width: 116
+        height: 97
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a7160098bab30ad0800000000000000
+      internalID: -2737138846658062432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_12
+      rect:
+        serializedVersion: 2
+        x: 519
+        y: 781
+        width: 121
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd6192ab93286b320800000000000000
+      internalID: 2573387421536818911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_13
+      rect:
+        serializedVersion: 2
+        x: 648
+        y: 787
+        width: 113
+        height: 76
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57a447bc9241afe60800000000000000
+      internalID: 7996726258089347701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_14
+      rect:
+        serializedVersion: 2
+        x: 692
+        y: 857
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1813ef0e604939c0800000000000000
+      internalID: -3947052756956407780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_15
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 785
+        width: 112
+        height: 77
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f854806e45d426b70800000000000000
+      internalID: 8890753641414673807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_16
+      rect:
+        serializedVersion: 2
+        x: 929
+        y: 781
+        width: 63
+        height: 88
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be5f3ebf47d03d940800000000000000
+      internalID: 5319610380948076011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_17
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 641
+        width: 118
+        height: 118
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ded296c556a498970800000000000000
+      internalID: 8757612749601189357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_18
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 653
+        width: 103
+        height: 81
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bad70069cec002b30800000000000000
+      internalID: 4260419457760918955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_19
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 663
+        width: 109
+        height: 63
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9ecd9d22c96d78ab0800000000000000
+      internalID: -5005796494711071511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_20
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 664
+        width: 102
+        height: 74
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d859666d231df320800000000000000
+      internalID: 2593250046147909840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_21
+      rect:
+        serializedVersion: 2
+        x: 553
+        y: 659
+        width: 45
+        height: 73
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ff81a53dc7e74420800000000000000
+      internalID: 2614312977265954800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_22
+      rect:
+        serializedVersion: 2
+        x: 680
+        y: 654
+        width: 47
+        height: 86
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 623e06df0a87997a0800000000000000
+      internalID: -6369927565097770202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_23
+      rect:
+        serializedVersion: 2
+        x: 803
+        y: 651
+        width: 59
+        height: 95
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b170618747f39b720800000000000000
+      internalID: 2862388807634126619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_24
+      rect:
+        serializedVersion: 2
+        x: 932
+        y: 649
+        width: 56
+        height: 106
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c665b8e10f9878750800000000000000
+      internalID: 6307161467553273452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_25
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 512
+        width: 127
+        height: 102
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: faf2acc4f2acea730800000000000000
+      internalID: 4012366622534283183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_26
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 520
+        width: 11
+        height: 8
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e568927be536781c0800000000000000
+      internalID: -4501520044082493858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_27
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 512
+        width: 110
+        height: 101
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5822decc27ba7960800000000000000
+      internalID: 7600588724217456734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_28
+      rect:
+        serializedVersion: 2
+        x: 276
+        y: 527
+        width: 90
+        height: 85
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1780207e0ae7d610800000000000000
+      internalID: 1646041536558827293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_29
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 525
+        width: 88
+        height: 89
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8d9db32f446f0b10800000000000000
+      internalID: 1949887454739537291
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_30
+      rect:
+        serializedVersion: 2
+        x: 540
+        y: 523
+        width: 79
+        height: 93
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b0ba7bbf35e3a2a0800000000000000
+      internalID: -6727281356470308681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_31
+      rect:
+        serializedVersion: 2
+        x: 631
+        y: 524
+        width: 118
+        height: 76
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea72306e4e50d8030800000000000000
+      internalID: 3498458966206392238
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_32
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 525
+        width: 103
+        height: 86
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2119fc66337030890800000000000000
+      internalID: -7493137437664767726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_33
+      rect:
+        serializedVersion: 2
+        x: 917
+        y: 528
+        width: 86
+        height: 76
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 69826f76bce620d30800000000000000
+      internalID: 4396198006168627350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_34
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 486
+        width: 16
+        height: 36
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e13008dea219367f0800000000000000
+      internalID: -620492710087752930
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_35
+      rect:
+        serializedVersion: 2
+        x: 8
+        y: 385
+        width: 104
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c725cd147e823b90800000000000000
+      internalID: -7263586619628378171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_36
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 396
+        width: 64
+        height: 94
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 573504c0aaf013510800000000000000
+      internalID: 1527018971679708021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_37
+      rect:
+        serializedVersion: 2
+        x: 428
+        y: 395
+        width: 40
+        height: 101
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88c504c3dd87d37e0800000000000000
+      internalID: -1784136985774891896
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_38
+      rect:
+        serializedVersion: 2
+        x: 547
+        y: 393
+        width: 59
+        height: 108
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3329941a2afdea80800000000000000
+      internalID: -8435811468353920196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_39
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 396
+        width: 62
+        height: 99
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d57e2ed9909daec0800000000000000
+      internalID: -3554025540393470505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_40
+      rect:
+        serializedVersion: 2
+        x: 790
+        y: 398
+        width: 86
+        height: 88
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c318c2f2e737c0e20800000000000000
+      internalID: 3318154011259732284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_41
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 461
+        width: 11
+        height: 18
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e207e839cade0a30800000000000000
+      internalID: 4183521661651714785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_42
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 471
+        width: 15
+        height: 9
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eee29c7a8509c4840800000000000000
+      internalID: 5209697579407322862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_43
+      rect:
+        serializedVersion: 2
+        x: 124
+        y: 397
+        width: 120
+        height: 88
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a36fde5378938b20800000000000000
+      internalID: 3135517386860356516
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_44
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 398
+        width: 80
+        height: 86
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5c70e6ecb483be590800000000000000
+      internalID: -7643954044294264891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_45
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 449
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5feb98ddf3f90dce0800000000000000
+      internalID: -1382429988954194187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_46
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 443
+        width: 20
+        height: 19
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 78ce6c882d8d29c10800000000000000
+      internalID: 2058946378411207815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_47
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 453
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b94c40d86520d0c0800000000000000
+      internalID: -4553098091170084426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_48
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 427
+        width: 14
+        height: 20
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcbd0f9d9b3869f20800000000000000
+      internalID: 3429073000537840589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_49
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 423
+        width: 8
+        height: 12
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fb27dfcd957f22e60800000000000000
+      internalID: 7936177458711982783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_50
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 405
+        width: 20
+        height: 27
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 168860accc3247fe0800000000000000
+      internalID: -1192288638876612511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_51
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 231
+        width: 108
+        height: 129
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a9bcd7843cc631e0800000000000000
+      internalID: -2218361240443635295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_52
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 266
+        width: 85
+        height: 94
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e85479d6ba87e5da0800000000000000
+      internalID: -5954188979663846002
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_53
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 274
+        width: 65
+        height: 85
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c709b1e7a0ee84ff0800000000000000
+      internalID: -51529666881941380
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_54
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 272
+        width: 103
+        height: 74
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84a4fe18da9421910800000000000000
+      internalID: 1806587410087103048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_55
+      rect:
+        serializedVersion: 2
+        x: 525
+        y: 266
+        width: 101
+        height: 91
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd6770020caa97df0800000000000000
+      internalID: -181926567783991588
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_56
+      rect:
+        serializedVersion: 2
+        x: 653
+        y: 265
+        width: 104
+        height: 108
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 870ba7eca530ee9d0800000000000000
+      internalID: -2743251434475966344
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_57
+      rect:
+        serializedVersion: 2
+        x: 797
+        y: 263
+        width: 71
+        height: 109
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 765b9515b9a761c20800000000000000
+      internalID: 3176861394659816807
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_58
+      rect:
+        serializedVersion: 2
+        x: 909
+        y: 267
+        width: 102
+        height: 88
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e7169bcd71bdc060800000000000000
+      internalID: 6975426551711406056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_59
+      rect:
+        serializedVersion: 2
+        x: 16
+        y: 256
+        width: 17
+        height: 7
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5041b55a662f77b0800000000000000
+      internalID: -5224414804580417446
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_60
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 205
+        width: 17
+        height: 14
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44368d3ffc2c21730800000000000000
+      internalID: 3968448420071891780
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_61
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 129
+        width: 105
+        height: 101
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 293e80cf11fae08e0800000000000000
+      internalID: -1725249115458575470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_62
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 154
+        width: 102
+        height: 80
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1563cede664e79d70800000000000000
+      internalID: 9049953106953778769
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_63
+      rect:
+        serializedVersion: 2
+        x: 293
+        y: 146
+        width: 55
+        height: 82
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dee1559288b5404c0800000000000000
+      internalID: -4322229102001709331
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_64
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 150
+        width: 96
+        height: 72
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a0614678603e7e60800000000000000
+      internalID: 7961854416456343721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_65
+      rect:
+        serializedVersion: 2
+        x: 529
+        y: 138
+        width: 93
+        height: 100
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c621a6e157ebf05a0800000000000000
+      internalID: -6552809522570063252
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_66
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 149
+        width: 66
+        height: 83
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdf0e8741d5d3ad30800000000000000
+      internalID: 4441628752342814687
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_67
+      rect:
+        serializedVersion: 2
+        x: 801
+        y: 155
+        width: 62
+        height: 70
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fae1a7505667fb2c0800000000000000
+      internalID: -4413678933544132945
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_68
+      rect:
+        serializedVersion: 2
+        x: 933
+        y: 158
+        width: 53
+        height: 53
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: adf15e6a070c6dee0800000000000000
+      internalID: -1236589457597718566
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_69
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 166
+        width: 12
+        height: 37
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 837ec6e3910c37620800000000000000
+      internalID: 2770769410417026872
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_70
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 191
+        width: 9
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 971920d0eb759f750800000000000000
+      internalID: 6339194424274358649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_71
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 160
+        width: 10
+        height: 6
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 258979db145d719b0800000000000000
+      internalID: -5109380773898119086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_72
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 99
+        height: 114
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35f9e962b93644620800000000000000
+      internalID: 2757438389876596563
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_73
+      rect:
+        serializedVersion: 2
+        x: 140
+        y: 6
+        width: 90
+        height: 99
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9341da3c2179764a0800000000000000
+      internalID: -6600140622040067015
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_74
+      rect:
+        serializedVersion: 2
+        x: 433
+        y: 24
+        width: 32
+        height: 76
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d5d023decebbaee30800000000000000
+      internalID: 4533642601167981917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_75
+      rect:
+        serializedVersion: 2
+        x: 546
+        y: 20
+        width: 56
+        height: 82
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b231db82c39246f00800000000000000
+      internalID: 1109056746598241067
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_76
+      rect:
+        serializedVersion: 2
+        x: 648
+        y: 0
+        width: 115
+        height: 107
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a48895478ade6c320800000000000000
+      internalID: 2578009144478500938
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_77
+      rect:
+        serializedVersion: 2
+        x: 795
+        y: 28
+        width: 73
+        height: 71
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbef45afe039ff1d0800000000000000
+      internalID: -3314769108182696261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_79
+      rect:
+        serializedVersion: 2
+        x: 928
+        y: 16
+        width: 62
+        height: 94
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 923c394cfccf52ad0800000000000000
+      internalID: -2727496030016519383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: Dining_80
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 24
+        width: 72
+        height: 70
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9abbabac3610f1a0800000000000000
+      internalID: -6777892989358589284
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 7f64f711bd3395b47a4bad9abc206e08
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      Dining_0: 148667690201121254
+      Dining_1: 8508469534585880639
+      Dining_10: -232979334361781678
+      Dining_11: -2737138846658062432
+      Dining_12: 2573387421536818911
+      Dining_13: 7996726258089347701
+      Dining_14: -3947052756956407780
+      Dining_15: 8890753641414673807
+      Dining_16: 5319610380948076011
+      Dining_17: 8757612749601189357
+      Dining_18: 4260419457760918955
+      Dining_19: -5005796494711071511
+      Dining_2: 5070052300081007307
+      Dining_20: 2593250046147909840
+      Dining_21: 2614312977265954800
+      Dining_22: -6369927565097770202
+      Dining_23: 2862388807634126619
+      Dining_24: 6307161467553273452
+      Dining_25: 4012366622534283183
+      Dining_26: -4501520044082493858
+      Dining_27: 7600588724217456734
+      Dining_28: 1646041536558827293
+      Dining_29: 1949887454739537291
+      Dining_3: 2484325771177251070
+      Dining_30: -6727281356470308681
+      Dining_31: 3498458966206392238
+      Dining_32: -7493137437664767726
+      Dining_33: 4396198006168627350
+      Dining_34: -620492710087752930
+      Dining_35: -7263586619628378171
+      Dining_36: 1527018971679708021
+      Dining_37: -1784136985774891896
+      Dining_38: -8435811468353920196
+      Dining_39: -3554025540393470505
+      Dining_4: -6853049839557969021
+      Dining_40: 3318154011259732284
+      Dining_41: 4183521661651714785
+      Dining_42: 5209697579407322862
+      Dining_43: 3135517386860356516
+      Dining_44: -7643954044294264891
+      Dining_45: -1382429988954194187
+      Dining_46: 2058946378411207815
+      Dining_47: -4553098091170084426
+      Dining_48: 3429073000537840589
+      Dining_49: 7936177458711982783
+      Dining_5: 7515317531915270349
+      Dining_50: -1192288638876612511
+      Dining_51: -2218361240443635295
+      Dining_52: -5954188979663846002
+      Dining_53: -51529666881941380
+      Dining_54: 1806587410087103048
+      Dining_55: -181926567783991588
+      Dining_56: -2743251434475966344
+      Dining_57: 3176861394659816807
+      Dining_58: 6975426551711406056
+      Dining_59: -5224414804580417446
+      Dining_6: -861384003973783297
+      Dining_60: 3968448420071891780
+      Dining_61: -1725249115458575470
+      Dining_62: 9049953106953778769
+      Dining_63: -4322229102001709331
+      Dining_64: 7961854416456343721
+      Dining_65: -6552809522570063252
+      Dining_66: 4441628752342814687
+      Dining_67: -4413678933544132945
+      Dining_68: -1236589457597718566
+      Dining_69: 2770769410417026872
+      Dining_7: -2592051494857789466
+      Dining_70: 6339194424274358649
+      Dining_71: -5109380773898119086
+      Dining_72: 2757438389876596563
+      Dining_73: -6600140622040067015
+      Dining_74: 4533642601167981917
+      Dining_75: 1109056746598241067
+      Dining_76: 2578009144478500938
+      Dining_77: -3314769108182696261
+      Dining_78: 7121606287672612735
+      Dining_79: -2727496030016519383
+      Dining_8: 7592832513622350989
+      Dining_80: -6777892989358589284
+      Dining_9: -8538590005765397641
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

@@ -1,0 +1,2189 @@
+fileFormatVersion: 2
+guid: f084a842a3a8f154c91334285c740194
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 3926783630716462826
+    second: CityProp_0
+  - first:
+      213: 1566659572766295699
+    second: CityProp_1
+  - first:
+      213: 6817944523327812798
+    second: CityProp_2
+  - first:
+      213: 3095123918591975505
+    second: CityProp_3
+  - first:
+      213: 5525546973871700964
+    second: CityProp_4
+  - first:
+      213: -5287536508634519036
+    second: CityProp_5
+  - first:
+      213: 2545763456850796888
+    second: CityProp_6
+  - first:
+      213: -4372541897029010064
+    second: CityProp_7
+  - first:
+      213: 7941278118517664866
+    second: CityProp_8
+  - first:
+      213: -2499042846838598328
+    second: CityProp_9
+  - first:
+      213: -7747301750977300127
+    second: CityProp_10
+  - first:
+      213: -3180460450092332049
+    second: CityProp_11
+  - first:
+      213: 6993594215565499129
+    second: CityProp_12
+  - first:
+      213: -356881654297505171
+    second: CityProp_13
+  - first:
+      213: -363576165404355783
+    second: CityProp_14
+  - first:
+      213: 5254057718959874166
+    second: CityProp_15
+  - first:
+      213: 332843282791050893
+    second: CityProp_16
+  - first:
+      213: -3524079040982881426
+    second: CityProp_17
+  - first:
+      213: 4769403185891278315
+    second: CityProp_18
+  - first:
+      213: -3881664145509749052
+    second: CityProp_19
+  - first:
+      213: -5767347670672539562
+    second: CityProp_20
+  - first:
+      213: -5035753585535208145
+    second: CityProp_21
+  - first:
+      213: -7698222304522930863
+    second: CityProp_22
+  - first:
+      213: 4831830252241421490
+    second: CityProp_23
+  - first:
+      213: 5696209306874765721
+    second: CityProp_24
+  - first:
+      213: 7243651089504724125
+    second: CityProp_25
+  - first:
+      213: 6611140660990489050
+    second: CityProp_26
+  - first:
+      213: 5556910079042320916
+    second: CityProp_27
+  - first:
+      213: 2093975800570913916
+    second: CityProp_28
+  - first:
+      213: 5126051635561805279
+    second: CityProp_29
+  - first:
+      213: -5880856375678316378
+    second: CityProp_30
+  - first:
+      213: 4837383149390079087
+    second: CityProp_31
+  - first:
+      213: 4871641186418543112
+    second: CityProp_32
+  - first:
+      213: 2321685030827745705
+    second: CityProp_33
+  - first:
+      213: 5797862066883953084
+    second: CityProp_34
+  - first:
+      213: 7216818857113559310
+    second: CityProp_35
+  - first:
+      213: 8843609279436931029
+    second: CityProp_36
+  - first:
+      213: 8125912312527018472
+    second: CityProp_37
+  - first:
+      213: 5681545432700018240
+    second: CityProp_38
+  - first:
+      213: -288264187150713762
+    second: CityProp_39
+  - first:
+      213: -6784245948191931203
+    second: CityProp_40
+  - first:
+      213: -1674759872849235580
+    second: CityProp_41
+  - first:
+      213: -8619725406200918431
+    second: CityProp_42
+  - first:
+      213: -7417790548478515785
+    second: CityProp_43
+  - first:
+      213: -2993633858103619616
+    second: CityProp_44
+  - first:
+      213: -7453786026278617789
+    second: CityProp_45
+  - first:
+      213: -7650870034666437328
+    second: CityProp_46
+  - first:
+      213: 6814975703986650737
+    second: CityProp_47
+  - first:
+      213: -57593913213289663
+    second: CityProp_48
+  - first:
+      213: 2584001916221615408
+    second: CityProp_49
+  - first:
+      213: 839081612670829620
+    second: CityProp_50
+  - first:
+      213: 7885030440852906826
+    second: CityProp_51
+  - first:
+      213: 5593302783975238720
+    second: CityProp_52
+  - first:
+      213: -9152075024936011611
+    second: CityProp_53
+  - first:
+      213: 8653885191062303218
+    second: CityProp_54
+  - first:
+      213: -1816580538990074120
+    second: CityProp_55
+  - first:
+      213: -3154600583339047450
+    second: CityProp_56
+  - first:
+      213: -8228036752239080740
+    second: CityProp_57
+  - first:
+      213: 2233515150075347110
+    second: CityProp_58
+  - first:
+      213: -5418064619936797225
+    second: CityProp_59
+  - first:
+      213: -5636520718335408796
+    second: CityProp_60
+  - first:
+      213: -3694123241579800346
+    second: CityProp_61
+  - first:
+      213: -8938388791641095292
+    second: CityProp_62
+  - first:
+      213: -5437615310380770814
+    second: CityProp_63
+  - first:
+      213: 5614198691694763946
+    second: CityProp_64
+  - first:
+      213: 2645533809998990187
+    second: CityProp_65
+  - first:
+      213: -4531437147326529118
+    second: CityProp_66
+  - first:
+      213: 4148951564092406108
+    second: CityProp_67
+  - first:
+      213: 3115272942459383375
+    second: CityProp_68
+  - first:
+      213: -93668934997119554
+    second: CityProp_69
+  - first:
+      213: 3984686393333844556
+    second: CityProp_70
+  - first:
+      213: 1029967053913806997
+    second: CityProp_71
+  - first:
+      213: -1595422356516991249
+    second: CityProp_72
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: CityProp_0
+      rect:
+        serializedVersion: 2
+        x: 12
+        y: 904
+        width: 98
+        height: 118
+      alignment: 9
+      pivot: {x: 0.5453685, y: 0.16118298}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae66caa38ecbe7630800000000000000
+      internalID: 3926783630716462826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_1
+      rect:
+        serializedVersion: 2
+        x: 122
+        y: 904
+        width: 134
+        height: 120
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39643b6b494edb510800000000000000
+      internalID: 1566659572766295699
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_2
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 904
+        width: 108
+        height: 120
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eb43643cb643e9e50800000000000000
+      internalID: 6817944523327812798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_3
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 908
+        width: 92
+        height: 114
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1506d772ec614fa20800000000000000
+      internalID: 3095123918591975505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_4
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 1020
+        width: 6
+        height: 4
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4eb7b5772bfaeac40800000000000000
+      internalID: 5525546973871700964
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_5
+      rect:
+        serializedVersion: 2
+        x: 932
+        y: 1008
+        width: 22
+        height: 12
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 40a2ee95f85ee96b0800000000000000
+      internalID: -5287536508634519036
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_6
+      rect:
+        serializedVersion: 2
+        x: 966
+        y: 1010
+        width: 14
+        height: 12
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85123cf306e545320800000000000000
+      internalID: 2545763456850796888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_7
+      rect:
+        serializedVersion: 2
+        x: 990
+        y: 1020
+        width: 10
+        height: 4
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07db216bf4c9153c0800000000000000
+      internalID: -4372541897029010064
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_8
+      rect:
+        serializedVersion: 2
+        x: 898
+        y: 1004
+        width: 14
+        height: 8
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 26ce3d4cf56153e60800000000000000
+      internalID: 7941278118517664866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_9
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 914
+        width: 100
+        height: 96
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 84554b375cd915dd0800000000000000
+      internalID: -2499042846838598328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_10
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 914
+        width: 100
+        height: 88
+      alignment: 9
+      pivot: {x: 0.5, y: 0.13402627}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1697c3dba1e0c7490800000000000000
+      internalID: -7747301750977300127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_11
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 914
+        width: 88
+        height: 84
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: feb411a421cbcd3d0800000000000000
+      internalID: -3180460450092332049
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_12
+      rect:
+        serializedVersion: 2
+        x: 780
+        y: 928
+        width: 102
+        height: 60
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fa120aa2ec3e0160800000000000000
+      internalID: 6993594215565499129
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_13
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 910
+        width: 4
+        height: 8
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d625eb8b60a1c0bf0800000000000000
+      internalID: -356881654297505171
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_14
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 776
+        width: 126
+        height: 108
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9335644676154faf0800000000000000
+      internalID: -363576165404355783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_15
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 772
+        width: 112
+        height: 112
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 670a00088a92ae840800000000000000
+      internalID: 5254057718959874166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_16
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 776
+        width: 100
+        height: 102
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8ea2a4c33f7e9400800000000000000
+      internalID: 332843282791050893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_17
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 776
+        width: 94
+        height: 106
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6be0d998c4f71fc0800000000000000
+      internalID: -3524079040982881426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_18
+      rect:
+        serializedVersion: 2
+        x: 546
+        y: 776
+        width: 68
+        height: 106
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bed7aad9de2503240800000000000000
+      internalID: 4769403185891278315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_19
+      rect:
+        serializedVersion: 2
+        x: 650
+        y: 776
+        width: 108
+        height: 108
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ce658d860f812ac0800000000000000
+      internalID: -3881664145509749052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_20
+      rect:
+        serializedVersion: 2
+        x: 798
+        y: 774
+        width: 68
+        height: 114
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6500369a9d346ffa0800000000000000
+      internalID: -5767347670672539562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_21
+      rect:
+        serializedVersion: 2
+        x: 926
+        y: 776
+        width: 88
+        height: 110
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2536c56bc86d1ab0800000000000000
+      internalID: -5035753585535208145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_22
+      rect:
+        serializedVersion: 2
+        x: 18
+        y: 646
+        width: 102
+        height: 102
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 155fbe8d99b6a2590800000000000000
+      internalID: -7698222304522930863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_23
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 684
+        width: 16
+        height: 18
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b406d7a30c1e0340800000000000000
+      internalID: 4831830252241421490
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_24
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 678
+        width: 10
+        height: 6
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9916b8e4f200d0f40800000000000000
+      internalID: 5696209306874765721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_25
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 660
+        width: 84
+        height: 82
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d94ecc2994e968460800000000000000
+      internalID: 7243651089504724125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_26
+      rect:
+        serializedVersion: 2
+        x: 286
+        y: 656
+        width: 68
+        height: 94
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad1ba72676d7fbb50800000000000000
+      internalID: 6611140660990489050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_27
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 656
+        width: 92
+        height: 88
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41afa1e664c1e1d40800000000000000
+      internalID: 5556910079042320916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_28
+      rect:
+        serializedVersion: 2
+        x: 544
+        y: 656
+        width: 64
+        height: 92
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c742b4175eb4f0d10800000000000000
+      internalID: 2093975800570913916
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_29
+      rect:
+        serializedVersion: 2
+        x: 690
+        y: 652
+        width: 28
+        height: 102
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd5b8f5bdc4632740800000000000000
+      internalID: 5126051635561805279
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_30
+      rect:
+        serializedVersion: 2
+        x: 806
+        y: 656
+        width: 58
+        height: 92
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a05a90d840036ea0800000000000000
+      internalID: -5880856375678316378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_31
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 658
+        width: 44
+        height: 88
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f642bd54856d12340800000000000000
+      internalID: 4837383149390079087
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_32
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 672
+        width: 14
+        height: 6
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80ac3a519db8b9340800000000000000
+      internalID: 4871641186418543112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_33
+      rect:
+        serializedVersion: 2
+        x: 132
+        y: 662
+        width: 4
+        height: 8
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a164d61c38483020800000000000000
+      internalID: 2321685030827745705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_34
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 642
+        width: 10
+        height: 18
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb18459d4d4267050800000000000000
+      internalID: 5797862066883953084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_35
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 648
+        width: 6
+        height: 6
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e012892a38a472460800000000000000
+      internalID: 7216818857113559310
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_36
+      rect:
+        serializedVersion: 2
+        x: 172
+        y: 644
+        width: 10
+        height: 6
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dfbf21c8cfcaba70800000000000000
+      internalID: 8843609279436931029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_37
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 520
+        width: 124
+        height: 118
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e95520023a05c070800000000000000
+      internalID: 8125912312527018472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_38
+      rect:
+        serializedVersion: 2
+        x: 130
+        y: 630
+        width: 4
+        height: 6
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04ed35b0877e8de40800000000000000
+      internalID: 5681545432700018240
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_39
+      rect:
+        serializedVersion: 2
+        x: 136
+        y: 524
+        width: 116
+        height: 110
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5c3a63cf31effbf0800000000000000
+      internalID: -288264187150713762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_40
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 630
+        width: 8
+        height: 6
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db4032d214489d1a0800000000000000
+      internalID: -6784245948191931203
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_41
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 514
+        width: 80
+        height: 114
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4813eb6d4ce02c8e0800000000000000
+      internalID: -1674759872849235580
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_42
+      rect:
+        serializedVersion: 2
+        x: 390
+        y: 514
+        width: 116
+        height: 114
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16e0cfd8965906880800000000000000
+      internalID: -8619725406200918431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_43
+      rect:
+        serializedVersion: 2
+        x: 522
+        y: 524
+        width: 108
+        height: 104
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b520bb1cc6be0990800000000000000
+      internalID: -7417790548478515785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_44
+      rect:
+        serializedVersion: 2
+        x: 640
+        y: 530
+        width: 116
+        height: 84
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0efc624fdd97476d0800000000000000
+      internalID: -2993633858103619616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_45
+      rect:
+        serializedVersion: 2
+        x: 778
+        y: 522
+        width: 106
+        height: 106
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34d74e7d915de8890800000000000000
+      internalID: -7453786026278617789
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_46
+      rect:
+        serializedVersion: 2
+        x: 908
+        y: 526
+        width: 102
+        height: 94
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 035c6015d36a2d590800000000000000
+      internalID: -7650870034666437328
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_47
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 412
+        width: 106
+        height: 70
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17eba05ab48a39e50800000000000000
+      internalID: 6814975703986650737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_48
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 418
+        width: 102
+        height: 58
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 14b72bd14a2633ff0800000000000000
+      internalID: -57593913213289663
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_49
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 400
+        width: 104
+        height: 90
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03d615b5d083cd320800000000000000
+      internalID: 2584001916221615408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_50
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 400
+        width: 90
+        height: 94
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4348ec4f74405ab00800000000000000
+      internalID: 839081612670829620
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_51
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 402
+        width: 84
+        height: 88
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a43ed26c8614d6d60800000000000000
+      internalID: 7885030440852906826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_52
+      rect:
+        serializedVersion: 2
+        x: 678
+        y: 400
+        width: 48
+        height: 94
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04c2c085f376f9d40800000000000000
+      internalID: 5593302783975238720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_53
+      rect:
+        serializedVersion: 2
+        x: 776
+        y: 408
+        width: 114
+        height: 76
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5a8f6fc214c4df080800000000000000
+      internalID: -9152075024936011611
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_54
+      rect:
+        serializedVersion: 2
+        x: 906
+        y: 402
+        width: 116
+        height: 82
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f138442bb6c81870800000000000000
+      internalID: 8653885191062303218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_55
+      rect:
+        serializedVersion: 2
+        x: 32
+        y: 268
+        width: 64
+        height: 104
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f6eb9bdf953ac6e0800000000000000
+      internalID: -1816580538990074120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_56
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 268
+        width: 68
+        height: 104
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e506d5bb7b9834d0800000000000000
+      internalID: -3154600583339047450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_57
+      rect:
+        serializedVersion: 2
+        x: 278
+        y: 268
+        width: 84
+        height: 104
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cda4ee7fa2420dd80800000000000000
+      internalID: -8228036752239080740
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_58
+      rect:
+        serializedVersion: 2
+        x: 410
+        y: 266
+        width: 74
+        height: 106
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a0c1b0023a0ffe10800000000000000
+      internalID: 2233515150075347110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_59
+      rect:
+        serializedVersion: 2
+        x: 524
+        y: 266
+        width: 104
+        height: 106
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7dd2e8e2fea2fc4b0800000000000000
+      internalID: -5418064619936797225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_60
+      rect:
+        serializedVersion: 2
+        x: 652
+        y: 284
+        width: 104
+        height: 72
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4650d7e254e07c1b0800000000000000
+      internalID: -5636520718335408796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_61
+      rect:
+        serializedVersion: 2
+        x: 812
+        y: 270
+        width: 42
+        height: 100
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e81f1deb76dbbcc0800000000000000
+      internalID: -3694123241579800346
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_62
+      rect:
+        serializedVersion: 2
+        x: 910
+        y: 276
+        width: 102
+        height: 86
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48346e960c674f380800000000000000
+      internalID: -8938388791641095292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_63
+      rect:
+        serializedVersion: 2
+        x: 34
+        y: 140
+        width: 60
+        height: 100
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20a57875fa5b984b0800000000000000
+      internalID: -5437615310380770814
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_64
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 134
+        width: 72
+        height: 108
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aafddecf6f3a9ed40800000000000000
+      internalID: 5614198691694763946
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_65
+      rect:
+        serializedVersion: 2
+        x: 268
+        y: 142
+        width: 104
+        height: 90
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6b864acbf2d6b420800000000000000
+      internalID: 2645533809998990187
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_66
+      rect:
+        serializedVersion: 2
+        x: 400
+        y: 148
+        width: 96
+        height: 88
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a1c79f4ce91d11c0800000000000000
+      internalID: -4531437147326529118
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_67
+      rect:
+        serializedVersion: 2
+        x: 546
+        y: 142
+        width: 60
+        height: 94
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5977082779049930800000000000000
+      internalID: 4148951564092406108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_68
+      rect:
+        serializedVersion: 2
+        x: 674
+        y: 140
+        width: 58
+        height: 104
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4e6da95c3cab3b20800000000000000
+      internalID: 3115272942459383375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_69
+      rect:
+        serializedVersion: 2
+        x: 806
+        y: 146
+        width: 52
+        height: 86
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ebde103999833bef0800000000000000
+      internalID: -93668934997119554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_70
+      rect:
+        serializedVersion: 2
+        x: 906
+        y: 162
+        width: 118
+        height: 62
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4a0ff7b9237c4730800000000000000
+      internalID: 3984686393333844556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_71
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 16
+        width: 118
+        height: 88
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59853ea149d2b4e00800000000000000
+      internalID: 1029967053913806997
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_72
+      rect:
+        serializedVersion: 2
+        x: 150
+        y: 14
+        width: 84
+        height: 92
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fee8615d1dbebd9e0800000000000000
+      internalID: -1595422356516991249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_73
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 12
+        width: 96
+        height: 98
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 787c308bbb8015249827fa90487efb3f
+      internalID: 1437566417
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_74
+      rect:
+        serializedVersion: 2
+        x: 420
+        y: 10
+        width: 54
+        height: 106
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 594673dd53c6dc745912ad97b1571e2f
+      internalID: 128859862
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_75
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 14
+        width: 100
+        height: 100
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: d7fec92a919f7b846ab8f83531668830
+      internalID: -488680131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_76
+      rect:
+        serializedVersion: 2
+        x: 678
+        y: 0
+        width: 50
+        height: 108
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2b9f4d243e0c06e4388b74bd89625e42
+      internalID: 937373510
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_77
+      rect:
+        serializedVersion: 2
+        x: 786
+        y: 30
+        width: 90
+        height: 66
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: dc4d438158f28b7468b95c3eae9be7ab
+      internalID: 1996556376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_78
+      rect:
+        serializedVersion: 2
+        x: 878
+        y: 94
+        width: 52
+        height: 52
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 13d6253dc348f0a42b1960c5bba7a4a3
+      internalID: 861788104
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: CityProp_79
+      rect:
+        serializedVersion: 2
+        x: 916
+        y: 0
+        width: 102
+        height: 110
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 6e5e999c577218a41997dc730cbb4138
+      internalID: -2093235594
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 2b77cd0329f37aa4fb99fbe995ce9116
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      CityProp_0: 3926783630716462826
+      CityProp_1: 1566659572766295699
+      CityProp_10: -7747301750977300127
+      CityProp_11: -3180460450092332049
+      CityProp_12: 6993594215565499129
+      CityProp_13: -356881654297505171
+      CityProp_14: -363576165404355783
+      CityProp_15: 5254057718959874166
+      CityProp_16: 332843282791050893
+      CityProp_17: -3524079040982881426
+      CityProp_18: 4769403185891278315
+      CityProp_19: -3881664145509749052
+      CityProp_2: 6817944523327812798
+      CityProp_20: -5767347670672539562
+      CityProp_21: -5035753585535208145
+      CityProp_22: -7698222304522930863
+      CityProp_23: 4831830252241421490
+      CityProp_24: 5696209306874765721
+      CityProp_25: 7243651089504724125
+      CityProp_26: 6611140660990489050
+      CityProp_27: 5556910079042320916
+      CityProp_28: 2093975800570913916
+      CityProp_29: 5126051635561805279
+      CityProp_3: 3095123918591975505
+      CityProp_30: -5880856375678316378
+      CityProp_31: 4837383149390079087
+      CityProp_32: 4871641186418543112
+      CityProp_33: 2321685030827745705
+      CityProp_34: 5797862066883953084
+      CityProp_35: 7216818857113559310
+      CityProp_36: 8843609279436931029
+      CityProp_37: 8125912312527018472
+      CityProp_38: 5681545432700018240
+      CityProp_39: -288264187150713762
+      CityProp_4: 5525546973871700964
+      CityProp_40: -6784245948191931203
+      CityProp_41: -1674759872849235580
+      CityProp_42: -8619725406200918431
+      CityProp_43: -7417790548478515785
+      CityProp_44: -2993633858103619616
+      CityProp_45: -7453786026278617789
+      CityProp_46: -7650870034666437328
+      CityProp_47: 6814975703986650737
+      CityProp_48: -57593913213289663
+      CityProp_49: 2584001916221615408
+      CityProp_5: -5287536508634519036
+      CityProp_50: 839081612670829620
+      CityProp_51: 7885030440852906826
+      CityProp_52: 5593302783975238720
+      CityProp_53: -9152075024936011611
+      CityProp_54: 8653885191062303218
+      CityProp_55: -1816580538990074120
+      CityProp_56: -3154600583339047450
+      CityProp_57: -8228036752239080740
+      CityProp_58: 2233515150075347110
+      CityProp_59: -5418064619936797225
+      CityProp_6: 2545763456850796888
+      CityProp_60: -5636520718335408796
+      CityProp_61: -3694123241579800346
+      CityProp_62: -8938388791641095292
+      CityProp_63: -5437615310380770814
+      CityProp_64: 5614198691694763946
+      CityProp_65: 2645533809998990187
+      CityProp_66: -4531437147326529118
+      CityProp_67: 4148951564092406108
+      CityProp_68: 3115272942459383375
+      CityProp_69: -93668934997119554
+      CityProp_7: -4372541897029010064
+      CityProp_70: 3984686393333844556
+      CityProp_71: 1029967053913806997
+      CityProp_72: -1595422356516991249
+      CityProp_73: 1437566417
+      CityProp_74: 128859862
+      CityProp_75: -488680131
+      CityProp_76: 937373510
+      CityProp_77: 1996556376
+      CityProp_78: 861788104
+      CityProp_79: -2093235594
+      CityProp_8: 7941278118517664866
+      CityProp_9: -2499042846838598328
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

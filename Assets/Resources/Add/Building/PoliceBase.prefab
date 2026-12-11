@@ -165,7 +165,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 0
-  m_Sprite: {fileID: -1029290960103058285, guid: dc9b5d8b187119d49bfd8734131e229e, type: 3}
+  m_Sprite: {fileID: 3926783630716462826, guid: f084a842a3a8f154c91334285c740194, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -1313,7 +1313,7 @@ Rigidbody2D:
   m_Interpolate: 2
   m_SleepingMode: 1
   m_CollisionDetection: 0
-  m_Constraints: 4
+  m_Constraints: 7
 --- !u!114 &1290530581542663475
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1422,7 +1422,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 770d151b31a877144a213695cab4e5f7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  _maxHealthDefault: 100
+  _maxHealthDefault: 100000
   _destroyOnDeath: 0
   _faction: 64
   _hostileTo: 0
@@ -1463,7 +1463,7 @@ MonoBehaviour:
   targetable: 1
   interactRange: 3
   infiniteHealth: 1
-  maxLevel: 5
+  maxLevel: 0
   baseUpgradeCost: 100
   costGrowth: 1.5
   healthPerLevel: 100

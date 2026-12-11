@@ -1,0 +1,2080 @@
+fileFormatVersion: 2
+guid: da54bdc6efe060746b17b6646b0a03d0
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3780597547568324987
+    second: GymStore_0
+  - first:
+      213: 3835082299096021046
+    second: GymStore_1
+  - first:
+      213: 5237339781858339411
+    second: GymStore_2
+  - first:
+      213: -3446612124295869858
+    second: GymStore_3
+  - first:
+      213: 950022305237944101
+    second: GymStore_4
+  - first:
+      213: 5299260184606351783
+    second: GymStore_5
+  - first:
+      213: 2967344752790015572
+    second: GymStore_6
+  - first:
+      213: -5935224570347740921
+    second: GymStore_7
+  - first:
+      213: -1347981191544195256
+    second: GymStore_8
+  - first:
+      213: 2408930406176765145
+    second: GymStore_9
+  - first:
+      213: -6648259606227832330
+    second: GymStore_10
+  - first:
+      213: 4024554383080926994
+    second: GymStore_11
+  - first:
+      213: 1442593836925554402
+    second: GymStore_12
+  - first:
+      213: -1231634487386214373
+    second: GymStore_13
+  - first:
+      213: 8235214369309615369
+    second: GymStore_14
+  - first:
+      213: 5198556806062155452
+    second: GymStore_15
+  - first:
+      213: -2485037558593825207
+    second: GymStore_16
+  - first:
+      213: 4987246947210535558
+    second: GymStore_17
+  - first:
+      213: 7583771102309895226
+    second: GymStore_18
+  - first:
+      213: -4762400815487137212
+    second: GymStore_19
+  - first:
+      213: -7698304262823738616
+    second: GymStore_20
+  - first:
+      213: -3057453728819752392
+    second: GymStore_21
+  - first:
+      213: 5506355642378946161
+    second: GymStore_22
+  - first:
+      213: -6825512535655212342
+    second: GymStore_23
+  - first:
+      213: 6754920698105608426
+    second: GymStore_24
+  - first:
+      213: -9075348699104297792
+    second: GymStore_25
+  - first:
+      213: -2338396990983092502
+    second: GymStore_26
+  - first:
+      213: -5134030533268916883
+    second: GymStore_27
+  - first:
+      213: 1833089158968794802
+    second: GymStore_28
+  - first:
+      213: 488866654616761803
+    second: GymStore_29
+  - first:
+      213: -6065555296637706434
+    second: GymStore_30
+  - first:
+      213: 5359052352306002904
+    second: GymStore_31
+  - first:
+      213: -9095874269213308756
+    second: GymStore_32
+  - first:
+      213: 1967994861617035249
+    second: GymStore_33
+  - first:
+      213: 2044814294482163383
+    second: GymStore_34
+  - first:
+      213: 5655021971480150461
+    second: GymStore_35
+  - first:
+      213: 7104617207689747456
+    second: GymStore_36
+  - first:
+      213: -1954705074082488592
+    second: GymStore_37
+  - first:
+      213: 1437302610099546502
+    second: GymStore_38
+  - first:
+      213: 478665670246351403
+    second: GymStore_39
+  - first:
+      213: -7137674563863230055
+    second: GymStore_40
+  - first:
+      213: 6035207427179417074
+    second: GymStore_41
+  - first:
+      213: -3341254021104448544
+    second: GymStore_42
+  - first:
+      213: 3768655989092270450
+    second: GymStore_43
+  - first:
+      213: 5178164200803908704
+    second: GymStore_44
+  - first:
+      213: -5299647003941630298
+    second: GymStore_45
+  - first:
+      213: -6757590720559561729
+    second: GymStore_46
+  - first:
+      213: -4161643754107083258
+    second: GymStore_47
+  - first:
+      213: -1590923034300483504
+    second: GymStore_48
+  - first:
+      213: -114698708335497253
+    second: GymStore_49
+  - first:
+      213: -3478427913835646595
+    second: GymStore_50
+  - first:
+      213: -7160764153283639455
+    second: GymStore_51
+  - first:
+      213: 3861508131076727179
+    second: GymStore_52
+  - first:
+      213: -1144260912518809113
+    second: GymStore_53
+  - first:
+      213: 8274417339166800765
+    second: GymStore_54
+  - first:
+      213: -1628124364436066329
+    second: GymStore_55
+  - first:
+      213: -5314844291771101108
+    second: GymStore_56
+  - first:
+      213: -3288031236375332819
+    second: GymStore_57
+  - first:
+      213: -1224279605459590959
+    second: GymStore_58
+  - first:
+      213: -4319468474446014114
+    second: GymStore_59
+  - first:
+      213: 6274347841537409152
+    second: GymStore_60
+  - first:
+      213: 6630087991408718505
+    second: GymStore_61
+  - first:
+      213: 5630399876021144107
+    second: GymStore_62
+  - first:
+      213: -1048551403299188891
+    second: GymStore_63
+  - first:
+      213: 6110119312790451495
+    second: GymStore_64
+  - first:
+      213: -4063094494352325464
+    second: GymStore_65
+  - first:
+      213: -5776802444398026257
+    second: GymStore_66
+  - first:
+      213: 1801963252061820116
+    second: GymStore_67
+  - first:
+      213: 59059644475470534
+    second: GymStore_68
+  - first:
+      213: -7252556101140091167
+    second: GymStore_69
+  - first:
+      213: 8114044216984889219
+    second: GymStore_70
+  - first:
+      213: 7631935771404100700
+    second: GymStore_71
+  - first:
+      213: -6303462238495084196
+    second: GymStore_72
+  - first:
+      213: 924364901076124627
+    second: GymStore_73
+  - first:
+      213: -5168494026896851720
+    second: GymStore_74
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GymStore_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 902
+        width: 118
+        height: 119
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58e1a7a9f8e988bc0800000000000000
+      internalID: -3780597547568324987
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_1
+      rect:
+        serializedVersion: 2
+        x: 159
+        y: 913
+        width: 64
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 638b10a2803f83530800000000000000
+      internalID: 3835082299096021046
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_2
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 915
+        width: 90
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 35a20b178c4cea840800000000000000
+      internalID: 5237339781858339411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_3
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 915
+        width: 94
+        height: 77
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5a4acca88c2b20d0800000000000000
+      internalID: -3446612124295869858
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_4
+      rect:
+        serializedVersion: 2
+        x: 513
+        y: 921
+        width: 63
+        height: 66
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 527c760d0482f2d00800000000000000
+      internalID: 950022305237944101
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_5
+      rect:
+        serializedVersion: 2
+        x: 577
+        y: 921
+        width: 44
+        height: 59
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7a125dbaf01ca8940800000000000000
+      internalID: 5299260184606351783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_6
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 916
+        width: 30
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 45e0b2cb4502e2920800000000000000
+      internalID: 2967344752790015572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_7
+      rect:
+        serializedVersion: 2
+        x: 786
+        y: 914
+        width: 90
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 701a04e03b8d1ada0800000000000000
+      internalID: -5935224570347740921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_8
+      rect:
+        serializedVersion: 2
+        x: 908
+        y: 925
+        width: 52
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 847b91a8f320b4de0800000000000000
+      internalID: -1347981191544195256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_9
+      rect:
+        serializedVersion: 2
+        x: 959
+        y: 926
+        width: 42
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d4bdccf07d3e6120800000000000000
+      internalID: 2408930406176765145
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_10
+      rect:
+        serializedVersion: 2
+        x: 21
+        y: 768
+        width: 72
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f13634bc13acb3a0800000000000000
+      internalID: -6648259606227832330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_11
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 787
+        width: 67
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 21fa7ce63e61ad730800000000000000
+      internalID: 4024554383080926994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_12
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 787
+        width: 69
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ee8d15937f150410800000000000000
+      internalID: 1442593836925554402
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_13
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 796
+        width: 103
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b10793e85fa58eee0800000000000000
+      internalID: -1231634487386214373
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_14
+      rect:
+        serializedVersion: 2
+        x: 532
+        y: 787
+        width: 83
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90564eb36db594270800000000000000
+      internalID: 8235214369309615369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_15
+      rect:
+        serializedVersion: 2
+        x: 673
+        y: 784
+        width: 61
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb6260a3fdbf42840800000000000000
+      internalID: 5198556806062155452
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_16
+      rect:
+        serializedVersion: 2
+        x: 788
+        y: 787
+        width: 83
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 946d28ab18f538dd0800000000000000
+      internalID: -2485037558593825207
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_17
+      rect:
+        serializedVersion: 2
+        x: 924
+        y: 786
+        width: 76
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 682a2a7cca2463540800000000000000
+      internalID: 4987246947210535558
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_18
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 656
+        width: 113
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3ccd0313a7fe3960800000000000000
+      internalID: 7583771102309895226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_19
+      rect:
+        serializedVersion: 2
+        x: 142
+        y: 657
+        width: 99
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 44acbdac0bd88edb0800000000000000
+      internalID: -4762400815487137212
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_20
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 656
+        width: 94
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80304817f012a2590800000000000000
+      internalID: -7698304262823738616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_21
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 656
+        width: 82
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8325180680eb195d0800000000000000
+      internalID: -3057453728819752392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_22
+      rect:
+        serializedVersion: 2
+        x: 523
+        y: 667
+        width: 106
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17607f668418a6c40800000000000000
+      internalID: 5506355642378946161
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_23
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 660
+        width: 97
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aca9b4e0388e641a0800000000000000
+      internalID: -6825512535655212342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_24
+      rect:
+        serializedVersion: 2
+        x: 785
+        y: 656
+        width: 94
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae8b488f59c4ebd50800000000000000
+      internalID: 6754920698105608426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_25
+      rect:
+        serializedVersion: 2
+        x: 913
+        y: 656
+        width: 95
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0ccb5110172ed0280800000000000000
+      internalID: -9075348699104297792
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_26
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 465
+        width: 110
+        height: 139
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae64c9873585c8fd0800000000000000
+      internalID: -2338396990983092502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_27
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 578
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d653f766e6240c8b0800000000000000
+      internalID: -5134030533268916883
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_28
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 574
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2be54f1c0e0707910800000000000000
+      internalID: 1833089158968794802
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_29
+      rect:
+        serializedVersion: 2
+        x: 163
+        y: 530
+        width: 57
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bc537fad1adc8c600800000000000000
+      internalID: 488866654616761803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_30
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 530
+        width: 90
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3f9b6a2891d2dba0800000000000000
+      internalID: -6065555296637706434
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_31
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 535
+        width: 92
+        height: 72
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8dbbbef88bd2f5a40800000000000000
+      internalID: 5359052352306002904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_32
+      rect:
+        serializedVersion: 2
+        x: 549
+        y: 529
+        width: 53
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ca8cced4b86f4c180800000000000000
+      internalID: -9095874269213308756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_33
+      rect:
+        serializedVersion: 2
+        x: 677
+        y: 530
+        width: 55
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f73a7656e8bf4b10800000000000000
+      internalID: 1967994861617035249
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_34
+      rect:
+        serializedVersion: 2
+        x: 783
+        y: 537
+        width: 98
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b6104654c3a06c10800000000000000
+      internalID: 2044814294482163383
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_35
+      rect:
+        serializedVersion: 2
+        x: 934
+        y: 534
+        width: 52
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db18a1f758caa7e40800000000000000
+      internalID: 5655021971480150461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_36
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 566
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00c997165bba89260800000000000000
+      internalID: 7104617207689747456
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_37
+      rect:
+        serializedVersion: 2
+        x: 48
+        y: 401
+        width: 33
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fed8a2771e7fd4e0800000000000000
+      internalID: -1954705074082488592
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_38
+      rect:
+        serializedVersion: 2
+        x: 173
+        y: 400
+        width: 38
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 689a9b5db1352f310800000000000000
+      internalID: 1437302610099546502
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_39
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 407
+        width: 56
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b22453914ef84a600800000000000000
+      internalID: 478665670246351403
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_40
+      rect:
+        serializedVersion: 2
+        x: 416
+        y: 403
+        width: 29
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 999479a1dc2e1fc90800000000000000
+      internalID: -7137674563863230055
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_41
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 403
+        width: 33
+        height: 87
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2fd04dadd2d51c350800000000000000
+      internalID: 6035207427179417074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_42
+      rect:
+        serializedVersion: 2
+        x: 524
+        y: 445
+        width: 103
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0eb49b7ab2b71a1d0800000000000000
+      internalID: -3341254021104448544
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_43
+      rect:
+        serializedVersion: 2
+        x: 656
+        y: 418
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2714e76a7a4fc4430800000000000000
+      internalID: 3768655989092270450
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_44
+      rect:
+        serializedVersion: 2
+        x: 707
+        y: 418
+        width: 44
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06cbf81d7e88cd740800000000000000
+      internalID: 5178164200803908704
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_45
+      rect:
+        serializedVersion: 2
+        x: 805
+        y: 401
+        width: 55
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ae881fe02fd376b0800000000000000
+      internalID: -5299647003941630298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_46
+      rect:
+        serializedVersion: 2
+        x: 922
+        y: 404
+        width: 77
+        height: 80
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff3429bfa073832a0800000000000000
+      internalID: -6757590720559561729
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_47
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 241
+        width: 110
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60669b21e0fde36c0800000000000000
+      internalID: -4161643754107083258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_48
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 336
+        width: 80
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 058788bede7ebe9e0800000000000000
+      internalID: -1590923034300483504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_49
+      rect:
+        serializedVersion: 2
+        x: 149
+        y: 276
+        width: 84
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdf6779e122886ef0800000000000000
+      internalID: -114698708335497253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_50
+      rect:
+        serializedVersion: 2
+        x: 281
+        y: 276
+        width: 79
+        height: 83
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d71f50bed342abfc0800000000000000
+      internalID: -3478427913835646595
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_51
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 276
+        width: 82
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1678d2321fadf9c90800000000000000
+      internalID: -7160764153283639455
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_52
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 276
+        width: 80
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b816c12af25d69530800000000000000
+      internalID: 3861508131076727179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_53
+      rect:
+        serializedVersion: 2
+        x: 677
+        y: 275
+        width: 54
+        height: 73
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e9b3fa33c4ce10f0800000000000000
+      internalID: -1144260912518809113
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_54
+      rect:
+        serializedVersion: 2
+        x: 816
+        y: 270
+        width: 32
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7bbe50fab2a4d270800000000000000
+      internalID: 8274417339166800765
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_55
+      rect:
+        serializedVersion: 2
+        x: 932
+        y: 272
+        width: 56
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ef21a7448db769e0800000000000000
+      internalID: -1628124364436066329
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_56
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 131
+        width: 106
+        height: 105
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c409870a641ed36b0800000000000000
+      internalID: -5314844291771101108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_57
+      rect:
+        serializedVersion: 2
+        x: 152
+        y: 212
+        width: 80
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d28b571e2019e52d0800000000000000
+      internalID: -3288031236375332819
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_58
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 146
+        width: 48
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1d063d27f2c720fe0800000000000000
+      internalID: -1224279605459590959
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_59
+      rect:
+        serializedVersion: 2
+        x: 423
+        y: 146
+        width: 50
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e59952ade4a2e04c0800000000000000
+      internalID: -4319468474446014114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_60
+      rect:
+        serializedVersion: 2
+        x: 545
+        y: 158
+        width: 61
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 08083147e16f21750800000000000000
+      internalID: 6274347841537409152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_61
+      rect:
+        serializedVersion: 2
+        x: 675
+        y: 156
+        width: 57
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a2ff7586edc20c50800000000000000
+      internalID: 6630087991408718505
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_62
+      rect:
+        serializedVersion: 2
+        x: 789
+        y: 156
+        width: 87
+        height: 68
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2ac4a92bd2332e40800000000000000
+      internalID: 5630399876021144107
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_63
+      rect:
+        serializedVersion: 2
+        x: 928
+        y: 132
+        width: 58
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56f4d9ddd0cc271f0800000000000000
+      internalID: -1048551403299188891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_64
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 148
+        width: 93
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 725f02664218bc450800000000000000
+      internalID: 6110119312790451495
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_65
+      rect:
+        serializedVersion: 2
+        x: 148
+        y: 17
+        width: 82
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8a4c847a51dfc97c0800000000000000
+      internalID: -4063094494352325464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_66
+      rect:
+        serializedVersion: 2
+        x: 304
+        y: 18
+        width: 31
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe12c0c98cca4dfa0800000000000000
+      internalID: -5776802444398026257
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_67
+      rect:
+        serializedVersion: 2
+        x: 424
+        y: 22
+        width: 50
+        height: 75
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4d4d371d70cd10910800000000000000
+      internalID: 1801963252061820116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_68
+      rect:
+        serializedVersion: 2
+        x: 679
+        y: 18
+        width: 50
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c275890f62d1d000800000000000000
+      internalID: 59059644475470534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_69
+      rect:
+        serializedVersion: 2
+        x: 801
+        y: 22
+        width: 52
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1eee3f5d6aeb95b90800000000000000
+      internalID: -7252556101140091167
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_70
+      rect:
+        serializedVersion: 2
+        x: 879
+        y: 95
+        width: 56
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 387623da930ea9070800000000000000
+      internalID: 8114044216984889219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_71
+      rect:
+        serializedVersion: 2
+        x: 913
+        y: 0
+        width: 108
+        height: 107
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c54632bf5251ae960800000000000000
+      internalID: 7631935771404100700
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_72
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 30
+        width: 54
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c517963cd7a9588a0800000000000000
+      internalID: -6303462238495084196
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_73
+      rect:
+        serializedVersion: 2
+        x: 548
+        y: 0
+        width: 61
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d34b73eaf004dc00800000000000000
+      internalID: 924364901076124627
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GymStore_74
+      rect:
+        serializedVersion: 2
+        x: 581
+        y: 9
+        width: 19
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8fcb51ff012d548b0800000000000000
+      internalID: -5168494026896851720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      GymStore_0: -3780597547568324987
+      GymStore_1: 3835082299096021046
+      GymStore_10: -6648259606227832330
+      GymStore_11: 4024554383080926994
+      GymStore_12: 1442593836925554402
+      GymStore_13: -1231634487386214373
+      GymStore_14: 8235214369309615369
+      GymStore_15: 5198556806062155452
+      GymStore_16: -2485037558593825207
+      GymStore_17: 4987246947210535558
+      GymStore_18: 7583771102309895226
+      GymStore_19: -4762400815487137212
+      GymStore_2: 5237339781858339411
+      GymStore_20: -7698304262823738616
+      GymStore_21: -3057453728819752392
+      GymStore_22: 5506355642378946161
+      GymStore_23: -6825512535655212342
+      GymStore_24: 6754920698105608426
+      GymStore_25: -9075348699104297792
+      GymStore_26: -2338396990983092502
+      GymStore_27: -5134030533268916883
+      GymStore_28: 1833089158968794802
+      GymStore_29: 488866654616761803
+      GymStore_3: -3446612124295869858
+      GymStore_30: -6065555296637706434
+      GymStore_31: 5359052352306002904
+      GymStore_32: -9095874269213308756
+      GymStore_33: 1967994861617035249
+      GymStore_34: 2044814294482163383
+      GymStore_35: 5655021971480150461
+      GymStore_36: 7104617207689747456
+      GymStore_37: -1954705074082488592
+      GymStore_38: 1437302610099546502
+      GymStore_39: 478665670246351403
+      GymStore_4: 950022305237944101
+      GymStore_40: -7137674563863230055
+      GymStore_41: 6035207427179417074
+      GymStore_42: -3341254021104448544
+      GymStore_43: 3768655989092270450
+      GymStore_44: 5178164200803908704
+      GymStore_45: -5299647003941630298
+      GymStore_46: -6757590720559561729
+      GymStore_47: -4161643754107083258
+      GymStore_48: -1590923034300483504
+      GymStore_49: -114698708335497253
+      GymStore_5: 5299260184606351783
+      GymStore_50: -3478427913835646595
+      GymStore_51: -7160764153283639455
+      GymStore_52: 3861508131076727179
+      GymStore_53: -1144260912518809113
+      GymStore_54: 8274417339166800765
+      GymStore_55: -1628124364436066329
+      GymStore_56: -5314844291771101108
+      GymStore_57: -3288031236375332819
+      GymStore_58: -1224279605459590959
+      GymStore_59: -4319468474446014114
+      GymStore_6: 2967344752790015572
+      GymStore_60: 6274347841537409152
+      GymStore_61: 6630087991408718505
+      GymStore_62: 5630399876021144107
+      GymStore_63: -1048551403299188891
+      GymStore_64: 6110119312790451495
+      GymStore_65: -4063094494352325464
+      GymStore_66: -5776802444398026257
+      GymStore_67: 1801963252061820116
+      GymStore_68: 59059644475470534
+      GymStore_69: -7252556101140091167
+      GymStore_7: -5935224570347740921
+      GymStore_70: 8114044216984889219
+      GymStore_71: 7631935771404100700
+      GymStore_72: -6303462238495084196
+      GymStore_73: 924364901076124627
+      GymStore_74: -5168494026896851720
+      GymStore_8: -1347981191544195256
+      GymStore_9: 2408930406176765145
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

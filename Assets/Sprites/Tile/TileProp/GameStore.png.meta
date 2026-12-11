@@ -1,0 +1,2236 @@
+fileFormatVersion: 2
+guid: f89532e771552d048a191be476b0a39f
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5791500571377344397
+    second: GameStore_0
+  - first:
+      213: 9178210072860744661
+    second: GameStore_1
+  - first:
+      213: 3449028562903830665
+    second: GameStore_2
+  - first:
+      213: 8383648481065585840
+    second: GameStore_3
+  - first:
+      213: -8593999860274412214
+    second: GameStore_4
+  - first:
+      213: 7850460573445462135
+    second: GameStore_5
+  - first:
+      213: -2301736505434102092
+    second: GameStore_6
+  - first:
+      213: 2141749077571171947
+    second: GameStore_7
+  - first:
+      213: 6349786294013543183
+    second: GameStore_8
+  - first:
+      213: -568251055602658483
+    second: GameStore_9
+  - first:
+      213: -4179205898812885818
+    second: GameStore_10
+  - first:
+      213: -5217338625649536397
+    second: GameStore_11
+  - first:
+      213: -3771947729792133913
+    second: GameStore_12
+  - first:
+      213: 2580165319400474787
+    second: GameStore_13
+  - first:
+      213: -8086703730455832657
+    second: GameStore_14
+  - first:
+      213: -3653999126397542589
+    second: GameStore_15
+  - first:
+      213: -6414453402272735098
+    second: GameStore_16
+  - first:
+      213: 5218707056790054416
+    second: GameStore_17
+  - first:
+      213: 6127094635635579468
+    second: GameStore_18
+  - first:
+      213: 4000012690223832909
+    second: GameStore_19
+  - first:
+      213: -1919544159413514911
+    second: GameStore_20
+  - first:
+      213: 8443628051885289860
+    second: GameStore_21
+  - first:
+      213: 7083027584863760718
+    second: GameStore_22
+  - first:
+      213: 2295382028842754759
+    second: GameStore_23
+  - first:
+      213: 2832847260984859053
+    second: GameStore_24
+  - first:
+      213: -1584620961504100056
+    second: GameStore_25
+  - first:
+      213: 1832041812651113000
+    second: GameStore_26
+  - first:
+      213: 2405615166164082369
+    second: GameStore_27
+  - first:
+      213: -6571262244211684521
+    second: GameStore_28
+  - first:
+      213: 4602286783719922570
+    second: GameStore_29
+  - first:
+      213: 5730887224168295038
+    second: GameStore_30
+  - first:
+      213: 7059845574962536888
+    second: GameStore_31
+  - first:
+      213: -5355857670036021752
+    second: GameStore_32
+  - first:
+      213: -4024257097673165534
+    second: GameStore_33
+  - first:
+      213: 2960920557403362074
+    second: GameStore_34
+  - first:
+      213: 8868742972448649085
+    second: GameStore_35
+  - first:
+      213: -2174146225853170893
+    second: GameStore_36
+  - first:
+      213: 1040895363005078832
+    second: GameStore_37
+  - first:
+      213: 497080769553706705
+    second: GameStore_38
+  - first:
+      213: 575540740073736335
+    second: GameStore_39
+  - first:
+      213: 443902016512218734
+    second: GameStore_40
+  - first:
+      213: -7589940707928480351
+    second: GameStore_41
+  - first:
+      213: -643729159671866377
+    second: GameStore_42
+  - first:
+      213: -8662527776012292772
+    second: GameStore_43
+  - first:
+      213: 3834930270297391512
+    second: GameStore_44
+  - first:
+      213: -3132226979334695197
+    second: GameStore_45
+  - first:
+      213: -3717194842161024681
+    second: GameStore_46
+  - first:
+      213: -1970162486469113723
+    second: GameStore_47
+  - first:
+      213: -2416873229728681934
+    second: GameStore_48
+  - first:
+      213: 3898968498436881120
+    second: GameStore_49
+  - first:
+      213: -8236183982802015929
+    second: GameStore_50
+  - first:
+      213: 3445358282009701607
+    second: GameStore_51
+  - first:
+      213: 955348179068462295
+    second: GameStore_52
+  - first:
+      213: -8249887305824623287
+    second: GameStore_53
+  - first:
+      213: 5179411798721740034
+    second: GameStore_54
+  - first:
+      213: 2837866386250070747
+    second: GameStore_55
+  - first:
+      213: 4356731146304659688
+    second: GameStore_56
+  - first:
+      213: 8694746282223667470
+    second: GameStore_57
+  - first:
+      213: -5509983161861994766
+    second: GameStore_58
+  - first:
+      213: 8317725059655135025
+    second: GameStore_59
+  - first:
+      213: 1674701999911386882
+    second: GameStore_60
+  - first:
+      213: 3034469340848535612
+    second: GameStore_61
+  - first:
+      213: 680631288737220222
+    second: GameStore_62
+  - first:
+      213: -613252542339770185
+    second: GameStore_63
+  - first:
+      213: 1558111094705074333
+    second: GameStore_64
+  - first:
+      213: -8645966987976997864
+    second: GameStore_65
+  - first:
+      213: 6108543962969203261
+    second: GameStore_66
+  - first:
+      213: 2983340874866596399
+    second: GameStore_67
+  - first:
+      213: -5284143068338697086
+    second: GameStore_68
+  - first:
+      213: 5208713885332033388
+    second: GameStore_69
+  - first:
+      213: 8712778031764657043
+    second: GameStore_70
+  - first:
+      213: -1486109460730218062
+    second: GameStore_71
+  - first:
+      213: 2214389307657912494
+    second: GameStore_72
+  - first:
+      213: -8459921984542511735
+    second: GameStore_73
+  - first:
+      213: 3742961854439544808
+    second: GameStore_74
+  - first:
+      213: 4766683427895780904
+    second: GameStore_75
+  - first:
+      213: 575606290096316461
+    second: GameStore_76
+  - first:
+      213: 3793751180442903462
+    second: GameStore_77
+  - first:
+      213: 879716528634156956
+    second: GameStore_78
+  - first:
+      213: 3566657536752330762
+    second: GameStore_79
+  - first:
+      213: -3068668885024553112
+    second: GameStore_80
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 64
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationDetail: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 512
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: GameStore_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 930
+        width: 127
+        height: 93
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d8f1b61c51b8f5050800000000000000
+      internalID: 5791500571377344397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_1
+      rect:
+        serializedVersion: 2
+        x: 128
+        y: 966
+        width: 31
+        height: 58
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5dbd6cade6d8f5f70800000000000000
+      internalID: 9178210072860744661
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_2
+      rect:
+        serializedVersion: 2
+        x: 157
+        y: 914
+        width: 70
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9801f0844396ddf20800000000000000
+      internalID: 3449028562903830665
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_3
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 1012
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0bc48a300e3b85470800000000000000
+      internalID: 8383648481065585840
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_4
+      rect:
+        serializedVersion: 2
+        x: 164
+        y: 1018
+        width: 12
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a454698f8aafbb880800000000000000
+      internalID: -8593999860274412214
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_5
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 1013
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7781d6b4c4072fc60800000000000000
+      internalID: 7850460573445462135
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_6
+      rect:
+        serializedVersion: 2
+        x: 187
+        y: 1019
+        width: 6
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b62d0be7d69e00e0800000000000000
+      internalID: -2301736505434102092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_7
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 929
+        width: 117
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6676a6407509bd10800000000000000
+      internalID: 2141749077571171947
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_8
+      rect:
+        serializedVersion: 2
+        x: 653
+        y: 913
+        width: 103
+        height: 110
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f034256edf8fe1850800000000000000
+      internalID: 6349786294013543183
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_9
+      rect:
+        serializedVersion: 2
+        x: 782
+        y: 915
+        width: 100
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d431097fcaa2d18f0800000000000000
+      internalID: -568251055602658483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_10
+      rect:
+        serializedVersion: 2
+        x: 915
+        y: 910
+        width: 95
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c47a0e906a7006c0800000000000000
+      internalID: -4179205898812885818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_11
+      rect:
+        serializedVersion: 2
+        x: 156
+        y: 1002
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3721c31a92a4897b0800000000000000
+      internalID: -5217338625649536397
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_12
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 1008
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7e4166e368957abc0800000000000000
+      internalID: -3771947729792133913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_13
+      rect:
+        serializedVersion: 2
+        x: 284
+        y: 908
+        width: 74
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a8c5ac00b69ec320800000000000000
+      internalID: 2580165319400474787
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_14
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 912
+        width: 29
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa79a566dc146cf80800000000000000
+      internalID: -8086703730455832657
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_15
+      rect:
+        serializedVersion: 2
+        x: 575
+        y: 898
+        width: 47
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34f9c7d77236a4dc0800000000000000
+      internalID: -3653999126397542589
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_16
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 786
+        width: 116
+        height: 78
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 680ec39ad984bf6a0800000000000000
+      internalID: -6414453402272735098
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_17
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 786
+        width: 103
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 016abc21b629c6840800000000000000
+      internalID: 5218707056790054416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_18
+      rect:
+        serializedVersion: 2
+        x: 270
+        y: 786
+        width: 103
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4a924ebb10d70550800000000000000
+      internalID: 6127094635635579468
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_19
+      rect:
+        serializedVersion: 2
+        x: 397
+        y: 785
+        width: 101
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4f98d94956e28730800000000000000
+      internalID: 4000012690223832909
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_20
+      rect:
+        serializedVersion: 2
+        x: 525
+        y: 785
+        width: 101
+        height: 79
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 16d4b77d1c86c55e0800000000000000
+      internalID: -1919544159413514911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_21
+      rect:
+        serializedVersion: 2
+        x: 672
+        y: 786
+        width: 63
+        height: 84
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48175281afacd2570800000000000000
+      internalID: 8443628051885289860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_22
+      rect:
+        serializedVersion: 2
+        x: 782
+        y: 786
+        width: 102
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e41f81a9f08fb4260800000000000000
+      internalID: 7083027584863760718
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_23
+      rect:
+        serializedVersion: 2
+        x: 937
+        y: 785
+        width: 45
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c2ecf43bc5dadf10800000000000000
+      internalID: 2295382028842754759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_24
+      rect:
+        serializedVersion: 2
+        x: 2
+        y: 650
+        width: 104
+        height: 118
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da9d0f5239b405720800000000000000
+      internalID: 2832847260984859053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_25
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 654
+        width: 93
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82109e591ab420ae0800000000000000
+      internalID: -1584620961504100056
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_26
+      rect:
+        serializedVersion: 2
+        x: 277
+        y: 655
+        width: 86
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82a7bb07258bc6910800000000000000
+      internalID: 1832041812651113000
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_27
+      rect:
+        serializedVersion: 2
+        x: 404
+        y: 655
+        width: 86
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1ce90858f36726120800000000000000
+      internalID: 2405615166164082369
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_28
+      rect:
+        serializedVersion: 2
+        x: 533
+        y: 655
+        width: 88
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75b83df0ecf2ec4a0800000000000000
+      internalID: -6571262244211684521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_29
+      rect:
+        serializedVersion: 2
+        x: 929
+        y: 647
+        width: 64
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a8bd912227b9edf30800000000000000
+      internalID: 4602286783719922570
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_30
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 749
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7a206c1193388f40800000000000000
+      internalID: 5730887224168295038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_31
+      rect:
+        serializedVersion: 2
+        x: 662
+        y: 654
+        width: 84
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b161c0552c99f160800000000000000
+      internalID: 7059845574962536888
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_32
+      rect:
+        serializedVersion: 2
+        x: 790
+        y: 644
+        width: 84
+        height: 94
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80e93fd53db2ca5b0800000000000000
+      internalID: -5355857670036021752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_33
+      rect:
+        serializedVersion: 2
+        x: 29
+        y: 524
+        width: 69
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 225b858bd77f628c0800000000000000
+      internalID: -4024257097673165534
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_34
+      rect:
+        serializedVersion: 2
+        x: 160
+        y: 524
+        width: 64
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a13dd203f8d471920800000000000000
+      internalID: 2960920557403362074
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_35
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 527
+        width: 91
+        height: 91
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7f2b0daeba141b70800000000000000
+      internalID: 8868742972448649085
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_36
+      rect:
+        serializedVersion: 2
+        x: 408
+        y: 523
+        width: 82
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 33bf346d681e3d1e0800000000000000
+      internalID: -2174146225853170893
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_37
+      rect:
+        serializedVersion: 2
+        x: 542
+        y: 524
+        width: 68
+        height: 100
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03dd44851d0027e00800000000000000
+      internalID: 1040895363005078832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_38
+      rect:
+        serializedVersion: 2
+        x: 653
+        y: 524
+        width: 104
+        height: 88
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1de2de5835cf5e600800000000000000
+      internalID: 497080769553706705
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_39
+      rect:
+        serializedVersion: 2
+        x: 789
+        y: 525
+        width: 85
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f884cd5f04bbcf700800000000000000
+      internalID: 575540740073736335
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_40
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 525
+        width: 80
+        height: 95
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e665a49388e092600800000000000000
+      internalID: 443902016512218734
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_41
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 441
+        width: 16
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a565ada32d1ba690800000000000000
+      internalID: -7589940707928480351
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_42
+      rect:
+        serializedVersion: 2
+        x: 14
+        y: 384
+        width: 96
+        height: 114
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fb923a6db30117f0800000000000000
+      internalID: -643729159671866377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_43
+      rect:
+        serializedVersion: 2
+        x: 145
+        y: 394
+        width: 91
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5d25dd32e488c780800000000000000
+      internalID: -8662527776012292772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_44
+      rect:
+        serializedVersion: 2
+        x: 282
+        y: 398
+        width: 75
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 891087333c8683530800000000000000
+      internalID: 3834930270297391512
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_45
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 397
+        width: 85
+        height: 92
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e65cd458281884d0800000000000000
+      internalID: -3132226979334695197
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_46
+      rect:
+        serializedVersion: 2
+        x: 533
+        y: 397
+        width: 85
+        height: 89
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 751f3105cfed96cc0800000000000000
+      internalID: -3717194842161024681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_47
+      rect:
+        serializedVersion: 2
+        x: 670
+        y: 396
+        width: 68
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 588453c28a398a4e0800000000000000
+      internalID: -1970162486469113723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_48
+      rect:
+        serializedVersion: 2
+        x: 790
+        y: 412
+        width: 83
+        height: 62
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 230feda4a9a857ed0800000000000000
+      internalID: -2416873229728681934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_49
+      rect:
+        serializedVersion: 2
+        x: 920
+        y: 398
+        width: 78
+        height: 90
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0eab4c3113beb1630800000000000000
+      internalID: 3898968498436881120
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_50
+      rect:
+        serializedVersion: 2
+        x: 35
+        y: 265
+        width: 58
+        height: 108
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 749e2580e4233bd80800000000000000
+      internalID: -8236183982802015929
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_51
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 258
+        width: 92
+        height: 120
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ec632b6a1f50df20800000000000000
+      internalID: 3445358282009701607
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_52
+      rect:
+        serializedVersion: 2
+        x: 290
+        y: 265
+        width: 61
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7d421327b14124d00800000000000000
+      internalID: 955348179068462295
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_53
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 262
+        width: 52
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 945a1538433828d80800000000000000
+      internalID: -8249887305824623287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_54
+      rect:
+        serializedVersion: 2
+        x: 528
+        y: 262
+        width: 97
+        height: 113
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20db648d697f0e740800000000000000
+      internalID: 5179411798721740034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_55
+      rect:
+        serializedVersion: 2
+        x: 651
+        y: 280
+        width: 105
+        height: 69
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdaf4705170226720800000000000000
+      internalID: 2837866386250070747
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_56
+      rect:
+        serializedVersion: 2
+        x: 790
+        y: 267
+        width: 84
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e0ae5505e7367c30800000000000000
+      internalID: 4356731146304659688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_57
+      rect:
+        serializedVersion: 2
+        x: 909
+        y: 272
+        width: 105
+        height: 76
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e09071c4da1f9a870800000000000000
+      internalID: 8694746282223667470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_58
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 125
+        width: 87
+        height: 119
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f605d6e18b9883b0800000000000000
+      internalID: -5509983161861994766
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_59
+      rect:
+        serializedVersion: 2
+        x: 162
+        y: 115
+        width: 60
+        height: 131
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13feb106fde7e6370800000000000000
+      internalID: 8317725059655135025
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_60
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 157
+        width: 98
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20fba51989cbd3710800000000000000
+      internalID: 1674701999911386882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_61
+      rect:
+        serializedVersion: 2
+        x: 402
+        y: 161
+        width: 93
+        height: 61
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c383717c9c99c1a20800000000000000
+      internalID: 3034469340848535612
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_62
+      rect:
+        serializedVersion: 2
+        x: 525
+        y: 154
+        width: 104
+        height: 70
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e76c23c0d86127900800000000000000
+      internalID: 680631288737220222
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_63
+      rect:
+        serializedVersion: 2
+        x: 677
+        y: 140
+        width: 54
+        height: 101
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7b89b38df0a4d77f0800000000000000
+      internalID: -613252542339770185
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_64
+      rect:
+        serializedVersion: 2
+        x: 797
+        y: 139
+        width: 70
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d90bd7019c58f9510800000000000000
+      internalID: 1558111094705074333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_65
+      rect:
+        serializedVersion: 2
+        x: 932
+        y: 141
+        width: 56
+        height: 97
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 81480ed25da530880800000000000000
+      internalID: -8645966987976997864
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_66
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 107
+        height: 112
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d32e2afae58e5c450800000000000000
+      internalID: 6108543962969203261
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_67
+      rect:
+        serializedVersion: 2
+        x: 141
+        y: 0
+        width: 100
+        height: 103
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2a935228b4f66920800000000000000
+      internalID: 2983340874866596399
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_68
+      rect:
+        serializedVersion: 2
+        x: 269
+        y: 13
+        width: 92
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 28c445d30e3faa6b0800000000000000
+      internalID: -5284143068338697086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_69
+      rect:
+        serializedVersion: 2
+        x: 417
+        y: 18
+        width: 61
+        height: 82
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6f4cd78ea1194840800000000000000
+      internalID: 5208713885332033388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_70
+      rect:
+        serializedVersion: 2
+        x: 551
+        y: 0
+        width: 57
+        height: 96
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 393d82625710ae870800000000000000
+      internalID: 8712778031764657043
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_71
+      rect:
+        serializedVersion: 2
+        x: 660
+        y: 13
+        width: 88
+        height: 98
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b9f3d7b157406be0800000000000000
+      internalID: -1486109460730218062
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_72
+      rect:
+        serializedVersion: 2
+        x: 783
+        y: 13
+        width: 93
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea08f5dc7571bbe10800000000000000
+      internalID: 2214389307657912494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_73
+      rect:
+        serializedVersion: 2
+        x: 879
+        y: 95
+        width: 50
+        height: 50
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 98d63d317c1589a80800000000000000
+      internalID: -8459921984542511735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_74
+      rect:
+        serializedVersion: 2
+        x: 916
+        y: 13
+        width: 89
+        height: 99
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e7d4bdb9fba1f330800000000000000
+      internalID: 3742961854439544808
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_75
+      rect:
+        serializedVersion: 2
+        x: 4
+        y: 45
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 826287c9259a62240800000000000000
+      internalID: 4766683427895780904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_76
+      rect:
+        serializedVersion: 2
+        x: 6
+        y: 37
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d20eba30fd6fcf700800000000000000
+      internalID: 575606290096316461
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_77
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 34
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6a3a484399c16a430800000000000000
+      internalID: 3793751180442903462
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_78
+      rect:
+        serializedVersion: 2
+        x: 11
+        y: 37
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c9757489581653c00800000000000000
+      internalID: 879716528634156956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_79
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 28
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a08a799f1205f7130800000000000000
+      internalID: 3566657536752330762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: GameStore_80
+      rect:
+        serializedVersion: 2
+        x: 1
+        y: 6
+        width: 14
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86741d658e5e965d0800000000000000
+      internalID: -3068668885024553112
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      GameStore_0: 5791500571377344397
+      GameStore_1: 9178210072860744661
+      GameStore_10: -4179205898812885818
+      GameStore_11: -5217338625649536397
+      GameStore_12: -3771947729792133913
+      GameStore_13: 2580165319400474787
+      GameStore_14: -8086703730455832657
+      GameStore_15: -3653999126397542589
+      GameStore_16: -6414453402272735098
+      GameStore_17: 5218707056790054416
+      GameStore_18: 6127094635635579468
+      GameStore_19: 4000012690223832909
+      GameStore_2: 3449028562903830665
+      GameStore_20: -1919544159413514911
+      GameStore_21: 8443628051885289860
+      GameStore_22: 7083027584863760718
+      GameStore_23: 2295382028842754759
+      GameStore_24: 2832847260984859053
+      GameStore_25: -1584620961504100056
+      GameStore_26: 1832041812651113000
+      GameStore_27: 2405615166164082369
+      GameStore_28: -6571262244211684521
+      GameStore_29: 4602286783719922570
+      GameStore_3: 8383648481065585840
+      GameStore_30: 5730887224168295038
+      GameStore_31: 7059845574962536888
+      GameStore_32: -5355857670036021752
+      GameStore_33: -4024257097673165534
+      GameStore_34: 2960920557403362074
+      GameStore_35: 8868742972448649085
+      GameStore_36: -2174146225853170893
+      GameStore_37: 1040895363005078832
+      GameStore_38: 497080769553706705
+      GameStore_39: 575540740073736335
+      GameStore_4: -8593999860274412214
+      GameStore_40: 443902016512218734
+      GameStore_41: -7589940707928480351
+      GameStore_42: -643729159671866377
+      GameStore_43: -8662527776012292772
+      GameStore_44: 3834930270297391512
+      GameStore_45: -3132226979334695197
+      GameStore_46: -3717194842161024681
+      GameStore_47: -1970162486469113723
+      GameStore_48: -2416873229728681934
+      GameStore_49: 3898968498436881120
+      GameStore_5: 7850460573445462135
+      GameStore_50: -8236183982802015929
+      GameStore_51: 3445358282009701607
+      GameStore_52: 955348179068462295
+      GameStore_53: -8249887305824623287
+      GameStore_54: 5179411798721740034
+      GameStore_55: 2837866386250070747
+      GameStore_56: 4356731146304659688
+      GameStore_57: 8694746282223667470
+      GameStore_58: -5509983161861994766
+      GameStore_59: 8317725059655135025
+      GameStore_6: -2301736505434102092
+      GameStore_60: 1674701999911386882
+      GameStore_61: 3034469340848535612
+      GameStore_62: 680631288737220222
+      GameStore_63: -613252542339770185
+      GameStore_64: 1558111094705074333
+      GameStore_65: -8645966987976997864
+      GameStore_66: 6108543962969203261
+      GameStore_67: 2983340874866596399
+      GameStore_68: -5284143068338697086
+      GameStore_69: 5208713885332033388
+      GameStore_7: 2141749077571171947
+      GameStore_70: 8712778031764657043
+      GameStore_71: -1486109460730218062
+      GameStore_72: 2214389307657912494
+      GameStore_73: -8459921984542511735
+      GameStore_74: 3742961854439544808
+      GameStore_75: 4766683427895780904
+      GameStore_76: 575606290096316461
+      GameStore_77: 3793751180442903462
+      GameStore_78: 879716528634156956
+      GameStore_79: 3566657536752330762
+      GameStore_8: 6349786294013543183
+      GameStore_80: -3068668885024553112
+      GameStore_9: -568251055602658483
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
