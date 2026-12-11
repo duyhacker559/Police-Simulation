@@ -19,7 +19,7 @@ MonoBehaviour:
     follow the trail to the boss.
   aiCase: {fileID: 0}
   startLocations:
-  - Mall Street
+  - Zone_Street
   mustArrestAllSuspects: 0
   minLoop: 1
   extraMinionsPerLoop: 1
@@ -110,7 +110,7 @@ MonoBehaviour:
     - Zone_Downtown
     evidenceName: 'Guard: warehouse CCTV testimony'
     rewardReputation: 5
-    zoneName: Zone_Warehouse
+    zoneName: Storage:Storage_Computer
     npcData: {fileID: 0}
     npcName: Warehouse Guard
     methods: 13
@@ -144,7 +144,7 @@ MonoBehaviour:
     - Zone_Office
     evidenceName: Warehouse CCTV footage
     rewardReputation: 5
-    zoneName: Zone_Warehouse
+    zoneName: Storage:Factory_Computer
     npcData: {fileID: 0}
     npcName: 
     methods: 15
@@ -245,7 +245,7 @@ MonoBehaviour:
     revealZones: []
     evidenceName: 'Bodyguard: time and place of the next deal'
     rewardReputation: 5
-    zoneName: Zone_Office
+    zoneName: Mall:Office 1:Computer
     npcData: {fileID: 0}
     npcName: Bodyguard
     methods: 13
@@ -277,7 +277,7 @@ MonoBehaviour:
     revealZones: []
     evidenceName: Financial ledgers (money laundering proof)
     rewardReputation: 10
-    zoneName: Zone_Office
+    zoneName: Mall:Office 1:Computer
     npcData: {fileID: 0}
     npcName: 
     methods: 15
@@ -310,7 +310,7 @@ MonoBehaviour:
     revealZones: []
     evidenceName: Boss exposed
     rewardReputation: 0
-    zoneName: Zone_Office
+    zoneName: 
     npcData: {fileID: 0}
     npcName: Mr. Kane
     methods: 15

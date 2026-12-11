@@ -4605,7 +4605,7 @@ GameObject:
   - component: {fileID: 27873548}
   - component: {fileID: 27873547}
   m_Layer: 0
-  m_Name: Hometown_Gunstore
+  m_Name: Hometown:Gunstore
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5205,7 +5205,7 @@ GameObject:
   - component: {fileID: 32116828}
   - component: {fileID: 32116827}
   m_Layer: 0
-  m_Name: House_B6
+  m_Name: Hometown:House 13
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -16130,7 +16130,7 @@ GameObject:
   - component: {fileID: 99538461}
   - component: {fileID: 99538460}
   m_Layer: 0
-  m_Name: Hotel_A4
+  m_Name: Hometown:Hotel 4
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -16525,7 +16525,7 @@ GameObject:
   - component: {fileID: 100029962}
   - component: {fileID: 100029961}
   m_Layer: 0
-  m_Name: Hotel_A5
+  m_Name: Mall:Hotel  1
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -17915,7 +17915,7 @@ GameObject:
   m_Component:
   - component: {fileID: 103541690}
   - component: {fileID: 103541691}
-  m_Layer: 20
+  m_Layer: 0
   m_Name: Camera (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -17944,7 +17944,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 103541689}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -19127,7 +19127,7 @@ GameObject:
   m_Component:
   - component: {fileID: 109905066}
   - component: {fileID: 109905067}
-  m_Layer: 20
+  m_Layer: 0
   m_Name: Camera (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -19156,7 +19156,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 109905065}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -24489,7 +24489,7 @@ GameObject:
   - component: {fileID: 141377215}
   - component: {fileID: 141377214}
   m_Layer: 0
-  m_Name: Hometown_Office_Computer_5
+  m_Name: Hometown:Office:Computer
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -39316,7 +39316,7 @@ GameObject:
   - component: {fileID: 226631046}
   - component: {fileID: 226631045}
   m_Layer: 0
-  m_Name: Hometown_Gym_2
+  m_Name: Hometown:Gym 2
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -43086,7 +43086,7 @@ GameObject:
   - component: {fileID: 244636247}
   - component: {fileID: 244636246}
   m_Layer: 0
-  m_Name: House_B1
+  m_Name: Hometown:House 8
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -124192,7 +124192,7 @@ GameObject:
   - component: {fileID: 276821371}
   - component: {fileID: 276821370}
   m_Layer: 0
-  m_Name: House_A3
+  m_Name: Hometown:House 3
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -124808,7 +124808,7 @@ GameObject:
   - component: {fileID: 279868780}
   - component: {fileID: 279868779}
   m_Layer: 0
-  m_Name: Mall:Gunstore
+  m_Name: Mall:Gunstore 1
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -130440,7 +130440,7 @@ GameObject:
   - component: {fileID: 319464494}
   - component: {fileID: 319464493}
   m_Layer: 0
-  m_Name: House_A7
+  m_Name: Hometown:House 7
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -133222,7 +133222,7 @@ GameObject:
   - component: {fileID: 333897851}
   - component: {fileID: 333897850}
   m_Layer: 0
-  m_Name: House_C8
+  m_Name: Mall:House 7
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -134288,7 +134288,7 @@ GameObject:
   - component: {fileID: 340023778}
   - component: {fileID: 340023777}
   m_Layer: 0
-  m_Name: Hometown_Gym_3
+  m_Name: Hometown:Gym 3
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -145896,7 +145896,7 @@ GameObject:
   - component: {fileID: 406486176}
   - component: {fileID: 406486177}
   m_Layer: 0
-  m_Name: E
+  m_Name: Hometown:East Street
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -147819,7 +147819,7 @@ GameObject:
   - component: {fileID: 416725365}
   - component: {fileID: 416725364}
   m_Layer: 0
-  m_Name: House_B3
+  m_Name: Hometown:House 10
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -150284,7 +150284,7 @@ GameObject:
   - component: {fileID: 425600116}
   - component: {fileID: 425600115}
   m_Layer: 0
-  m_Name: House_D4
+  m_Name: Mall:House 12
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -152100,7 +152100,7 @@ GameObject:
   - component: {fileID: 434126154}
   - component: {fileID: 434126153}
   m_Layer: 0
-  m_Name: Hometown_Bank
+  m_Name: Hometown:Bank
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -152406,7 +152406,7 @@ GameObject:
   m_Component:
   - component: {fileID: 435302727}
   - component: {fileID: 435302728}
-  m_Layer: 20
+  m_Layer: 0
   m_Name: Safe (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -152435,7 +152435,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 435302726}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -246886,7 +246886,7 @@ GameObject:
   - component: {fileID: 449942295}
   - component: {fileID: 449942294}
   m_Layer: 0
-  m_Name: Hometown_DIning_1
+  m_Name: Hometown:DIning 1
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -248228,7 +248228,7 @@ GameObject:
   m_Component:
   - component: {fileID: 458566723}
   - component: {fileID: 458566724}
-  m_Layer: 20
+  m_Layer: 0
   m_Name: Safe (5)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -248257,7 +248257,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 458566722}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -253653,7 +253653,7 @@ GameObject:
   - component: {fileID: 490173904}
   - component: {fileID: 490173903}
   m_Layer: 0
-  m_Name: House_B21
+  m_Name: Storage:House 2
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -258170,7 +258170,7 @@ GameObject:
   - component: {fileID: 515313791}
   - component: {fileID: 515313790}
   m_Layer: 0
-  m_Name: Mall:Office:Computer
+  m_Name: Mall:Office 1:Computer
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -258185,7 +258185,7 @@ Transform:
   m_GameObject: {fileID: 515313788}
   serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
-  m_LocalPosition: {x: -208.86, y: -38.49, z: 2.0170145}
+  m_LocalPosition: {x: -211.18, y: -38.67, z: 2.0170145}
   m_LocalScale: {x: 4.6308546, y: 2.8612661, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -260787,7 +260787,7 @@ GameObject:
   - component: {fileID: 530751233}
   - component: {fileID: 530751232}
   m_Layer: 0
-  m_Name: House_C5
+  m_Name: Hometown:House 25
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -264954,7 +264954,7 @@ GameObject:
   - component: {fileID: 538201167}
   - component: {fileID: 538201166}
   m_Layer: 0
-  m_Name: House_C10
+  m_Name: Mall:House 9
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -275586,7 +275586,7 @@ GameObject:
   - component: {fileID: 559996476}
   - component: {fileID: 559996475}
   m_Layer: 0
-  m_Name: House_B7
+  m_Name: Hometown:House 14
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -275981,7 +275981,7 @@ GameObject:
   - component: {fileID: 562705279}
   - component: {fileID: 562705280}
   m_Layer: 0
-  m_Name: NE
+  m_Name: Hometown:North East Street
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -278270,7 +278270,7 @@ GameObject:
   m_Component:
   - component: {fileID: 574844621}
   - component: {fileID: 574844622}
-  m_Layer: 20
+  m_Layer: 0
   m_Name: ATM (10)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -278299,7 +278299,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 574844620}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -280448,7 +280448,7 @@ GameObject:
   - component: {fileID: 586136658}
   - component: {fileID: 586136657}
   m_Layer: 0
-  m_Name: Mall:Office3:Computer
+  m_Name: Mall:Office 3:Computer
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -281276,7 +281276,7 @@ GameObject:
   - component: {fileID: 591714462}
   - component: {fileID: 591714461}
   m_Layer: 0
-  m_Name: House_D8
+  m_Name: Storage:House 5
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -284128,7 +284128,7 @@ GameObject:
   - component: {fileID: 610071857}
   - component: {fileID: 610071856}
   m_Layer: 0
-  m_Name: House_C11
+  m_Name: Mall:House 10
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -288131,6 +288131,171 @@ SpriteRenderer:
   m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
+--- !u!43 &633023528
+Mesh:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: 
+  serializedVersion: 11
+  m_SubMeshes:
+  - serializedVersion: 2
+    firstByte: 0
+    indexCount: 0
+    topology: 0
+    baseVertex: 0
+    firstVertex: 0
+    vertexCount: 0
+    localAABB:
+      m_Center: {x: 0, y: 0, z: 0}
+      m_Extent: {x: 0, y: 0, z: 0}
+  m_Shapes:
+    vertices: []
+    shapes: []
+    channels: []
+    fullWeights: []
+  m_BindPose: []
+  m_BoneNameHashes: 
+  m_RootBoneNameHash: 0
+  m_BonesAABB: []
+  m_VariableBoneCountWeights:
+    m_Data: 
+  m_MeshCompression: 0
+  m_IsReadable: 1
+  m_KeepVertices: 1
+  m_KeepIndices: 1
+  m_IndexFormat: 0
+  m_IndexBuffer: 
+  m_VertexData:
+    serializedVersion: 3
+    m_VertexCount: 0
+    m_Channels:
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 3
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    - stream: 0
+      offset: 0
+      format: 0
+      dimension: 0
+    m_DataSize: 0
+    _typelessdata: 
+  m_CompressedMesh:
+    m_Vertices:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UV:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Normals:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Tangents:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Weights:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_NormalSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_TangentSigns:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_FloatColors:
+      m_NumItems: 0
+      m_Range: 0
+      m_Start: 0
+      m_Data: 
+      m_BitSize: 0
+    m_BoneIndices:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_Triangles:
+      m_NumItems: 0
+      m_Data: 
+      m_BitSize: 0
+    m_UVInfo: 0
+  m_LocalAABB:
+    m_Center: {x: 0, y: 0, z: 0}
+    m_Extent: {x: 0, y: 0, z: 0}
+  m_MeshUsageFlags: 0
+  m_CookingOptions: 30
+  m_BakedConvexCollisionMesh: 
+  m_BakedTriangleCollisionMesh: 
+  'm_MeshMetrics[0]': 1
+  'm_MeshMetrics[1]': 1
+  m_MeshOptimizationFlags: 1
+  m_StreamData:
+    serializedVersion: 2
+    offset: 0
+    size: 0
+    path: 
 --- !u!1 &633636585
 GameObject:
   m_ObjectHideFlags: 0
@@ -289055,7 +289220,7 @@ GameObject:
   - component: {fileID: 636551458}
   - component: {fileID: 636551457}
   m_Layer: 0
-  m_Name: House_C6
+  m_Name: Hometown:House 26
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -293130,7 +293295,7 @@ GameObject:
   - component: {fileID: 663048082}
   - component: {fileID: 663048081}
   m_Layer: 0
-  m_Name: House_C7
+  m_Name: Hometown:House 27
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -297265,7 +297430,7 @@ GameObject:
   - component: {fileID: 693782382}
   - component: {fileID: 693782381}
   m_Layer: 0
-  m_Name: House_B19
+  m_Name: Mall:House 6
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -298658,7 +298823,7 @@ GameObject:
   m_Component:
   - component: {fileID: 699533680}
   - component: {fileID: 699533681}
-  m_Layer: 20
+  m_Layer: 0
   m_Name: ATM (5)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -298687,7 +298852,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 699533679}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -301278,7 +301443,7 @@ GameObject:
   - component: {fileID: 717258012}
   - component: {fileID: 717258011}
   m_Layer: 0
-  m_Name: Hometown_Apartment_2
+  m_Name: Hometown:Apartment 2
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -303081,7 +303246,7 @@ GameObject:
   - component: {fileID: 727874749}
   - component: {fileID: 727874748}
   m_Layer: 0
-  m_Name: House_D1
+  m_Name: Hometown:House 28
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -305188,7 +305353,7 @@ GameObject:
   m_Component:
   - component: {fileID: 742166758}
   - component: {fileID: 742166759}
-  m_Layer: 20
+  m_Layer: 0
   m_Name: Safe (7)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -305217,7 +305382,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 742166757}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -306162,7 +306327,7 @@ GameObject:
   - component: {fileID: 750689491}
   - component: {fileID: 750689490}
   m_Layer: 0
-  m_Name: House_B20
+  m_Name: Storage:House 1
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -311688,7 +311853,7 @@ GameObject:
   m_Component:
   - component: {fileID: 781911896}
   - component: {fileID: 781911897}
-  m_Layer: 20
+  m_Layer: 0
   m_Name: ATM (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -311717,7 +311882,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 781911895}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -312433,7 +312598,7 @@ GameObject:
   - component: {fileID: 788527936}
   - component: {fileID: 788527935}
   m_Layer: 0
-  m_Name: Hometown_Market
+  m_Name: Hometown:Market
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -312780,7 +312945,7 @@ GameObject:
   - component: {fileID: 791066090}
   - component: {fileID: 791066089}
   m_Layer: 0
-  m_Name: House_B17
+  m_Name: Mall:House 4
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -315208,7 +315373,7 @@ GameObject:
   - component: {fileID: 805783449}
   - component: {fileID: 805783448}
   m_Layer: 0
-  m_Name: House_B22
+  m_Name: Storage:House 3
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -317303,7 +317468,7 @@ GameObject:
   - component: {fileID: 814210300}
   - component: {fileID: 814210299}
   m_Layer: 0
-  m_Name: Mall:Office2:Computer
+  m_Name: Mall:Office 2:Computer
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -318188,53 +318353,134 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9a2e3d80bada9c9418efb802984452af, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  placements:
+  - label: Police base
+    prefab: {fileID: 7406011467987624761, guid: c3295e8819621294c9db50a572899960, type: 3}
+    point: {fileID: 1998319361}
+    enabled: 1
+    chance: 1
+  - label: ATM
+    prefab: {fileID: 7406011467987624761, guid: 301711d3e00eb8b4d9e9e41a4257209e, type: 3}
+    point: {fileID: 1334350278}
+    enabled: 1
+    chance: 1
+  - label: ATM
+    prefab: {fileID: 7406011467987624761, guid: 301711d3e00eb8b4d9e9e41a4257209e, type: 3}
+    point: {fileID: 1984431891}
+    enabled: 1
+    chance: 1
+  - label: ATM
+    prefab: {fileID: 7406011467987624761, guid: 301711d3e00eb8b4d9e9e41a4257209e, type: 3}
+    point: {fileID: 962565853}
+    enabled: 1
+    chance: 1
+  - label: ATM
+    prefab: {fileID: 7406011467987624761, guid: 301711d3e00eb8b4d9e9e41a4257209e, type: 3}
+    point: {fileID: 2006303074}
+    enabled: 1
+    chance: 1
+  - label: ATM
+    prefab: {fileID: 7406011467987624761, guid: 301711d3e00eb8b4d9e9e41a4257209e, type: 3}
+    point: {fileID: 781911896}
+    enabled: 1
+    chance: 1
+  - label: ATM
+    prefab: {fileID: 7406011467987624761, guid: 301711d3e00eb8b4d9e9e41a4257209e, type: 3}
+    point: {fileID: 699533680}
+    enabled: 1
+    chance: 1
+  - label: ATM
+    prefab: {fileID: 7406011467987624761, guid: 301711d3e00eb8b4d9e9e41a4257209e, type: 3}
+    point: {fileID: 1622948886}
+    enabled: 1
+    chance: 1
+  - label: ATM
+    prefab: {fileID: 7406011467987624761, guid: 301711d3e00eb8b4d9e9e41a4257209e, type: 3}
+    point: {fileID: 1504709858}
+    enabled: 1
+    chance: 1
+  - label: ATM
+    prefab: {fileID: 7406011467987624761, guid: 301711d3e00eb8b4d9e9e41a4257209e, type: 3}
+    point: {fileID: 944237884}
+    enabled: 1
+    chance: 1
+  - label: ATM
+    prefab: {fileID: 7406011467987624761, guid: 301711d3e00eb8b4d9e9e41a4257209e, type: 3}
+    point: {fileID: 1391683220}
+    enabled: 1
+    chance: 1
+  - label: ATM
+    prefab: {fileID: 7406011467987624761, guid: 301711d3e00eb8b4d9e9e41a4257209e, type: 3}
+    point: {fileID: 574844621}
+    enabled: 1
+    chance: 1
+  - label: Safe
+    prefab: {fileID: 7406011467987624761, guid: ddd03a86ffa486149bf5c56786d7c157, type: 3}
+    point: {fileID: 2056478883}
+    enabled: 1
+    chance: 1
+  - label: Safe
+    prefab: {fileID: 7406011467987624761, guid: ddd03a86ffa486149bf5c56786d7c157, type: 3}
+    point: {fileID: 1919096746}
+    enabled: 1
+    chance: 1
+  - label: Safe
+    prefab: {fileID: 7406011467987624761, guid: ddd03a86ffa486149bf5c56786d7c157, type: 3}
+    point: {fileID: 1080431836}
+    enabled: 1
+    chance: 1
+  - label: Safe
+    prefab: {fileID: 7406011467987624761, guid: ddd03a86ffa486149bf5c56786d7c157, type: 3}
+    point: {fileID: 1367421222}
+    enabled: 1
+    chance: 1
+  - label: Safe
+    prefab: {fileID: 7406011467987624761, guid: ddd03a86ffa486149bf5c56786d7c157, type: 3}
+    point: {fileID: 435302727}
+    enabled: 1
+    chance: 1
+  - label: Safe
+    prefab: {fileID: 7406011467987624761, guid: ddd03a86ffa486149bf5c56786d7c157, type: 3}
+    point: {fileID: 458566723}
+    enabled: 1
+    chance: 1
+  - label: Safe
+    prefab: {fileID: 7406011467987624761, guid: ddd03a86ffa486149bf5c56786d7c157, type: 3}
+    point: {fileID: 1123709320}
+    enabled: 1
+    chance: 1
+  - label: Safe
+    prefab: {fileID: 7406011467987624761, guid: ddd03a86ffa486149bf5c56786d7c157, type: 3}
+    point: {fileID: 742166758}
+    enabled: 1
+    chance: 1
+  - label: Camera
+    prefab: {fileID: 7406011467987624761, guid: 72a73184605f7854e95afd088a4fa256, type: 3}
+    point: {fileID: 2050949958}
+    enabled: 1
+    chance: 1
+  - label: Camera
+    prefab: {fileID: 7406011467987624761, guid: 72a73184605f7854e95afd088a4fa256, type: 3}
+    point: {fileID: 103541690}
+    enabled: 1
+    chance: 1
+  - label: Camera
+    prefab: {fileID: 7406011467987624761, guid: 72a73184605f7854e95afd088a4fa256, type: 3}
+    point: {fileID: 109905066}
+    enabled: 1
+    chance: 1
   buildingPrefabs:
   - {fileID: 7406011467987624761, guid: c3295e8819621294c9db50a572899960, type: 3}
-  - {fileID: 7406011467987624761, guid: 301711d3e00eb8b4d9e9e41a4257209e, type: 3}
-  - {fileID: 7406011467987624761, guid: 301711d3e00eb8b4d9e9e41a4257209e, type: 3}
-  - {fileID: 7406011467987624761, guid: 301711d3e00eb8b4d9e9e41a4257209e, type: 3}
-  - {fileID: 7406011467987624761, guid: 301711d3e00eb8b4d9e9e41a4257209e, type: 3}
-  - {fileID: 7406011467987624761, guid: 301711d3e00eb8b4d9e9e41a4257209e, type: 3}
-  - {fileID: 7406011467987624761, guid: 301711d3e00eb8b4d9e9e41a4257209e, type: 3}
-  - {fileID: 7406011467987624761, guid: 301711d3e00eb8b4d9e9e41a4257209e, type: 3}
-  - {fileID: 7406011467987624761, guid: 301711d3e00eb8b4d9e9e41a4257209e, type: 3}
-  - {fileID: 7406011467987624761, guid: 301711d3e00eb8b4d9e9e41a4257209e, type: 3}
-  - {fileID: 7406011467987624761, guid: 301711d3e00eb8b4d9e9e41a4257209e, type: 3}
-  - {fileID: 7406011467987624761, guid: ddd03a86ffa486149bf5c56786d7c157, type: 3}
-  - {fileID: 7406011467987624761, guid: ddd03a86ffa486149bf5c56786d7c157, type: 3}
-  - {fileID: 7406011467987624761, guid: ddd03a86ffa486149bf5c56786d7c157, type: 3}
-  - {fileID: 7406011467987624761, guid: ddd03a86ffa486149bf5c56786d7c157, type: 3}
-  - {fileID: 7406011467987624761, guid: ddd03a86ffa486149bf5c56786d7c157, type: 3}
-  - {fileID: 7406011467987624761, guid: ddd03a86ffa486149bf5c56786d7c157, type: 3}
-  - {fileID: 7406011467987624761, guid: ddd03a86ffa486149bf5c56786d7c157, type: 3}
-  - {fileID: 7406011467987624761, guid: ddd03a86ffa486149bf5c56786d7c157, type: 3}
   - {fileID: 7406011467987624761, guid: 72a73184605f7854e95afd088a4fa256, type: 3}
-  - {fileID: 7406011467987624761, guid: 72a73184605f7854e95afd088a4fa256, type: 3}
-  - {fileID: 7406011467987624761, guid: 72a73184605f7854e95afd088a4fa256, type: 3}
-  spawnPoints:
-  - {fileID: 1998319361}
-  - {fileID: 1334350278}
-  - {fileID: 1984431891}
-  - {fileID: 2006303074}
-  - {fileID: 781911896}
-  - {fileID: 699533680}
-  - {fileID: 1622948886}
-  - {fileID: 1504709858}
-  - {fileID: 944237884}
-  - {fileID: 1391683220}
-  - {fileID: 574844621}
-  - {fileID: 2056478883}
-  - {fileID: 1919096746}
-  - {fileID: 1080431836}
-  - {fileID: 1367421222}
-  - {fileID: 435302727}
-  - {fileID: 458566723}
-  - {fileID: 1123709320}
-  - {fileID: 742166758}
-  - {fileID: 2050949958}
-  - {fileID: 103541690}
-  - {fileID: 109905066}
+  - {fileID: 7406011467987624761, guid: ddd03a86ffa486149bf5c56786d7c157, type: 3}
+  - {fileID: 7406011467987624761, guid: d929af13f3ebe8b428c584d1c9982d3d, type: 3}
+  spawnPoints: []
+  randomPointsRoot: {fileID: 0}
   count: 1
+  allowDuplicatePrefabs: 1
+  startDelay: 0.5
+  logResult: 1
+  drawGizmos: 1
 --- !u!1 &823954063
 GameObject:
   m_ObjectHideFlags: 0
@@ -319931,7 +320177,7 @@ GameObject:
   - component: {fileID: 834741831}
   - component: {fileID: 834741830}
   m_Layer: 0
-  m_Name: Storage:Storage
+  m_Name: Storage:Storage 1
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -320379,7 +320625,7 @@ GameObject:
   - component: {fileID: 837799576}
   - component: {fileID: 837799575}
   m_Layer: 0
-  m_Name: House_B18
+  m_Name: Mall:House 5
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -321741,7 +321987,7 @@ GameObject:
   - component: {fileID: 846770745}
   - component: {fileID: 846770744}
   m_Layer: 0
-  m_Name: House_B15
+  m_Name: Mall:House 2
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -322508,7 +322754,7 @@ GameObject:
   - component: {fileID: 851329724}
   - component: {fileID: 851329723}
   m_Layer: 0
-  m_Name: Mall:ClothesShop
+  m_Name: Mall:ClothesShop 1
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -326629,7 +326875,7 @@ GameObject:
   - component: {fileID: 870535533}
   - component: {fileID: 870535532}
   m_Layer: 0
-  m_Name: Hotel_A3
+  m_Name: Hometown:Hotel 3
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -416074,7 +416320,7 @@ GameObject:
   - component: {fileID: 942252668}
   - component: {fileID: 942252667}
   m_Layer: 0
-  m_Name: House_C3
+  m_Name: Hometown:House 23
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -416467,7 +416713,7 @@ GameObject:
   m_Component:
   - component: {fileID: 944237884}
   - component: {fileID: 944237885}
-  m_Layer: 20
+  m_Layer: 0
   m_Name: ATM (8)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -416496,7 +416742,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 944237883}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -418136,7 +418382,7 @@ GameObject:
   - component: {fileID: 951564986}
   - component: {fileID: 951564985}
   m_Layer: 0
-  m_Name: House_B12
+  m_Name: Hometown:House 19
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -419660,7 +419906,7 @@ GameObject:
   m_Component:
   - component: {fileID: 962565853}
   - component: {fileID: 962565854}
-  m_Layer: 20
+  m_Layer: 0
   m_Name: ATM (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -419689,7 +419935,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 962565852}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -521973,7 +522219,7 @@ GameObject:
   - component: {fileID: 984680446}
   - component: {fileID: 984680447}
   m_Layer: 0
-  m_Name: W
+  m_Name: Hometown:West Street
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -523869,7 +524115,7 @@ GameObject:
   - component: {fileID: 993507261}
   - component: {fileID: 993507260}
   m_Layer: 0
-  m_Name: Hometown_Fastfood
+  m_Name: Hometown:Fastfood
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -536071,7 +536317,7 @@ GameObject:
   - component: {fileID: 1063266740}
   - component: {fileID: 1063266739}
   m_Layer: 0
-  m_Name: House_B4
+  m_Name: Hometown:House 11
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -539574,7 +539820,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1080431836}
   - component: {fileID: 1080431837}
-  m_Layer: 20
+  m_Layer: 0
   m_Name: Safe (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -539603,7 +539849,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1080431835}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -547028,7 +547274,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1123709320}
   - component: {fileID: 1123709321}
-  m_Layer: 20
+  m_Layer: 0
   m_Name: Safe (6)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -547057,7 +547303,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1123709319}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -548097,7 +548343,7 @@ GameObject:
   - component: {fileID: 1132188575}
   - component: {fileID: 1132188576}
   m_Layer: 0
-  m_Name: SE
+  m_Name: Hometown:South East Street
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1239423,7 +1239669,7 @@ GameObject:
   - component: {fileID: 1224531012}
   - component: {fileID: 1224531011}
   m_Layer: 0
-  m_Name: Mall:Dinning
+  m_Name: Mall:Dinning 1
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1240915,7 +1241161,7 @@ GameObject:
   - component: {fileID: 1231209841}
   - component: {fileID: 1231209840}
   m_Layer: 0
-  m_Name: House_B16
+  m_Name: Mall:House 3
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1241484,7 +1241730,7 @@ GameObject:
   - component: {fileID: 1232018156}
   - component: {fileID: 1232018155}
   m_Layer: 0
-  m_Name: House_B2
+  m_Name: Hometown:House 9
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1243915,7 +1244161,7 @@ GameObject:
   - component: {fileID: 1246812686}
   - component: {fileID: 1246812687}
   m_Layer: 0
-  m_Name: S
+  m_Name: Hometown:South Street
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1250112,7 +1250358,7 @@ GameObject:
   - component: {fileID: 1288067699}
   - component: {fileID: 1288067698}
   m_Layer: 0
-  m_Name: House_D6
+  m_Name: Mall:House 14
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1252606,7 +1252852,7 @@ GameObject:
   - component: {fileID: 1300752106}
   - component: {fileID: 1300752105}
   m_Layer: 0
-  m_Name: House_B11
+  m_Name: Hometown:House 18
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1254109,7 +1254355,7 @@ GameObject:
   - component: {fileID: 1308160798}
   - component: {fileID: 1308160797}
   m_Layer: 0
-  m_Name: House_B13
+  m_Name: Hometown:House 20
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1255534,7 +1255780,7 @@ GameObject:
   - component: {fileID: 1318703150}
   - component: {fileID: 1318703149}
   m_Layer: 0
-  m_Name: Hotel_A8
+  m_Name: Mall:Hotel  4
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1444676,7 +1444922,7 @@ GameObject:
   - component: {fileID: 1326717098}
   - component: {fileID: 1326717097}
   m_Layer: 0
-  m_Name: House_A6
+  m_Name: Hometown:House 6
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1444897,7 +1445143,7 @@ GameObject:
   - component: {fileID: 1329024587}
   - component: {fileID: 1329024586}
   m_Layer: 0
-  m_Name: House_C2
+  m_Name: Hometown:House 22
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1445557,7 +1445803,7 @@ GameObject:
   - component: {fileID: 1332703477}
   - component: {fileID: 1332703476}
   m_Layer: 0
-  m_Name: Hometown_Apartment_1
+  m_Name: Hometown:Apartment 1
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1445950,7 +1446196,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1334350278}
   - component: {fileID: 1334350279}
-  m_Layer: 20
+  m_Layer: 0
   m_Name: ATM
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1445979,7 +1446225,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1334350277}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -1448991,7 +1449237,7 @@ GameObject:
   - component: {fileID: 1355296320}
   - component: {fileID: 1355296319}
   m_Layer: 0
-  m_Name: House_C1
+  m_Name: Hometown:House 21
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1451581,7 +1451827,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1367421222}
   - component: {fileID: 1367421223}
-  m_Layer: 20
+  m_Layer: 0
   m_Name: Safe (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1451610,7 +1451856,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1367421221}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -1455613,6 +1455859,7 @@ Transform:
   - {fileID: 27873546}
   - {fileID: 788527934}
   - {fileID: 993507259}
+  - {fileID: 141377213}
   - {fileID: 1416645567}
   - {fileID: 2143356657}
   - {fileID: 276821369}
@@ -1455654,7 +1455901,6 @@ Transform:
   - {fileID: 562705278}
   - {fileID: 406486175}
   - {fileID: 1132188574}
-  - {fileID: 141377213}
   m_Father: {fileID: 58313744}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1389129474
@@ -1456029,7 +1456275,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1391683220}
   - component: {fileID: 1391683221}
-  m_Layer: 20
+  m_Layer: 0
   m_Name: ATM (9)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1456058,7 +1456304,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1391683219}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -1456553,7 +1456799,7 @@ GameObject:
   - component: {fileID: 1394780775}
   - component: {fileID: 1394780774}
   m_Layer: 0
-  m_Name: House_B8
+  m_Name: Hometown:House 15
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1457702,7 +1457948,7 @@ GameObject:
   - component: {fileID: 1399612374}
   - component: {fileID: 1399612373}
   m_Layer: 0
-  m_Name: Mall:Electronic
+  m_Name: Mall:Electronic 1
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1459382,7 +1459628,7 @@ GameObject:
   - component: {fileID: 1405467011}
   - component: {fileID: 1405467010}
   m_Layer: 0
-  m_Name: Hometown_Gym
+  m_Name: Hometown:Gym 1
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1461192,7 +1461438,7 @@ GameObject:
   - component: {fileID: 1416645569}
   - component: {fileID: 1416645568}
   m_Layer: 0
-  m_Name: House_A1
+  m_Name: Hometown:House 1
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1466146,7 +1466392,7 @@ GameObject:
   - component: {fileID: 1447415836}
   - component: {fileID: 1447415835}
   m_Layer: 0
-  m_Name: House_B9
+  m_Name: Hometown:House 16
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1466454,7 +1466700,7 @@ GameObject:
   - component: {fileID: 1447942557}
   - component: {fileID: 1447942556}
   m_Layer: 0
-  m_Name: Hotel_A1
+  m_Name: Hometown:Hotel 1
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1467738,7 +1467984,7 @@ GameObject:
   - component: {fileID: 1452423296}
   - component: {fileID: 1452423295}
   m_Layer: 0
-  m_Name: House_A4
+  m_Name: Hometown:House 4
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1470920,7 +1471166,7 @@ GameObject:
   - component: {fileID: 1469850852}
   - component: {fileID: 1469850851}
   m_Layer: 0
-  m_Name: Hotel_A7
+  m_Name: Mall:Hotel  3
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1475387,7 +1475633,7 @@ GameObject:
   - component: {fileID: 1498515507}
   - component: {fileID: 1498515506}
   m_Layer: 0
-  m_Name: Mall:Office
+  m_Name: Mall:Office 1
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1476223,7 +1476469,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1504709858}
   - component: {fileID: 1504709859}
-  m_Layer: 20
+  m_Layer: 0
   m_Name: ATM (7)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1476252,7 +1476498,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1504709857}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -1477190,7 +1477436,7 @@ GameObject:
   - component: {fileID: 1513884352}
   - component: {fileID: 1513884351}
   m_Layer: 0
-  m_Name: House_C9
+  m_Name: Mall:House 8
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1479510,7 +1479756,7 @@ MonoBehaviour:
     rid: 1735738877691035720
   m_ShadowCastingSource: 2
   m_ShadowMesh:
-    m_Mesh: {fileID: 1703691753}
+    m_Mesh: {fileID: 633023528}
     m_LocalBounds:
       m_Center: {x: -4, y: 0.000015258789, z: 0}
       m_Extent: {x: 10.800003, y: 3.800003, z: 0}
@@ -1485408,7 +1485654,7 @@ GameObject:
   - component: {fileID: 1546617007}
   - component: {fileID: 1546617006}
   m_Layer: 0
-  m_Name: House_B10
+  m_Name: Hometown:House 17
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1485542,7 +1485788,7 @@ GameObject:
   - component: {fileID: 1547178151}
   - component: {fileID: 1547178150}
   m_Layer: 0
-  m_Name: SW
+  m_Name: Hometown:South West Street
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1499413,7 +1499659,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1622948886}
   - component: {fileID: 1622948887}
-  m_Layer: 20
+  m_Layer: 0
   m_Name: ATM (6)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1499442,7 +1499688,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1622948885}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -1501019,7 +1501265,7 @@ GameObject:
   - component: {fileID: 1631382999}
   - component: {fileID: 1631382998}
   m_Layer: 0
-  m_Name: Hotel_A2
+  m_Name: Hometown:Hotel 2
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1503920,7 +1504166,7 @@ GameObject:
   - component: {fileID: 1644481234}
   - component: {fileID: 1644481233}
   m_Layer: 0
-  m_Name: House_D5
+  m_Name: Mall:House 13
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1506247,7 +1506493,7 @@ GameObject:
   - component: {fileID: 1657763079}
   - component: {fileID: 1657763078}
   m_Layer: 0
-  m_Name: Mall:Jewelry
+  m_Name: Mall:Jewelry 1
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1506468,7 +1506714,7 @@ GameObject:
   - component: {fileID: 1658315938}
   - component: {fileID: 1658315937}
   m_Layer: 0
-  m_Name: House_D2
+  m_Name: Hometown:House 29
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1506829,7 +1507075,7 @@ GameObject:
   - component: {fileID: 1660297080}
   - component: {fileID: 1660297079}
   m_Layer: 0
-  m_Name: Hotel_A6
+  m_Name: Mall:Hotel  2
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1514344,171 +1514590,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1703589274}
   m_CullTransparentMesh: 1
---- !u!43 &1703691753
-Mesh:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_Name: 
-  serializedVersion: 11
-  m_SubMeshes:
-  - serializedVersion: 2
-    firstByte: 0
-    indexCount: 0
-    topology: 0
-    baseVertex: 0
-    firstVertex: 0
-    vertexCount: 0
-    localAABB:
-      m_Center: {x: 0, y: 0, z: 0}
-      m_Extent: {x: 0, y: 0, z: 0}
-  m_Shapes:
-    vertices: []
-    shapes: []
-    channels: []
-    fullWeights: []
-  m_BindPose: []
-  m_BoneNameHashes: 
-  m_RootBoneNameHash: 0
-  m_BonesAABB: []
-  m_VariableBoneCountWeights:
-    m_Data: 
-  m_MeshCompression: 0
-  m_IsReadable: 1
-  m_KeepVertices: 1
-  m_KeepIndices: 1
-  m_IndexFormat: 0
-  m_IndexBuffer: 
-  m_VertexData:
-    serializedVersion: 3
-    m_VertexCount: 0
-    m_Channels:
-    - stream: 0
-      offset: 0
-      format: 0
-      dimension: 3
-    - stream: 0
-      offset: 0
-      format: 0
-      dimension: 0
-    - stream: 0
-      offset: 0
-      format: 0
-      dimension: 0
-    - stream: 0
-      offset: 0
-      format: 0
-      dimension: 0
-    - stream: 0
-      offset: 0
-      format: 0
-      dimension: 0
-    - stream: 0
-      offset: 0
-      format: 0
-      dimension: 0
-    - stream: 0
-      offset: 0
-      format: 0
-      dimension: 0
-    - stream: 0
-      offset: 0
-      format: 0
-      dimension: 0
-    - stream: 0
-      offset: 0
-      format: 0
-      dimension: 0
-    - stream: 0
-      offset: 0
-      format: 0
-      dimension: 0
-    - stream: 0
-      offset: 0
-      format: 0
-      dimension: 0
-    - stream: 0
-      offset: 0
-      format: 0
-      dimension: 0
-    - stream: 0
-      offset: 0
-      format: 0
-      dimension: 0
-    - stream: 0
-      offset: 0
-      format: 0
-      dimension: 0
-    m_DataSize: 0
-    _typelessdata: 
-  m_CompressedMesh:
-    m_Vertices:
-      m_NumItems: 0
-      m_Range: 0
-      m_Start: 0
-      m_Data: 
-      m_BitSize: 0
-    m_UV:
-      m_NumItems: 0
-      m_Range: 0
-      m_Start: 0
-      m_Data: 
-      m_BitSize: 0
-    m_Normals:
-      m_NumItems: 0
-      m_Range: 0
-      m_Start: 0
-      m_Data: 
-      m_BitSize: 0
-    m_Tangents:
-      m_NumItems: 0
-      m_Range: 0
-      m_Start: 0
-      m_Data: 
-      m_BitSize: 0
-    m_Weights:
-      m_NumItems: 0
-      m_Data: 
-      m_BitSize: 0
-    m_NormalSigns:
-      m_NumItems: 0
-      m_Data: 
-      m_BitSize: 0
-    m_TangentSigns:
-      m_NumItems: 0
-      m_Data: 
-      m_BitSize: 0
-    m_FloatColors:
-      m_NumItems: 0
-      m_Range: 0
-      m_Start: 0
-      m_Data: 
-      m_BitSize: 0
-    m_BoneIndices:
-      m_NumItems: 0
-      m_Data: 
-      m_BitSize: 0
-    m_Triangles:
-      m_NumItems: 0
-      m_Data: 
-      m_BitSize: 0
-    m_UVInfo: 0
-  m_LocalAABB:
-    m_Center: {x: 0, y: 0, z: 0}
-    m_Extent: {x: 0, y: 0, z: 0}
-  m_MeshUsageFlags: 0
-  m_CookingOptions: 30
-  m_BakedConvexCollisionMesh: 
-  m_BakedTriangleCollisionMesh: 
-  'm_MeshMetrics[0]': 1
-  'm_MeshMetrics[1]': 1
-  m_MeshOptimizationFlags: 1
-  m_StreamData:
-    serializedVersion: 2
-    offset: 0
-    size: 0
-    path: 
 --- !u!1 &1704076730
 GameObject:
   m_ObjectHideFlags: 0
@@ -1517513,7 +1517594,7 @@ GameObject:
   - component: {fileID: 1718893219}
   - component: {fileID: 1718893218}
   m_Layer: 0
-  m_Name: Mall:Office4:Computer
+  m_Name: Mall:Office 4:Computer
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1519047,7 +1519128,7 @@ GameObject:
   - component: {fileID: 1725540465}
   - component: {fileID: 1725540464}
   m_Layer: 0
-  m_Name: House_A5
+  m_Name: Hometown:House 5
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1520086,7 +1520167,7 @@ GameObject:
   - component: {fileID: 1732203080}
   - component: {fileID: 1732203079}
   m_Layer: 0
-  m_Name: House_C4
+  m_Name: Hometown:House 24
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1532171,7 +1532252,7 @@ GameObject:
   - component: {fileID: 1809954741}
   - component: {fileID: 1809954740}
   m_Layer: 0
-  m_Name: Hometown_DIning_2
+  m_Name: Hometown:DIning 2
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1533842,7 +1533923,7 @@ GameObject:
   - component: {fileID: 1818135289}
   - component: {fileID: 1818135290}
   m_Layer: 0
-  m_Name: N
+  m_Name: Hometown:North Street
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1535473,7 +1535554,7 @@ GameObject:
   - component: {fileID: 1830453498}
   - component: {fileID: 1830453497}
   m_Layer: 0
-  m_Name: House_D7
+  m_Name: Storage:House 4
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1543213,7 +1543294,7 @@ GameObject:
   - component: {fileID: 1869899216}
   - component: {fileID: 1869899215}
   m_Layer: 0
-  m_Name: House_D3
+  m_Name: Hometown:House 30
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1548477,7 +1548558,7 @@ GameObject:
   - component: {fileID: 1906596828}
   - component: {fileID: 1906596829}
   m_Layer: 0
-  m_Name: NW
+  m_Name: Hometown:North West Street
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1549502,7 +1549583,7 @@ GameObject:
   - component: {fileID: 1911254138}
   - component: {fileID: 1911254137}
   m_Layer: 0
-  m_Name: House_C12
+  m_Name: Mall:House 11
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1551110,7 +1551191,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1919096746}
   - component: {fileID: 1919096747}
-  m_Layer: 20
+  m_Layer: 0
   m_Name: Safe (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1551139,7 +1551220,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1919096745}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -1563781,7 +1563862,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1984431891}
   - component: {fileID: 1984431892}
-  m_Layer: 20
+  m_Layer: 0
   m_Name: ATM (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1563810,7 +1563891,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1984431890}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -1565756,7 +1565837,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1998319361}
   - component: {fileID: 1998319362}
-  m_Layer: 20
+  m_Layer: 0
   m_Name: PoliceBase
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1565772,7 +1565853,7 @@ Transform:
   m_GameObject: {fileID: 1998319360}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 4.53, y: -10.19, z: 0}
+  m_LocalPosition: {x: 4.53, y: -10.45, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
@@ -1565785,7 +1565866,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1998319360}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -1567029,7 +1567110,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2006303074}
   - component: {fileID: 2006303075}
-  m_Layer: 20
+  m_Layer: 0
   m_Name: ATM (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1567058,7 +1567139,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2006303073}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -1573761,7 +1573842,7 @@ GameObject:
   - component: {fileID: 2044190056}
   - component: {fileID: 2044190055}
   m_Layer: 0
-  m_Name: House_B5
+  m_Name: Hometown:House 12
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1574746,7 +1574827,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2050949958}
   - component: {fileID: 2050949959}
-  m_Layer: 20
+  m_Layer: 0
   m_Name: Camera
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1574775,7 +1574856,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2050949957}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -1575482,7 +1575563,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2056478883}
   - component: {fileID: 2056478884}
-  m_Layer: 20
+  m_Layer: 0
   m_Name: Safe
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1575511,7 +1575592,7 @@ SpriteRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2056478882}
-  m_Enabled: 1
+  m_Enabled: 0
   m_CastShadows: 0
   m_ReceiveShadows: 0
   m_DynamicOccludee: 1
@@ -1581090,7 +1581171,7 @@ GameObject:
   - component: {fileID: 2100054413}
   - component: {fileID: 2100054412}
   m_Layer: 0
-  m_Name: House_B14
+  m_Name: Mall:House 1
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1588528,7 +1588609,7 @@ GameObject:
   - component: {fileID: 2143356659}
   - component: {fileID: 2143356658}
   m_Layer: 0
-  m_Name: House_A2
+  m_Name: Hometown:House 2
   m_TagString: Zone
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0

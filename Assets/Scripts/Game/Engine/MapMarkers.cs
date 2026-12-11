@@ -10,7 +10,8 @@ public enum MapMarkerStyle : byte
     Item,          // vật phẩm / hàng cấm
     Danger,        // nguy hiểm (ẩu đả...)
     Destination,   // nơi cần đến (đồn cảnh sát...)
-    Base           // căn cứ của đội: marker cố định, luôn hiện (xanh dương, nhỏ) — tự dựng, không dùng ô marker
+    Base,          // căn cứ của đội: marker cố định, luôn hiện (xanh dương, nhỏ) — tự dựng, không dùng ô marker
+    Waypoint       // điểm đến người chơi tự đặt trên bản đồ (CityMapUI): cục bộ từng máy, tối đa 1, không tốn ô marker
 }
 
 /// <summary>Một ô marker được replicate. id = 0 là ô trống.</summary>
@@ -113,7 +114,7 @@ public class MapMarkers : NetworkBehaviour
 
     // ── Vòng đời ─────────────────────────────────────────────────────────
 
-    public override void Spawned() { Instance = this; }
+    public override void Spawned() { Instance = this; _wpSet = false; }
 
     public override void Despawned(NetworkRunner runner, bool hasState)
     {
@@ -126,6 +127,21 @@ public class MapMarkers : NetworkBehaviour
         if (Instance == this) Instance = null;
         DestroyAllVisuals();
     }
+
+    // ── Waypoint cá nhân (cục bộ, không replicate; mỗi người chơi tối đa 1) ──
+    private const int WaypointId = -2;
+    private static bool _wpSet;
+    private static Vector2 _wpPos;
+
+    public static bool HasWaypoint => _wpSet;
+    public static Vector2 WaypointPosition => _wpPos;
+
+    /// <summary>Đặt điểm đến của riêng máy này (thay điểm cũ nếu có). Hiện trên minimap như marker, ngoài vùng nhìn thì thành mũi tên chỉ hướng.</summary>
+    public static void SetWaypoint(Vector2 position) { _wpSet = true; _wpPos = position; }
+    public static void ClearWaypoint() { _wpSet = false; }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics() { _wpSet = false; }
 
     // ── API (host) ───────────────────────────────────────────────────────
 
@@ -261,6 +277,11 @@ public class MapMarkers : NetworkBehaviour
         }
 
         UpdateBaseMarker(cam);
+        if (_wpSet)
+        {
+            seen.Add(WaypointId);   // giữ visual khỏi bị dọn; hết waypoint thì visual tự bị dọn bên dưới
+            Place(GetVisual(WaypointId, MapMarkerStyle.Waypoint), cam, _wpPos);
+        }
 
         // Dọn visual của marker đã bị xoá
         removeBuffer.Clear();
@@ -413,6 +434,7 @@ public class MapMarkers : NetworkBehaviour
             case MapMarkerStyle.Danger:      return new Color(1f, 0.60f, 0.15f);
             case MapMarkerStyle.Destination: return new Color(0.30f, 0.85f, 1f);
             case MapMarkerStyle.Base:        return new Color(0.20f, 0.45f, 1f);
+            case MapMarkerStyle.Waypoint:    return new Color(1f, 0.35f, 0.90f);
             default:                         return new Color(1f, 0.90f, 0.25f);
         }
     }

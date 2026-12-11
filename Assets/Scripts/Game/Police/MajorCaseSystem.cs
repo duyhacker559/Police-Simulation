@@ -604,30 +604,62 @@ public static class MajorCaseSystem
 
         if (def.objectType == MajorObjectType.Building)
         {
-            var pool = new List<Building>();
+            // Có Building Id: chọn đúng building mang ID đó (không xét loại / zone) — tránh nhầm khi nhiều building đặt gần nhau
+            if (!string.IsNullOrWhiteSpace(def.buildingId))
+            {
+                string wantId = def.buildingId.Trim();
+                foreach (Building b in Building.All)
+                {
+                    if (b == null || !b.IsAlive || IsBuildingTaken(b)) continue;
+                    if (!string.Equals((b.buildingId ?? "").Trim(), wantId, System.StringComparison.OrdinalIgnoreCase)) continue;
+                    if (ns.building != null) ns.building.SetInspectable(false);
+                    ns.building = b;
+                    b.SetInspectable(true);
+                    return true;
+                }
+                Debug.LogWarning($"[MajorCase] '{r.title}': node '{def.id}' cần Building có Building Id '{wantId}' nhưng không tìm thấy (chưa đặt / đã bị dùng).");
+                if (def.groundItem == null) return false;
+            }
+            else
+            {
+            // Ưu tiên building trong zone của node (không chỉ định zone → mọi building, chọn ngẫu nhiên).
+            // Zone có chỉ định mà không có building nào bên trong → lấy building cùng loại GẦN zone nhất.
+            bool hasZone = zoneBox != null && !string.IsNullOrWhiteSpace(def.zoneName);
+            var inZone = new List<Building>();
+            Building nearest = null;
+            float nearestDist = float.MaxValue;
             foreach (Building b in Building.All)
             {
                 if (b == null || !b.IsAlive || b == ns.building) continue;
                 if (!def.anyBuilding && b.subType != def.buildingSubType) continue;
-                if (zoneBox != null && !string.IsNullOrWhiteSpace(def.zoneName) && !zoneBox.bounds.Contains(new Vector3(b.transform.position.x, b.transform.position.y, zoneBox.bounds.center.z))) continue;
                 if (IsBuildingTaken(b)) continue;
-                pool.Add(b);
-            }
-            if (pool.Count == 0) return false;
 
-            if (ns.building != null) ns.building.SetInspectable(false);
-            ns.building = pool[Random.Range(0, pool.Count)];
-            ns.building.SetInspectable(true);
-            return true;
+                if (!hasZone) { inZone.Add(b); continue; }
+                Vector3 bp = new Vector3(b.transform.position.x, b.transform.position.y, zoneBox.bounds.center.z);
+                if (zoneBox.bounds.Contains(bp)) { inZone.Add(b); continue; }
+                float d = zoneBox.bounds.SqrDistance(bp);
+                if (d < nearestDist) { nearestDist = d; nearest = b; }
+            }
+
+            Building chosen = inZone.Count > 0 ? inZone[Random.Range(0, inZone.Count)] : nearest;
+            if (chosen != null)
+            {
+                if (ns.building != null) ns.building.SetInspectable(false);
+                ns.building = chosen;
+                ns.building.SetInspectable(true);
+                return true;
+            }
+
+            }
+
+            // Không có building phù hợp: nếu node có gán Ground Item thì đặt item đó trong NPC spawn zone
+            if (def.groundItem == null) return false;
         }
 
-        // GroundItem
+        // GroundItem: đặt ngẫu nhiên trong NPC spawn zone của node (không dùng clue node)
         if (def.groundItem == null || spawner == null || spawner.zones.Count == 0) return false;
-        Vector2 pos;
-        Transform node = spawner.PickClueNode(ns.zone, null);
-        if (node != null) pos = node.position;
-        else if (zoneBox != null) pos = DayNightCycle2D.GetRandomPositionInBarrier(zoneBox, new Vector2(0.2f, 0.2f));
-        else return false;
+        if (zoneBox == null) return false;
+        Vector2 pos = DayNightCycle2D.GetRandomPositionInBarrier(zoneBox, new Vector2(0.2f, 0.2f));
 
         string info = r.title.Length > 60 ? r.title.Substring(0, 60) : r.title;
         var inst = new ItemInstance(def.groundItem, 0, 1) { clueId = "major:" + def.id, caseInfo = info };

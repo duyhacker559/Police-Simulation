@@ -128,6 +128,21 @@ public class MajorCaseHUD : MonoBehaviour
         if (Input.GetKeyDown(toggleKey) && !IsTyping()) SetBoardOpen(!_boardOpen);
     }
 
+    /// <summary>
+    /// Zone (tên GameObject BoxCollider2D trong NpcSpawner.zones) có đang nằm trong "Locations" của vụ án lớn không.
+    /// cleared = địa điểm đã hết việc. Bản đồ (CityMapUI) dùng để tô nổi các địa điểm vụ án mà người chơi ĐÃ BIẾT.
+    /// </summary>
+    public static bool TryGetKnownLocation(string zoneName, out bool cleared)
+    {
+        cleared = false;
+        if (_instance == null || _instance._view == null || string.IsNullOrEmpty(zoneName)) return false;
+        string key = zoneName.Trim();
+        if (key.Length > 22) key = key.Substring(0, 22);   // payload cắt tên zone ở 22 ký tự (MajorCaseSystem.Clean)
+        foreach (Row l in _instance._view.locations)
+            if (string.Equals(l.a, key, System.StringComparison.OrdinalIgnoreCase)) { cleared = l.state == 1; return true; }
+        return false;
+    }
+
     private static bool IsTyping()
     {
         EventSystem es = EventSystem.current;

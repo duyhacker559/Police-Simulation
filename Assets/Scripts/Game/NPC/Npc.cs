@@ -703,8 +703,16 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
         if (aggroTarget == null || aggroTarget.CurrentHealth <= 0f) { SetState(NpcState.Idle); return; }
 
         Vector2 tp = aggroTarget.transform.position;
+        bool targetIsBuilding = aggroTarget.GetComponent<Building>() != null;
+        if (targetIsBuilding)
+        {
+            // Building: tính khoảng cách tới điểm gần nhất trên collider (không phải tâm) — building lớn thì tâm nằm sau barrier / chính collider của nó
+            Collider2D bc = aggroTarget.GetComponentInChildren<Collider2D>();
+            if (bc != null) tp = bc.ClosestPoint(rb.position);
+        }
         float dist = Vector2.Distance(rb.position, tp);
-        bool los = !Physics2D.Linecast(rb.position, tp, obstacleMask);
+        // Building trong tầm là đập được: không để barrier / collider của chính building chặn tầm nhìn làm NPC đứng yên
+        bool los = targetIsBuilding || !Physics2D.Linecast(rb.position, tp, obstacleMask);
 
         AimPos = tp;
 

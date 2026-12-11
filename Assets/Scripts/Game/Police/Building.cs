@@ -33,6 +33,8 @@ public class Building : NetworkBehaviour, IInteractable
     [Header("Info")]
     public string displayName = "Building";
     public BuildingSubType subType = BuildingSubType.Generic;
+    [Tooltip("ID định danh building (vd cctv_bank). Node WorldObject của vụ án lớn có thể trỏ đúng building này bằng Building Id — dùng khi nhiều building cùng loại đặt gần nhau. Trống = chỉ nhận theo loại / zone")]
+    public string buildingId = "";
     [Tooltip("Enemy/NPC tội phạm có thể chọn building này làm mục tiêu")]
     public bool targetable = true;
     public float interactRange = 3f;

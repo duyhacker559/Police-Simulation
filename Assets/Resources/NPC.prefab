@@ -1326,6 +1326,7 @@ GameObject:
   - component: {fileID: 362796210241203250}
   - component: {fileID: 3655952486018004784}
   - component: {fileID: 6904656212423777255}
+  - component: {fileID: 4320593113679493836}
   m_Layer: 8
   m_Name: NPC
   m_TagString: Player
@@ -1863,6 +1864,24 @@ MonoBehaviour:
   baseTarget: {fileID: 0}
   baseScale: 0.6
   styles: []
+--- !u!114 &4320593113679493836
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5316107548548077316}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa12626d1daf2d44395950676fd99e99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  includeChildren: 1
+  minDistance: 2
+  maxDistance: 14
+  rolloff: 1
+  spatialBlend: 1
+  exclude: []
 --- !u!1 &5323837441058585728
 GameObject:
   m_ObjectHideFlags: 0

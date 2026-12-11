@@ -21,7 +21,7 @@ public class PauseMenu : SimulationBehaviour
 
     void Update()
     {
-        if (Input.GetKeyDown(KeyCode.Escape) && !PlayerUI.inInventory && !PlayerUI.inShop && !InteractionHUD.InterrogationOpen)
+        if (Input.GetKeyDown(KeyCode.Escape) && !PlayerUI.inInventory && !PlayerUI.inShop && !InteractionHUD.InterrogationOpen && !CityMapUI.BlocksPause)
         {
             if (!pausePanel.activeInHierarchy) pausePanel.SetActive(true);
             else pausePanel.SetActive(false);
