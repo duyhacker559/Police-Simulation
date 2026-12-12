@@ -144,16 +144,18 @@ namespace PoliceInterrogation
             DialogueStrategy best = PickBestStrategy(scores, settings.defaultStrategy);
             string emotion = "neutral";
 
+            List<AllowedClaim> decisionClaims = authorizedContext?.allowedClaims != null
+                ? new List<AllowedClaim>(authorizedContext.allowedClaims)
+                : new List<AllowedClaim>();
+
             return new DirectorDecision
             {
                 selectedStrategy = best,
                 derivedEmotion = emotion,
                 authorizedCoverStory = firstCoverStory,
                 dealDirective = dealDirective,
-                authorizedClaims = authorizedContext?.allowedClaims != null
-                    ? new List<AllowedClaim>(authorizedContext.allowedClaims)
-                    : new List<AllowedClaim>(),
-                fallbackResponse = BuildSafeFallback(profile, best, dealDirective)
+                authorizedClaims = decisionClaims,
+                fallbackResponse = BuildSafeFallback(profile, best, dealDirective, decisionClaims, firstCoverStory)
             };
         }
 
@@ -218,12 +220,37 @@ namespace PoliceInterrogation
             return bestScore < -500f ? DialogueStrategy.Evade : best;
         }
 
-        private static string BuildSafeFallback(NPCProfileSO profile, DialogueStrategy strategy, ActorDealDirective dealDirective)
+        private static string BuildSafeFallback(
+            NPCProfileSO profile,
+            DialogueStrategy strategy,
+            ActorDealDirective dealDirective,
+            List<AllowedClaim> authorizedClaims,
+            string coverStory)
         {
             switch (strategy)
             {
-                case DialogueStrategy.Deny:
+                case DialogueStrategy.FullDisclosure:
+                case DialogueStrategy.PartialDisclosure:
+                case DialogueStrategy.AnswerTruth:
+                case DialogueStrategy.GiveHint:
+                    if (authorizedClaims != null && authorizedClaims.Count > 0)
+                    {
+                        for (int i = 0; i < authorizedClaims.Count; i++)
+                        {
+                            if (authorizedClaims[i] != null && !string.IsNullOrWhiteSpace(authorizedClaims[i].content))
+                            {
+                                return authorizedClaims[i].content.Trim();
+                            }
+                        }
+                    }
+                    return "Alright, I'll tell you what I know.";
+                case DialogueStrategy.Lie:
+                    if (!string.IsNullOrWhiteSpace(coverStory)) return coverStory.Trim();
                     return "I don't know anything about what you're asking.";
+                case DialogueStrategy.Deny:
+                    return !string.IsNullOrWhiteSpace(coverStory)
+                        ? coverStory.Trim()
+                        : "I don't know anything about what you're asking.";
                 case DialogueStrategy.ProposeDeal:
                 case DialogueStrategy.CounterOffer:
                     return !string.IsNullOrWhiteSpace(dealDirective?.offerSummary)
@@ -234,7 +261,9 @@ namespace PoliceInterrogation
                 case DialogueStrategy.AcceptDeal:
                     return "Fine. Keep your end of the bargain and I'll cooperate.";
                 default:
-                    return "I have nothing more to say right now.";
+                    return !string.IsNullOrWhiteSpace(coverStory)
+                        ? coverStory.Trim()
+                        : "I have nothing more to say right now.";
             }
         }
     }

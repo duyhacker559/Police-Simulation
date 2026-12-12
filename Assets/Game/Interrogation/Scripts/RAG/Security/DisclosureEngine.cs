@@ -116,6 +116,13 @@ namespace PoliceInterrogation
                 result.allowedClaims.Add(extraObservationClaims[i]);
             }
 
+            if (context.IsNodeLocked &&
+                result.authorizedCoverStories.Count == 0 &&
+                !string.IsNullOrWhiteSpace(context.LockedCoverLine))
+            {
+                result.authorizedCoverStories.Add(context.LockedCoverLine.Trim());
+            }
+
             return result;
         }
 
@@ -149,6 +156,14 @@ namespace PoliceInterrogation
             }
 
             if (!ConditionEvaluator.Evaluate(disclosure.conditions, context))
+            {
+                deniedIds.Add(doc.documentId);
+                return;
+            }
+
+            // MajorCase DAG gate: while a node is Locked (missing prerequisites), block all core/conditional facts
+            // and allow only low-importance ambient small-talk facts with unconditional Always rules.
+            if (context.IsNodeLocked && (entry.fact.importance >= 0.5f || !IsUnconditionalAlways(disclosure.conditions)))
             {
                 deniedIds.Add(doc.documentId);
                 return;
@@ -385,6 +400,28 @@ namespace PoliceInterrogation
             }
 
             return (disclosure.content ?? string.Empty).Trim();
+        }
+
+        private static bool IsUnconditionalAlways(ConditionSet set)
+        {
+            if (set?.anyOf == null || set.anyOf.Count == 0) return false;
+            for (int i = 0; i < set.anyOf.Count; i++)
+            {
+                ConditionGroup g = set.anyOf[i];
+                if (g?.allOf == null || g.allOf.Count == 0) continue;
+                bool allAlways = true;
+                for (int k = 0; k < g.allOf.Count; k++)
+                {
+                    ConditionData c = g.allOf[k];
+                    if (c == null || c.type != ConditionType.Always || c.negate)
+                    {
+                        allAlways = false;
+                        break;
+                    }
+                }
+                if (allAlways) return true;
+            }
+            return false;
         }
 
         private static EvidenceAnalysisStage FindAnalysisStage(EvidenceSO evidence, string stageId)

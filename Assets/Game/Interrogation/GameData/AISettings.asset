@@ -23,7 +23,7 @@ MonoBehaviour:
     intentTemperature: 0.1
     actorTemperature: 0.65
     contextBudgetTokens: 2048
-    maxOutputTokens: 256
+    maxOutputTokens: 400
     timeoutSeconds: 30
     maxRetries: 1
   embedding:

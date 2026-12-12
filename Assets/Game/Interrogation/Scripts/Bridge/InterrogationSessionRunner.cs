@@ -73,6 +73,8 @@ namespace PoliceInterrogation
         private Task _initTask;
 
         public bool IsBusy => _coordinator != null && _coordinator.IsBusy;
+        public bool IsNpcBusy(string npcProfileId) => _coordinator != null && _coordinator.IsNpcBusy(npcProfileId);
+        public string ActiveCaseId => caseDefinition != null ? caseDefinition.Id : string.Empty;
 
         private void Awake()
         {
@@ -84,13 +86,52 @@ namespace PoliceInterrogation
 
         private void Start()
         {
-            _initTask = InitializeAsync();
+            if (caseDefinition != null && _initTask == null)
+            {
+                _initTask = InitializeAsync();
+            }
         }
 
         private void OnDestroy()
         {
+            DisposeProviders();
+        }
+
+        private void DisposeProviders()
+        {
             if (_embeddingProvider is IDisposable embDisp) embDisp.Dispose();
             if (_llmClient is IDisposable llmDisp) llmDisp.Dispose();
+            _embeddingProvider = null;
+            _llmClient = null;
+        }
+
+        public Task LoadCaseAsync(CaseDefinitionSO newCase, string runId = null)
+        {
+            caseDefinition = newCase;
+            saveGameId = string.IsNullOrWhiteSpace(runId) ? "GAME_DEFAULT" : runId.Trim();
+            _repository = newCase != null ? new CaseDataRepository(newCase) : null;
+            _coordinator = null;
+            _vectorStore?.Clear();
+            DisposeProviders();
+
+            if (newCase == null)
+            {
+                _initTask = Task.CompletedTask;
+                return _initTask;
+            }
+
+            _initTask = InitializeAsync();
+            return _initTask;
+        }
+
+        public void UnloadCase()
+        {
+            caseDefinition = null;
+            _repository = null;
+            _coordinator = null;
+            _vectorStore?.Clear();
+            DisposeProviders();
+            _initTask = null;
         }
 
         public async Task InitializeAsync()
@@ -187,6 +228,52 @@ namespace PoliceInterrogation
             _coordinator.CaseState.CollectEvidence(evidenceId.Trim());
         }
 
+        public void CollectEvidenceForMajorNode(string nodeId)
+        {
+            if (_coordinator?.CaseState == null || caseDefinition?.evidence == null || string.IsNullOrWhiteSpace(nodeId)) return;
+            string key = nodeId.Trim();
+            for (int i = 0; i < caseDefinition.evidence.Count; i++)
+            {
+                EvidenceSO ev = caseDefinition.evidence[i];
+                if (ev == null || string.IsNullOrWhiteSpace(ev.Id)) continue;
+                if (string.Equals(ev.Id, key, StringComparison.OrdinalIgnoreCase) ||
+                    string.Equals(ev.sourceLocationId, key, StringComparison.OrdinalIgnoreCase))
+                {
+                    _coordinator.CaseState.CollectEvidence(ev.Id);
+                }
+            }
+        }
+
+        public bool HasDiscoveredAllFacts(IReadOnlyList<string> factIds, DisclosureLevel minimumLevel = DisclosureLevel.Full)
+        {
+            if (_coordinator?.CaseState?.PlayerKnowledge == null || factIds == null || factIds.Count == 0) return false;
+            bool anyChecked = false;
+            for (int i = 0; i < factIds.Count; i++)
+            {
+                string id = factIds[i];
+                if (string.IsNullOrWhiteSpace(id)) continue;
+                anyChecked = true;
+                if (!_coordinator.CaseState.PlayerKnowledge.IsFactDiscovered(id.Trim(), minimumLevel))
+                {
+                    return false;
+                }
+            }
+            return anyChecked;
+        }
+
+        public void MarkFactsDiscovered(IReadOnlyList<string> factIds, DisclosureLevel level = DisclosureLevel.Full)
+        {
+            if (_coordinator?.CaseState?.PlayerKnowledge == null || factIds == null) return;
+            for (int i = 0; i < factIds.Count; i++)
+            {
+                string id = factIds[i];
+                if (!string.IsNullOrWhiteSpace(id))
+                {
+                    _coordinator.CaseState.PlayerKnowledge.DiscoverFact(id.Trim(), level);
+                }
+            }
+        }
+
         public void SaveProgress()
         {
             if (_saveRepository == null || _coordinator == null) return;
@@ -217,7 +304,11 @@ namespace PoliceInterrogation
             string playerText,
             string activeEvidenceId,
             int proposedPrice,
-            int playerCash)
+            int playerCash,
+            bool isNodeLocked = false,
+            string lockedCoverLine = null,
+            bool runLegacyProgression = true,
+            CancellationToken externalToken = default)
         {
             if (_initTask != null && !_initTask.IsCompleted)
             {
@@ -232,14 +323,21 @@ namespace PoliceInterrogation
             _coordinator.CaseState.PlayerCurrency = playerCash;
 
             float timeout = aiSettings?.llm != null ? Mathf.Max(15f, aiSettings.llm.timeoutSeconds * 2f) : 60f;
-            using (var cts = new CancellationTokenSource(TimeSpan.FromSeconds(timeout)))
+            using (var timeoutCts = new CancellationTokenSource(TimeSpan.FromSeconds(timeout)))
+            using (var linked = externalToken.CanBeCanceled
+                ? CancellationTokenSource.CreateLinkedTokenSource(timeoutCts.Token, externalToken)
+                : null)
             {
+                CancellationToken ct = linked != null ? linked.Token : timeoutCts.Token;
                 InterrogationTurnResult result = await _coordinator.ExecuteTurnAsync(
                     npcProfileId,
                     playerText,
                     string.IsNullOrWhiteSpace(activeEvidenceId) ? null : activeEvidenceId.Trim(),
                     proposedPrice >= 0 ? (int?)proposedPrice : null,
-                    cts.Token);
+                    ct,
+                    isNodeLocked,
+                    lockedCoverLine,
+                    runLegacyProgression);
 
                 return BuildOutcome(npcProfileId, result);
             }
@@ -248,7 +346,9 @@ namespace PoliceInterrogation
         public async Task<AiTurnOutcome> AcceptMoneyDealAsync(
             string npcProfileId,
             string dealId,
-            int playerCash)
+            int playerCash,
+            bool runLegacyProgression = true,
+            CancellationToken externalToken = default)
         {
             if (_initTask != null && !_initTask.IsCompleted)
             {
@@ -263,12 +363,17 @@ namespace PoliceInterrogation
             _coordinator.CaseState.PlayerCurrency = playerCash;
 
             float timeout = aiSettings?.llm != null ? Mathf.Max(15f, aiSettings.llm.timeoutSeconds * 2f) : 60f;
-            using (var cts = new CancellationTokenSource(TimeSpan.FromSeconds(timeout)))
+            using (var timeoutCts = new CancellationTokenSource(TimeSpan.FromSeconds(timeout)))
+            using (var linked = externalToken.CanBeCanceled
+                ? CancellationTokenSource.CreateLinkedTokenSource(timeoutCts.Token, externalToken)
+                : null)
             {
+                CancellationToken ct = linked != null ? linked.Token : timeoutCts.Token;
                 InterrogationTurnResult result = await _coordinator.AcceptPendingDealAsync(
                     npcProfileId,
                     dealId,
-                    cts.Token);
+                    ct,
+                    runLegacyProgression);
 
                 return BuildOutcome(npcProfileId, result);
             }
@@ -285,9 +390,11 @@ namespace PoliceInterrogation
                 ? $"{directive.dealId}: {directive.currentStatus} ({directive.directiveType})"
                 : string.Empty;
 
+            bool playerEngagedDeal = result.NegotiationResult != null && result.NegotiationResult.PlayerEngagedDeal;
             bool hasPendingMoney = deal != null &&
                                    deal.benefitType == DealBenefitType.Money &&
                                    directive != null &&
+                                   playerEngagedDeal &&
                                    (directive.currentStatus == DealStatus.Proposed ||
                                     directive.currentStatus == DealStatus.Negotiating) &&
                                    (directive.directiveType == "propose_offer" ||

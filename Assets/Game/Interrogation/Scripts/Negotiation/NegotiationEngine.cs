@@ -9,6 +9,7 @@ namespace PoliceInterrogation
         public DealSO Deal;
         public ActorDealDirective Directive;
         public bool StatusChanged;
+        public bool PlayerEngagedDeal;
     }
 
     /// <summary>
@@ -47,8 +48,7 @@ namespace PoliceInterrogation
                 if (!ConditionEvaluator.Evaluate(deal.triggerConditions, context)) continue;
 
                 if (MatchesTriggerKeywords(deal, matchedKeywords, foldedMsg) ||
-                    MatchesBenefitKeywords(deal.benefitType, foldedMsg) ||
-                    (deal.initiative == NegotiationInitiative.NPCInitiated && !string.IsNullOrWhiteSpace(foldedMsg)))
+                    MatchesBenefitKeywords(deal.benefitType, foldedMsg))
                 {
                     return deal;
                 }
@@ -128,7 +128,7 @@ namespace PoliceInterrogation
             int? proposedPrice = null,
             bool deferMoneyConfirmation = false)
         {
-            var result = new NegotiationTurnResult { Deal = deal };
+            var result = new NegotiationTurnResult { Deal = deal, PlayerEngagedDeal = true };
             if (deal == null || caseState == null || npcState == null || context == null) return result;
             if (!caseState.DealStates.TryGetValue(deal.Id, out DealState ds)) return result;
 
@@ -227,7 +227,7 @@ namespace PoliceInterrogation
             NPCState npcState,
             RuleContext context)
         {
-            var result = new NegotiationTurnResult { Deal = deal };
+            var result = new NegotiationTurnResult { Deal = deal, PlayerEngagedDeal = true };
             if (deal == null || caseState == null || npcState == null || context == null) return result;
             if (!caseState.DealStates.TryGetValue(deal.Id, out DealState ds)) return result;
 

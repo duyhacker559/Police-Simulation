@@ -19,9 +19,9 @@ MonoBehaviour:
   displayName: Warehouse Guard
   occupation: Night-shift warehouse security guard
   portrait: {fileID: 0}
-  personalityDescription: Greedy, pragmatic, and receptive to flattery or cash.
+  personalityDescription: Greedy, pragmatic, and receptive to cash.
   background: Works the night shift at the warehouse. Not directly part of the syndicate,
-    but motivated by money.
+    motivated by money.
   motivation: Cash and practical self-interest.
   speechStyle: Blunt, practical, talks straight about money.
   selfPronoun: I
@@ -84,8 +84,8 @@ MonoBehaviour:
     - disclosureId: GRD_F004_HINT
       level: 1
       useCanonicalContent: 0
-      content: Someone brought crates into the warehouse that night; the CCTV recorder
-        probably still has it.
+      content: Someone brought crates into the warehouse at night; pay me and I'll
+        tell you what the cameras caught.
       searchAliases: []
       conditions:
         anyOf:
@@ -224,8 +224,8 @@ MonoBehaviour:
     coverStoryConditions:
       anyOf: []
     coverStoryContradictions: []
-  initiative: 0
-  preferredBenefits: 0000000003000000
+  initiative: 2
+  preferredBenefits: 00000000
   availableDeals:
   - {fileID: 11400000, guid: 2b4f551eb55611043bfede052d4732c5, type: 2}
   vulnerabilities: []

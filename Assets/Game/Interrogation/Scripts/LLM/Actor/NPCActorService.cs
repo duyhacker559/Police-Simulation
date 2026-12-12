@@ -139,38 +139,111 @@ namespace PoliceInterrogation
         private static ActorResponse ParseActorResponse(string raw)
         {
             string json = LlmJsonUtility.ExtractJsonObject(raw);
-            if (string.IsNullOrWhiteSpace(json))
+            if (!string.IsNullOrWhiteSpace(json))
+            {
+                try
+                {
+                    var dto = JsonUtility.FromJson<ActorResponseDto>(json);
+                    if (dto != null && !string.IsNullOrWhiteSpace(dto.npcReply))
+                    {
+                        return new ActorResponse
+                        {
+                            npcReply = dto.npcReply.Trim(),
+                            citedClaimIds = dto.citedClaimIds ?? Array.Empty<string>(),
+                            usedFallback = false,
+                            rawModelOutput = raw
+                        };
+                    }
+                }
+                catch (Exception)
+                {
+                    // Fall through to resilient regex / plain-text extraction (handles truncated JSON or raw newlines).
+                }
+            }
+
+            // Resilient fallback: extract "npcReply": "..." even if JSON was truncated or had unescaped newlines.
+            string extracted = TryExtractNpcReplyField(raw);
+            if (!string.IsNullOrWhiteSpace(extracted))
             {
                 return new ActorResponse
                 {
-                    npcReply = string.Empty,
+                    npcReply = extracted,
                     citedClaimIds = Array.Empty<string>(),
                     usedFallback = false,
                     rawModelOutput = raw
                 };
             }
 
-            try
-            {
-                var dto = JsonUtility.FromJson<ActorResponseDto>(json);
-                return new ActorResponse
-                {
-                    npcReply = dto != null && !string.IsNullOrWhiteSpace(dto.npcReply) ? dto.npcReply.Trim() : string.Empty,
-                    citedClaimIds = dto?.citedClaimIds ?? Array.Empty<string>(),
-                    usedFallback = false,
-                    rawModelOutput = raw
-                };
-            }
-            catch (Exception)
+            // If model answered in plain text without JSON braces, use it directly so ResponseGuard can still validate it.
+            string plain = StripCodeFences(raw);
+            if (!string.IsNullOrWhiteSpace(plain) && !plain.StartsWith("{", StringComparison.Ordinal))
             {
                 return new ActorResponse
                 {
-                    npcReply = string.Empty,
+                    npcReply = plain,
                     citedClaimIds = Array.Empty<string>(),
                     usedFallback = false,
                     rawModelOutput = raw
                 };
             }
+
+            Debug.LogWarning($"[NPCActorService] Failed to parse npcReply from raw LLM output: {raw}");
+            return new ActorResponse
+            {
+                npcReply = string.Empty,
+                citedClaimIds = Array.Empty<string>(),
+                usedFallback = false,
+                rawModelOutput = raw
+            };
+        }
+
+        private static string TryExtractNpcReplyField(string raw)
+        {
+            if (string.IsNullOrWhiteSpace(raw)) return string.Empty;
+            int keyIdx = raw.IndexOf("\"npcReply\"", StringComparison.OrdinalIgnoreCase);
+            if (keyIdx < 0) return string.Empty;
+            int colonIdx = raw.IndexOf(':', keyIdx + 10);
+            if (colonIdx < 0) return string.Empty;
+            int startQuote = raw.IndexOf('"', colonIdx + 1);
+            if (startQuote < 0) return string.Empty;
+
+            var sb = new System.Text.StringBuilder();
+            bool escaped = false;
+            for (int i = startQuote + 1; i < raw.Length; i++)
+            {
+                char c = raw[i];
+                if (escaped)
+                {
+                    switch (c)
+                    {
+                        case 'n': sb.Append(' '); break;
+                        case 'r': break;
+                        case 't': sb.Append(' '); break;
+                        default: sb.Append(c); break;
+                    }
+                    escaped = false;
+                    continue;
+                }
+                if (c == '\\') { escaped = true; continue; }
+                if (c == '"') break;
+                if (c == '\r' || c == '\n') { sb.Append(' '); continue; }
+                sb.Append(c);
+            }
+            return sb.ToString().Trim();
+        }
+
+        private static string StripCodeFences(string raw)
+        {
+            if (string.IsNullOrWhiteSpace(raw)) return string.Empty;
+            string s = raw.Trim();
+            if (s.StartsWith("```", StringComparison.Ordinal))
+            {
+                int nl = s.IndexOf('\n');
+                if (nl >= 0) s = s.Substring(nl + 1);
+                int end = s.LastIndexOf("```", StringComparison.Ordinal);
+                if (end >= 0) s = s.Substring(0, end);
+            }
+            return s.Trim();
         }
     }
 }

@@ -170,9 +170,6 @@ public static class InterrogationSystemPrefabGenerator
 
     public static GameObject CreateOrUpdatePrefab()
     {
-        CreateCase001NpcDataAssets();
-        GameObject evidencePrefab = CreateOrUpdateEvidencePrefab();
-
         if (!AssetDatabase.IsValidFolder(PrefabFolder))
         {
             Directory.CreateDirectory(PrefabFolder);
@@ -189,16 +186,18 @@ public static class InterrogationSystemPrefabGenerator
             runner.useLiveEmbeddings = true;
             runner.fallbackToKeywordIfOffline = true;
 
-            // Assign CaseDefinitionSO & AISettingsSO via SerializedObject to avoid Game namespace collision in Assembly-CSharp-Editor
+            // Leave caseDefinition null so MajorCaseSystem dynamically loads each MajorCaseData.aiCase at runtime.
             var so = new SerializedObject(runner);
-            so.FindProperty("caseDefinition").objectReferenceValue = AssetDatabase.LoadMainAssetAtPath(Case001AssetPath);
+            so.FindProperty("caseDefinition").objectReferenceValue = null;
             so.FindProperty("aiSettings").objectReferenceValue = AssetDatabase.LoadMainAssetAtPath(AISettingsAssetPath);
             so.ApplyModifiedPropertiesWithoutUndo();
 
             var bridge = root.AddComponent<InterrogationGameBridge>();
+            bridge.showQuickSpawnButton = false;
+            bridge.spawnHotkey = KeyCode.None;
             var soBridge = new SerializedObject(bridge);
             soBridge.FindProperty("runner").objectReferenceValue = runner;
-            soBridge.FindProperty("evidencePrefab").objectReferenceValue = evidencePrefab;
+            soBridge.FindProperty("evidencePrefab").objectReferenceValue = AssetDatabase.LoadAssetAtPath<GameObject>(EvidencePrefabPath);
             soBridge.ApplyModifiedPropertiesWithoutUndo();
 
             var ui = root.AddComponent<InterrogationGameCanvasUI>();

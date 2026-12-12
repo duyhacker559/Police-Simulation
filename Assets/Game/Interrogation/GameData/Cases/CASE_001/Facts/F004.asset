@@ -18,14 +18,20 @@ MonoBehaviour:
   designerNotes: 
   factTitle: CCTV Shows Man Moving Crates
   category: 2
-  content: The CCTV footage shows a man carrying crates inside the warehouse.
+  content: The warehouse security cameras caught a man hauling crates every night,
+    and the books are handled by an accountant downtown.
   keywords:
   - camera
+  - cctv
   - man
   - crates
   - shipment
+  - accountant
+  - thung hang
+  - ke toan
+  - may quay
   searchAliases: []
-  importance: 0.8
+  importance: 0.85
   indexable: 1
   structuredValue:
     valueType: 0

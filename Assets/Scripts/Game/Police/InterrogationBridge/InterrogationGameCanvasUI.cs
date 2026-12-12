@@ -63,7 +63,8 @@ public sealed class InterrogationGameCanvasUI : MonoBehaviour
 
     private void Awake()
     {
-        InteractionHUD.UseExternalUI = true;
+        // Only take over from PlayerUI's native Interrogation_UI when talking to an AI NPC.
+        InteractionHUD.UseExternalUI = false;
         if (panelRoot != null) panelRoot.SetActive(false);
         if (dealPopupRoot != null) dealPopupRoot.SetActive(false);
         WireControls();
@@ -160,7 +161,9 @@ public sealed class InterrogationGameCanvasUI : MonoBehaviour
         ApplyModeVisibility(false);
         AppendLine($"<i>Started questioning {npcName}.</i>");
 
-        if (panelRoot != null) panelRoot.SetActive(true);
+        // Wait for Rpc_SyncAiInterrogation(isAiMode: true) before overriding PlayerUI's native panel.
+        InteractionHUD.UseExternalUI = false;
+        if (panelRoot != null) panelRoot.SetActive(false);
         UpdateInteractability();
     }
 
@@ -179,12 +182,14 @@ public sealed class InterrogationGameCanvasUI : MonoBehaviour
         _waitingReply = false;
         _lastCurrency = currency;
 
+        InteractionHUD.UseExternalUI = isAiMode;
         ApplyModeVisibility(isAiMode);
 
         if (isAiMode)
         {
-            if (modeBadgeText != null) modeBadgeText.text = $"[AI Suspect: {profileId}]";
-            if (statsText != null) statsText.text = $"Cash: ${currency}  |  Strategy: {strategy}";
+            if (panelRoot != null && InteractionHUD.InterrogationOpen) panelRoot.SetActive(true);
+            if (modeBadgeText != null) modeBadgeText.text = $"[AI: {profileId}]";
+            if (statsText != null) statsText.text = $"Cash: ${currency}  |  {strategy}";
             if (dealStatusText != null) dealStatusText.text = dealSummary ?? string.Empty;
             if (statusText != null) statusText.text = "Ready";
 
@@ -192,8 +197,9 @@ public sealed class InterrogationGameCanvasUI : MonoBehaviour
         }
         else
         {
-            if (modeBadgeText != null) modeBadgeText.text = "[Street Citizen]";
-            if (statsText != null) statsText.text = $"Cash: ${currency}";
+            HideDealPopup();
+            SetChatLock(false);
+            if (panelRoot != null) panelRoot.SetActive(false);
         }
 
         UpdateInteractability();
@@ -215,6 +221,8 @@ public sealed class InterrogationGameCanvasUI : MonoBehaviour
     private void OnInterrogationClosed()
     {
         _waitingReply = false;
+        _isAiMode = false;
+        InteractionHUD.UseExternalUI = false;
         HideDealPopup();
         SetChatLock(false);
         if (chatInput != null) chatInput.SetTextWithoutNotify(string.Empty);

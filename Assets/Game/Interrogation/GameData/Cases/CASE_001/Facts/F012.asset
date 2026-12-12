@@ -18,17 +18,23 @@ MonoBehaviour:
   designerNotes: 
   factTitle: Next Transaction Location
   category: 1
-  content: The bodyguard disclosed the location of the next major drug transaction.
+  content: The bodyguard discloses that the next major drug transaction takes place
+    tonight near the mall office (Mall:Office 1:Computer).
   keywords:
   - transaction
   - meeting point
   - shipment
+  - deal
+  - giao dich
+  - dia diem
+  - hen gap
+  - lo hang
   searchAliases: []
   importance: 1
   indexable: 1
   structuredValue:
     valueType: 3
     key: next_transaction_location
-    exactValue: 
+    exactValue: Mall:Office 1:Computer
     requiredForCompletion: 1
-    isConfigured: 0
+    isConfigured: 1

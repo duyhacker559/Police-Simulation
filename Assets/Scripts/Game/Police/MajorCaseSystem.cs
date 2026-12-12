@@ -25,8 +25,33 @@ using UnityEngine;
 /// Informant: node có "requires" thì khoá tới khi đủ node con xong; khi mở, khai bằng hỏi khéo / nhờ vả / đe doạ / dọa tống ngục (Npc gọi HandleInterrogation).
 /// Trạng thái nằm trong bộ nhớ host — host migration giữa chừng sẽ mất vụ án đang dở (giống MinorCaseSystem).
 /// </summary>
+public struct MajorCaseAiNodeInfo
+{
+    public MajorCaseData CaseData;
+    public MajorCaseData.Node Node;
+    public string RunId;
+    public bool IsLocked;
+    public bool IsDone;
+
+    public string AiProfileId => Node != null ? Node.AiProfileId : "";
+    public bool UsesAi => Node != null && Node.UsesAi;
+    public bool CompletesByAiFacts => Node != null && Node.CompletesByAiFacts;
+}
+
+public struct MajorCaseEvidenceInfo
+{
+    public string NodeId;
+    public string Label;
+    public string From;
+    public bool IsWorldObject;
+}
+
 public static class MajorCaseSystem
 {
+    public static event System.Action<MajorCaseData, string> CaseStarted;
+    public static event System.Action<string, string, bool> NodeCompleted;
+    public static event System.Action CaseEnded;
+
     private enum NodeStatus { Locked, Active, Done }
 
     private class NodeState
@@ -41,10 +66,12 @@ public static class MajorCaseSystem
         public NetworkId item;
         public int zone = -1;
         public string zoneName = "";
+        public string revealedQuote = "";
     }
 
     private class Run
     {
+        public string runId;
         public MajorCaseData data;
         public string title;
         public bool exposed;            // Known: trùm đã lộ tội
@@ -56,6 +83,7 @@ public static class MajorCaseSystem
         public readonly List<string> knownZones = new List<string>();
         public readonly Dictionary<string, int> zoneMarkers = new Dictionary<string, int>();
         public readonly List<string> evidence = new List<string>();
+        public readonly List<string> evidenceNodeIds = new List<string>();
         public readonly List<string> evidenceFrom = new List<string>();   // nguồn của từng bằng chứng (tên NPC / vật thể), song song với evidence
         public readonly List<int> evidenceKind = new List<int>();         // 0 = lời khai (NPC), 1 = vật thể
         public bool crewSpawned;        // tay sai của trùm đã được spawn (chỉ một lần)
@@ -74,6 +102,7 @@ public static class MajorCaseSystem
 
     public static bool IsActive => run != null;
     public static MajorCaseData Current => run != null ? run.data : null;
+    public static string CurrentRunId => run != null ? run.runId : "";
 
     private static bool IsHost
     {
@@ -109,6 +138,7 @@ public static class MajorCaseSystem
     /// <summary>Xoá vụ án lớn đang chạy + hàng chờ (gọi khi bắt đầu phiên mới).</summary>
     public static void Reset()
     {
+        bool hadRun = run != null;
         if (run != null) ClearMarkers(run);
         run = null;
         lastCase = null;
@@ -116,6 +146,7 @@ public static class MajorCaseSystem
         checkTimer = hudTimer = 0f;
         lastPayload = "";
         if (GameManager.Instance != null && IsHost) GameManager.Instance.SyncMajorHud("");
+        if (hadRun) CaseEnded?.Invoke();
     }
 
     // ── Bắt đầu ─────────────────────────────────────────────────────────
@@ -184,7 +215,7 @@ public static class MajorCaseSystem
         if (spawner == null || spawner.zones.Count == 0) { Debug.LogWarning("[MajorCase] Thiếu NpcSpawner / zone trong scene."); return; }
 
         bool known = data.bossMode == MajorBossMode.Known;
-        var r = new Run { data = data, title = data.CaseTitle };
+        var r = new Run { runId = System.Guid.NewGuid().ToString("N"), data = data, title = data.CaseTitle };
 
         foreach (MajorCaseData.Node def in data.nodes)
         {
@@ -218,6 +249,7 @@ public static class MajorCaseSystem
         Notify($"New major case: {r.title}. {data.announcement}");
         Recompute(r);
         PushHud(true);
+        CaseStarted?.Invoke(data, r.runId);
     }
 
     private static Npc SpawnNodeNpc(NpcSpawner spawner, NodeState ns, bool criminal)
@@ -287,6 +319,7 @@ public static class MajorCaseSystem
 
         string label = ns.def.EvidenceLabel;
         r.evidence.Add(label);
+        r.evidenceNodeIds.Add(ns.def.id);
         r.evidenceFrom.Add(ns.def.IsNpc && IsAlive(ns.npc) ? ns.npc.DisplayName : ns.def.Title);
         r.evidenceKind.Add(ns.def.IsNpc ? 0 : 1);
         Notify($"{r.title}: evidence obtained — {label}.");
@@ -307,6 +340,7 @@ public static class MajorCaseSystem
 
         Recompute(r);
         PushHud(true);
+        NodeCompleted?.Invoke(ns.def.id, label, !ns.def.IsNpc);
     }
 
     // ── Trùm lộ tội (Known) ─────────────────────────────────────────────
@@ -503,6 +537,7 @@ public static class MajorCaseSystem
             n.Release();
             if (escape && runner != null) runner.Despawn(n.Object);
         }
+        CaseEnded?.Invoke();
     }
 
     // ── Vòng lặp (host) ─────────────────────────────────────────────────
@@ -824,6 +859,60 @@ public static class MajorCaseSystem
         return run.minions.Contains(npc);
     }
 
+    /// <summary>Host: lấy thông tin node vụ án lớn gắn với NPC này (dùng cho cầu nối AI Chat).</summary>
+    public static bool TryGetAiNode(Npc npc, out MajorCaseAiNodeInfo info)
+    {
+        info = default;
+        if (run == null || npc == null) return false;
+        foreach (NodeState n in run.nodes)
+        {
+            if (n.npc != npc) continue;
+            info = new MajorCaseAiNodeInfo
+            {
+                CaseData = run.data,
+                Node = n.def,
+                RunId = run.runId,
+                IsLocked = n.status == NodeStatus.Locked,
+                IsDone = n.status == NodeStatus.Done
+            };
+            return true;
+        }
+        return false;
+    }
+
+    /// <summary>Host: danh sách bằng chứng thật đã thu thập được trong vụ án lớn hiện tại.</summary>
+    public static List<MajorCaseEvidenceInfo> GetCompletedEvidence()
+    {
+        var list = new List<MajorCaseEvidenceInfo>();
+        if (run == null) return list;
+        for (int i = 0; i < run.evidence.Count; i++)
+        {
+            list.Add(new MajorCaseEvidenceInfo
+            {
+                NodeId = i < run.evidenceNodeIds.Count ? run.evidenceNodeIds[i] : "",
+                Label = run.evidence[i],
+                From = i < run.evidenceFrom.Count ? run.evidenceFrom[i] : "",
+                IsWorldObject = i < run.evidenceKind.Count && run.evidenceKind[i] == 1
+            });
+        }
+        return list;
+    }
+
+    /// <summary>Host: hoàn thành node Informant sau khi người chơi khai thác đủ fact qua AI Chat.</summary>
+    public static bool CompleteNodeFromAi(Npc npc, Player by, string revealedQuote = null)
+    {
+        if (!IsHost || run == null || npc == null) return false;
+        foreach (NodeState ns in run.nodes)
+        {
+            if (ns.npc != npc) continue;
+            if (ns.status != NodeStatus.Active) return false;
+            if (!string.IsNullOrWhiteSpace(revealedQuote)) ns.revealedQuote = revealedQuote.Trim();
+            Complete(run, ns, by);
+            return true;
+        }
+        return false;
+    }
+
     // ── Địa điểm (zone) + minimap ───────────────────────────────────────
 
     private static void ResolveZone(NpcSpawner spawner, MajorCaseData.Node def, out int index, out string zoneName)
@@ -958,7 +1047,7 @@ public static class MajorCaseSystem
             if (ns.def.kind == MajorNodeKind.Informant)
                 sb.Append("C\t").Append(name).Append('\t').Append(zone).Append('\t')
                   .Append(ns.status == NodeStatus.Done ? 2 : (ns.talked ? 1 : 0)).Append('\t')
-                  .Append(ns.status == NodeStatus.Done ? Clean(ns.def.revealLine, 80) : "").Append('\n');
+                  .Append(ns.status == NodeStatus.Done ? Clean(!string.IsNullOrWhiteSpace(ns.revealedQuote) ? ns.revealedQuote : ns.def.revealLine, 80) : "").Append('\n');
             else
                 sb.Append("S\t").Append(name).Append('\t').Append(zone).Append('\t').Append(ns.arrested ? 1 : 0).Append('\t')
                   .Append(!unknown && ns.def.kind == MajorNodeKind.Boss ? 1 : 0).Append('\n');

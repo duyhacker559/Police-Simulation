@@ -18,17 +18,21 @@ MonoBehaviour:
   designerNotes: 
   factTitle: Safe Password
   category: 4
-  content: The boss's wife revealed the exact password to unlock the office safe.
+  content: 'The boss''s wife gives up the exact password to unlock the office safe:
+    8492.'
   keywords:
   - password
   - code
   - safe
+  - mat khau
+  - ma so
+  - ket sat
   searchAliases: []
   importance: 1
   indexable: 1
   structuredValue:
     valueType: 1
     key: safe_password
-    exactValue: 
+    exactValue: 8492
     requiredForCompletion: 1
-    isConfigured: 0
+    isConfigured: 1

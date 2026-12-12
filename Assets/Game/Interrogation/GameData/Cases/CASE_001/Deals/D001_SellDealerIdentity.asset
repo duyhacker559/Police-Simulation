@@ -26,6 +26,9 @@ MonoBehaviour:
   - cash
   - buy
   - pay
+  - tien
+  - mua tin
+  - tra tien
   offerDescription: The informant offers to sell the drug dealer's identity for cash.
   initialPrice: 200
   minimumPrice: 100
@@ -66,9 +69,9 @@ MonoBehaviour:
   fulfillmentConditions:
     anyOf:
     - allOf:
-      - type: 11
+      - type: 0
         negate: 0
-        threshold: 200
+        threshold: 0
         evidence: {fileID: 0}
         targetNPC: {fileID: 0}
         requiredStageId: 

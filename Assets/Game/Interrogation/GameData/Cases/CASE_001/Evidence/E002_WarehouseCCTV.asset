@@ -14,29 +14,28 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: E002
   dataVersion: 1
-  displayTitle: Warehouse Security Footage
+  displayTitle: Warehouse CCTV Footage
   designerNotes: 
-  evidenceTitle: Warehouse Security Footage
+  evidenceTitle: Warehouse CCTV Footage
   evidenceType: 1
-  publicDescription: Video clip extracted from the warehouse CCTV security system.
+  publicDescription: Video clip extracted from the warehouse CCTV security camera
+    showing a man hauling crates at night.
   image: {fileID: 0}
   mediaAsset: {fileID: 0}
-  usesPlaceholderMedia: 1
-  sourceLocationId: LOC_WAREHOUSE
+  usesPlaceholderMedia: 0
+  sourceLocationId: cctv
   keywords:
   - camera
   - cctv
   - warehouse
+  - crates
+  - footage
+  - may quay
+  - nha kho
   relatedFacts:
   - {fileID: 11400000, guid: b6f144f930dc33c479c886956b42671a, type: 2}
   - {fileID: 11400000, guid: 05cc426c237c86a4daeffcaec2f058c8, type: 2}
-  analysisStages:
-  - stageId: STAGE_UNIDENTIFIED
-    publicTitle: Unidentified Man
-    publicObservation: An unidentified man is carrying crates into the warehouse.
-    requiredDiscoveredFacts: []
-    analysisConditions:
-      anyOf: []
+  analysisStages: []
   leverage: []
-  internalMetadataNotes: "C\u1EA7n Dealer nh\u1EADn d\u1EA1ng \u0111\u1EC3 x\xE1c
-    \u0111\u1ECBnh ng\u01B0\u1EDDi \u0111\xE0n \xF4ng l\xE0 v\u1EC7 s\u0129 (F005)."
+  internalMetadataNotes: Collected automatically when WorldObject node 'cctv' is
+    inspected in MajorCaseSystem.

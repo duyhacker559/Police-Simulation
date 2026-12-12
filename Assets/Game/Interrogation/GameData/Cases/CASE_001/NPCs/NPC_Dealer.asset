@@ -19,8 +19,8 @@ MonoBehaviour:
   displayName: Dealer
   occupation: Street drug distributor
   portrait: {fileID: 0}
-  personalityDescription: Evasive, manipulative, reacts when confronted with seized
-    drugs and offered sentence reduction.
+  personalityDescription: Evasive, manipulative, cooperates when offered a sentence
+    reduction deal.
   background: Picks up product from the warehouse, recognizes the bodyguard on CCTV,
     and knows the shell office address.
   motivation: Avoid a heavy prison sentence.
@@ -53,16 +53,16 @@ MonoBehaviour:
     - disclosureId: DLR_F002_HINT
       level: 1
       useCanonicalContent: 0
-      content: There's a drop-off spot on the edge of town, but I need a sentence
-        reduction guarantee first.
+      content: There is a staging warehouse, sure, but I need a sentence reduction
+        guarantee before I say where.
       searchAliases: []
       conditions:
         anyOf:
         - allOf:
-          - type: 6
+          - type: 0
             negate: 0
             threshold: 0
-            evidence: {fileID: 11400000, guid: b2d6da86fa509b247835af8fd111279e, type: 2}
+            evidence: {fileID: 0}
             targetNPC: {fileID: 0}
             requiredStageId: 
             deal: {fileID: 0}
@@ -80,19 +80,6 @@ MonoBehaviour:
       conditions:
         anyOf:
         - allOf:
-          - type: 6
-            negate: 0
-            threshold: 0
-            evidence: {fileID: 11400000, guid: b2d6da86fa509b247835af8fd111279e, type: 2}
-            targetNPC: {fileID: 0}
-            requiredStageId: 
-            deal: {fileID: 0}
-            fact: {fileID: 0}
-            minimumDisclosureLevel: 1
-            requiredAbilityId: 
-            requiredObjectiveId: 
-            requiredLocationId: 
-            requiredInteractionId: 
           - type: 9
             negate: 0
             threshold: 0
@@ -123,8 +110,7 @@ MonoBehaviour:
           requiredObjectiveId: 
           requiredLocationId: 
           requiredInteractionId: 
-    coverStoryContradictions:
-    - {fileID: 11400000, guid: b2d6da86fa509b247835af8fd111279e, type: 2}
+    coverStoryContradictions: []
   - knowledgeId: F005
     caseId: CASE_001
     fact: {fileID: 11400000, guid: 05cc426c237c86a4daeffcaec2f058c8, type: 2}
@@ -164,28 +150,6 @@ MonoBehaviour:
     certainty: 1
     personalBelief: 
     disclosures:
-    - disclosureId: DLR_F006_PARTIAL
-      level: 2
-      useCanonicalContent: 0
-      content: That bodyguard frequently comes and goes from a shell company office
-        downtown.
-      searchAliases: []
-      conditions:
-        anyOf:
-        - allOf:
-          - type: 6
-            negate: 0
-            threshold: 0
-            evidence: {fileID: 11400000, guid: 9dee19fdb46fc0248b618b1773d226b2, type: 2}
-            targetNPC: {fileID: 0}
-            requiredStageId: 
-            deal: {fileID: 0}
-            fact: {fileID: 0}
-            minimumDisclosureLevel: 1
-            requiredAbilityId: 
-            requiredObjectiveId: 
-            requiredLocationId: 
-            requiredInteractionId: 
     - disclosureId: DLR_F006_FULL
       level: 3
       useCanonicalContent: 1
@@ -194,13 +158,13 @@ MonoBehaviour:
       conditions:
         anyOf:
         - allOf:
-          - type: 6
+          - type: 9
             negate: 0
             threshold: 0
-            evidence: {fileID: 11400000, guid: 9dee19fdb46fc0248b618b1773d226b2, type: 2}
+            evidence: {fileID: 0}
             targetNPC: {fileID: 0}
             requiredStageId: 
-            deal: {fileID: 0}
+            deal: {fileID: 11400000, guid: a2010036cafe087489cfb721308369f4, type: 2}
             fact: {fileID: 0}
             minimumDisclosureLevel: 1
             requiredAbilityId: 

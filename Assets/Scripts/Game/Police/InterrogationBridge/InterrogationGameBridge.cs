@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Threading;
 using System.Threading.Tasks;
 using PoliceInterrogation;
 using UnityEngine;
@@ -7,7 +8,7 @@ using UnityEngine.AI;
 
 /// <summary>
 /// Thin Fusion bridge inside InterrogationSystem.prefab.
-/// Routes Npc/Player/EvidenceItem events on Host to InterrogationSessionRunner and pushes RPC updates back.
+/// Routes Npc/Player/MajorCaseSystem events on Host to InterrogationSessionRunner and pushes RPC updates back.
 /// </summary>
 public sealed class InterrogationGameBridge : MonoBehaviour
 {
@@ -16,14 +17,17 @@ public sealed class InterrogationGameBridge : MonoBehaviour
     [SerializeField] private InterrogationSessionRunner runner;
     [SerializeField] private GameObject evidencePrefab;
 
-    [Header("Test Spawner")]
+    [Header("Test Spawner (Debug Only)")]
     [Tooltip("Designated world point where all Case NPCs & Evidence spawn. Leave empty to use Fallback Spawn Point or near Local Player.")]
     public Transform testSpawnPoint;
     public Vector3 fallbackSpawnPoint;
     [Min(1f)] public float spawnSpacing = 2.2f;
     [Min(1f)] public float evidenceSpawnSpacing = 1.8f;
-    public KeyCode spawnHotkey = KeyCode.F9;
-    public bool showQuickSpawnButton = true;
+    public KeyCode spawnHotkey = KeyCode.None;
+    public bool showQuickSpawnButton = false;
+
+    private CancellationTokenSource _caseCts;
+    private string _activeRunId = string.Empty;
 
     private void Awake()
     {
@@ -40,6 +44,15 @@ public sealed class InterrogationGameBridge : MonoBehaviour
         Npc.AsyncAiTurnHandler = HandleNpcTurn;
         Player.AiDealAcceptRequested += HandleAcceptDealRequest;
         EvidenceItem.Collected += OnEvidenceCollected;
+
+        MajorCaseSystem.CaseStarted += OnMajorCaseStarted;
+        MajorCaseSystem.NodeCompleted += OnMajorCaseNodeCompleted;
+        MajorCaseSystem.CaseEnded += OnMajorCaseEnded;
+
+        if (MajorCaseSystem.IsActive && MajorCaseSystem.Current != null)
+        {
+            OnMajorCaseStarted(MajorCaseSystem.Current, MajorCaseSystem.CurrentRunId);
+        }
     }
 
     private void OnDestroy()
@@ -49,6 +62,61 @@ public sealed class InterrogationGameBridge : MonoBehaviour
         if (Npc.AsyncAiTurnHandler == HandleNpcTurn) Npc.AsyncAiTurnHandler = null;
         Player.AiDealAcceptRequested -= HandleAcceptDealRequest;
         EvidenceItem.Collected -= OnEvidenceCollected;
+
+        MajorCaseSystem.CaseStarted -= OnMajorCaseStarted;
+        MajorCaseSystem.NodeCompleted -= OnMajorCaseNodeCompleted;
+        MajorCaseSystem.CaseEnded -= OnMajorCaseEnded;
+
+        CancelActiveCaseWork();
+    }
+
+    private void CancelActiveCaseWork()
+    {
+        if (_caseCts != null)
+        {
+            try { _caseCts.Cancel(); } catch { }
+            _caseCts.Dispose();
+            _caseCts = null;
+        }
+        _activeRunId = string.Empty;
+    }
+
+    private void OnMajorCaseStarted(MajorCaseData data, string runId)
+    {
+        CancelActiveCaseWork();
+        _activeRunId = runId ?? string.Empty;
+        _caseCts = new CancellationTokenSource();
+
+        if (runner == null) return;
+
+        if (data != null && data.HasAiNodes && data.aiCase != null)
+        {
+            _ = runner.LoadCaseAsync(data.aiCase, _activeRunId);
+        }
+        else
+        {
+            runner.UnloadCase();
+        }
+    }
+
+    private void OnMajorCaseNodeCompleted(string nodeId, string evidenceLabel, bool isWorldObject)
+    {
+        if (runner == null || string.IsNullOrWhiteSpace(nodeId)) return;
+
+        runner.CollectEvidenceForMajorNode(nodeId);
+
+        MajorCaseData current = MajorCaseSystem.Current;
+        MajorCaseData.Node node = current != null ? current.Find(nodeId) : null;
+        if (node != null && node.CompletesByAiFacts)
+        {
+            runner.MarkFactsDiscovered(node.completeOnFactIds);
+        }
+    }
+
+    private void OnMajorCaseEnded()
+    {
+        CancelActiveCaseWork();
+        runner?.UnloadCase();
     }
 
     private void Update()
@@ -259,15 +327,59 @@ public sealed class InterrogationGameBridge : MonoBehaviour
         runner?.CollectEvidence(evidenceId);
     }
 
+    private bool TryResolveAiTarget(
+        Npc npc,
+        out string profileId,
+        out MajorCaseAiNodeInfo majorInfo,
+        out bool isMajorNode)
+    {
+        profileId = string.Empty;
+        majorInfo = default;
+        isMajorNode = false;
+
+        if (npc == null || runner == null) return false;
+
+        if (MajorCaseSystem.TryGetAiNode(npc, out majorInfo))
+        {
+            isMajorNode = true;
+            if (!majorInfo.UsesAi) return false;
+
+            if (string.IsNullOrEmpty(runner.ActiveCaseId) && majorInfo.CaseData != null && majorInfo.CaseData.aiCase != null)
+            {
+                OnMajorCaseStarted(majorInfo.CaseData, majorInfo.RunId);
+            }
+
+            profileId = majorInfo.AiProfileId;
+            return runner.HasNpcProfile(profileId);
+        }
+
+        profileId = npc.InterrogationProfileId;
+        return runner.HasNpcProfile(profileId);
+    }
+
+    private bool TryCompleteMajorNode(Npc npc, Player player, MajorCaseAiNodeInfo majorInfo, bool isMajorNode, string aiReply)
+    {
+        if (!isMajorNode || majorInfo.IsLocked || majorInfo.IsDone || !majorInfo.CompletesByAiFacts || runner == null)
+        {
+            return false;
+        }
+
+        if (!runner.HasDiscoveredAllFacts(majorInfo.Node.completeOnFactIds))
+        {
+            return false;
+        }
+
+        return MajorCaseSystem.CompleteNodeFromAi(npc, player, aiReply);
+    }
+
     private void OnNpcInterrogationStarted(Npc npc, Player player)
     {
         if (npc == null || player == null) return;
 
-        string profileId = npc.InterrogationProfileId;
-        if (runner == null || !runner.HasNpcProfile(profileId))
+        if (!TryResolveAiTarget(npc, out string profileId, out MajorCaseAiNodeInfo majorInfo, out bool isMajorNode))
         {
             player.Rpc_SyncAiInterrogation(
-                profileId,
+                string.Empty,
                 0f, 0f, player.cash,
                 "Standard", "neutral", string.Empty, string.Empty,
                 isAiMode: false);
@@ -275,12 +387,16 @@ public sealed class InterrogationGameBridge : MonoBehaviour
         }
 
         AiNpcSnapshot snap = runner.GetNpcSnapshot(profileId, player.cash);
+        string strategyLabel = isMajorNode && majorInfo.IsLocked
+            ? "Locked (Need more leads)"
+            : (isMajorNode && majorInfo.IsDone ? "Lead Obtained" : snap.Strategy);
+
         player.Rpc_SyncAiInterrogation(
             profileId,
             snap.Fear,
             snap.Trust,
             player.cash,
-            snap.Strategy,
+            strategyLabel,
             snap.Emotion,
             snap.CollectedEvidenceCsv,
             string.Empty,
@@ -289,14 +405,12 @@ public sealed class InterrogationGameBridge : MonoBehaviour
 
     private bool HandleNpcTurn(Npc npc, Player player, string text, string activeEvidenceId, int proposedPrice)
     {
-        if (runner == null || npc == null) return false;
-        string profileId = npc.InterrogationProfileId;
-        if (!runner.HasNpcProfile(profileId))
+        if (!TryResolveAiTarget(npc, out string profileId, out MajorCaseAiNodeInfo majorInfo, out bool isMajorNode))
         {
             return false;
         }
 
-        _ = ExecuteAiTurnAsync(npc, player, profileId, text, activeEvidenceId, proposedPrice);
+        _ = ExecuteAiTurnAsync(npc, player, profileId, text, activeEvidenceId, proposedPrice, majorInfo, isMajorNode);
         return true;
     }
 
@@ -306,13 +420,18 @@ public sealed class InterrogationGameBridge : MonoBehaviour
         string profileId,
         string playerText,
         string activeEvidenceId,
-        int proposedPrice)
+        int proposedPrice,
+        MajorCaseAiNodeInfo majorInfo,
+        bool isMajorNode)
     {
-        if (runner.IsBusy)
+        if (runner.IsNpcBusy(profileId))
         {
             npc.SayToTalker(player, "(Please wait a moment before asking again.)");
             return;
         }
+
+        string capturedRunId = isMajorNode ? majorInfo.RunId : _activeRunId;
+        CancellationToken ct = _caseCts != null ? _caseCts.Token : CancellationToken.None;
 
         try
         {
@@ -321,9 +440,17 @@ public sealed class InterrogationGameBridge : MonoBehaviour
                 playerText,
                 activeEvidenceId,
                 proposedPrice,
-                player.cash);
+                player.cash,
+                isNodeLocked: isMajorNode && majorInfo.IsLocked,
+                lockedCoverLine: isMajorNode ? majorInfo.Node?.lockedLine : null,
+                runLegacyProgression: !isMajorNode,
+                externalToken: ct);
 
-            if (npc == null || player == null || !npc.IsTalkingTo(player))
+            if (ct.IsCancellationRequested || npc == null || player == null || !npc.IsTalkingTo(player))
+            {
+                return;
+            }
+            if (isMajorNode && !string.Equals(capturedRunId, MajorCaseSystem.CurrentRunId, StringComparison.Ordinal))
             {
                 return;
             }
@@ -333,25 +460,30 @@ public sealed class InterrogationGameBridge : MonoBehaviour
                 player.UpdateCash(outcome.UpdatedCurrency);
             }
 
-            if (outcome.ProgressionUnlocked)
+            bool completedNow = TryCompleteMajorNode(npc, player, majorInfo, isMajorNode, outcome.Reply);
+            if (!isMajorNode && outcome.ProgressionUnlocked)
             {
                 player.Rpc_Toast("New case lead unlocked!");
             }
 
             npc.SayToTalker(player, $"{npc.DisplayName}: {outcome.Reply}", outcome.ShouldEndConversation);
 
+            string strategyLabel = completedNow || (isMajorNode && majorInfo.IsDone)
+                ? "Lead Obtained"
+                : (isMajorNode && majorInfo.IsLocked ? "Locked (Need more leads)" : outcome.Strategy);
+
             player.Rpc_SyncAiInterrogation(
                 profileId,
                 outcome.Fear,
                 outcome.Trust,
                 player.cash,
-                outcome.Strategy,
+                strategyLabel,
                 outcome.Emotion,
                 outcome.CollectedEvidenceCsv,
                 outcome.DealSummary,
                 isAiMode: true);
 
-            if (outcome.HasPendingMoneyDeal)
+            if (outcome.HasPendingMoneyDeal && !(isMajorNode && majorInfo.IsLocked))
             {
                 player.Rpc_OfferAiMoneyDeal(
                     outcome.PendingDealId,
@@ -359,6 +491,10 @@ public sealed class InterrogationGameBridge : MonoBehaviour
                     outcome.PendingDealDescription,
                     outcome.PendingDealPrice);
             }
+        }
+        catch (OperationCanceledException)
+        {
+            // Case ended or changed while turn was in flight; silently ignore.
         }
         catch (Exception ex)
         {
@@ -372,26 +508,44 @@ public sealed class InterrogationGameBridge : MonoBehaviour
 
     private void HandleAcceptDealRequest(Npc npc, Player player, string dealId)
     {
-        if (runner == null || npc == null || player == null || string.IsNullOrWhiteSpace(dealId)) return;
-        string profileId = npc.InterrogationProfileId;
-        if (!runner.HasNpcProfile(profileId)) return;
+        if (npc == null || player == null || string.IsNullOrWhiteSpace(dealId)) return;
+        if (!TryResolveAiTarget(npc, out string profileId, out MajorCaseAiNodeInfo majorInfo, out bool isMajorNode)) return;
+        if (isMajorNode && majorInfo.IsLocked) return;
 
-        _ = ExecuteAcceptMoneyDealAsync(npc, player, profileId, dealId);
+        _ = ExecuteAcceptMoneyDealAsync(npc, player, profileId, dealId, majorInfo, isMajorNode);
     }
 
-    private async Task ExecuteAcceptMoneyDealAsync(Npc npc, Player player, string profileId, string dealId)
+    private async Task ExecuteAcceptMoneyDealAsync(
+        Npc npc,
+        Player player,
+        string profileId,
+        string dealId,
+        MajorCaseAiNodeInfo majorInfo,
+        bool isMajorNode)
     {
-        if (runner.IsBusy)
+        if (runner.IsNpcBusy(profileId))
         {
             npc.SayToTalker(player, "(Please wait a moment before confirming the deal.)");
             return;
         }
 
+        string capturedRunId = isMajorNode ? majorInfo.RunId : _activeRunId;
+        CancellationToken ct = _caseCts != null ? _caseCts.Token : CancellationToken.None;
+
         try
         {
-            AiTurnOutcome outcome = await runner.AcceptMoneyDealAsync(profileId, dealId, player.cash);
+            AiTurnOutcome outcome = await runner.AcceptMoneyDealAsync(
+                profileId,
+                dealId,
+                player.cash,
+                runLegacyProgression: !isMajorNode,
+                externalToken: ct);
 
-            if (npc == null || player == null || !npc.IsTalkingTo(player))
+            if (ct.IsCancellationRequested || npc == null || player == null || !npc.IsTalkingTo(player))
+            {
+                return;
+            }
+            if (isMajorNode && !string.Equals(capturedRunId, MajorCaseSystem.CurrentRunId, StringComparison.Ordinal))
             {
                 return;
             }
@@ -401,23 +555,32 @@ public sealed class InterrogationGameBridge : MonoBehaviour
                 player.UpdateCash(outcome.UpdatedCurrency);
             }
 
-            if (outcome.ProgressionUnlocked)
+            bool completedNow = TryCompleteMajorNode(npc, player, majorInfo, isMajorNode, outcome.Reply);
+            if (!isMajorNode && outcome.ProgressionUnlocked)
             {
                 player.Rpc_Toast("New case lead unlocked!");
             }
 
             npc.SayToTalker(player, $"{npc.DisplayName}: {outcome.Reply}", outcome.ShouldEndConversation);
 
+            string strategyLabel = completedNow || (isMajorNode && majorInfo.IsDone)
+                ? "Lead Obtained"
+                : outcome.Strategy;
+
             player.Rpc_SyncAiInterrogation(
                 profileId,
                 outcome.Fear,
                 outcome.Trust,
                 player.cash,
-                outcome.Strategy,
+                strategyLabel,
                 outcome.Emotion,
                 outcome.CollectedEvidenceCsv,
                 outcome.DealSummary,
                 isAiMode: true);
+        }
+        catch (OperationCanceledException)
+        {
+            // Case ended or changed while deal was in flight; silently ignore.
         }
         catch (Exception ex)
         {
