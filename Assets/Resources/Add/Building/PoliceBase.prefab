@@ -1460,10 +1460,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   displayName: Building
   subType: 0
+  buildingId: Building
   targetable: 1
   interactRange: 3
   infiniteHealth: 1
-  maxLevel: 0
+  maxLevel: 5
   baseUpgradeCost: 100
   costGrowth: 1.5
   healthPerLevel: 100

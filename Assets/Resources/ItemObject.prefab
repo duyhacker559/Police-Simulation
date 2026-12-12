@@ -933,7 +933,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ring: {fileID: 4679196446805799293}
   color: {r: 1, g: 1, b: 1, a: 0.9}
-  diameter: 1.5
+  diameter: 3
   localOffset: {x: 0, y: -0.4}
   pulseSpeed: 3
   pulseAmount: 0.12

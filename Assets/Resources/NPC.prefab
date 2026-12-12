@@ -1735,6 +1735,7 @@ MonoBehaviour:
   detainHoldTime: 1.2
   handRadius: 0.1
   rig: {fileID: 362796210241203250}
+  modelRoot: {fileID: 2452740405082571769}
   skinHead: {fileID: 1110750215380956669}
   skinHair: {fileID: 1110750215380956669}
   skinBody: {fileID: 2693694667022267727}
@@ -1768,7 +1769,7 @@ MonoBehaviour:
   _Ammo: 0
   _WeaponDrawn:
     RawValue: 0
-  _AimPos: {x: 0, y: 0}
+  _AimDir: {x: 0, y: 0}
   _CarrierId:
     Raw: 0
   _ForcedSurrender:
@@ -1793,6 +1794,16 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   animator: {fileID: 3287875662366909417}
+  model: {fileID: 2452740405082571769}
+  hat: {fileID: 5386449630951600075}
+  head: {fileID: 0}
+  hair: {fileID: 1110750215380956669}
+  body: {fileID: 2693694667022267727}
+  armor: {fileID: 2132023355113944306}
+  legL: {fileID: 3088617777350068668}
+  legR: {fileID: 2218171781548168892}
+  handL: {fileID: 1430298952432257374}
+  handR: {fileID: 8898233485045630672}
   handAnimator: {fileID: 8090695204204045153}
   handBaseController: {fileID: 9100000, guid: c73c009d084bcfc4c99511da0442693b, type: 2}
   holdBaseClip: {fileID: 7400000, guid: a5fc19e14885e75419b815a0fa78bc54, type: 2}
@@ -1805,10 +1816,11 @@ MonoBehaviour:
   hand: {fileID: 7825169665328433919}
   handRotation: {fileID: 7825169665328433919}
   handRecoil: {fileID: 5676257987989473064}
-  recoilForce: 2
+  recoilForce: 2.5
   recoilRecoverySpeed: 5
-  swingSpeed: 10
-  rotationSpeed: 10
+  swingSpeed: 720
+  rotationSpeed: 720
+  compensateMirroredParent: 0
   handHoldingParam: IsHoldingItem
   handAttackTrigger: ItemAttack
   handReloadTrigger: ItemReload
@@ -7788,7 +7800,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 5
-  m_Sprite: {fileID: 786671873, guid: 46c7b7bf97e88b849ad519b4b13f40c0, type: 3}
+  m_Sprite: {fileID: 2837364959852939840, guid: b29a06188b8bc5849b3c4584ef9a1179, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -8027,7 +8039,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: -5
-  m_Sprite: {fileID: 786671873, guid: 46c7b7bf97e88b849ad519b4b13f40c0, type: 3}
+  m_Sprite: {fileID: 2837364959852939840, guid: b29a06188b8bc5849b3c4584ef9a1179, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0

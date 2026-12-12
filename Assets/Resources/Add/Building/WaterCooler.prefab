@@ -1458,8 +1458,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 689549c8ef5b55244945c614decb42d4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  displayName: Building
+  displayName: Water Cooler
   subType: 0
+  buildingId: Water Cooler
   targetable: 0
   interactRange: 3
   infiniteHealth: 1

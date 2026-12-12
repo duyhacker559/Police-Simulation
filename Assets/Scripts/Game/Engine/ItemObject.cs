@@ -111,7 +111,13 @@ public class ItemObject : NetworkBehaviour, IPromptSource
 
             if (RigMode)
             {
-                rigFlip = FindDeep(model, "Model");
+                // Transform lật trái/phải = ô "Model" của CharacterAnimDriver (chỉ body, KHÔNG chứa Hand) — giống Player.
+                // Chưa gán thì tự tìm con tên "Model" (có thể trúng object bao cả body lẫn tay → lật cả tay).
+                rigFlip = rig.Model != null ? rig.Model : FindDeep(model, "Model");
+                if (rigFlip != null && rig.Model == null)
+                    Debug.LogWarning($"[ItemObject] '{Data.itemRef.itemName}': CharacterAnimDriver chưa gán ô Model — đang lật '{rigFlip.name}'. Gán Model (chỉ body, không chứa Hand) trong Inspector của prefab.", gameObject);
+                if (rigFlip != null && rig.HasHandRig && rigFlip != null && rig.HandPosition != Vector3.zero && IsAncestorOfHand(rigFlip))
+                    Debug.LogWarning($"[ItemObject] '{Data.itemRef.itemName}': '{rigFlip.name}' (đang lật scale.x) chứa luôn Hand → tay bị lật theo. Kéo Hand ra ngoài Model trong prefab.", gameObject);
                 Attack();   // cache Muzzle / Particle của vũ khí trong model
             }
 
@@ -285,6 +291,12 @@ public class ItemObject : NetworkBehaviour, IPromptSource
         if (item == null) return;
         muzzle = item.Find("Muzzle");
         particle = item.Find("Particle");
+    }
+
+    private bool IsAncestorOfHand(Transform flip)
+    {
+        Transform hand = rig != null ? rig.HandTransform : null;
+        return hand != null && hand.IsChildOf(flip);
     }
 
     private static Transform FindDeep(Transform root, string name)
@@ -489,7 +501,6 @@ public class ItemObject : NetworkBehaviour, IPromptSource
         if (!RigMode) return;
         SetAim(lookDir, true);
         rig.KickHand();
-        rig.PlayHandAttack();
     }
 
     [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
@@ -502,7 +513,6 @@ public class ItemObject : NetworkBehaviour, IPromptSource
         {
             SetAim(aim, true);
             rig.KickHand();
-            rig.PlayHandAttack();
         }
         else if (head != null)
         {

@@ -15,12 +15,19 @@ MonoBehaviour:
   itemName: BioVest
   itemType: Armor
   _itemType: 1
-  icon: {fileID: 7763714682512589182, guid: cd5fdece658490d47aaca21621b585b5, type: 3}
+  icon: {fileID: 2740453078693772362, guid: 061d0e566d8fd46489479ffacb20394d, type: 3}
   itemID: Armor_Body_BioVest
-  itemDescription: A vest that can regen armor
+  itemDescription: 'A vest that can regen armor
+
+    + 25 Max Armor
+
+    + 10 Defense
+
+    +
+    1 Amor regen'
   inputKey: 101
-  model: {fileID: 7085547375228859915, guid: c7b3995de2464f34ea134605be3fc180, type: 3}
-  worldModelOffset: {x: 0, y: 0}
+  model: {fileID: 7085547375228859915, guid: 716e1160bf3af124d9f9c3f95543294b, type: 3}
+  worldModelOffset: {x: 0, y: 0.3}
   model_R: {fileID: 0}
   model_L: {fileID: 0}
   holdAnimation: {fileID: 0}
@@ -37,12 +44,12 @@ MonoBehaviour:
   haveLifeTime: 1
   attack: {fileID: 0}
   armor_modelType: 1
-  armor_Model: {fileID: 7085547375228859915, guid: c7b3995de2464f34ea134605be3fc180, type: 3}
-  armor_Sprite: {fileID: 309628545801974608, guid: 0f22fa58f154454459fe901f39632553, type: 3}
+  armor_Model: {fileID: 7085547375228859915, guid: 716e1160bf3af124d9f9c3f95543294b, type: 3}
+  armor_Sprite: {fileID: 2740453078693772362, guid: 061d0e566d8fd46489479ffacb20394d, type: 3}
   hide_Hair: 1
   armorType: 1
   wearSlot: 1
-  armor: 40
+  armor: 25
   armor_regen: 5
   defense: 10
   range: 0
@@ -54,6 +61,12 @@ MonoBehaviour:
   isConsumable: 0
   effectDescription: 
   consumeEffect: []
+  useSound: {fileID: 0}
+  useSoundDelay: 0
+  delayEffectWithSound: 0
+  useSoundVolume: 1
+  useSoundPitchJitter: 0.05
+  useSoundMaxDistance: 15
   isWeapon: 0
   canAttack: 0
   handOffset_X: 0

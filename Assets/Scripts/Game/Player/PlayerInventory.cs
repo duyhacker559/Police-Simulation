@@ -858,34 +858,22 @@ public class PlayerInventory : NetworkBehaviour
         }
     }
 
-    private void GetWearModel(ItemInstance wearing, Transform model, Sprite oldSprite)
+    /// <summary>
+    /// Mặc / tháo đồ: chỉ đổi sprite của SpriteRenderer đã gán trong Inspector của Player (Hat / Armor / BootL / BootR).
+    /// Không còn Instantiate model. Tháo ra → trả về oldSprite (null = để trống).
+    /// </summary>
+    private void GetWearModel(ItemInstance wearing, Transform slot, Sprite oldSprite)
     {
-        foreach (Transform item in model)
+        if (slot == null) return;
+        SpriteRenderer sr = slot.GetComponent<SpriteRenderer>();
+        if (sr == null)
         {
-            Destroy(item.gameObject);
+            Debug.LogWarning("[PlayerInventory] Slot giáp '" + slot.name + "' thiếu SpriteRenderer.", slot);
+            return;
         }
 
-        if (wearing != null)
-        {
-            if (wearing.itemRef.armor_modelType == ArmorModelType.Model)
-            {
-                GameObject wp_model = Instantiate(wearing.itemRef.armor_Model, model);
-                wp_model.transform.localPosition = new Vector3(0, 0, 0);
-
-                Vector3 scale = wp_model.transform.localScale;
-                scale.x = Mathf.Abs(scale.x);
-                scale.y = Mathf.Abs(scale.y);
-                wp_model.transform.localScale = scale;
-            }
-            else
-            {
-                model.GetComponent<SpriteRenderer>().sprite = wearing.itemRef.armor_Sprite;
-            }
-        }
-        else
-        {
-            model.GetComponent<SpriteRenderer>().sprite = oldSprite;
-        }
+        bool has = wearing != null && wearing.itemRef != null;
+        sr.sprite = has ? wearing.itemRef.armor_Sprite : oldSprite;
     }
 
     int CheckForMedkit()

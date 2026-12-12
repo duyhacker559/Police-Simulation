@@ -15,11 +15,16 @@ MonoBehaviour:
   itemName: Police helmet
   itemType: Armor
   _itemType: 1
-  icon: {fileID: 309628545801974608, guid: 0f22fa58f154454459fe901f39632553, type: 3}
+  icon: {fileID: -5702721253657026168, guid: e7fe06eb57e5f4f439a2fe3449c5f7c5, type: 3}
   itemID: Armor_Head_Police Helmet
-  itemDescription: A helmet from police department.
+  itemDescription: 'A helmet from police department.
+
+    + 10 Max Armor
+
+    + 5
+    Defense'
   inputKey: 101
-  model: {fileID: 1281956672415766616, guid: 6e3c41e4ff4a99a40b2e40bc969d2c4f, type: 3}
+  model: {fileID: 7465069643171081680, guid: 2d4c247812b2622419315db70c18302e, type: 3}
   worldModelOffset: {x: 0, y: 0}
   model_R: {fileID: 0}
   model_L: {fileID: 0}
@@ -38,13 +43,13 @@ MonoBehaviour:
   attack: {fileID: 0}
   armor_modelType: 0
   armor_Model: {fileID: 0}
-  armor_Sprite: {fileID: 309628545801974608, guid: 0f22fa58f154454459fe901f39632553, type: 3}
+  armor_Sprite: {fileID: -5702721253657026168, guid: e7fe06eb57e5f4f439a2fe3449c5f7c5, type: 3}
   hide_Hair: 1
   armorType: 0
   wearSlot: 0
-  armor: 25
+  armor: 10
   armor_regen: 0
-  defense: 10
+  defense: 5
   range: 0
   speed: 0
   passiveEffects: []
@@ -54,6 +59,12 @@ MonoBehaviour:
   isConsumable: 0
   effectDescription: 
   consumeEffect: []
+  useSound: {fileID: 0}
+  useSoundDelay: 0
+  delayEffectWithSound: 0
+  useSoundVolume: 1
+  useSoundPitchJitter: 0.05
+  useSoundMaxDistance: 15
   isWeapon: 0
   canAttack: 0
   handOffset_X: 0

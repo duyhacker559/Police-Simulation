@@ -7,6 +7,9 @@ using UnityEngine;
 /// HUD riêng cho các vụ án nhỏ (Minor Case) đang chạy: mỗi vụ một dòng, ví dụ "Wanted (Mall)  0/1 captured  [2h30m]".
 /// Gắn script này lên một object UI trong Canvas, rồi kéo các tham chiếu bên dưới trong Inspector.
 /// Dữ liệu do host đẩy xuống qua GameManager (MinorCaseSystem.PushHud) nên client cũng thấy.
+///
+/// GỘP VỤ ÁN LỚN: khi Include Major Case bật và đang có vụ án lớn, danh sách này thêm MỘT dòng tóm tắt vụ án lớn ở đầu
+/// (do MajorCaseHUD soạn) — một khung chung cho mọi vụ án; chi tiết vụ lớn xem ở bảng vụ án (phím J).
 /// </summary>
 public class MinorCaseHUD : MonoBehaviour
 {
@@ -37,8 +40,10 @@ public class MinorCaseHUD : MonoBehaviour
     [SerializeField] string attackedFormat = "{title}  {total} to check on";
     [Tooltip("Nối thêm vào cuối dòng khi vụ án có giới hạn thời gian. Token: {time}")]
     [SerializeField] string timeFormat = "  [{time}]";
-    [Tooltip("Tối đa số vụ án hiển thị cùng lúc")]
+    [Tooltip("Tối đa số vụ án nhỏ hiển thị cùng lúc (dòng vụ án lớn không tính)")]
     [SerializeField, Min(1)] int maxEntries = 5;
+    [Tooltip("Thêm một dòng tóm tắt vụ án lớn (MajorCaseHUD) vào đầu danh sách. Tắt = vụ án lớn tự hiện khung riêng")]
+    [SerializeField] bool includeMajorCase = true;
 
     [Header("Color")]
     [SerializeField] Color normalColor = Color.white;
@@ -53,6 +58,12 @@ public class MinorCaseHUD : MonoBehaviour
     private static MinorCaseHUD _instance;
     private readonly List<TMP_Text> _lines = new List<TMP_Text>();
 
+    /// <summary>Có HUD này trong scene và đang nhận dòng vụ án lớn không (MajorCaseHUD hỏi để quyết định ẩn khung riêng).</summary>
+    public static bool HasMajorSlot => _instance != null && _instance.includeMajorCase;
+
+    /// <summary>MajorCaseHUD gọi khi dòng tóm tắt của nó đổi.</summary>
+    public static void NotifyMajorChanged() { if (_instance != null) _instance.Refresh(); }
+
     /// <summary>GameManager gọi khi host gửi dữ liệu mới (payload rỗng = không còn vụ án).</summary>
     public static void Apply(string payload)
     {
@@ -60,20 +71,23 @@ public class MinorCaseHUD : MonoBehaviour
         if (_instance != null) _instance.Refresh();
     }
 
-    private void OnEnable() { _instance = this; Refresh(); }
-    private void OnDisable() { if (_instance == this) _instance = null; }
+    private void OnEnable() { _instance = this; Refresh(); MajorCaseHUD.Recheck(); }
+    private void OnDisable() { if (_instance == this) { _instance = null; MajorCaseHUD.Recheck(); } }
 
     private void Refresh()
     {
         List<Entry> entries = Parse(_latest);
+        string major = includeMajorCase ? MajorCaseHUD.SummaryLine : null;
+        bool hasMajor = !string.IsNullOrEmpty(major);
 
         // Nếu root là object khác thì ẩn/hiện nó; nếu là chính object này thì chỉ ẩn nội dung để script còn nhận dữ liệu
-        bool show = entries.Count > 0;
+        bool show = entries.Count > 0 || hasMajor;
         if (root != null && root != gameObject) root.SetActive(show);
         if (headerText != null) { headerText.text = headerLabel; headerText.gameObject.SetActive(show); }
 
         int n = Mathf.Min(entries.Count, maxEntries);
-        while (_lines.Count < n)
+        int total = n + (hasMajor ? 1 : 0);
+        while (_lines.Count < total)
         {
             if (entryPrefab == null || container == null) break;
             _lines.Add(Instantiate(entryPrefab, container));
@@ -81,11 +95,19 @@ public class MinorCaseHUD : MonoBehaviour
 
         for (int i = 0; i < _lines.Count; i++)
         {
-            bool active = i < n && show;
+            bool active = i < total && show;
             _lines[i].gameObject.SetActive(active);
             if (!active) continue;
 
-            Entry e = entries[i];
+            // Dòng 0 = vụ án lớn (nếu có), còn lại = vụ án nhỏ
+            if (hasMajor && i == 0)
+            {
+                _lines[i].text = major;
+                _lines[i].color = normalColor;
+                continue;
+            }
+
+            Entry e = entries[hasMajor ? i - 1 : i];
             string fmt;
             switch (e.type)
             {

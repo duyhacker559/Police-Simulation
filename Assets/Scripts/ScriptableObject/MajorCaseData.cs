@@ -121,9 +121,9 @@ public class MajorCaseData : ScriptableObject
 
         [Header("WorldObject")]
         public MajorObjectType objectType = MajorObjectType.Building;
-        [Tooltip("Building: bật = building bất kỳ; tắt = chỉ loại bên dưới")]
         [Tooltip("Building: chỉ định đúng building theo Building Id (khai báo trên Building). Có ID thì bỏ qua Any Building / Sub Type / zone. Trống = chọn theo loại + zone")]
         public string buildingId = "";
+        [Tooltip("Building: bật = building bất kỳ; tắt = chỉ loại bên dưới")]
         public bool anyBuilding = false;
         public BuildingSubType buildingSubType = BuildingSubType.Camera;
         [Tooltip("GroundItem: item nằm trên đất (nhặt = xong node)")]

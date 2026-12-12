@@ -1458,12 +1458,13 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 689549c8ef5b55244945c614decb42d4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  displayName: Building
+  displayName: ATM
   subType: 4
+  buildingId: ATM
   targetable: 1
   interactRange: 3
   infiniteHealth: 1
-  maxLevel: 5
+  maxLevel: 0
   baseUpgradeCost: 100
   costGrowth: 1.5
   healthPerLevel: 100

@@ -237,10 +237,7 @@ public class ItemEditor : Editor
 
         if (type == ItemType.Armor)
         {
-            bool hasVisual = P("armor_modelType").enumValueIndex == (int)ArmorModelType.Texture
-                ? P("armor_Sprite").objectReferenceValue != null
-                : P("armor_Model").objectReferenceValue != null;
-            if (!hasVisual) Warn("Armor chưa có Sprite / Model hiển thị khi mặc.");
+            if (P("armor_Sprite").objectReferenceValue == null) Warn("Armor chưa có Sprite hiển thị khi mặc.");
         }
 
         if (P("isConsumable").boolValue && P("consumeEffect").arraySize == 0)
@@ -341,12 +338,7 @@ public class ItemEditor : Editor
     {
         Section("armor", "Wearable Stats", () =>
         {
-            SerializedProperty modelType = P("armor_modelType");
-            EditorGUILayout.PropertyField(modelType, new GUIContent("Model Type"));
-            if (modelType.enumValueIndex == (int)ArmorModelType.Texture)
-                F("armor_Sprite", "Sprite");
-            else
-                F("armor_Model", "Model");
+            F("armor_Sprite", "Sprite (thay sprite của slot trong Player)");
 
             EditorGUILayout.Space();
 

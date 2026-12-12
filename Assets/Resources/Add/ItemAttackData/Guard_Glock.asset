@@ -19,7 +19,7 @@ MonoBehaviour:
     waitTime: 0
     soundIndex: 0
     animIndex: 0
-    Damage: 20
+    Damage: 1
     Range: 20
     Attack_Rate: 2
     Attack_KB: 0
@@ -30,11 +30,11 @@ MonoBehaviour:
     Attack_Hitbox: {fileID: 0}
     Detect_Rate: 0.5
     group: 1
-    targets: 0
+    targets: -1
     ranged_spread: 0
     ranged_bulletSpeed: 35
     ranged_bulletLifetime: 3
     clipSize: 8
     emit: 6
-    ranged_projectileDat: {fileID: 11400000, guid: aaa66347ffd8b0c46acadaba1f5725e3, type: 2}
+    ranged_projectileDat: {fileID: 11400000, guid: 3d5b69a48d8237047ba89e4734902add, type: 2}
     ranged_projectile: {fileID: 7422263984037488310, guid: 0834809b8e8142f4f88bd62ad1d9c3ed, type: 3}

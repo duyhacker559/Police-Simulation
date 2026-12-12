@@ -167,8 +167,9 @@ public class Item : ScriptableObject
 
     // Wearable Stats
 
-    public ArmorModelType armor_modelType;
-    public GameObject armor_Model;
+    // armor_modelType / armor_Model không còn dùng (giữ lại để không mất dữ liệu asset cũ) — mặc đồ chỉ thay armor_Sprite
+    [HideInInspector] public ArmorModelType armor_modelType;
+    [HideInInspector] public GameObject armor_Model;
     public Sprite armor_Sprite;
 
     public bool hide_Hair = false;

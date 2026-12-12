@@ -94,6 +94,8 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
     [Header("Rig dùng chung (1 prefab cho mọi NpcData — skin theo NpcData, giống Player)")]
     [Tooltip("Animator Body + tay (Override Controller) + ItemR/ItemL. Có component này và Animator Body thì NPC dùng Animator thay cho chân/tay code cũ. Trống = tự tìm trong con")]
     [SerializeField] private CharacterAnimDriver rig;
+    [Tooltip("Transform bị lật scale.x theo hướng nhìn (body, chân, skin) — giống ô 'Model' của Player (Render/Model). Hand KHÔNG nằm dưới đây. Trống = tự tìm con tên 'Model'")]
+    [SerializeField] private Transform modelRoot;
     [Tooltip("Slot skin (SpriteRenderer). Trống = tự tìm theo tên Head / Hair / Body")]
     [SerializeField] private Transform skinHead;   // chỉ để tắt Head sprite (body đã có đầu)
     [SerializeField] private Transform skinHair;
@@ -130,7 +132,8 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
     [Networked] public int HairIndex { get; set; }
     [Networked] public int Ammo { get; set; }
     [Networked] public NetworkBool WeaponDrawn { get; set; }
-    [Networked] public Vector2 AimPos { get; set; }
+    /// <summary>Hướng nhắm LOCAL của NPC (vector chuẩn hoá từ NPC tới mục tiêu, không phải toạ độ thế giới) — mọi máy xoay tay theo hướng này.</summary>
+    [Networked] public Vector2 AimDir { get; set; }
     [Networked] public NetworkId CarrierId { get; set; }
     /// <summary>true = NPC đang đầu hàng do người chơi ÉP (không tự đầu hàng). Hết đầu hàng khi bị thả ngoài vùng drop off.</summary>
     [Networked] public NetworkBool ForcedSurrender { get; set; }
@@ -173,7 +176,8 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
     private NavMeshAgent agent;
     private Rigidbody2D rb;
     private HealthSystem health;
-    private Transform model, mainHand, handItem, legL, legR;
+    private Transform mainHand, handItem, legL, legR;
+    private Transform model => modelRoot;
     private float wanderTimeout, stuckTimer;
 
     [Header("Tối ưu hiệu năng")]
@@ -207,6 +211,18 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
         health.SetFaction(TargetMask.Civilian);
 
         if (rig == null) rig = GetComponentInChildren<CharacterAnimDriver>(true);
+        // Các phần render gán ở CharacterAnimDriver (giống Player); ô riêng trên Npc chỉ là override
+        if (rig != null)
+        {
+            if (modelRoot == null) modelRoot = rig.Model;
+            if (skinHead == null) skinHead = rig.Head;
+            if (skinHair == null) skinHair = rig.Hair;
+            if (skinBody == null) skinBody = rig.Body;
+            if (skinLegL == null) skinLegL = rig.LegL;
+            if (skinLegR == null) skinLegR = rig.LegR;
+            if (skinHandL == null) skinHandL = rig.HandL;
+            if (skinHandR == null) skinHandR = rig.HandR;
+        }
 
         if (cullOffscreenAnimators)
             foreach (Animator a in GetComponentsInChildren<Animator>(true))
@@ -222,7 +238,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
             HideAllPrompts();
         }
 
-        model = FindChild("Model");
+        if (modelRoot == null) modelRoot = FindChild("Model");
         mainHand = aimRoot != null ? aimRoot : FindChild("Main");
         if (mainHand != null) handItem = FindChildOf(mainHand, "Item");
         if (model != null) { legL = FindChildOf(model, "LegL"); legR = FindChildOf(model, "LegR"); }
@@ -644,6 +660,13 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
         }
     }
 
+    /// <summary>Hướng chuẩn hoá từ NPC tới điểm world (giữ hướng cũ nếu trùng vị trí).</summary>
+    private Vector2 DirTo(Vector2 worldPoint)
+    {
+        Vector2 d = worldPoint - rb.position;
+        return d.sqrMagnitude > 0.0001f ? d.normalized : AimDir;
+    }
+
     //  Talking: đứng yên cho tới khi thẩm vấn xong 
     private void TickTalking()
     {
@@ -654,7 +677,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
             EndTalking("");
             return;
         }
-        AimPos = talker.transform.position;
+        AimDir = DirTo(talker.transform.position);
     }
 
     //  Fleeing 
@@ -714,7 +737,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
         // Building trong tầm là đập được: không để barrier / collider của chính building chặn tầm nhìn làm NPC đứng yên
         bool los = targetIsBuilding || !Physics2D.Linecast(rb.position, tp, obstacleMask);
 
-        AimPos = tp;
+        AimDir = DirTo(tp);
 
         if (los && dist <= data.attackRange)
         {
@@ -1006,8 +1029,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
     {
         Item item = data != null ? data.weapon : null;
         if (item == null || item.projectile == null) return;
-        if (rig != null) rig.PlayHandAttack();
-        if (rig != null) rig.KickHand(item);
+        if (rig != null) rig.KickHand(item);   // recoil + swing + clip attack, như Player
 
         GameManager.SummonProjectile(gameObject, pos, Quaternion.Euler(0, 0, look),
             new ProjectileData(item.bulletSpeed, item.damage, item.knockBack, item.EffectiveStun,
@@ -1021,8 +1043,7 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
     {
         Item item = data != null ? data.weapon : null;
         if (item == null || item.hitbox == null) return;
-        if (rig != null) rig.PlayHandAttack();
-        if (rig != null) rig.KickHand(item);
+        if (rig != null) rig.KickHand(item);   // recoil + swing + clip attack, như Player
 
         GameManager.SummonAttackArea(pos, Quaternion.Euler(0, 0, look),
             new AreaInstance(item.damage, item.knockBack, item.EffectiveStun, item.effects,
@@ -2139,10 +2160,10 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
 
         bool armed = WeaponDrawn && data.weapon != null;
 
-        // Hướng nhìn: về phía mục tiêu khi cầm vũ khí; đang chat thì luôn nhìn người chơi (AimPos = vị trí người đang chat,
+        // Hướng nhìn: về phía mục tiêu khi cầm vũ khí; đang chat thì luôn nhìn người chơi (AimDir = hướng tới người đang chat,
         // host cập nhật mỗi tick nên mọi máy giống nhau); ngược lại theo hướng đi (đứng yên thì giữ hướng cũ)
         bool talking = State == NpcState.Talking;
-        if (armed || talking) facingRight = AimPos.x >= pos.x;
+        if (armed || talking) facingRight = AimDir.x >= 0f;
         else if (Mathf.Abs(visualVel.x) > 0.05f) facingRight = visualVel.x > 0f;
 
         Vector3 scale = model.localScale;
@@ -2151,10 +2172,10 @@ public class Npc : NetworkBehaviour, IInteractable, IStunnable, IPromptSource
 
         if (useRig) DriveRig(moving, armed);
 
-        // Tay chỉ xoay (nhắm về AimPos) khi rút vũ khí lúc aggro. Idle / đi / chạy / chat: tay ở tư thế gốc
+        // Tay chỉ xoay (nhắm theo AimDir) khi rút vũ khí lúc aggro. Idle / đi / chạy / chat: tay ở tư thế gốc
         // (hướng theo mặt nhìn, KHÔNG xoay theo hướng đi) — hết aggro tay tự nội suy về tư thế gốc.
         Vector2 dir;
-        if (armed) dir = AimPos - pos;
+        if (armed) dir = AimDir;
         else dir = facingRight ? Vector2.right : Vector2.left;
         if (dir.sqrMagnitude > 0.0001f) handDir = dir.normalized;
 

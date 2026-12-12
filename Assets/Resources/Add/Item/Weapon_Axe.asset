@@ -23,7 +23,7 @@ MonoBehaviour:
   worldModelOffset: {x: 0, y: 0}
   model_R: {fileID: 0}
   model_L: {fileID: 0}
-  holdAnimation: {fileID: 7400000, guid: 132ef9f5ed3ac364e86634b2c7fb0336, type: 2}
+  holdAnimation: {fileID: 7400000, guid: a5fc19e14885e75419b815a0fa78bc54, type: 2}
   attackAnimation: {fileID: 0}
   reloadAnimation: {fileID: 0}
   equipAnimation: {fileID: 0}
@@ -54,6 +54,12 @@ MonoBehaviour:
   isConsumable: 0
   effectDescription: 
   consumeEffect: []
+  useSound: {fileID: 0}
+  useSoundDelay: 0
+  delayEffectWithSound: 0
+  useSoundVolume: 1
+  useSoundPitchJitter: 0.05
+  useSoundMaxDistance: 15
   isWeapon: 1
   canAttack: 1
   handOffset_X: 0

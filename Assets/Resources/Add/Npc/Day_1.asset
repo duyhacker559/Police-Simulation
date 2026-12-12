@@ -36,7 +36,7 @@ MonoBehaviour:
   isDangerous: 0
   targetBuildings: 0
   wanderRadius: 10
-  wanderWait: {x: 2, y: 6}
+  wanderWait: {x: 6, y: 10}
   surrenderHealthRatio: 0.25
   surrenderBraveryLimit: 0.7
   moraleSurrenderBonus: 0.5

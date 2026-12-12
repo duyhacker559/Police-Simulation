@@ -53,6 +53,24 @@ public class DayNightCycle2D : NetworkBehaviour
     public Gradient lightColorOverTime;
     public AnimationCurve intensityOverTime;
 
+    [Header("Lighting (đèn phụ theo giờ)")]
+    [Tooltip("Tag của các object chứa Light2D chịu ảnh hưởng ngày/đêm (đèn đường, đèn nhà...). Tìm cả Light2D ở object con. Tag phải được tạo trong Project Settings ▸ Tags")]
+    [SerializeField] string lightingTag = "Lighting";
+    [Tooltip("Độ tối (0 = sáng nhất ngày, 1 = tối nhất) bắt đầu bật đèn")]
+    [SerializeField, UnityEngine.Range(0f, 1f)] float lampsOnStart = 0.3f;
+    [Tooltip("Độ tối mà đèn đạt 100% cường độ gốc")]
+    [SerializeField, UnityEngine.Range(0f, 1f)] float lampsOnFull = 0.7f;
+    [Tooltip("Tắt hẳn component Light2D khi đèn ở 0% (đỡ tốn render)")]
+    [SerializeField] bool disableLampWhenOff = true;
+    [Tooltip("Quét lại tag Lighting mỗi N giây để bắt đèn spawn sau (0 = chỉ quét lúc đầu)")]
+    [SerializeField, Min(0f)] float lampRescanInterval = 3f;
+
+    private struct Lamp { public Light2D light; public float baseIntensity; }
+    private readonly List<Lamp> _lamps = new List<Lamp>();
+    private readonly HashSet<Light2D> _lampSet = new HashSet<Light2D>();
+    private float _lampRescanTimer;
+    private float _maxGlobalIntensity = -1f;
+
     public static float timeScale = 1f;
 
     static public int currentDay = 1;
@@ -92,6 +110,59 @@ public class DayNightCycle2D : NetworkBehaviour
         timeScale = 1f;
         enemyZone = transform.Find("EnemyZone");
         itemZone  = transform.Find("ItemZone");
+        RefreshLamps();
+    }
+
+    /// <summary>Quét object có tag Lighting, gom mọi Light2D (kể cả con) vào danh sách điều khiển. Đèn mới sẽ được thêm, đèn đã có giữ nguyên cường độ gốc.</summary>
+    public void RefreshLamps()
+    {
+        if (string.IsNullOrEmpty(lightingTag)) return;
+
+        GameObject[] objs;
+        try { objs = GameObject.FindGameObjectsWithTag(lightingTag); }
+        catch (UnityException)
+        {
+            Debug.LogWarning($"[DayNightCycle2D] Tag '{lightingTag}' chưa tồn tại — tạo trong Project Settings ▸ Tags.");
+            lightingTag = "";
+            return;
+        }
+
+        foreach (GameObject go in objs)
+        {
+            foreach (Light2D l in go.GetComponentsInChildren<Light2D>(true))
+            {
+                if (l == null || l == globalLight || l.lightType == Light2D.LightType.Global) continue;
+                if (!_lampSet.Add(l)) continue;
+                _lamps.Add(new Lamp { light = l, baseIntensity = l.intensity });
+            }
+        }
+    }
+
+    private void UpdateLamps(float percent)
+    {
+        if (lampRescanInterval > 0f)
+        {
+            _lampRescanTimer -= Time.deltaTime;
+            if (_lampRescanTimer <= 0f) { _lampRescanTimer = lampRescanInterval; RefreshLamps(); }
+        }
+        if (_lamps.Count == 0) return;
+
+        if (_maxGlobalIntensity < 0f)
+        {
+            _maxGlobalIntensity = 0.0001f;
+            foreach (Keyframe k in intensityOverTime.keys) _maxGlobalIntensity = Mathf.Max(_maxGlobalIntensity, k.value);
+        }
+
+        float darkness = 1f - Mathf.Clamp01(intensityOverTime.Evaluate(percent) / _maxGlobalIntensity);
+        float factor = Mathf.SmoothStep(0f, 1f, Mathf.InverseLerp(lampsOnStart, Mathf.Max(lampsOnStart + 0.0001f, lampsOnFull), darkness));
+
+        for (int i = _lamps.Count - 1; i >= 0; i--)
+        {
+            Light2D l = _lamps[i].light;
+            if (l == null) { _lampSet.Remove(l); _lamps.RemoveAt(i); continue; }   // đèn bị huỷ
+            l.intensity = _lamps[i].baseIntensity * factor;
+            if (disableLampWhenOff) l.enabled = factor > 0.001f;
+        }
     }
 
     public static Vector2 GetRandomPositionInBarrier(Collider2D area, Vector2 enemyColliderSize)
@@ -441,5 +512,7 @@ public class DayNightCycle2D : NetworkBehaviour
         // Đổi màu ánh sáng
         globalLight.color     = lightColorOverTime.Evaluate(percent);
         globalLight.intensity = intensityOverTime.Evaluate(percent);
+
+        UpdateLamps(percent);   // đèn tag Lighting: sáng dần khi trời tối
     }
 }

@@ -32,6 +32,8 @@ public class CityMapUI : MonoBehaviour
     [Header("Điều khiển")]
     [SerializeField] KeyCode toggleKey = KeyCode.M;
     [SerializeField, Min(1f)] float maxZoom = 5f;
+    [Tooltip("Tốc độ zoom mỗi nấc lăn chuột. Nhỏ = zoom chậm, mượt hơn (bản cũ ≈ 0.14)")]
+    [SerializeField, Range(0.01f, 0.5f)] float zoomSpeed = 0.06f;
     [Tooltip("Tới gần điểm đến (điểm tự do) trong bán kính này thì tự bỏ điểm đến")]
     [SerializeField, Min(0.5f)] float arrivalRadius = 3f;
 
@@ -43,6 +45,36 @@ public class CityMapUI : MonoBehaviour
     [Tooltip("Lề thêm quanh các công trình (tỉ lệ theo cạnh dài nhất)")]
     [SerializeField, Range(0f, 0.5f)] float boundsPadding = 0.12f;
     [SerializeField, Range(256, 4096)] int maxTextureSize = 2048;
+
+    [Header("Ẩn UI khi mở bản đồ")]
+    [Tooltip("Các CanvasGroup bị ẩn (alpha = 0, không bấm được) trong lúc bản đồ đang mở, tự hiện lại đúng trạng thái cũ khi đóng. Đừng đưa Root của bản đồ vào đây")]
+    [SerializeField] List<CanvasGroup> hideWhileMapOpen = new List<CanvasGroup>();
+
+    [Header("Layer được vẽ lên bản đồ")]
+    [Tooltip("Tắt: camera bản đồ vẽ các layer giống camera chính. Bật: chỉ vẽ các layer chọn ở Render Layers (tự chọn hoàn toàn)")]
+    [SerializeField] bool useCustomLayers = false;
+    [Tooltip("Chỉ dùng khi Use Custom Layers bật: tick các layer muốn hiện trên bản đồ")]
+    [SerializeField] LayerMask renderLayers = ~0;
+    [Tooltip("Chỉ dùng khi Use Custom Layers tắt: loại layer Minimap và UI khỏi bản đồ (marker minimap đã có icon riêng)")]
+    [SerializeField] bool hideMinimapAndUiLayers = true;
+    [Tooltip("Chỉ dùng khi Use Custom Layers tắt: các layer bị loại thêm khỏi bản đồ so với camera chính")]
+    [SerializeField] LayerMask extraHiddenLayers = 0;
+
+    [Header("Ô công trình & nhãn tên")]
+    [Tooltip("Cộng thêm vào kích thước mỗi ô (đơn vị UI ở zoom 1, chia đều hai phía) để ô nhỏ không quá bé / khó bấm")]
+    [SerializeField, Min(0f)] float cellExtraSize = 4f;
+    [Tooltip("Kích thước tối thiểu của ô (đơn vị UI ở zoom 1). Ô nhỏ hơn sẽ được nới ra tới mức này")]
+    [SerializeField, Min(0f)] float cellMinSize = 14f;
+    [Tooltip("Nhãn tên chỉ hiện khi chuột cách ô trong bán kính này (đơn vị UI ở zoom 1, đo từ mép ô; chuột ở trong ô = 0). 0 = luôn hiện")]
+    [SerializeField, Min(0f)] float labelShowRadius = 120f;
+    [Tooltip("Bật: bán kính nhân theo mức zoom (zoom 3x → bán kính 3x, luôn bao cùng một vùng bản đồ). Tắt: bán kính cố định trên màn hình")]
+    [SerializeField] bool scaleRadiusWithZoom = true;
+    [Tooltip("Cỡ chữ nhãn trên màn hình, GIỮ NGUYÊN khi zoom. 0 = dùng cỡ chữ của mẫu. Nhãn luôn tắt Auto Size")]
+    [SerializeField, Min(0f)] float labelFontSize = 18f;
+    [Tooltip("Chiều rộng tối đa của nhãn (đơn vị UI trên màn hình) trước khi xuống dòng")]
+    [SerializeField, Min(20f)] float labelMaxWidth = 220f;
+    [Tooltip("Tuỳ chọn. Lớp chứa nhãn (con của Map Image, nằm trên các ô). Trống = tự tạo. Nhãn phải là CON của mẫu ô để được tách ra lớp này")]
+    [SerializeField] RectTransform labelsParent = null;
 
     [Header("UI của bạn (trống = dùng UI mặc định)")]
     [Tooltip("BẮT BUỘC (tự làm UI). Object UI bật/tắt khi mở/đóng bản đồ. Không được là object chứa script này")]
@@ -137,6 +169,10 @@ public class CityMapUI : MonoBehaviour
         public Image img;
         public Outline outline;
         public bool hover;
+        public TMP_Text label;          // nhãn nổi (null nếu nhãn nằm ngay gốc mẫu ô)
+        public RectTransform labelRt;
+        public Vector2 center;          // tâm ô, đơn vị local của Map (pivot giữa)
+        public Vector2 halfSize;        // nửa kích thước ô (đã cộng size thêm), đơn vị local của Map
     }
 
     private readonly List<Cell> _cells = new List<Cell>();
@@ -156,6 +192,7 @@ public class CityMapUI : MonoBehaviour
 
     // Trạng thái
     private float _zoom = 1f;
+    private float _labelZoom = 1f;
     private Vector2 _contentSize;
     private bool _wpFromZone;
     private BoxCollider2D _wpZone;
@@ -185,6 +222,7 @@ public class CityMapUI : MonoBehaviour
 
     private void OnDestroy()
     {
+        RestoreHiddenGroups();
         if (_rt != null) { _rt.Release(); Destroy(_rt); }
         if (_instance == this) { _instance = null; IsOpen = false; }
     }
@@ -217,6 +255,7 @@ public class CityMapUI : MonoBehaviour
         if (!IsOpen) return;
 
         UpdateIcons();
+        UpdateLabels();
         _refreshTimer -= Time.unscaledDeltaTime;
         if (_refreshTimer <= 0f) { _refreshTimer = 0.5f; RefreshCells(); }
         RefreshFooter();
@@ -231,12 +270,14 @@ public class CityMapUI : MonoBehaviour
         Canvas.ForceUpdateCanvases();   // để viewport.rect có kích thước thật trước khi tính khung bản đồ
         if (!BuildMap()) { root.SetActive(false); return; }
 
+        HideGroups();
         _cam.enabled = true;
         IsOpen = true;
         _refreshTimer = 0f;
         _hoverName = "";
         _lastHint = _lastWp = "";
         UpdateIcons();
+        UpdateLabels();
         RefreshCells();
         RefreshFooter();
     }
@@ -248,6 +289,39 @@ public class CityMapUI : MonoBehaviour
         _closedFrame = Time.frameCount;
         if (_cam != null) _cam.enabled = false;
         if (root != null) root.SetActive(false);
+        RestoreHiddenGroups();
+    }
+
+    // ── Ẩn / hiện CanvasGroup khác khi bản đồ mở ────────────────────────
+
+    // Trạng thái gốc của các group đang bị ẩn để trả lại đúng khi đóng
+    private readonly Dictionary<CanvasGroup, (float alpha, bool interactable, bool blocks)> _hiddenBackup
+        = new Dictionary<CanvasGroup, (float, bool, bool)>();
+
+    private void HideGroups()
+    {
+        foreach (CanvasGroup g in hideWhileMapOpen)
+        {
+            if (g == null || _hiddenBackup.ContainsKey(g)) continue;   // trùng trong list → chỉ backup 1 lần
+            if (root != null && g.gameObject == root) continue;        // không tự ẩn bản đồ
+            _hiddenBackup[g] = (g.alpha, g.interactable, g.blocksRaycasts);
+            g.alpha = 0f;
+            g.interactable = false;
+            g.blocksRaycasts = false;
+        }
+    }
+
+    private void RestoreHiddenGroups()
+    {
+        foreach (var kv in _hiddenBackup)
+        {
+            CanvasGroup g = kv.Key;
+            if (g == null) continue;
+            g.alpha = kv.Value.alpha;
+            g.interactable = kv.Value.interactable;
+            g.blocksRaycasts = kv.Value.blocks;
+        }
+        _hiddenBackup.Clear();
     }
 
     // ── Dựng bản đồ ─────────────────────────────────────────────────────
@@ -260,6 +334,8 @@ public class CityMapUI : MonoBehaviour
         // Công trình = NPC zone
         _cells.Clear();
         for (int i = cellsParent.childCount - 1; i >= 0; i--) Destroy(cellsParent.GetChild(i).gameObject);
+        if (labelsParent != null)
+            for (int i = labelsParent.childCount - 1; i >= 0; i--) Destroy(labelsParent.GetChild(i).gameObject);
 
         var zones = new List<BoxCollider2D>();
         foreach (BoxCollider2D z in spawner.zones) if (z != null) zones.Add(z);
@@ -292,6 +368,7 @@ public class CityMapUI : MonoBehaviour
         _content.anchoredPosition = Vector2.zero;
         _content.localScale = Vector3.one;
         _zoom = 1f;
+        _labelZoom = 1f;
 
         // Công trình lớn vẽ trước, nhỏ vẽ sau (nhỏ nằm trên nên bấm trúng được)
         zones.Sort((a, c) => (ZoneBounds(c).size.x * ZoneBounds(c).size.y).CompareTo(ZoneBounds(a).size.x * ZoneBounds(a).size.y));
@@ -316,11 +393,20 @@ public class CityMapUI : MonoBehaviour
         }
 
         Camera main = Camera.main;
-        int mask = main != null ? main.cullingMask : ~0;
-        int minimapLayer = LayerMask.NameToLayer("Minimap");
-        int uiLayer = LayerMask.NameToLayer("UI");
-        if (minimapLayer >= 0) mask &= ~(1 << minimapLayer);   // marker minimap tự có icon riêng trên bản đồ này
-        if (uiLayer >= 0) mask &= ~(1 << uiLayer);
+        int mask;
+        if (useCustomLayers) mask = renderLayers.value;   // tự chọn hoàn toàn
+        else
+        {
+            mask = main != null ? main.cullingMask : ~0;
+            if (hideMinimapAndUiLayers)
+            {
+                int minimapLayer = LayerMask.NameToLayer("Minimap");
+                int uiLayer = LayerMask.NameToLayer("UI");
+                if (minimapLayer >= 0) mask &= ~(1 << minimapLayer);   // marker minimap tự có icon riêng trên bản đồ này
+                if (uiLayer >= 0) mask &= ~(1 << uiLayer);
+            }
+            mask &= ~extraHiddenLayers.value;
+        }
         _cam.cullingMask = mask;
 
         if (main != null)
@@ -360,22 +446,33 @@ public class CityMapUI : MonoBehaviour
     {
         Bounds zb = ZoneBounds(zone);
         Vector2 n0 = ToNormalized(zb.min), n1 = ToNormalized(zb.max);
+        Vector2 a0 = new Vector2(Mathf.Clamp01(n0.x), Mathf.Clamp01(n0.y));
+        Vector2 a1 = new Vector2(Mathf.Clamp01(n1.x), Mathf.Clamp01(n1.y));
+
+        // Kích thước ô trong khung bản đồ (zoom 1) + size thêm; ô quá nhỏ được nới tới cellMinSize
+        float w = (a1.x - a0.x) * _contentSize.x, h = (a1.y - a0.y) * _contentSize.y;
+        float addX = Mathf.Max(cellExtraSize, cellMinSize - w);
+        float addY = Mathf.Max(cellExtraSize, cellMinSize - h);
 
         RectTransform rt = Instantiate(zoneCellPrefab, cellsParent);
         rt.gameObject.name = "Cell_" + zone.name;
         rt.gameObject.SetActive(true);
-        rt.anchorMin = new Vector2(Mathf.Clamp01(n0.x), Mathf.Clamp01(n0.y));
-        rt.anchorMax = new Vector2(Mathf.Clamp01(n1.x), Mathf.Clamp01(n1.y));
-        rt.offsetMin = rt.offsetMax = Vector2.zero;
+        rt.anchorMin = a0;
+        rt.anchorMax = a1;
+        rt.offsetMin = new Vector2(-addX * 0.5f, -addY * 0.5f);
+        rt.offsetMax = new Vector2(addX * 0.5f, addY * 0.5f);
         rt.localScale = Vector3.one;
 
+        Vector2 centerN = (a0 + a1) * 0.5f;
         var cell = new Cell
         {
             zone = zone,
             name = FriendlyName(zone.name),
             bounds = zb,
             img = rt.GetComponent<Image>(),
-            outline = rt.GetComponent<Outline>()
+            outline = rt.GetComponent<Outline>(),
+            center = new Vector2((centerN.x - 0.5f) * _contentSize.x, (centerN.y - 0.5f) * _contentSize.y),
+            halfSize = new Vector2((w + addX) * 0.5f, (h + addY) * 0.5f)
         };
         if (cell.img != null) cell.img.raycastTarget = true;
 
@@ -384,9 +481,37 @@ public class CityMapUI : MonoBehaviour
         handler.Init(this, cell);
 
         TMP_Text label = rt.GetComponentInChildren<TMP_Text>(true);
-        if (label != null) { label.text = cell.name; label.raycastTarget = false; }
+        if (label != null)
+        {
+            label.text = cell.name;
+            label.raycastTarget = false;
+            if (label.gameObject != rt.gameObject) SetupFloatingLabel(cell, label, centerN);   // nhãn là con → tách ra lớp Labels
+        }
 
         _cells.Add(cell);
+    }
+
+    /// <summary>Đưa nhãn ra lớp Labels (nằm trên mọi ô): neo ở tâm ô, cỡ chữ cố định, bị scale ngược theo zoom.</summary>
+    private void SetupFloatingLabel(Cell cell, TMP_Text label, Vector2 anchorCenter)
+    {
+        label.enableAutoSizing = false;
+        if (labelFontSize > 0f) label.fontSize = labelFontSize;
+        label.enableWordWrapping = true;
+        label.overflowMode = TextOverflowModes.Overflow;
+
+        Vector2 pref = label.GetPreferredValues(label.text, labelMaxWidth, 0f);
+
+        RectTransform lrt = label.rectTransform;
+        lrt.SetParent(labelsParent, false);
+        lrt.anchorMin = lrt.anchorMax = anchorCenter;
+        lrt.pivot = new Vector2(0.5f, 0.5f);
+        lrt.anchoredPosition = Vector2.zero;
+        lrt.sizeDelta = new Vector2(Mathf.Min(pref.x, labelMaxWidth) + 8f, pref.y + 4f);
+        lrt.localScale = Vector3.one / _zoom;
+        label.alpha = labelShowRadius > 0f ? 0f : 1f;
+
+        cell.label = label;
+        cell.labelRt = lrt;
     }
 
     // ── Tô màu / cập nhật ───────────────────────────────────────────────
@@ -409,6 +534,51 @@ public class CityMapUI : MonoBehaviour
             if (c.hover) { fill.a = Mathf.Min(1f, fill.a + hoverAlphaBoost); edge.a = 1f; }
             if (c.img != null) c.img.color = fill;
             if (c.outline != null) c.outline.effectColor = edge;
+        }
+    }
+
+    /// <summary>Mỗi frame: giữ cỡ chữ nhãn cố định khi zoom (scale ngược) + chỉ hiện nhãn của ô ở gần chuột.</summary>
+    private void UpdateLabels()
+    {
+        if (_cells.Count == 0) return;
+
+        bool zoomChanged = !Mathf.Approximately(_labelZoom, _zoom);
+        _labelZoom = _zoom;
+        Vector3 inv = Vector3.one / _zoom;
+
+        bool always = labelShowRadius <= 0f;
+        bool mouseIn = false;
+        Vector2 mouseOff = Vector2.zero;   // vị trí chuột so với tâm viewport (cùng hệ với _content.anchoredPosition)
+        if (!always)
+        {
+            Vector2 m = Input.mousePosition;
+            if (RectTransformUtility.ScreenPointToLocalPointInRectangle(viewport, m, null, out Vector2 local) && viewport.rect.Contains(local))
+            {
+                mouseIn = true;
+                mouseOff = local - viewport.rect.center;
+            }
+        }
+
+        float radius = scaleRadiusWithZoom ? labelShowRadius * _zoom : labelShowRadius;
+        float fadeRange = Mathf.Max(1f, radius * 0.35f);
+        foreach (Cell c in _cells)
+        {
+            if (c.label == null) continue;
+            if (zoomChanged) c.labelRt.localScale = inv;
+
+            float a;
+            if (always) a = 1f;
+            else if (!mouseIn) a = 0f;
+            else
+            {
+                Vector2 centerV = _content.anchoredPosition + c.center * _zoom;
+                Vector2 half = c.halfSize * _zoom;
+                float dx = Mathf.Max(Mathf.Abs(mouseOff.x - centerV.x) - half.x, 0f);
+                float dy = Mathf.Max(Mathf.Abs(mouseOff.y - centerV.y) - half.y, 0f);
+                float dist = Mathf.Sqrt(dx * dx + dy * dy);
+                a = Mathf.Clamp01((radius - dist) / fadeRange);
+            }
+            if (!Mathf.Approximately(c.label.alpha, a)) c.label.alpha = a;
         }
     }
 
@@ -581,7 +751,7 @@ public class CityMapUI : MonoBehaviour
 
     private void ZoomAt(Vector2 screen, float delta)
     {
-        float newZoom = Mathf.Clamp(_zoom * (1f + delta * 0.15f), 1f, maxZoom);
+        float newZoom = Mathf.Clamp(_zoom * Mathf.Exp(delta * zoomSpeed), 1f, maxZoom);
         if (Mathf.Approximately(newZoom, _zoom)) return;
 
         RectTransformUtility.ScreenPointToLocalPointInRectangle(viewport, screen, null, out Vector2 vp);
@@ -632,7 +802,9 @@ public class CityMapUI : MonoBehaviour
         // Lớp phủ trong bản đồ: tự tạo nếu bạn không gán
         if (cellsParent == null) cellsParent = NewLayer("Cells", _content);
         if (iconsParent == null) iconsParent = NewLayer("Icons", _content);
-        iconsParent.SetAsLastSibling();
+        if (labelsParent == null) labelsParent = NewLayer("Labels", _content);
+        labelsParent.SetAsLastSibling();
+        iconsParent.SetAsLastSibling();   // icon người chơi / điểm đến nằm trên cùng
 
         // Mẫu còn thiếu → dùng mẫu mặc định
         EnsureTemplates();

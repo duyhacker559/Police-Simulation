@@ -15,6 +15,7 @@ TagManager:
   - EnemyZone
   - ItemZone
   - UI
+  - Lighting
   layers:
   - Default
   - TransparentFX
@@ -39,7 +40,7 @@ TagManager:
   - Node
   - WalkArea
   - MapStuff
-  - 
+  - Lighting
   - 
   - 
   - 

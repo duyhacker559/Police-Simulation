@@ -16,7 +16,29 @@ public class CharacterAnimDriver : MonoBehaviour
     [Tooltip("Animator điều khiển Body / chân (đi, đứng, nằm...). Skin do Animation đảm nhiệm.")]
     [SerializeField] private Animator animator;
 
-    [Header("Hand")]
+    [Header("Animation Transforms (giống Player) — trống = tự tìm theo tên")]
+    [Tooltip("Transform bị lật scale.x theo hướng nhìn (body, chân, skin). Hand KHÔNG nằm dưới đây. Tên tìm: Model")]
+    [SerializeField] private Transform model;
+    [Tooltip("Mũ giáp (SpriteRenderer). Tên tìm: Hat")]
+    [SerializeField] private Transform hat;
+    [Tooltip("Đầu (NPC tắt sprite này vì Body đã có đầu). Tên tìm: Head")]
+    [SerializeField] private Transform head;
+    [Tooltip("Tóc. Tên tìm: Hair")]
+    [SerializeField] private Transform hair;
+    [Tooltip("Skin thân người. Tên tìm: Body")]
+    [SerializeField] private Transform body;
+    [Tooltip("Giáp thân (overlay). Tên tìm: Armor")]
+    [SerializeField] private Transform armor;
+    [Tooltip("Chân trái (skin / giày). Tên tìm: LegL")]
+    [SerializeField] private Transform legL;
+    [Tooltip("Chân phải (skin / giày). Tên tìm: LegR")]
+    [SerializeField] private Transform legR;
+    [Tooltip("Skin tay trái. Tên tìm: HandL")]
+    [SerializeField] private Transform handL;
+    [Tooltip("Skin tay phải. Tên tìm: HandR")]
+    [SerializeField] private Transform handR;
+
+    [Header("Hands (Render/Hand/HandRoot/...)")]
     [Tooltip("Animator của TAY — nơi chạy clip lấy từ Item (hold / attack / reload / equip). Nên gắn ở Render/Hand")]
     [SerializeField] private Animator handAnimator;
     [Tooltip("Controller của tay (layer Item). Trống = dùng controller đang gắn trên handAnimator")]
@@ -33,7 +55,7 @@ public class CharacterAnimDriver : MonoBehaviour
     [Tooltip("Dữ liệu 'tay không' — dùng khi không cầm item nào")]
     [SerializeField] private Item emptyHand;
 
-    [Header("Hand rig (cùng cấu trúc với Player: Render/Hand/Recoil/HandRoot)")]
+    [Header("Hand rig — Hand (flip) → Hand Rotation (xoay) → Hand Recoil (vị trí), y hệt Player")]
     [Tooltip("Hand — lật theo hướng nhìn (scale.y). Trống = tìm con tên 'Hand'")]
     [SerializeField] private Transform hand;
     [Tooltip("Phần xoay theo hướng nhắm. Trống = dùng Hand")]
@@ -44,14 +66,16 @@ public class CharacterAnimDriver : MonoBehaviour
     [SerializeField] private float recoilRecoverySpeed = 5f;
     [SerializeField] private float swingSpeed = 10f;
     [SerializeField] private float rotationSpeed = 10f;
+    [Tooltip("Mặc định TẮT = công thức y hệt Player. Chỉ bật nếu Hand nằm dưới object bị lật scale.x (Model) mà tay bị ngược")]
+    [SerializeField] private bool compensateMirroredParent = false;
 
-    [Header("Hand parameters")]
+    [Header("Hand Animator — layer 'Item' (Override Controller)")]
     [SerializeField] private string handHoldingParam = "IsHoldingItem";
     [SerializeField] private string handAttackTrigger = "ItemAttack";
     [SerializeField] private string handReloadTrigger = "ItemReload";
     [SerializeField] private string handEquipTrigger = "ItemEquip";
 
-    [Header("Body parameters")]
+    [Header("Animator parameters — Body")]
     [SerializeField] private string animMoving = "Moving";    // bool
     [SerializeField] private string animSpeed = "Speed";      // float
     [SerializeField] private string animWalkDir = "WalkDir";  // float: +đi về phía nhìn, -đi lùi
@@ -102,8 +126,47 @@ public class CharacterAnimDriver : MonoBehaviour
         new List<KeyValuePair<AnimationClip, AnimationClip>>();
     private bool _heldBuilt;
 
+    private bool _partsResolved;
+
+    private void ResolvePart(ref Transform t, string n, Transform root = null)
+    {
+        if (t == null) t = FindDeep(root != null ? root : transform, n);
+    }
+
+    /// <summary>Tự tìm các phần render còn trống theo tên (chạy 1 lần, an toàn gọi từ script khác trước Awake).</summary>
+    private void ResolveParts()
+    {
+        if (_partsResolved) return;
+        _partsResolved = true;
+        ResolvePart(ref model, "Model");
+        Transform under = model != null ? model : transform;
+        ResolvePart(ref hat, "Hat", under);
+        ResolvePart(ref head, "Head", under);
+        ResolvePart(ref hair, "Hair", under);
+        ResolvePart(ref body, "Body", under);
+        ResolvePart(ref armor, "Armor", under);
+        ResolvePart(ref legL, "LegL", under);
+        ResolvePart(ref legR, "LegR", under);
+        ResolvePart(ref handL, "HandL");
+        ResolvePart(ref handR, "HandR");
+    }
+
+    /// <summary>Transform Hand (flip scale.y) — để script ngoài kiểm tra cấu trúc.</summary>
+    public Transform HandTransform => hand;
+    public Transform Model { get { ResolveParts(); return model; } }
+    public Transform Hat { get { ResolveParts(); return hat; } }
+    public Transform Head { get { ResolveParts(); return head; } }
+    public Transform Hair { get { ResolveParts(); return hair; } }
+    public Transform Body { get { ResolveParts(); return body; } }
+    public Transform Armor { get { ResolveParts(); return armor; } }
+    public Transform LegL { get { ResolveParts(); return legL; } }
+    public Transform LegR { get { ResolveParts(); return legR; } }
+    public Transform HandL { get { ResolveParts(); return handL; } }
+    public Transform HandR { get { ResolveParts(); return handR; } }
+
     private void Awake()
     {
+        ResolveParts();
         _body.Bind(animator);
 
         if (hand == null) hand = FindDeep(transform, "Hand");
@@ -115,6 +178,26 @@ public class CharacterAnimDriver : MonoBehaviour
         if (itemR == null) itemR = FindDeep(handRoot, "ItemR");
         if (itemL == null) itemL = FindDeep(handRoot, "ItemL");
         if (handAnimator == null && hand != null) handAnimator = hand.GetComponent<Animator>();
+
+        ValidateHandRig();
+    }
+
+    /// <summary>Cảnh báo cấu trúc tay lệch so với Player (nguyên nhân thường gặp khiến tay chạy khác Player dù công thức giống hệt).</summary>
+    private void ValidateHandRig()
+    {
+        if (hand == null || handRotation == null || handRecoil == null)
+        {
+            Debug.LogWarning("[CharacterAnimDriver] Thiếu Hand / Hand Rotation / Hand Recoil — tay không được điều khiển. Gán trong Inspector giống Player.", this);
+            return;
+        }
+        if (model != null && hand.IsChildOf(model))
+            Debug.LogWarning("[CharacterAnimDriver] Hand đang nằm DƯỚI Model (bị lật scale.x). Player đặt Hand ngang hàng với Model — kéo Hand ra ngoài Model, hoặc bật 'Compensate Mirrored Parent'.", this);
+        if (!handRecoil.IsChildOf(handRotation) && handRecoil != handRotation)
+            Debug.LogWarning("[CharacterAnimDriver] Hand Recoil không phải con của Hand Rotation — recoil / handOffset sẽ không xoay theo hướng nhắm như Player.", this);
+        if (handRotation != hand && !handRotation.IsChildOf(hand) && !hand.IsChildOf(handRotation))
+            Debug.LogWarning("[CharacterAnimDriver] Hand và Hand Rotation là hai nhánh khác nhau — flip (scale.y) và xoay sẽ không đi cùng nhau. Player dùng cùng một object Render/Hand.", this);
+        if (hand.name != "Hand")
+            Debug.LogWarning("[CharacterAnimDriver] Ô Hand đang là '" + hand.name + "' — kiểm tra có tự tìm nhầm object (ví dụ 'Hand' nằm trong model vũ khí). Hãy gán tay trong Inspector.", hand);
     }
 
     private static Transform FindDeep(Transform root, string name)
@@ -125,7 +208,8 @@ public class CharacterAnimDriver : MonoBehaviour
     }
 
     // ── Hand rig (flip / xoay / recoil / handOffset) — cùng công thức với Player.AnimateVisual ──
-    private float _recoilOffset, _currentSwing, _targetSwing;
+    private float _recoilOffset, _currentSwing, _targetSwing, _angle;
+    private bool _angleInit;
 
     /// <summary>Vị trí trục xoay của tay (gốc để tính hướng nhắm tới mục tiêu).</summary>
     public Vector3 HandPosition => handRotation != null ? handRotation.position : transform.position;
@@ -135,13 +219,19 @@ public class CharacterAnimDriver : MonoBehaviour
     /// <summary>Item đang cầm (hoặc Empty Hand nếu tay không) — tay không vẫn có swing / offset / recoil riêng để phản công.</summary>
     public Item EmptyHand => emptyHand;
 
-    /// <summary>Giật + vung tay khi bắn / đánh (giống Player.TriggerRecoil / TriggerSwing). `item` null → dùng HeldItemData (vũ khí hoặc Empty Hand).</summary>
+    /// <summary>Giống Player.TriggerRecoil: giật tay theo cường độ (Item.recoil).</summary>
+    public void TriggerRecoil(float intensity) { _recoilOffset = recoilForce * intensity; }
+
+    /// <summary>Giống Player.TriggerSwing: vung tay (Item.swing) + phát clip attack của item.</summary>
+    public void TriggerSwing(float angle) { _targetSwing = angle; PlayHandAttack(); }
+
+    /// <summary>Bắn / đánh: recoil + swing của item (như PlayerInventory.Rpc_Attack). `item` null → HeldItemData (vũ khí hoặc Empty Hand).</summary>
     public void KickHand(Item item = null)
     {
         if (item == null) item = HeldItemData;
         if (item == null) return;
-        _recoilOffset = recoilForce * item.recoil;
-        _targetSwing = item.swing;
+        TriggerRecoil(item.recoil);
+        TriggerSwing(item.swing);
     }
 
     /// <summary>
@@ -149,7 +239,7 @@ public class CharacterAnimDriver : MonoBehaviour
     /// Swing offset / handOffset lấy từ item đang cầm (HeldItemData): vũ khí khi cầm, Empty Hand khi tay không.
     /// snap = true: xoay ngay tới góc đích không nội suy (dùng ngay trước khi bắn để Muzzle đúng hướng).
     /// </summary>
-    public void AimHand(float aimAngle, bool facingRight, float dt, bool snap = false)
+    public void AimHand(float aimAngle, bool facingRight, float dt, bool snap = false, bool handsBusy = false)
     {
         Item held = HeldItemData;
         if (!HasHandRig) return;
@@ -159,34 +249,35 @@ public class CharacterAnimDriver : MonoBehaviour
         _currentSwing = Mathf.MoveTowards(_currentSwing, _targetSwing, swingSpeed * dt);
         if (_currentSwing == _targetSwing) _targetSwing = 0f;
 
-        // Model (cha của Hand) bị lật bằng scale.x = -1 khi quay mặt: phép lật đó đảo luôn hướng trục X của Hand và chiều sprite.
-        // Bù lại theo scale thực của cha để tay luôn chỉ đúng hướng nhắm và không bị ngược, dù cha lật hay không.
-        // (Cha không lật → đúng bằng công thức của Player: scale.y = ±1 theo hướng nhìn, góc = aimAngle.)
-        Transform flipParent = hand.parent;
-        float parentDet = 1f;
-        if (flipParent != null)
-        {
-            Vector3 pl = flipParent.lossyScale;
-            parentDet = Mathf.Sign(pl.x * pl.y) < 0f ? -1f : 1f;
-        }
+        // Y HỆT Player.AnimateVisual: Hand lật bằng scale.y theo hướng nhìn, góc = aim + (swing + swingOffset) * -1 * inverse.
+        // Hand nên là con của Render (anh em với Model), KHÔNG nằm dưới Model bị lật scale.x — giống prefab Player.
+        float inverse = facingRight ? 1f : -1f;
 
         Vector3 ls = hand.localScale;
-        ls.y = Mathf.Abs(ls.y) * (facingRight ? 1f : -1f) * parentDet;
+        ls.y = Mathf.Abs(ls.y) * inverse;
         hand.localScale = ls;
 
-        Transform rotParent = handRotation.parent;
-        bool parentMirrorsX = rotParent != null && rotParent.lossyScale.x < 0f;
+        // Mang người / lái xe (handsBusy): tay thả xuôi theo hướng nhìn, không xoay theo mục tiêu, không offset item — giống Player.HandsBusy
+        float angle = handsBusy ? (inverse > 0f ? 0f : 180f)
+                                : aimAngle + (_currentSwing + (held != null ? held.swingOffset : 0f)) * -1f * inverse;
 
-        float angle = aimAngle + (_currentSwing + (held != null ? held.swingOffset : 0f)) * -1f * (facingRight ? 1f : -1f);
-        if (parentMirrorsX) angle = 180f - angle;   // phản chiếu qua trục dọc để bù cha bị lật
+        // Tuỳ chọn: chỉ bật khi prefab đặt Hand dưới Model bị lật scale.x (bù lật cho tay chỉ đúng hướng nhắm)
+        if (compensateMirroredParent && hand.parent != null)
+        {
+            Vector3 pl = hand.parent.lossyScale;
+            if (Mathf.Sign(pl.x * pl.y) < 0f) { ls.y = -ls.y; hand.localScale = ls; }
+            if (handRotation.parent != null && handRotation.parent.lossyScale.x < 0f) angle = 180f - angle;
+        }
 
-        handRotation.rotation = Quaternion.Lerp(
-            handRotation.rotation,
-            Quaternion.Euler(0f, 0f, angle),
-            snap ? 1f : 1f - Mathf.Exp(-rotationSpeed * 1.1f * dt));
+        // Góc tay giữ trong biến riêng (KHÔNG đọc ngược từ transform): Animator của Hand (clip hold / attack, write defaults)
+        // ghi đè rotation trước LateUpdate, nếu Lerp từ giá trị đọc lại thì tay bị kéo về góc clip, swing mất tác dụng và tay trôi ngược.
+        // LerpAngle cũng đi đường ngắn nhất, không bị kẹt khi đích lệch 180°.
+        if (!_angleInit || snap) { _angle = angle; _angleInit = true; }
+        else _angle = Mathf.LerpAngle(_angle, angle, 1f - Mathf.Exp(-rotationSpeed * 1.1f * dt));
+        handRotation.rotation = Quaternion.Euler(0f, 0f, _angle);
 
-        float offsetX = held != null ? held.handOffset_X : 0f;
-        float offsetY = held != null ? held.handOffset_Y : 0f;
+        float offsetX = held != null && !handsBusy ? held.handOffset_X : 0f;
+        float offsetY = held != null && !handsBusy ? held.handOffset_Y : 0f;
         handRecoil.localPosition = new Vector2(_recoilOffset + offsetX, offsetY);
     }
 

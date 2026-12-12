@@ -55,6 +55,7 @@ MonoBehaviour:
     aiProfileId: 
     completeOnFactIds: []
     objectType: 0
+    buildingId: 
     anyBuilding: 0
     buildingSubType: 1
     groundItem: {fileID: 0}
@@ -90,6 +91,7 @@ MonoBehaviour:
     aiProfileId: 
     completeOnFactIds: []
     objectType: 0
+    buildingId: 
     anyBuilding: 0
     buildingSubType: 1
     groundItem: {fileID: 0}
@@ -125,6 +127,7 @@ MonoBehaviour:
     aiProfileId: 
     completeOnFactIds: []
     objectType: 0
+    buildingId: 
     anyBuilding: 0
     buildingSubType: 1
     groundItem: {fileID: 0}
@@ -158,6 +161,7 @@ MonoBehaviour:
     aiProfileId: 
     completeOnFactIds: []
     objectType: 0
+    buildingId: Camera Footage
     anyBuilding: 0
     buildingSubType: 1
     groundItem: {fileID: 0}
@@ -195,6 +199,7 @@ MonoBehaviour:
     aiProfileId: 
     completeOnFactIds: []
     objectType: 0
+    buildingId: 
     anyBuilding: 0
     buildingSubType: 1
     groundItem: {fileID: 0}
@@ -227,6 +232,7 @@ MonoBehaviour:
     aiProfileId: 
     completeOnFactIds: []
     objectType: 0
+    buildingId: 
     anyBuilding: 0
     buildingSubType: 1
     groundItem: {fileID: 0}
@@ -259,6 +265,7 @@ MonoBehaviour:
     aiProfileId: 
     completeOnFactIds: []
     objectType: 0
+    buildingId: 
     anyBuilding: 0
     buildingSubType: 1
     groundItem: {fileID: 0}
@@ -291,6 +298,7 @@ MonoBehaviour:
     aiProfileId: 
     completeOnFactIds: []
     objectType: 0
+    buildingId: 
     anyBuilding: 0
     buildingSubType: 3
     groundItem: {fileID: 0}
@@ -324,6 +332,7 @@ MonoBehaviour:
     aiProfileId: 
     completeOnFactIds: []
     objectType: 0
+    buildingId: 
     anyBuilding: 0
     buildingSubType: 1
     groundItem: {fileID: 0}

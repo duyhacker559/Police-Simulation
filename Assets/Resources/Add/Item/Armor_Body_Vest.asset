@@ -12,15 +12,19 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d95becf514a8fab4eba9261a56046be2, type: 3}
   m_Name: Armor_Body_Vest
   m_EditorClassIdentifier: 
-  itemName: Vest
+  itemName: Police Vest
   itemType: Armor
   _itemType: 1
-  icon: {fileID: 7763714682512589182, guid: cd5fdece658490d47aaca21621b585b5, type: 3}
+  icon: {fileID: 3993134002130498041, guid: d59dfcdffba138b4baf0d2a66ee92568, type: 3}
   itemID: Armor_Body_Vest
-  itemDescription: Add protection.
+  itemDescription: 'A regular police body armor
+
+    + 25 Max Armor
+
+    + 15 Defense'
   inputKey: 101
   model: {fileID: 7085547375228859915, guid: 98bfb44e2ebee36489178406c76eca83, type: 3}
-  worldModelOffset: {x: 0, y: 0}
+  worldModelOffset: {x: 0, y: 0.3}
   model_R: {fileID: 0}
   model_L: {fileID: 0}
   holdAnimation: {fileID: 0}
@@ -38,13 +42,13 @@ MonoBehaviour:
   attack: {fileID: 0}
   armor_modelType: 1
   armor_Model: {fileID: 7085547375228859915, guid: 98bfb44e2ebee36489178406c76eca83, type: 3}
-  armor_Sprite: {fileID: 309628545801974608, guid: 0f22fa58f154454459fe901f39632553, type: 3}
+  armor_Sprite: {fileID: 3993134002130498041, guid: d59dfcdffba138b4baf0d2a66ee92568, type: 3}
   hide_Hair: 1
   armorType: 1
   wearSlot: 1
-  armor: 50
+  armor: 25
   armor_regen: 0
-  defense: 20
+  defense: 15
   range: 0
   speed: 0
   passiveEffects: []
@@ -54,6 +58,12 @@ MonoBehaviour:
   isConsumable: 0
   effectDescription: 
   consumeEffect: []
+  useSound: {fileID: 0}
+  useSoundDelay: 0
+  delayEffectWithSound: 0
+  useSoundVolume: 1
+  useSoundPitchJitter: 0.05
+  useSoundMaxDistance: 15
   isWeapon: 0
   canAttack: 0
   handOffset_X: 0

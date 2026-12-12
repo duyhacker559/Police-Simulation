@@ -5289,7 +5289,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 5
-  m_Sprite: {fileID: 786671873, guid: 46c7b7bf97e88b849ad519b4b13f40c0, type: 3}
+  m_Sprite: {fileID: 2837364959852939840, guid: b29a06188b8bc5849b3c4584ef9a1179, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -5961,6 +5961,7 @@ GameObject:
   - component: {fileID: 3824583472779521742}
   - component: {fileID: 6022463368351071713}
   - component: {fileID: 4288974745943255184}
+  - component: {fileID: 2884591618360561214}
   m_Layer: 8
   m_Name: LocalPlayer
   m_TagString: Player
@@ -6467,6 +6468,24 @@ MonoBehaviour:
   pulseAmount: 0.12
   sortingLayer: 
   sortingOrder: -5
+--- !u!114 &2884591618360561214
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5316107548548077316}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: aa12626d1daf2d44395950676fd99e99, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  includeChildren: 1
+  minDistance: 2
+  maxDistance: 14
+  rolloff: 1
+  spatialBlend: 1
+  exclude: []
 --- !u!1 &5414878219495334843
 GameObject:
   m_ObjectHideFlags: 0
@@ -7308,7 +7327,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: -5
-  m_Sprite: {fileID: 786671873, guid: 46c7b7bf97e88b849ad519b4b13f40c0, type: 3}
+  m_Sprite: {fileID: 2837364959852939840, guid: b29a06188b8bc5849b3c4584ef9a1179, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -7669,7 +7688,7 @@ Canvas:
   m_VertexColorAlwaysGammaSpace: 1
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
-  m_SortingLayerID: -1139153895
+  m_SortingLayerID: 1228534661
   m_SortingOrder: 99
   m_TargetDisplay: 0
 --- !u!114 &2169424622875074094

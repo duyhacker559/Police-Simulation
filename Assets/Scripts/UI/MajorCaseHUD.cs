@@ -5,10 +5,16 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+#if UNITY_EDITOR
+using UnityEditor;
+using UnityEditor.SceneManagement;
+#endif
 
 /// <summary>
 /// HUD riêng cho vụ án lớn (Major Case). Gồm hai phần, chỉ hiện những gì người chơi ĐÃ BIẾT (không chỉ đường):
 ///   • Khung gọn (luôn hiện): tên vụ (màu riêng), tình trạng trùm, số địa điểm / nhân vật / bằng chứng.
+///     Nếu scene có MinorCaseHUD (Include Major Case bật) và Merge Into Case List bật → khung gọn TỰ ẨN, thay bằng MỘT dòng tóm tắt
+///     nằm đầu danh sách vụ án của MinorCaseHUD (một khung chung, đỡ rối UI). Bảng vụ án vẫn mở bằng phím J.
 ///   • Bảng vụ án (bấm phím <see cref="toggleKey"/> hoặc nút): 3 trang
 ///       Locations — địa điểm đã biết + những ai đã biết ở đó;
 ///       People    — đầu mối (trạng thái + câu đã khai) và nghi phạm;
@@ -16,8 +22,17 @@ using UnityEngine.UI;
 ///
 /// Dữ liệu do host đẩy xuống qua GameManager (MajorCaseSystem.PushHud → Rpc_MajorHud → ApplyChunk), nên client cũng thấy.
 /// Không cần dựng prefab: nếu chưa có MajorCaseHUD trong scene, HUD TỰ TẠO Canvas riêng khi có dữ liệu đầu tiên.
-/// Muốn tự đặt vị trí khung gọn: thêm component này vào một object UI và kéo Body Text (và Root nếu cần) trong Inspector.
-/// Bảng vụ án luôn tự dựng (Canvas riêng, không chặn di chuyển của người chơi).
+///
+/// ═══ TỰ TẠO UI ĐỂ CHỈNH STYLE ═══
+/// Cách 1 (nhanh): đặt component này lên một GameObject rỗng trong scene Game, chuột phải vào tên component ▸ "Build Default UI".
+///        Khung gọn + bảng vụ án được dựng thành object thật (và gán sẵn các ô) — sửa sprite / font / màu / vị trí tuỳ ý.
+///        Bảng vụ án (Board Root) đang tắt: bật lên để chỉnh, game tự tắt lại khi chạy.
+/// Cách 2 (tự làm hoàn toàn): dựng UI của bạn rồi kéo vào các ô bên dưới. Hai phần độc lập, làm phần nào cũng được:
+///   • Khung gọn: Body Text (TMP, Rich Text) [+ Root = object bật/tắt cả khung; trống = chỉ bật/tắt Body Text].
+///   • Bảng vụ án: Board Root (bật/tắt khi mở bảng, KHÔNG phải object chứa script này) + Board Text (TMP, Rich Text — nên nằm trong ScrollRect)
+///     [+ Board Scroll, 3 Tab Buttons theo thứ tự Locations / People / Evidence, Close Board Button, Open Board Button].
+/// Phần nào để trống thì HUD tự dựng phần đó khi chạy. Nội dung chữ (màu, đậm, xuống dòng) do script soạn bằng Rich Text;
+/// font / cỡ chữ / màu nền do bạn chọn trên Body Text / Board Text.
 /// </summary>
 public class MajorCaseHUD : MonoBehaviour
 {
@@ -26,6 +41,24 @@ public class MajorCaseHUD : MonoBehaviour
     [SerializeField] GameObject root = null;
     [Tooltip("Một TMP_Text (Rich Text bật) hiển thị khung gọn")]
     [SerializeField] TMP_Text bodyText = null;
+    [Tooltip("Bảng vụ án (tự làm UI): object bật/tắt khi mở bảng. KHÔNG được là object chứa script này. Cần cả Board Text")]
+    [SerializeField] GameObject boardRoot = null;
+    [Tooltip("Bảng vụ án: TMP_Text (Rich Text) hiển thị nội dung trang hiện tại")]
+    [SerializeField] TMP_Text boardText = null;
+    [Tooltip("Tuỳ chọn. ScrollRect chứa Board Text — được kéo về đầu khi đổi trang")]
+    [SerializeField] ScrollRect boardScroll = null;
+    [Tooltip("Tuỳ chọn. 3 nút trang theo thứ tự: Locations, People, Evidence (có thể để trống từng ô)")]
+    [SerializeField] Button[] tabButtons = new Button[3];
+    [Tooltip("Tuỳ chọn. Nút đóng bảng")]
+    [SerializeField] Button closeBoardButton = null;
+    [Tooltip("Tuỳ chọn. Nút mở / đóng bảng đặt ở khung gọn hoặc nơi khác")]
+    [SerializeField] Button openBoardButton = null;
+
+    [Header("Gộp vào danh sách vụ án")]
+    [Tooltip("Có MinorCaseHUD trong scene → ẩn khung gọn riêng, đưa một dòng tóm tắt vào danh sách của nó. Không có MinorCaseHUD thì vẫn dùng khung gọn")]
+    [SerializeField] bool mergeIntoCaseList = true;
+    [Tooltip("Dòng tóm tắt (Rich Text). Token: {title} (đã tô màu vụ án), {status}, {time} (đã gồm khoảng trắng + ngoặc, trống nếu không có giờ), {key} (phím mở bảng), {people}, {evidence}, {locations}")]
+    [SerializeField] string summaryFormat = "{title}  {status}{time}  <color=#7FB0E0>[{key}]</color>";
 
     [Header("Khung gọn (tự dựng khi không gán tham chiếu)")]
     [SerializeField] Vector2 anchoredPosition = new Vector2(16f, -140f);
@@ -40,8 +73,12 @@ public class MajorCaseHUD : MonoBehaviour
     [SerializeField] Vector2 boardSize = new Vector2(780f, 520f);
     [SerializeField] float boardFontSize = 20f;
     [SerializeField] Color boardBackground = new Color(0.06f, 0.07f, 0.10f, 0.96f);
+    [Tooltip("Tắt: không đụng vào màu nút trang (tự style bằng Button Transition / sprite của bạn)")]
+    [SerializeField] bool useTabColors = true;
     [SerializeField] Color tabActive = new Color(0.22f, 0.44f, 0.68f, 1f);
     [SerializeField] Color tabInactive = new Color(0.20f, 0.23f, 0.29f, 1f);
+    [Tooltip("Hiện dòng gợi ý phím ở cuối khung gọn")]
+    [SerializeField] bool showKeyHint = true;
 
     [Header("Text")]
     [SerializeField] string locationsLabel = "Locations";
@@ -69,17 +106,19 @@ public class MajorCaseHUD : MonoBehaviour
 
     private static string _latest = "";
     private static MajorCaseHUD _instance;
+
+    /// <summary>Một dòng tóm tắt vụ án lớn cho MinorCaseHUD (null = không có vụ án lớn).</summary>
+    public static string SummaryLine { get; private set; }
+
+    /// <summary>MinorCaseHUD bật / tắt → tính lại việc gộp (hiện / ẩn khung gọn riêng).</summary>
+    public static void Recheck() { if (_instance != null) _instance.Refresh(); }
     private static string[] _chunks;
     private static int _received;
 
     private CaseView _view;
-    private GameObject _autoRoot;
 
     // Bảng vụ án
-    private GameObject _boardCanvas;
-    private GameObject _boardPanel;
-    private TMP_Text _boardText;
-    private ScrollRect _boardScroll;
+    private bool _boardWired, _compactWired;
     private readonly Image[] _tabImages = new Image[3];
     private Page _page = Page.Locations;
     private bool _boardOpen;
@@ -113,14 +152,18 @@ public class MajorCaseHUD : MonoBehaviour
         if (_instance != null) _instance.Refresh();
     }
 
-    private void OnEnable() { _instance = this; EnsureUI(); Refresh(); }
-    private void OnDisable() { if (_instance == this) _instance = null; }
-
-    private void OnDestroy()
+    private void Awake()
     {
-        if (_autoRoot != null) Destroy(_autoRoot);
-        if (_boardCanvas != null) Destroy(_boardCanvas);
+        if (boardRoot == gameObject)
+        {
+            Debug.LogError("[MajorCaseHUD] Board Root không được là object chứa script này. Hãy gán một object UI con.", this);
+            boardRoot = null;
+        }
+        if (boardRoot != null && boardText != null) boardRoot.SetActive(false);   // bảng chỉ hiện khi mở
     }
+
+    private void OnEnable() { _instance = this; EnsureUI(); Refresh(); }
+    private void OnDisable() { if (_instance == this) { _instance = null; SummaryLine = null; MinorCaseHUD.NotifyMajorChanged(); } }
 
     private void Update()
     {
@@ -154,21 +197,34 @@ public class MajorCaseHUD : MonoBehaviour
 
     private void EnsureUI()
     {
-        if (bodyText != null) return;
+        if (_compactWired) return;
+        if (openBoardButton != null) { openBoardButton.onClick.RemoveListener(ToggleBoard); openBoardButton.onClick.AddListener(ToggleBoard); }
+        _compactWired = true;
+    }
 
-        // Canvas riêng, nằm dưới object này
-        _autoRoot = new GameObject("MajorCaseHUD_Canvas");
-        _autoRoot.transform.SetParent(transform, false);
-        var canvas = _autoRoot.AddComponent<Canvas>();
+    /// <summary>Khung gọn chỉ được dựng khi cần (không dựng nếu đã gộp vào danh sách vụ án).</summary>
+    private void EnsureCompact()
+    {
+        if (bodyText == null) BuildCompactUI(transform);
+    }
+
+    private void ToggleBoard() => SetBoardOpen(!_boardOpen);
+
+    /// <summary>Dựng khung gọn mặc định dưới <paramref name="parent"/> và gán bodyText / root.</summary>
+    private void BuildCompactUI(Transform parent)
+    {
+        var canvasGo = new GameObject("MajorCaseHUD_Canvas");
+        canvasGo.transform.SetParent(parent, false);
+        var canvas = canvasGo.AddComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
         canvas.sortingOrder = sortingOrder;
-        var scaler = _autoRoot.AddComponent<CanvasScaler>();
+        var scaler = canvasGo.AddComponent<CanvasScaler>();
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         scaler.referenceResolution = new Vector2(1920f, 1080f);
         scaler.matchWidthOrHeight = 0.5f;
 
         var panel = new GameObject("Panel", typeof(RectTransform), typeof(Image), typeof(VerticalLayoutGroup), typeof(ContentSizeFitter));
-        panel.transform.SetParent(_autoRoot.transform, false);
+        panel.transform.SetParent(canvasGo.transform, false);
         var rt = (RectTransform)panel.transform;
         rt.anchorMin = rt.anchorMax = new Vector2(0f, 1f);
         rt.pivot = new Vector2(0f, 1f);
@@ -185,35 +241,38 @@ public class MajorCaseHUD : MonoBehaviour
 
         var textGo = new GameObject("Body", typeof(RectTransform), typeof(TextMeshProUGUI));
         textGo.transform.SetParent(panel.transform, false);
-        bodyText = textGo.GetComponent<TextMeshProUGUI>();
-        bodyText.fontSize = fontSize;
-        bodyText.richText = true;
-        bodyText.enableWordWrapping = true;
-        bodyText.raycastTarget = false;
-        bodyText.color = Color.white;
-        bodyText.alignment = TextAlignmentOptions.TopLeft;
-
-        if (root == null) root = panel;
+        var tmp = textGo.GetComponent<TextMeshProUGUI>();
+        tmp.fontSize = fontSize;
+        tmp.richText = true;
+        tmp.enableWordWrapping = true;
+        tmp.raycastTarget = false;
+        tmp.color = Color.white;
+        tmp.alignment = TextAlignmentOptions.TopLeft;
+        bodyText = tmp;
+        root = panel;
     }
 
     private void Refresh()
     {
-        if (bodyText == null) return;
+        bool has = !string.IsNullOrEmpty(_latest);
+        bool merged = mergeIntoCaseList && MinorCaseHUD.HasMajorSlot;
 
-        bool show = !string.IsNullOrEmpty(_latest);
-        GameObject r = root != null ? root : bodyText.gameObject;
-        if (r != gameObject) r.SetActive(show);
-        if (!show)
+        _view = has ? Parse(_latest) : null;
+        SummaryLine = has ? ComposeSummary(_view) : null;
+
+        if (has && !merged) EnsureCompact();
+        if (bodyText != null)
         {
-            bodyText.text = "";
-            _view = null;
-            SetBoardOpen(false);
-            return;
+            bool showCompact = has && !merged;
+            GameObject r = root != null ? root : bodyText.gameObject;
+            if (r != gameObject) r.SetActive(showCompact);
+            bodyText.text = showCompact ? ComposeCompact(_view) : "";
         }
 
-        _view = Parse(_latest);
-        bodyText.text = ComposeCompact(_view);
-        if (_boardOpen) RefreshBoard();
+        if (!has) SetBoardOpen(false);
+        else if (_boardOpen) RefreshBoard();
+
+        MinorCaseHUD.NotifyMajorChanged();
     }
 
     // ── Bảng vụ án ──────────────────────────────────────────────────────
@@ -223,7 +282,7 @@ public class MajorCaseHUD : MonoBehaviour
         if (open && _view == null) return;
         _boardOpen = open;
         if (open) { EnsureBoard(); RefreshBoard(); }
-        if (_boardCanvas != null) _boardCanvas.SetActive(open);
+        if (boardRoot != null) boardRoot.SetActive(open);
         if (_view != null && bodyText != null) bodyText.text = ComposeCompact(_view);   // đổi gợi ý phím
     }
 
@@ -231,14 +290,15 @@ public class MajorCaseHUD : MonoBehaviour
     {
         _page = p;
         RefreshBoard();
-        if (_boardScroll != null) _boardScroll.verticalNormalizedPosition = 1f;
+        if (boardScroll != null) boardScroll.verticalNormalizedPosition = 1f;
     }
 
     private void RefreshBoard()
     {
-        if (_boardText == null || _view == null) return;
-        for (int i = 0; i < _tabImages.Length; i++)
-            if (_tabImages[i] != null) _tabImages[i].color = i == (int)_page ? tabActive : tabInactive;
+        if (boardText == null || _view == null) return;
+        if (useTabColors)
+            for (int i = 0; i < _tabImages.Length; i++)
+                if (_tabImages[i] != null) _tabImages[i].color = i == (int)_page ? tabActive : tabInactive;
 
         var sb = new StringBuilder();
         sb.Append("<b><size=115%><color=#").Append(_view.hex).Append('>').Append(Esc(_view.title)).Append("</color></size></b>\n\n");
@@ -248,37 +308,58 @@ public class MajorCaseHUD : MonoBehaviour
             case Page.People: ComposePeople(sb, _view); break;
             default: ComposeEvidence(sb, _view); break;
         }
-        _boardText.text = sb.ToString().TrimEnd('\n');
+        boardText.text = sb.ToString().TrimEnd('\n');
     }
 
     private void EnsureBoard()
     {
-        if (_boardCanvas != null) return;
+        if (_boardWired) return;
+
+        if (boardRoot == null || boardText == null) BuildBoardUI(transform);   // không tự làm → dùng bảng mặc định
 
         if (EventSystem.current == null)
             new GameObject("EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
 
-        _boardCanvas = new GameObject("MajorCaseBoard_Canvas");
-        _boardCanvas.transform.SetParent(transform, false);
-        var canvas = _boardCanvas.AddComponent<Canvas>();
+        if (tabButtons == null || tabButtons.Length < 3) System.Array.Resize(ref tabButtons, 3);
+        for (int i = 0; i < 3; i++)
+        {
+            Button b = tabButtons[i];
+            if (b == null) continue;
+            int idx = i;
+            b.onClick.RemoveAllListeners();
+            b.onClick.AddListener(() => SetPage((Page)idx));
+            _tabImages[i] = b.targetGraphic as Image ?? b.GetComponent<Image>();
+        }
+        if (closeBoardButton != null) { closeBoardButton.onClick.RemoveAllListeners(); closeBoardButton.onClick.AddListener(() => SetBoardOpen(false)); }
+
+        boardRoot.SetActive(false);
+        _boardWired = true;
+    }
+
+    /// <summary>Dựng bảng vụ án mặc định dưới <paramref name="parent"/> và gán boardRoot / boardText / boardScroll / nút.</summary>
+    private void BuildBoardUI(Transform parent)
+    {
+        var canvasGo = new GameObject("MajorCaseBoard_Canvas");
+        canvasGo.transform.SetParent(parent, false);
+        var canvas = canvasGo.AddComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
         canvas.sortingOrder = sortingOrder + 1;
-        var scaler = _boardCanvas.AddComponent<CanvasScaler>();
+        var scaler = canvasGo.AddComponent<CanvasScaler>();
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         scaler.referenceResolution = new Vector2(1920f, 1080f);
         scaler.matchWidthOrHeight = 0.5f;
-        _boardCanvas.AddComponent<GraphicRaycaster>();
+        canvasGo.AddComponent<GraphicRaycaster>();
 
-        _boardPanel = new GameObject("Board", typeof(RectTransform), typeof(Image));
-        _boardPanel.transform.SetParent(_boardCanvas.transform, false);
-        var prt = (RectTransform)_boardPanel.transform;
+        var panelGo = new GameObject("Board", typeof(RectTransform), typeof(Image));
+        panelGo.transform.SetParent(canvasGo.transform, false);
+        var prt = (RectTransform)panelGo.transform;
         prt.anchorMin = prt.anchorMax = prt.pivot = new Vector2(0.5f, 0.5f);
         prt.sizeDelta = boardSize;
-        _boardPanel.GetComponent<Image>().color = boardBackground;
+        panelGo.GetComponent<Image>().color = boardBackground;
 
         // Hàng tab
         var header = new GameObject("Tabs", typeof(RectTransform), typeof(HorizontalLayoutGroup));
-        header.transform.SetParent(_boardPanel.transform, false);
+        header.transform.SetParent(panelGo.transform, false);
         var hrt = (RectTransform)header.transform;
         hrt.anchorMin = new Vector2(0f, 1f); hrt.anchorMax = new Vector2(1f, 1f); hrt.pivot = new Vector2(0.5f, 1f);
         hrt.offsetMin = new Vector2(12f, -52f); hrt.offsetMax = new Vector2(-12f, -10f);
@@ -288,20 +369,17 @@ public class MajorCaseHUD : MonoBehaviour
         hlg.childForceExpandWidth = false; hlg.childForceExpandHeight = true;
 
         string[] labels = { locationsLabel, peopleLabel, evidenceLabel };
-        for (int i = 0; i < 3; i++)
-        {
-            int idx = i;
-            _tabImages[i] = MakeButton(header.transform, labels[i], 150f, () => SetPage((Page)idx));
-        }
+        tabButtons = new Button[3];
+        for (int i = 0; i < 3; i++) tabButtons[i] = MakeButton(header.transform, labels[i], 150f);
         var spacer = new GameObject("Spacer", typeof(RectTransform), typeof(LayoutElement));
         spacer.transform.SetParent(header.transform, false);
         spacer.GetComponent<LayoutElement>().flexibleWidth = 1f;
-        Image close = MakeButton(header.transform, "X", 44f, () => SetBoardOpen(false));
-        close.color = new Color(0.58f, 0.22f, 0.22f, 1f);
+        closeBoardButton = MakeButton(header.transform, "X", 44f);
+        closeBoardButton.GetComponent<Image>().color = new Color(0.58f, 0.22f, 0.22f, 1f);
 
         // Vùng cuộn
         var scrollGo = new GameObject("Scroll", typeof(RectTransform), typeof(Image), typeof(ScrollRect));
-        scrollGo.transform.SetParent(_boardPanel.transform, false);
+        scrollGo.transform.SetParent(panelGo.transform, false);
         var srt = (RectTransform)scrollGo.transform;
         srt.anchorMin = Vector2.zero; srt.anchorMax = Vector2.one;
         srt.offsetMin = new Vector2(12f, 12f); srt.offsetMax = new Vector2(-12f, -60f);
@@ -325,33 +403,49 @@ public class MajorCaseHUD : MonoBehaviour
 
         var textGo = new GameObject("Text", typeof(RectTransform), typeof(TextMeshProUGUI));
         textGo.transform.SetParent(content.transform, false);
-        _boardText = textGo.GetComponent<TextMeshProUGUI>();
-        _boardText.fontSize = boardFontSize;
-        _boardText.richText = true;
-        _boardText.enableWordWrapping = true;
-        _boardText.raycastTarget = false;
-        _boardText.color = Color.white;
-        _boardText.alignment = TextAlignmentOptions.TopLeft;
+        var tmp = textGo.GetComponent<TextMeshProUGUI>();
+        tmp.fontSize = boardFontSize;
+        tmp.richText = true;
+        tmp.enableWordWrapping = true;
+        tmp.raycastTarget = false;
+        tmp.color = Color.white;
+        tmp.alignment = TextAlignmentOptions.TopLeft;
+        boardText = tmp;
 
-        _boardScroll = scrollGo.GetComponent<ScrollRect>();
-        _boardScroll.viewport = vrt;
-        _boardScroll.content = crt;
-        _boardScroll.horizontal = false;
-        _boardScroll.vertical = true;
-        _boardScroll.movementType = ScrollRect.MovementType.Clamped;
-        _boardScroll.scrollSensitivity = 30f;
+        boardScroll = scrollGo.GetComponent<ScrollRect>();
+        boardScroll.viewport = vrt;
+        boardScroll.content = crt;
+        boardScroll.horizontal = false;
+        boardScroll.vertical = true;
+        boardScroll.movementType = ScrollRect.MovementType.Clamped;
+        boardScroll.scrollSensitivity = 30f;
 
-        _boardCanvas.SetActive(false);
+        boardRoot = canvasGo;
+        canvasGo.SetActive(false);
     }
 
-    private static Image MakeButton(Transform parent, string label, float width, UnityEngine.Events.UnityAction onClick)
+    /// <summary>Chuột phải vào component ▸ Build Default UI: dựng phần UI còn thiếu (khung gọn / bảng vụ án) thành object thật để tự chỉnh style.</summary>
+    [ContextMenu("Build Default UI")]
+    private void BuildDefaultUIFromMenu()
+    {
+        if (Application.isPlaying) { Debug.LogWarning("[MajorCaseHUD] Hãy dừng Play rồi mới Build Default UI (để UI được lưu vào scene).", this); return; }
+        bool compactMissing = bodyText == null, boardMissing = boardRoot == null || boardText == null;
+        if (!compactMissing && !boardMissing) { Debug.LogWarning("[MajorCaseHUD] Đã có đủ UI gán sẵn. Xoá các ô tham chiếu nếu muốn dựng lại.", this); return; }
+        if (compactMissing) BuildCompactUI(transform);
+        if (boardMissing) BuildBoardUI(transform);
+#if UNITY_EDITOR
+        EditorUtility.SetDirty(this);
+        if (gameObject.scene.IsValid()) EditorSceneManager.MarkSceneDirty(gameObject.scene);
+#endif
+        Debug.Log("[MajorCaseHUD] Đã dựng UI mặc định dưới object này. Bảng vụ án đang tắt — bật lên để chỉnh; khi chạy game tự tắt/bật đúng lúc.", this);
+    }
+
+    private static Button MakeButton(Transform parent, string label, float width)
     {
         var go = new GameObject("Btn_" + label, typeof(RectTransform), typeof(Image), typeof(Button), typeof(LayoutElement));
         go.transform.SetParent(parent, false);
         go.GetComponent<LayoutElement>().preferredWidth = width;
-        var img = go.GetComponent<Image>();
-        img.color = new Color(0.20f, 0.23f, 0.29f, 1f);
-        go.GetComponent<Button>().onClick.AddListener(onClick);
+        go.GetComponent<Image>().color = new Color(0.20f, 0.23f, 0.29f, 1f);
 
         var t = new GameObject("Label", typeof(RectTransform), typeof(TextMeshProUGUI));
         t.transform.SetParent(go.transform, false);
@@ -363,7 +457,7 @@ public class MajorCaseHUD : MonoBehaviour
         tmp.alignment = TextAlignmentOptions.Center;
         tmp.color = Color.white;
         tmp.raycastTarget = false;
-        return img;
+        return go.GetComponent<Button>();
     }
 
     // ── Phân tích payload ───────────────────────────────────────────────
@@ -435,8 +529,30 @@ public class MajorCaseHUD : MonoBehaviour
         sb.Append("<color=#9A9A9A>").Append(locationsLabel).Append(' ').Append(v.locations.Count)
           .Append("  ·  ").Append(peopleLabel).Append(' ').Append(people)
           .Append("  ·  ").Append(evidenceLabel).Append(' ').Append(ev).Append("</color>\n");
-        sb.Append("<color=#7FB0E0>[").Append(toggleKey).Append("] ").Append(_boardOpen ? "Close case board" : "Case board").Append("</color>");
-        return sb.ToString();
+        if (showKeyHint) sb.Append("<color=#7FB0E0>[").Append(toggleKey).Append("] ").Append(_boardOpen ? "Close case board" : "Case board").Append("</color>");
+        return sb.ToString().TrimEnd('\n');
+    }
+
+    /// <summary>Một dòng cho danh sách vụ án chung (MinorCaseHUD).</summary>
+    private string ComposeSummary(CaseView v)
+    {
+        string status;
+        if (v.phase == 2) status = "<color=#8AE59A>ringleader arrested</color>";
+        else if (v.mode == 0) status = v.phase == 1 ? "<color=#FF8A7A>make the arrest!</color>" : "build the case";
+        else status = "arrested " + v.arrested;
+
+        string time = "";
+        if (v.minutes >= 0)
+            time = "  <color=#" + (v.minutes <= urgentMinutes ? "FF5A4D" : "D0D0D0") + ">[" + FormatTime(v.minutes) + "]</color>";
+
+        return summaryFormat
+            .Replace("{title}", "<color=#" + v.hex + ">" + Esc(v.title) + "</color>")
+            .Replace("{status}", status)
+            .Replace("{time}", time)
+            .Replace("{key}", toggleKey.ToString())
+            .Replace("{people}", (v.contacts.Count + v.suspects.Count).ToString())
+            .Replace("{evidence}", Mathf.Max(v.evidence.Count, v.evidenceCount).ToString())
+            .Replace("{locations}", v.locations.Count.ToString());
     }
 
     private void ComposeLocations(StringBuilder sb, CaseView v)
