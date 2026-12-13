@@ -150,9 +150,9 @@ MonoBehaviour:
     amount: 1
     npcZone: -1
     minorCase:
-      subType: 2
+      subType: 6
       caseName: 
-      announcement: There is a brawl happening
+      announcement: 
       mapMarker: 1
       timeLimitHours: 0
       rewardReputation: 10
@@ -178,6 +178,6 @@ MonoBehaviour:
       robbedReputationPenalty: 5
       cluesNeeded: 2
       clueGroundAmount: 2
-      clueItems: {fileID: 0}
+      clueItems: {fileID: 11400000, guid: 43a9f7da2052b624cbc3be7206087b78, type: 2}
       clueWitnesses: 1
       clueBuilding: 0
