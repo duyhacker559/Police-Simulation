@@ -14,22 +14,27 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   id: E005
   dataVersion: 1
-  displayTitle: Financial Records from Safe
+  displayTitle: Financial Ledgers from Safe
   designerNotes: 
-  evidenceTitle: Financial Records from Safe
+  evidenceTitle: Financial Ledgers from Safe
   evidenceType: 2
-  publicDescription: Bundle of financial ledgers seized from the boss's private safe.
+  publicDescription: Bundle of financial ledgers seized from the boss's office safe
+    proving money laundering.
   image: {fileID: 0}
   mediaAsset: {fileID: 0}
-  usesPlaceholderMedia: 1
-  sourceLocationId: LOC_SAFE_ROOM
+  usesPlaceholderMedia: 0
+  sourceLocationId: safe
   keywords:
   - documents
   - safe
+  - ledgers
   - money laundering
+  - so sach
+  - ket sat
+  - rua tien
   relatedFacts:
   - {fileID: 11400000, guid: 63c9e101c4435bd4dacaad7f96d47b59, type: 2}
   analysisStages: []
   leverage: []
-  internalMetadataNotes: "Ho\xE0n th\xE0nh nh\xE1nh \u0111i\u1EC1u tra t\xE0i ch\xEDnh
-    / r\u1EEDa ti\u1EC1n."
+  internalMetadataNotes: Collected automatically when WorldObject node 'safe' is
+    inspected in MajorCaseSystem.

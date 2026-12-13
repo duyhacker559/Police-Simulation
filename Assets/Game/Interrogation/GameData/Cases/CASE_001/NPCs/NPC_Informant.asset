@@ -21,10 +21,10 @@ MonoBehaviour:
   portrait: {fileID: 0}
   personalityDescription: Greedy, opportunistic, actively offers to sell intel for
     cash.
-  background: Buys from the dealer and knows his identity, though he doesn't know
-    the warehouse location.
+  background: Buys from the dealer and knows where the dealer operates, though he
+    doesn't know the warehouse location.
   motivation: Make quick cash by selling tips.
-  speechStyle: Casual, transactional, always naming a price.
+  speechStyle: Casual, street-smart, transactional when negotiating a deal.
   selfPronoun: I
   playerPronoun: detective
   maxResponseSentences: 3
@@ -53,8 +53,8 @@ MonoBehaviour:
     - disclosureId: INF_F001_HINT
       level: 1
       useCanonicalContent: 0
-      content: I know the guy pushing around here, but a little cash helps jog my
-        memory.
+      content: I know the dealer pushing around here, but a little cash helps jog
+        my memory.
       searchAliases: []
       conditions:
         anyOf:

@@ -18,12 +18,16 @@ MonoBehaviour:
   designerNotes: 
   factTitle: Boss Has a Private Safe
   category: 4
-  content: The boss keeps a private safe inside his office.
+  content: The boss keeps a private safe inside his office (Mall:Office 1:Computer)
+    with sensitive records.
   keywords:
   - safe
   - lockbox
   - office
   - documents
+  - ket sat
+  - van phong
+  - tai lieu
   searchAliases: []
   importance: 0.9
   indexable: 1

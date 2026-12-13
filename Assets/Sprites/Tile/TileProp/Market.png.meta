@@ -397,6 +397,32 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Android
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: iOS
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
@@ -2547,7 +2573,104 @@ TextureImporter:
     secondaryTextures: []
     spriteCustomMetadata:
       entries: []
-    nameFileIdTable: {}
+    nameFileIdTable:
+      Market_0: -6886366809225412869
+      Market_1: 4982591525300872027
+      Market_10: -3260169805844205305
+      Market_11: -3113477820592987161
+      Market_12: 7286517594233586420
+      Market_13: -6669857715928277536
+      Market_14: -6978557979362460719
+      Market_15: -6343032700938932488
+      Market_16: 3310663932709668366
+      Market_17: -5384750815063841490
+      Market_18: -7288896460856354138
+      Market_19: 4021516802462456555
+      Market_2: 4704079037854835471
+      Market_20: 2124481966761070563
+      Market_21: -2196884953813409551
+      Market_22: -6570588319037094378
+      Market_23: -563619637901937486
+      Market_24: -8029920243746680202
+      Market_25: -5765207436140621714
+      Market_26: -6554864892772384969
+      Market_27: -7871171869447753219
+      Market_28: -2700913090127798047
+      Market_29: -2348567418141783287
+      Market_3: -2468424674592623514
+      Market_30: 6953730123767896631
+      Market_31: 2511131537161432954
+      Market_32: 8513010178102906391
+      Market_33: -8090206564238875920
+      Market_34: -5241997554290000880
+      Market_35: 5737112693977230762
+      Market_36: 8420563990896669653
+      Market_37: 2349340107027354343
+      Market_38: 2660552299930442895
+      Market_39: 8656727492348915047
+      Market_4: -2417057643160591967
+      Market_40: 5518090862811351573
+      Market_41: 221336208576215052
+      Market_42: -8445364571396232248
+      Market_43: 1694766843142100873
+      Market_44: -8544505492570247261
+      Market_45: 5520209799102415385
+      Market_46: 6255736060671240782
+      Market_47: 8416836162301187909
+      Market_48: -3256817439615472749
+      Market_49: -573344456767457050
+      Market_5: -7777007102333899181
+      Market_50: -3636333864607323005
+      Market_51: -2929740369486678702
+      Market_52: -2864697196261330304
+      Market_53: 6640608347327425968
+      Market_54: -8450730439823028257
+      Market_55: 2318113374342022936
+      Market_56: 1726305936821109029
+      Market_57: -2819022621625490282
+      Market_58: -759517197693294575
+      Market_59: -7284860876911908709
+      Market_6: -5496705720655424501
+      Market_60: -2001420396157921631
+      Market_61: -688781390565705792
+      Market_62: -1215740560206792293
+      Market_63: -389001636129900531
+      Market_64: -7809996954190445601
+      Market_65: -8455719404964808289
+      Market_66: 7990426528994314590
+      Market_67: -544138432253933584
+      Market_68: -5404980188595842351
+      Market_69: -4642231585274194601
+      Market_7: -1297393341998518806
+      Market_70: -1657811818584576192
+      Market_71: 8856678564874847734
+      Market_72: -1652396736137310086
+      Market_73: -4142771089554036136
+      Market_74: -5393552059065347946
+      Market_75: 7759000343337439801
+      Market_76: -2229098547594371749
+      Market_77: 73596528009882847
+      Market_78: -5994671515243724725
+      Market_79: -8958034838255608738
+      Market_8: -6432481800577028006
+      Market_80: 7709584759833419109
+      Market_81: -3579821712280099381
+      Market_82: -7828682758837766138
+      Market_83: 7729400477592004873
+      Market_84: 7615318245376854733
+      Market_85: -3160854529455294767
+      Market_86: -8968873183246644345
+      Market_87: 6198551943647731710
+      Market_88: -4655954231645745976
+      Market_89: 3081983882486906346
+      Market_9: 5643729605956156037
+      Market_90: 4441356006454990188
+      Market_91: 367204023833798164
+      Market_92: -2988758246490734820
+      Market_93: -7265361241997098773
+      Market_94: 3814244644449369452
+      Market_95: 6231144307580114925
+      Market_96: -2934334746956255941
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

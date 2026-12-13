@@ -26,8 +26,11 @@ MonoBehaviour:
   - cooperate
   - warehouse
   - deal
+  - giam an
+  - khoan hong
+  - hop tac
   offerDescription: Offer sentence reduction if the Dealer reveals the warehouse
-    location after confronting him with E001.
+    location.
   initialPrice: 0
   minimumPrice: 0
   maximumPrice: 0
@@ -35,11 +38,11 @@ MonoBehaviour:
   triggerConditions:
     anyOf:
     - allOf:
-      - type: 6
+      - type: 0
         negate: 0
         threshold: 0
-        evidence: {fileID: 11400000, guid: b2d6da86fa509b247835af8fd111279e, type: 2}
-        targetNPC: {fileID: 11400000, guid: 7b4238466da93964ca4995e4484ab94d, type: 2}
+        evidence: {fileID: 0}
+        targetNPC: {fileID: 0}
         requiredStageId: 
         deal: {fileID: 0}
         fact: {fileID: 0}
@@ -51,11 +54,11 @@ MonoBehaviour:
   acceptanceConditions:
     anyOf:
     - allOf:
-      - type: 6
+      - type: 0
         negate: 0
         threshold: 0
-        evidence: {fileID: 11400000, guid: b2d6da86fa509b247835af8fd111279e, type: 2}
-        targetNPC: {fileID: 11400000, guid: 7b4238466da93964ca4995e4484ab94d, type: 2}
+        evidence: {fileID: 0}
+        targetNPC: {fileID: 0}
         requiredStageId: 
         deal: {fileID: 0}
         fact: {fileID: 0}
@@ -67,11 +70,11 @@ MonoBehaviour:
   fulfillmentConditions:
     anyOf:
     - allOf:
-      - type: 6
+      - type: 0
         negate: 0
         threshold: 0
-        evidence: {fileID: 11400000, guid: b2d6da86fa509b247835af8fd111279e, type: 2}
-        targetNPC: {fileID: 11400000, guid: 7b4238466da93964ca4995e4484ab94d, type: 2}
+        evidence: {fileID: 0}
+        targetNPC: {fileID: 0}
         requiredStageId: 
         deal: {fileID: 0}
         fact: {fileID: 0}
@@ -82,12 +85,13 @@ MonoBehaviour:
         requiredInteractionId: 
   authorizedFacts:
   - {fileID: 11400000, guid: 612f7f112b9fe5247bc3bb74f5c34a20, type: 2}
+  - {fileID: 11400000, guid: eff803b506b3c4a4990ef94e2e938935, type: 2}
   rewards:
-  - effectType: 1
-    targetAsset: {fileID: 0}
-    targetId: LOC_WAREHOUSE
+  - effectType: 5
+    targetAsset: {fileID: 11400000, guid: 612f7f112b9fe5247bc3bb74f5c34a20, type: 2}
+    targetId: 
     intAmount: 0
-    description: Unlock LOC_WAREHOUSE.
+    description: Authorize disclosure of warehouse location.
   brokenPromiseConsequences:
     fearDelta: 10
     trustDelta: -30

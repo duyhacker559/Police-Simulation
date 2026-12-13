@@ -48,7 +48,7 @@ namespace PoliceInterrogation
         private readonly InMemoryVectorStore _memoryVectorStore;
         private readonly IEmbeddingProvider _embeddingProvider;
 
-        private bool _isBusy;
+        private readonly HashSet<string> _busyNpcIds = new HashSet<string>(StringComparer.Ordinal);
 
         public CaseDefinitionSO CaseDefinition => _caseDefinition;
         public CaseDataRepository Repository => _repository;
@@ -56,7 +56,8 @@ namespace PoliceInterrogation
         public Dictionary<string, InterrogationSessionState> Sessions { get; } = new Dictionary<string, InterrogationSessionState>();
         public List<MemoryRecord> RuntimeMemories { get; } = new List<MemoryRecord>();
         public List<TestimonyRecord> RuntimeTestimonies { get; } = new List<TestimonyRecord>();
-        public bool IsBusy => _isBusy;
+        public bool IsBusy => _busyNpcIds.Count > 0;
+        public bool IsNpcBusy(string npcId) => !string.IsNullOrWhiteSpace(npcId) && _busyNpcIds.Contains(npcId.Trim());
 
         public InterrogationTurnCoordinator(
             CaseDefinitionSO caseDefinition,
@@ -114,11 +115,15 @@ namespace PoliceInterrogation
             string playerMessage,
             string activeEvidenceId = null,
             int? proposedDealPrice = null,
-            CancellationToken cancellationToken = default)
+            CancellationToken cancellationToken = default,
+            bool isNodeLocked = false,
+            string lockedCoverLine = null,
+            bool runLegacyProgression = true,
+            string verifiedLeadFact = null)
         {
-            if (_isBusy)
+            if (IsNpcBusy(npcId))
             {
-                throw new InvalidOperationException("Another interrogation turn is already in progress.");
+                throw new InvalidOperationException($"Another interrogation turn is already in progress for '{npcId}'.");
             }
 
             NPCProfileSO profile = _repository.GetNPC(npcId);
@@ -127,8 +132,11 @@ namespace PoliceInterrogation
                 throw new ArgumentException($"Unknown NPC '{npcId}' in case '{_caseDefinition.Id}'.", nameof(npcId));
             }
 
-            _isBusy = true;
-            string preTurnSnapshot = _snapshotSerializer.SerializeToJson(CaseState, RuntimeMemories, RuntimeTestimonies);
+            string lockKey = npcId.Trim();
+            _busyNpcIds.Add(lockKey);
+            string preTurnSnapshot = _busyNpcIds.Count == 1
+                ? _snapshotSerializer.SerializeToJson(CaseState, RuntimeMemories, RuntimeTestimonies)
+                : null;
 
             try
             {
@@ -137,7 +145,7 @@ namespace PoliceInterrogation
                 PromoteEligibleEvidenceStages(npcState, session);
 
                 // Step 1: Call 1 Intent Analyzer
-                var preContext = new RuleContext(CaseState, npcState, session);
+                var preContext = new RuleContext(CaseState, npcState, session, isNodeLocked: isNodeLocked, lockedCoverLine: lockedCoverLine, verifiedLeadFact: verifiedLeadFact);
                 var intentRequest = new IntentRequest
                 {
                     caseId = CaseState.CaseId,
@@ -145,7 +153,7 @@ namespace PoliceInterrogation
                     playerMessage = playerMessage ?? string.Empty,
                     availableKeywords = CollectKnownKeywords(profile),
                     activeEvidenceId = activeEvidenceId,
-                    availableDeals = BuildDealHints(profile, preContext),
+                    availableDeals = isNodeLocked ? new List<IntentDealHint>() : BuildDealHints(profile, preContext),
                     recentTurns = new List<SessionTurnSummary>(session.RecentTurns)
                 };
 
@@ -182,15 +190,17 @@ namespace PoliceInterrogation
                 float appliedFearDelta = 0f;
                 float appliedTrustDelta = 0f;
 
-                // Step 3: Deterministic Negotiation (defer Money deduction until popup confirmation)
-                var ruleContext = new RuleContext(CaseState, npcState, session);
-                NegotiationTurnResult negotiationResult = EvaluateNegotiation(
-                    profile,
-                    npcState,
-                    ruleContext,
-                    intentResult,
-                    playerMessage,
-                    effectiveProposedPrice);
+                // Step 3: Deterministic Negotiation (disabled while MajorCase node is Locked)
+                var ruleContext = new RuleContext(CaseState, npcState, session, isNodeLocked: isNodeLocked, lockedCoverLine: lockedCoverLine, verifiedLeadFact: verifiedLeadFact);
+                NegotiationTurnResult negotiationResult = isNodeLocked
+                    ? null
+                    : EvaluateNegotiation(
+                        profile,
+                        npcState,
+                        ruleContext,
+                        intentResult,
+                        playerMessage,
+                        effectiveProposedPrice);
 
                 // Step 4: Hybrid RAG + DisclosureEngine
                 string[] enrichedHints = BuildRagKeywordHints(
@@ -248,7 +258,9 @@ namespace PoliceInterrogation
 
                 CommitDisclosedClaims(authorizedContext, npcState);
                 PromoteEligibleEvidenceStages(npcState, session);
-                ProgressionUpdateResult progressionResult = _progressionEvaluator.Evaluate(_caseDefinition, CaseState, npcState);
+                ProgressionUpdateResult progressionResult = runLegacyProgression
+                    ? _progressionEvaluator.Evaluate(_caseDefinition, CaseState, npcState)
+                    : null;
 
                 session.RecentTurns.Add(new SessionTurnSummary
                 {
@@ -288,7 +300,9 @@ namespace PoliceInterrogation
             }
             catch (Exception)
             {
-                if (_snapshotSerializer.TryDeserializeFromJson(
+                if (!string.IsNullOrEmpty(preTurnSnapshot) &&
+                    _busyNpcIds.Count == 1 &&
+                    _snapshotSerializer.TryDeserializeFromJson(
                         preTurnSnapshot,
                         out CaseState restoredCase,
                         out _,
@@ -300,7 +314,7 @@ namespace PoliceInterrogation
             }
             finally
             {
-                _isBusy = false;
+                _busyNpcIds.Remove(lockKey);
             }
         }
 
@@ -423,11 +437,13 @@ namespace PoliceInterrogation
         public async Task<InterrogationTurnResult> AcceptPendingDealAsync(
             string npcId,
             string dealId,
-            CancellationToken cancellationToken = default)
+            CancellationToken cancellationToken = default,
+            bool runLegacyProgression = true,
+            string verifiedLeadFact = null)
         {
-            if (_isBusy)
+            if (IsNpcBusy(npcId))
             {
-                throw new InvalidOperationException("Another interrogation turn is already in progress.");
+                throw new InvalidOperationException($"Another interrogation turn is already in progress for '{npcId}'.");
             }
 
             NPCProfileSO profile = _repository.GetNPC(npcId);
@@ -442,8 +458,11 @@ namespace PoliceInterrogation
                 throw new ArgumentException($"Unknown deal '{dealId}'.", nameof(dealId));
             }
 
-            _isBusy = true;
-            string preTurnSnapshot = _snapshotSerializer.SerializeToJson(CaseState, RuntimeMemories, RuntimeTestimonies);
+            string lockKey = npcId.Trim();
+            _busyNpcIds.Add(lockKey);
+            string preTurnSnapshot = _busyNpcIds.Count == 1
+                ? _snapshotSerializer.SerializeToJson(CaseState, RuntimeMemories, RuntimeTestimonies)
+                : null;
 
             try
             {
@@ -451,7 +470,7 @@ namespace PoliceInterrogation
                 NPCState npcState = CaseState.GetOrCreateNPCState(profile);
                 PromoteEligibleEvidenceStages(npcState, session);
 
-                var ruleContext = new RuleContext(CaseState, npcState, session);
+                var ruleContext = new RuleContext(CaseState, npcState, session, verifiedLeadFact: verifiedLeadFact);
                 float prevTrust = npcState.Trust;
                 NegotiationTurnResult negotiationResult = _negotiationEngine.ConfirmAndFulfillMoneyDeal(
                     deal,
@@ -522,7 +541,9 @@ namespace PoliceInterrogation
 
                 CommitDisclosedClaims(authorizedContext, npcState);
                 PromoteEligibleEvidenceStages(npcState, session);
-                ProgressionUpdateResult progressionResult = _progressionEvaluator.Evaluate(_caseDefinition, CaseState, npcState);
+                ProgressionUpdateResult progressionResult = runLegacyProgression
+                    ? _progressionEvaluator.Evaluate(_caseDefinition, CaseState, npcState)
+                    : null;
 
                 session.RecentTurns.Add(new SessionTurnSummary
                 {
@@ -562,7 +583,9 @@ namespace PoliceInterrogation
             }
             catch (Exception)
             {
-                if (_snapshotSerializer.TryDeserializeFromJson(
+                if (!string.IsNullOrEmpty(preTurnSnapshot) &&
+                    _busyNpcIds.Count == 1 &&
+                    _snapshotSerializer.TryDeserializeFromJson(
                         preTurnSnapshot,
                         out CaseState restoredCase,
                         out _,
@@ -574,7 +597,7 @@ namespace PoliceInterrogation
             }
             finally
             {
-                _isBusy = false;
+                _busyNpcIds.Remove(lockKey);
             }
         }
 

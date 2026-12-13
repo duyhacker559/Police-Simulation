@@ -53,8 +53,8 @@ MonoBehaviour:
     - disclosureId: ACC_F007_HINT
       level: 1
       useCanonicalContent: 0
-      content: The boss has a private place in his office where he hides sensitive
-        records.
+      content: The boss hides sensitive records in his office, but I won't risk my
+        family unless you guarantee witness protection.
       searchAliases: []
       conditions:
         anyOf:
@@ -164,28 +164,6 @@ MonoBehaviour:
     certainty: 1
     personalBelief: 
     disclosures:
-    - disclosureId: ACC_F009_PARTIAL
-      level: 2
-      useCanonicalContent: 0
-      content: I don't know the password, I only heard someone very close in his
-        family holds it.
-      searchAliases: []
-      conditions:
-        anyOf:
-        - allOf:
-          - type: 8
-            negate: 0
-            threshold: 0
-            evidence: {fileID: 0}
-            targetNPC: {fileID: 0}
-            requiredStageId: 
-            deal: {fileID: 11400000, guid: 145065117b1f4254894541f55bde1440, type: 2}
-            fact: {fileID: 0}
-            minimumDisclosureLevel: 1
-            requiredAbilityId: 
-            requiredObjectiveId: 
-            requiredLocationId: 
-            requiredInteractionId: 
     - disclosureId: ACC_F009_FULL
       level: 3
       useCanonicalContent: 1
@@ -194,19 +172,6 @@ MonoBehaviour:
       conditions:
         anyOf:
         - allOf:
-          - type: 10
-            negate: 0
-            threshold: 0
-            evidence: {fileID: 0}
-            targetNPC: {fileID: 0}
-            requiredStageId: 
-            deal: {fileID: 0}
-            fact: {fileID: 11400000, guid: dc300f35bd342984fb53bb04aa55f749, type: 2}
-            minimumDisclosureLevel: 1
-            requiredAbilityId: 
-            requiredObjectiveId: 
-            requiredLocationId: 
-            requiredInteractionId: 
           - type: 8
             negate: 0
             threshold: 0
@@ -239,19 +204,6 @@ MonoBehaviour:
       conditions:
         anyOf:
         - allOf:
-          - type: 10
-            negate: 0
-            threshold: 0
-            evidence: {fileID: 0}
-            targetNPC: {fileID: 0}
-            requiredStageId: 
-            deal: {fileID: 0}
-            fact: {fileID: 11400000, guid: dc300f35bd342984fb53bb04aa55f749, type: 2}
-            minimumDisclosureLevel: 1
-            requiredAbilityId: 
-            requiredObjectiveId: 
-            requiredLocationId: 
-            requiredInteractionId: 
           - type: 8
             negate: 0
             threshold: 0

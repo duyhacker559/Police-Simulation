@@ -26,7 +26,9 @@ MonoBehaviour:
   - cash
   - pay
   - cctv
-  offerDescription: Pay the warehouse guard to unlock warehouse CCTV access.
+  - tien
+  - tra tien
+  offerDescription: Pay the warehouse guard for what the security cameras caught.
   initialPrice: 300
   minimumPrice: 200
   maximumPrice: 400
@@ -50,9 +52,9 @@ MonoBehaviour:
   acceptanceConditions:
     anyOf:
     - allOf:
-      - type: 11
+      - type: 0
         negate: 0
-        threshold: 300
+        threshold: 0
         evidence: {fileID: 0}
         targetNPC: {fileID: 0}
         requiredStageId: 
@@ -66,9 +68,9 @@ MonoBehaviour:
   fulfillmentConditions:
     anyOf:
     - allOf:
-      - type: 11
+      - type: 0
         negate: 0
-        threshold: 300
+        threshold: 0
         evidence: {fileID: 0}
         targetNPC: {fileID: 0}
         requiredStageId: 
@@ -83,11 +85,11 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 1c31e06a5b1f9c94682a187ed5d9e54c, type: 2}
   - {fileID: 11400000, guid: b6f144f930dc33c479c886956b42671a, type: 2}
   rewards:
-  - effectType: 2
-    targetAsset: {fileID: 0}
-    targetId: INT_WAREHOUSE_CAMERA
+  - effectType: 5
+    targetAsset: {fileID: 11400000, guid: b6f144f930dc33c479c886956b42671a, type: 2}
+    targetId: 
     intAmount: 0
-    description: Unlock warehouse CCTV extraction interaction.
+    description: Authorize disclosure of warehouse CCTV testimony.
   brokenPromiseConsequences:
     fearDelta: 10
     trustDelta: -30

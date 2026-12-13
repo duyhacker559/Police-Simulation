@@ -25,8 +25,11 @@ MonoBehaviour:
   - affair
   - cooperate
   - deal
-  offerDescription: Offer a cooperation agreement after presenting identified E004
-    to obtain the final transaction details.
+  - hop tac
+  - thoa thuan
+  - giao dich
+  offerDescription: Offer a cooperation agreement in exchange for tonight's transaction
+    details.
   initialPrice: 0
   minimumPrice: 0
   maximumPrice: 0
@@ -34,24 +37,11 @@ MonoBehaviour:
   triggerConditions:
     anyOf:
     - allOf:
-      - type: 7
+      - type: 0
         negate: 0
         threshold: 0
-        evidence: {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
+        evidence: {fileID: 0}
         targetNPC: {fileID: 0}
-        requiredStageId: STAGE_IDENTIFIED
-        deal: {fileID: 0}
-        fact: {fileID: 0}
-        minimumDisclosureLevel: 1
-        requiredAbilityId: 
-        requiredObjectiveId: 
-        requiredLocationId: 
-        requiredInteractionId: 
-      - type: 6
-        negate: 0
-        threshold: 0
-        evidence: {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
-        targetNPC: {fileID: 11400000, guid: 3f26865960a80814297bf84938708ffa, type: 2}
         requiredStageId: 
         deal: {fileID: 0}
         fact: {fileID: 0}
@@ -63,24 +53,11 @@ MonoBehaviour:
   acceptanceConditions:
     anyOf:
     - allOf:
-      - type: 7
+      - type: 0
         negate: 0
         threshold: 0
-        evidence: {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
+        evidence: {fileID: 0}
         targetNPC: {fileID: 0}
-        requiredStageId: STAGE_IDENTIFIED
-        deal: {fileID: 0}
-        fact: {fileID: 0}
-        minimumDisclosureLevel: 1
-        requiredAbilityId: 
-        requiredObjectiveId: 
-        requiredLocationId: 
-        requiredInteractionId: 
-      - type: 6
-        negate: 0
-        threshold: 0
-        evidence: {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
-        targetNPC: {fileID: 11400000, guid: 3f26865960a80814297bf84938708ffa, type: 2}
         requiredStageId: 
         deal: {fileID: 0}
         fact: {fileID: 0}
@@ -92,24 +69,11 @@ MonoBehaviour:
   fulfillmentConditions:
     anyOf:
     - allOf:
-      - type: 7
+      - type: 0
         negate: 0
         threshold: 0
-        evidence: {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
+        evidence: {fileID: 0}
         targetNPC: {fileID: 0}
-        requiredStageId: STAGE_IDENTIFIED
-        deal: {fileID: 0}
-        fact: {fileID: 0}
-        minimumDisclosureLevel: 1
-        requiredAbilityId: 
-        requiredObjectiveId: 
-        requiredLocationId: 
-        requiredInteractionId: 
-      - type: 6
-        negate: 0
-        threshold: 0
-        evidence: {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
-        targetNPC: {fileID: 11400000, guid: 3f26865960a80814297bf84938708ffa, type: 2}
         requiredStageId: 
         deal: {fileID: 0}
         fact: {fileID: 0}
@@ -126,8 +90,7 @@ MonoBehaviour:
     targetAsset: {fileID: 11400000, guid: 7f9aba2951567b94ba86b8ba1942319d, type: 2}
     targetId: 
     intAmount: 0
-    description: Allow the Bodyguard to disclose the final transaction location and
-      boss attendance.
+    description: Allow the Bodyguard to disclose tonight's transaction details.
   brokenPromiseConsequences:
     fearDelta: 10
     trustDelta: -30

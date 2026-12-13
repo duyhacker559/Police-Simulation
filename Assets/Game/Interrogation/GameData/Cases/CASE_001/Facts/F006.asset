@@ -18,18 +18,22 @@ MonoBehaviour:
   designerNotes: 
   factTitle: Company Office Address
   category: 1
-  content: The ring's shell company operates out of the office address reported by
-    the dealer.
+  content: The syndicate's shell company operates out of the mall office (Mall:Office
+    1:Computer).
   keywords:
   - office
   - company
   - headquarters
+  - mall
+  - van phong
+  - cong ty
+  - tru so
   searchAliases: []
   importance: 0.85
   indexable: 1
   structuredValue:
     valueType: 3
     key: office_location_address
-    exactValue: 
+    exactValue: Mall:Office 1:Computer
     requiredForCompletion: 1
-    isConfigured: 0
+    isConfigured: 1

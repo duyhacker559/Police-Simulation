@@ -24,13 +24,15 @@ namespace PoliceInterrogation
 
             if (rawResponse == null || string.IsNullOrWhiteSpace(rawResponse.npcReply))
             {
+                UnityEngine.Debug.LogWarning($"[ResponseGuard] Empty npcReply from LLM; using fallback. Raw: {rawResponse?.rawModelOutput}");
                 return BuildFallback(fallback, rawResponse?.rawModelOutput);
             }
 
             string reply = rawResponse.npcReply.Trim();
 
-            if (ContainsUndisclosedSecret(reply, context, repository, caseState))
+            if (ContainsUndisclosedSecret(reply, context, repository, caseState, out string leakedFactId))
             {
+                UnityEngine.Debug.LogWarning($"[ResponseGuard] Blocked undisclosed secret '{leakedFactId}' in reply; using fallback.");
                 return BuildFallback(fallback, rawResponse.rawModelOutput);
             }
 
@@ -59,8 +61,10 @@ namespace PoliceInterrogation
             string reply,
             ActorContext context,
             CaseDataRepository repository,
-            CaseState caseState)
+            CaseState caseState,
+            out string leakedFactId)
         {
+            leakedFactId = string.Empty;
             if (repository?.AllFacts == null)
             {
                 return false;
@@ -95,6 +99,7 @@ namespace PoliceInterrogation
                 {
                     if (reply.IndexOf(exactValue.Trim(), StringComparison.OrdinalIgnoreCase) >= 0)
                     {
+                        leakedFactId = fact.Id;
                         return true;
                     }
                 }
@@ -142,22 +147,58 @@ namespace PoliceInterrogation
 
             int sentenceCount = 0;
             var sb = new StringBuilder(text.Length);
-            for (int i = 0; i < text.Length; i++)
+            int i = 0;
+            while (i < text.Length)
             {
                 char ch = text[i];
                 sb.Append(ch);
 
                 if (ch == '.' || ch == '!' || ch == '?' || ch == '…')
                 {
-                    sentenceCount++;
-                    if (sentenceCount >= maxSentences)
+                    // Consume any consecutive punctuation run (e.g. "...", "?!", "!!") as one unit.
+                    int runStart = i;
+                    while (i + 1 < text.Length &&
+                           (text[i + 1] == '.' || text[i + 1] == '!' || text[i + 1] == '?' || text[i + 1] == '…'))
                     {
-                        break;
+                        i++;
+                        sb.Append(text[i]);
+                    }
+
+                    int runLength = i - runStart + 1;
+                    bool isEllipsis = ch == '…' || (ch == '.' && runLength >= 2);
+                    bool isDecimal = ch == '.' && runLength == 1 &&
+                                     runStart > 0 && char.IsDigit(text[runStart - 1]) &&
+                                     i + 1 < text.Length && char.IsDigit(text[i + 1]);
+                    bool isAbbreviation = ch == '.' && runLength == 1 && IsCommonAbbreviation(text, runStart);
+                    bool followedBySpaceOrEnd = i + 1 >= text.Length || char.IsWhiteSpace(text[i + 1]);
+
+                    if (!isEllipsis && !isDecimal && !isAbbreviation && followedBySpaceOrEnd)
+                    {
+                        sentenceCount++;
+                        if (sentenceCount >= maxSentences)
+                        {
+                            break;
+                        }
                     }
                 }
+
+                i++;
             }
 
             return sb.ToString().Trim();
+        }
+
+        private static bool IsCommonAbbreviation(string text, int dotIndex)
+        {
+            if (dotIndex <= 0) return false;
+            int start = dotIndex - 1;
+            while (start > 0 && char.IsLetter(text[start - 1])) start--;
+            string word = text.Substring(start, dotIndex - start);
+            return string.Equals(word, "Mr", StringComparison.OrdinalIgnoreCase) ||
+                   string.Equals(word, "Mrs", StringComparison.OrdinalIgnoreCase) ||
+                   string.Equals(word, "Ms", StringComparison.OrdinalIgnoreCase) ||
+                   string.Equals(word, "Dr", StringComparison.OrdinalIgnoreCase) ||
+                   string.Equals(word, "St", StringComparison.OrdinalIgnoreCase);
         }
 
         private static ActorResponse BuildFallback(string fallback, string rawOutput)

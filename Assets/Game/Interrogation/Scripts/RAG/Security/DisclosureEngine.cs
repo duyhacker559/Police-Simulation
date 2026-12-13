@@ -58,6 +58,8 @@ namespace PoliceInterrogation
             int maxMemoryDocs = Math.Max(0, _settings.maxMemoryDocuments);
 
             var bestClaimByFactId = new Dictionary<string, AllowedClaim>(StringComparer.Ordinal);
+            var isCoreFactByFactId = new Dictionary<string, bool>(StringComparer.Ordinal);
+            var isUnlockedCoreByFactId = new Dictionary<string, bool>(StringComparer.Ordinal);
             var orderedClaimKeys = new List<string>();
             var extraObservationClaims = new List<AllowedClaim>();
             var seenCoverStories = new HashSet<string>(StringComparer.Ordinal);
@@ -79,7 +81,7 @@ namespace PoliceInterrogation
                 switch (doc.documentType)
                 {
                     case RAGDocumentType.CaseKnowledge:
-                        EvaluateCaseKnowledge(doc, npc, expectedCaseId, context, bestClaimByFactId, orderedClaimKeys, result.deniedDocumentIds);
+                        EvaluateCaseKnowledge(doc, npc, expectedCaseId, context, bestClaimByFactId, isCoreFactByFactId, isUnlockedCoreByFactId, orderedClaimKeys, result.deniedDocumentIds);
                         break;
 
                     case RAGDocumentType.CoverStory:
@@ -102,10 +104,44 @@ namespace PoliceInterrogation
                 }
             }
 
+            // Detect whether a gated/unlocked core fact (importance >= 0.5, non-Always) reached Full level this turn.
+            bool hasUnlockedCoreFull = false;
+            for (int i = 0; i < orderedClaimKeys.Count; i++)
+            {
+                string key = orderedClaimKeys[i];
+                if (bestClaimByFactId.TryGetValue(key, out AllowedClaim claim) &&
+                    claim.disclosureLevel == DisclosureLevel.Full &&
+                    isUnlockedCoreByFactId.TryGetValue(key, out bool isUnlockedCore) && isUnlockedCore)
+                {
+                    hasUnlockedCoreFull = true;
+                    break;
+                }
+            }
+
+            // When a gated core fact is disclosed at Full level, inject verified runtime map locations first
+            // and drop unrelated low-importance ambient facts so the LLM never mixes small-talk into the lead.
+            if (hasUnlockedCoreFull && !context.IsNodeLocked && !string.IsNullOrWhiteSpace(context.VerifiedLeadFact))
+            {
+                result.allowedClaims.Add(new AllowedClaim
+                {
+                    claimId = "MAJOR_RUNTIME_LEAD",
+                    factId = string.Empty,
+                    disclosureLevel = DisclosureLevel.Full,
+                    truthStatus = TruthStatus.Canonical,
+                    content = context.VerifiedLeadFact.Trim()
+                });
+            }
+
             // Assemble deduplicated claims respecting maxCaseDocuments budget.
             for (int i = 0; i < orderedClaimKeys.Count && result.allowedClaims.Count < maxCaseDocs; i++)
             {
-                if (bestClaimByFactId.TryGetValue(orderedClaimKeys[i], out AllowedClaim claim))
+                string key = orderedClaimKeys[i];
+                if (hasUnlockedCoreFull && (!isCoreFactByFactId.TryGetValue(key, out bool isCore) || !isCore))
+                {
+                    continue;
+                }
+
+                if (bestClaimByFactId.TryGetValue(key, out AllowedClaim claim))
                 {
                     result.allowedClaims.Add(claim);
                 }
@@ -114,6 +150,13 @@ namespace PoliceInterrogation
             for (int i = 0; i < extraObservationClaims.Count && result.allowedClaims.Count < maxCaseDocs; i++)
             {
                 result.allowedClaims.Add(extraObservationClaims[i]);
+            }
+
+            if (context.IsNodeLocked &&
+                result.authorizedCoverStories.Count == 0 &&
+                !string.IsNullOrWhiteSpace(context.LockedCoverLine))
+            {
+                result.authorizedCoverStories.Add(context.LockedCoverLine.Trim());
             }
 
             return result;
@@ -125,6 +168,8 @@ namespace PoliceInterrogation
             string caseId,
             RuleContext context,
             Dictionary<string, AllowedClaim> bestClaimByFactId,
+            Dictionary<string, bool> isCoreFactByFactId,
+            Dictionary<string, bool> isUnlockedCoreByFactId,
             List<string> orderedClaimKeys,
             List<string> deniedIds)
         {
@@ -154,6 +199,14 @@ namespace PoliceInterrogation
                 return;
             }
 
+            // MajorCase DAG gate: while a node is Locked (missing prerequisites), block all core/conditional facts
+            // and allow only low-importance ambient small-talk facts with unconditional Always rules.
+            if (context.IsNodeLocked && (entry.fact.importance >= 0.5f || !IsUnconditionalAlways(disclosure.conditions)))
+            {
+                deniedIds.Add(doc.documentId);
+                return;
+            }
+
             string resolvedContent = ResolveAuthoritativeContent(entry, disclosure);
             if (string.IsNullOrWhiteSpace(resolvedContent))
             {
@@ -177,15 +230,22 @@ namespace PoliceInterrogation
                 content = resolvedContent
             };
 
+            bool isCoreFact = entry.fact.importance >= 0.5f;
+            bool isUnlockedCore = isCoreFact && !IsUnconditionalAlways(disclosure.conditions);
+
             if (!bestClaimByFactId.TryGetValue(factId, out AllowedClaim existing))
             {
                 bestClaimByFactId[factId] = claim;
+                isCoreFactByFactId[factId] = isCoreFact;
+                isUnlockedCoreByFactId[factId] = isUnlockedCore;
                 orderedClaimKeys.Add(factId);
             }
             else if (claim.disclosureLevel > existing.disclosureLevel)
             {
                 // Keep highest authorized disclosure level per fact to avoid contradicting hints.
                 bestClaimByFactId[factId] = claim;
+                isCoreFactByFactId[factId] = isCoreFact;
+                isUnlockedCoreByFactId[factId] = isUnlockedCore;
             }
         }
 
@@ -385,6 +445,28 @@ namespace PoliceInterrogation
             }
 
             return (disclosure.content ?? string.Empty).Trim();
+        }
+
+        private static bool IsUnconditionalAlways(ConditionSet set)
+        {
+            if (set?.anyOf == null || set.anyOf.Count == 0) return false;
+            for (int i = 0; i < set.anyOf.Count; i++)
+            {
+                ConditionGroup g = set.anyOf[i];
+                if (g?.allOf == null || g.allOf.Count == 0) continue;
+                bool allAlways = true;
+                for (int k = 0; k < g.allOf.Count; k++)
+                {
+                    ConditionData c = g.allOf[k];
+                    if (c == null || c.type != ConditionType.Always || c.negate)
+                    {
+                        allAlways = false;
+                        break;
+                    }
+                }
+                if (allAlways) return true;
+            }
+            return false;
         }
 
         private static EvidenceAnalysisStage FindAnalysisStage(EvidenceSO evidence, string stageId)

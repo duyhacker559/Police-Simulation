@@ -19,11 +19,11 @@ MonoBehaviour:
   displayName: Bodyguard
   occupation: Boss's personal bodyguard
   portrait: {fileID: 0}
-  personalityDescription: Tough, aggressive, only shaken when confronted with identified
-    photo E004.
-  background: Trusted bodyguard who knows the next transaction schedule while hiding
-    his secret affair with the boss's wife.
-  motivation: Self-preservation and protecting his standing.
+  personalityDescription: Tough, guarded, only cooperates if offered a formal cooperation
+    deal.
+  background: Trusted bodyguard who knows tonight's transaction schedule while hiding
+    his affair with the boss's wife.
+  motivation: Self-preservation and avoiding a long prison term.
   speechStyle: Terse, confrontational, guarded.
   selfPronoun: I
   playerPronoun: detective
@@ -43,111 +43,6 @@ MonoBehaviour:
     fear: 10
     trust: 5
   knowledge:
-  - knowledgeId: F002
-    caseId: CASE_001
-    fact: {fileID: 11400000, guid: 612f7f112b9fe5247bc3bb74f5c34a20, type: 2}
-    knowledgeType: 0
-    certainty: 1
-    personalBelief: 
-    disclosures:
-    - disclosureId: BG_F002_FULL
-      level: 3
-      useCanonicalContent: 1
-      content: 
-      searchAliases: []
-      conditions:
-        anyOf:
-        - allOf:
-          - type: 7
-            negate: 0
-            threshold: 0
-            evidence: {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
-            targetNPC: {fileID: 0}
-            requiredStageId: STAGE_IDENTIFIED
-            deal: {fileID: 0}
-            fact: {fileID: 0}
-            minimumDisclosureLevel: 1
-            requiredAbilityId: 
-            requiredObjectiveId: 
-            requiredLocationId: 
-            requiredInteractionId: 
-          - type: 6
-            negate: 0
-            threshold: 0
-            evidence: {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
-            targetNPC: {fileID: 0}
-            requiredStageId: 
-            deal: {fileID: 0}
-            fact: {fileID: 0}
-            minimumDisclosureLevel: 1
-            requiredAbilityId: 
-            requiredObjectiveId: 
-            requiredLocationId: 
-            requiredInteractionId: 
-          - type: 9
-            negate: 0
-            threshold: 0
-            evidence: {fileID: 0}
-            targetNPC: {fileID: 0}
-            requiredStageId: 
-            deal: {fileID: 11400000, guid: d6c1c52eb8efceb4bb477f8650023ab5, type: 2}
-            fact: {fileID: 0}
-            minimumDisclosureLevel: 1
-            requiredAbilityId: 
-            requiredObjectiveId: 
-            requiredLocationId: 
-            requiredInteractionId: 
-    coverStory: 
-    coverStoryConditions:
-      anyOf: []
-    coverStoryContradictions: []
-  - knowledgeId: F010
-    caseId: CASE_001
-    fact: {fileID: 11400000, guid: 31fa87189ee36c34eb25380512ff58bd, type: 2}
-    knowledgeType: 0
-    certainty: 1
-    personalBelief: 
-    disclosures:
-    - disclosureId: BG_F010_FULL
-      level: 3
-      useCanonicalContent: 1
-      content: 
-      searchAliases: []
-      conditions:
-        anyOf:
-        - allOf:
-          - type: 6
-            negate: 0
-            threshold: 0
-            evidence: {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
-            targetNPC: {fileID: 0}
-            requiredStageId: 
-            deal: {fileID: 0}
-            fact: {fileID: 0}
-            minimumDisclosureLevel: 1
-            requiredAbilityId: 
-            requiredObjectiveId: 
-            requiredLocationId: 
-            requiredInteractionId: 
-    coverStory: I have nothing to do with the boss's business.
-    coverStoryConditions:
-      anyOf:
-      - allOf:
-        - type: 9
-          negate: 1
-          threshold: 0
-          evidence: {fileID: 0}
-          targetNPC: {fileID: 0}
-          requiredStageId: 
-          deal: {fileID: 11400000, guid: d6c1c52eb8efceb4bb477f8650023ab5, type: 2}
-          fact: {fileID: 0}
-          minimumDisclosureLevel: 1
-          requiredAbilityId: 
-          requiredObjectiveId: 
-          requiredLocationId: 
-          requiredInteractionId: 
-    coverStoryContradictions:
-    - {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
   - knowledgeId: F012
     caseId: CASE_001
     fact: {fileID: 11400000, guid: 7f9aba2951567b94ba86b8ba1942319d, type: 2}
@@ -158,29 +53,16 @@ MonoBehaviour:
     - disclosureId: BG_F012_PARTIAL
       level: 2
       useCanonicalContent: 0
-      content: There's a big shipment coming up, but without a signed cooperation
+      content: There's a big shipment coming up tonight, but without a cooperation
         deal I won't name the spot.
       searchAliases: []
       conditions:
         anyOf:
         - allOf:
-          - type: 7
+          - type: 0
             negate: 0
             threshold: 0
-            evidence: {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
-            targetNPC: {fileID: 0}
-            requiredStageId: STAGE_IDENTIFIED
-            deal: {fileID: 0}
-            fact: {fileID: 0}
-            minimumDisclosureLevel: 1
-            requiredAbilityId: 
-            requiredObjectiveId: 
-            requiredLocationId: 
-            requiredInteractionId: 
-          - type: 6
-            negate: 0
-            threshold: 0
-            evidence: {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
+            evidence: {fileID: 0}
             targetNPC: {fileID: 0}
             requiredStageId: 
             deal: {fileID: 0}
@@ -198,32 +80,6 @@ MonoBehaviour:
       conditions:
         anyOf:
         - allOf:
-          - type: 7
-            negate: 0
-            threshold: 0
-            evidence: {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
-            targetNPC: {fileID: 0}
-            requiredStageId: STAGE_IDENTIFIED
-            deal: {fileID: 0}
-            fact: {fileID: 0}
-            minimumDisclosureLevel: 1
-            requiredAbilityId: 
-            requiredObjectiveId: 
-            requiredLocationId: 
-            requiredInteractionId: 
-          - type: 6
-            negate: 0
-            threshold: 0
-            evidence: {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
-            targetNPC: {fileID: 0}
-            requiredStageId: 
-            deal: {fileID: 0}
-            fact: {fileID: 0}
-            minimumDisclosureLevel: 1
-            requiredAbilityId: 
-            requiredObjectiveId: 
-            requiredLocationId: 
-            requiredInteractionId: 
           - type: 9
             negate: 0
             threshold: 0
@@ -270,32 +126,6 @@ MonoBehaviour:
       conditions:
         anyOf:
         - allOf:
-          - type: 7
-            negate: 0
-            threshold: 0
-            evidence: {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
-            targetNPC: {fileID: 0}
-            requiredStageId: STAGE_IDENTIFIED
-            deal: {fileID: 0}
-            fact: {fileID: 0}
-            minimumDisclosureLevel: 1
-            requiredAbilityId: 
-            requiredObjectiveId: 
-            requiredLocationId: 
-            requiredInteractionId: 
-          - type: 6
-            negate: 0
-            threshold: 0
-            evidence: {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
-            targetNPC: {fileID: 0}
-            requiredStageId: 
-            deal: {fileID: 0}
-            fact: {fileID: 0}
-            minimumDisclosureLevel: 1
-            requiredAbilityId: 
-            requiredObjectiveId: 
-            requiredLocationId: 
-            requiredInteractionId: 
           - type: 9
             negate: 0
             threshold: 0
@@ -413,22 +243,7 @@ MonoBehaviour:
   preferredBenefits: 0300000002000000
   availableDeals:
   - {fileID: 11400000, guid: d6c1c52eb8efceb4bb477f8650023ab5, type: 2}
-  vulnerabilities:
-  - vulnerabilityId: VUL_BODYGUARD_AFFAIR
-    vulnerabilityType: 0
-    description: Fears exposure of his affair with the boss's wife when confronted
-      with identified E004.
-    sensitivity: 0.85
-    relatedEvidence:
-    - {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
-    relatedKeywords:
-    - affair
-    - photo
-    - intimate
-    relatedDeals:
-    - {fileID: 11400000, guid: d6c1c52eb8efceb4bb477f8650023ab5, type: 2}
-    fearImpactModifier: 1.6
-    trustImpactModifier: 1
+  vulnerabilities: []
   behaviorSettings:
     defaultStrategy: 3
     fearResponseCurve:

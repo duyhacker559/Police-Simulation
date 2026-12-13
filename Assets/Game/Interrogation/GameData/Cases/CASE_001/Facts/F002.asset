@@ -18,17 +18,23 @@ MonoBehaviour:
   designerNotes: 
   factTitle: Warehouse Location
   category: 1
-  content: The dealer reveals the warehouse location used to stage shipments.
+  content: The dealer reveals the goods are staged at the warehouse (Storage:Storage_Computer),
+    watched by a night guard at the gate.
   keywords:
   - warehouse
   - storage
   - depot
+  - guard
+  - kho
+  - nha kho
+  - bai hang
+  - bao ve
   searchAliases: []
   importance: 0.85
   indexable: 1
   structuredValue:
     valueType: 3
     key: warehouse_location_id
-    exactValue: 
+    exactValue: Storage:Storage_Computer
     requiredForCompletion: 1
-    isConfigured: 0
+    isConfigured: 1

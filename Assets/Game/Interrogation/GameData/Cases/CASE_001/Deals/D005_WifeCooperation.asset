@@ -25,8 +25,12 @@ MonoBehaviour:
   - affair
   - reputation
   - privacy
-  offerDescription: Keep the affair scandal private after presenting identified E004
-    in exchange for the safe password.
+  - danh tieng
+  - bi mat
+  - rieng tu
+  - mat khau
+  offerDescription: Keep the affair scandal private in exchange for the office safe
+    password.
   initialPrice: 0
   minimumPrice: 0
   maximumPrice: 0
@@ -34,24 +38,11 @@ MonoBehaviour:
   triggerConditions:
     anyOf:
     - allOf:
-      - type: 7
+      - type: 0
         negate: 0
         threshold: 0
-        evidence: {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
+        evidence: {fileID: 0}
         targetNPC: {fileID: 0}
-        requiredStageId: STAGE_IDENTIFIED
-        deal: {fileID: 0}
-        fact: {fileID: 0}
-        minimumDisclosureLevel: 1
-        requiredAbilityId: 
-        requiredObjectiveId: 
-        requiredLocationId: 
-        requiredInteractionId: 
-      - type: 6
-        negate: 0
-        threshold: 0
-        evidence: {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
-        targetNPC: {fileID: 11400000, guid: b757cf43a70a3364ca876ef2c73e759a, type: 2}
         requiredStageId: 
         deal: {fileID: 0}
         fact: {fileID: 0}
@@ -63,24 +54,11 @@ MonoBehaviour:
   acceptanceConditions:
     anyOf:
     - allOf:
-      - type: 7
+      - type: 0
         negate: 0
         threshold: 0
-        evidence: {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
+        evidence: {fileID: 0}
         targetNPC: {fileID: 0}
-        requiredStageId: STAGE_IDENTIFIED
-        deal: {fileID: 0}
-        fact: {fileID: 0}
-        minimumDisclosureLevel: 1
-        requiredAbilityId: 
-        requiredObjectiveId: 
-        requiredLocationId: 
-        requiredInteractionId: 
-      - type: 6
-        negate: 0
-        threshold: 0
-        evidence: {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
-        targetNPC: {fileID: 11400000, guid: b757cf43a70a3364ca876ef2c73e759a, type: 2}
         requiredStageId: 
         deal: {fileID: 0}
         fact: {fileID: 0}
@@ -92,24 +70,11 @@ MonoBehaviour:
   fulfillmentConditions:
     anyOf:
     - allOf:
-      - type: 7
+      - type: 0
         negate: 0
         threshold: 0
-        evidence: {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
+        evidence: {fileID: 0}
         targetNPC: {fileID: 0}
-        requiredStageId: STAGE_IDENTIFIED
-        deal: {fileID: 0}
-        fact: {fileID: 0}
-        minimumDisclosureLevel: 1
-        requiredAbilityId: 
-        requiredObjectiveId: 
-        requiredLocationId: 
-        requiredInteractionId: 
-      - type: 6
-        negate: 0
-        threshold: 0
-        evidence: {fileID: 11400000, guid: 766c9f7fc6ebf7645b38c0283389488a, type: 2}
-        targetNPC: {fileID: 11400000, guid: b757cf43a70a3364ca876ef2c73e759a, type: 2}
         requiredStageId: 
         deal: {fileID: 0}
         fact: {fileID: 0}
@@ -121,11 +86,11 @@ MonoBehaviour:
   authorizedFacts:
   - {fileID: 11400000, guid: dda2e086d168c6c4a8bea2486a1386df, type: 2}
   rewards:
-  - effectType: 2
-    targetAsset: {fileID: 0}
-    targetId: INT_OPEN_SAFE
+  - effectType: 5
+    targetAsset: {fileID: 11400000, guid: dda2e086d168c6c4a8bea2486a1386df, type: 2}
+    targetId: 
     intAmount: 0
-    description: Unlock safe unlocking interaction.
+    description: Authorize disclosure of the safe password.
   brokenPromiseConsequences:
     fearDelta: 10
     trustDelta: -30

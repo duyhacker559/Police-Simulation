@@ -15,6 +15,9 @@ namespace PoliceInterrogation
         public string CurrentLocationId { get; }
         public string CurrentInteractionId { get; }
         public int TurnNumber { get; }
+        public bool IsNodeLocked { get; }
+        public string LockedCoverLine { get; }
+        public string VerifiedLeadFact { get; }
 
         public float CurrentFear => _npcState != null ? _npcState.Fear : 0f;
         public float CurrentTrust => _npcState != null ? _npcState.Trust : 0f;
@@ -31,7 +34,10 @@ namespace PoliceInterrogation
             InterrogationSessionState sessionState = null,
             string currentTopicId = null,
             string currentLocationId = null,
-            string currentInteractionId = null)
+            string currentInteractionId = null,
+            bool isNodeLocked = false,
+            string lockedCoverLine = null,
+            string verifiedLeadFact = null)
         {
             _caseState = caseState;
             _npcState = npcState;
@@ -44,6 +50,9 @@ namespace PoliceInterrogation
             CurrentLocationId = currentLocationId ?? string.Empty;
             CurrentInteractionId = currentInteractionId ?? string.Empty;
             TurnNumber = sessionState != null ? sessionState.TurnNumber : 0;
+            IsNodeLocked = isNodeLocked;
+            LockedCoverLine = lockedCoverLine ?? string.Empty;
+            VerifiedLeadFact = verifiedLeadFact ?? string.Empty;
         }
 
         public float GetStat(PsychologicalStatType stat)
