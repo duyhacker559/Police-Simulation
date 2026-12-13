@@ -6,11 +6,16 @@ using UnityEngine;
 
 /// <summary>
 /// Unified in-game interrogation UI inside InterrogationSystem.prefab.
-/// Completely replaces PlayerUI's legacy Interrogation_UI panel without modifying PlayerUI.prefab.
-/// Supports both AI Case NPCs (Fear/Trust/Evidence/Deals) and standard street NPCs.
+/// Styled to match the project's retro-arcade police UI (PlayerUI.prefab / Menu.unity).
+/// Only overrides PlayerUI's legacy Interrogation_UI when talking to an AI Case NPC.
 /// </summary>
 public sealed class InterrogationGameCanvasUI : MonoBehaviour
 {
+    private static readonly Color StatusReadyColor = new Color(0.41f, 0.96f, 0.26f, 1f);    // #69F542
+    private static readonly Color StatusBusyColor = new Color(0.99f, 0.88f, 0.00f, 1f);     // #FCE100
+    private static readonly Color StatusClosedColor = new Color(0.62f, 0.72f, 0.86f, 1f);   // #9EB8DB
+    private static readonly Color BorderActiveColor = new Color(0.00f, 0.65f, 1.00f, 1f);   // #00A5FE
+
     [Header("Root Panel")]
     public GameObject panelRoot;
 
@@ -40,6 +45,7 @@ public sealed class InterrogationGameCanvasUI : MonoBehaviour
     public TMP_InputField chatInput;
     public UnityEngine.UI.Button sendButton;
     public TMP_Text statusText;
+    public UnityEngine.UI.Image statusBadgeBorder;
 
     [Header("Quick Test Spawner")]
     public UnityEngine.UI.Button quickSpawnNpcsButton;
@@ -51,6 +57,10 @@ public sealed class InterrogationGameCanvasUI : MonoBehaviour
     public UnityEngine.UI.Button dealAcceptButton;
     public TMP_Text dealAcceptButtonText;
     public UnityEngine.UI.Button dealDeclineButton;
+
+    [Header("Optional UI Audio")]
+    public AudioSource uiAudioSource;
+    public AudioClip buttonClickSfx;
 
     private readonly StringBuilder _log = new StringBuilder();
     private readonly List<string> _evidenceIds = new List<string>();
@@ -109,23 +119,30 @@ public sealed class InterrogationGameCanvasUI : MonoBehaviour
 
         if (panelRoot != null && panelRoot.activeSelf && Input.GetKeyDown(KeyCode.Escape))
         {
-            InteractionHUD.Close();
+            if (dealPopupRoot != null && dealPopupRoot.activeSelf)
+            {
+                HideDealPopup();
+            }
+            else
+            {
+                InteractionHUD.Close();
+            }
         }
     }
 
     private void WireControls()
     {
-        if (closeButton != null) closeButton.onClick.AddListener(InteractionHUD.Close);
-        if (endButton != null) endButton.onClick.AddListener(InteractionHUD.Close);
+        if (closeButton != null) closeButton.onClick.AddListener(() => { PlayClickSfx(); InteractionHUD.Close(); });
+        if (endButton != null) endButton.onClick.AddListener(() => { PlayClickSfx(); InteractionHUD.Close(); });
 
-        if (askCrimeButton != null) askCrimeButton.onClick.AddListener(() => InteractionHUD.Choose(0));
-        if (confrontButton != null) confrontButton.onClick.AddListener(() => InteractionHUD.Choose(1));
-        if (surrenderButton != null) surrenderButton.onClick.AddListener(() => InteractionHUD.Choose(2));
+        if (askCrimeButton != null) askCrimeButton.onClick.AddListener(() => { PlayClickSfx(); InteractionHUD.Choose(0); });
+        if (confrontButton != null) confrontButton.onClick.AddListener(() => { PlayClickSfx(); InteractionHUD.Choose(1); });
+        if (surrenderButton != null) surrenderButton.onClick.AddListener(() => { PlayClickSfx(); InteractionHUD.Choose(2); });
 
-        if (sendButton != null) sendButton.onClick.AddListener(SubmitChat);
+        if (sendButton != null) sendButton.onClick.AddListener(() => { PlayClickSfx(); SubmitChat(); });
         if (quickSpawnNpcsButton != null)
         {
-            quickSpawnNpcsButton.onClick.AddListener(() => InterrogationGameBridge.Instance?.SpawnAllTestObjects());
+            quickSpawnNpcsButton.onClick.AddListener(() => { PlayClickSfx(); InterrogationGameBridge.Instance?.SpawnAllTestObjects(); });
         }
 
         if (chatInput != null)
@@ -141,8 +158,8 @@ public sealed class InterrogationGameCanvasUI : MonoBehaviour
             priceInput.onDeselect.AddListener(_ => SetChatLock(false));
         }
 
-        if (dealAcceptButton != null) dealAcceptButton.onClick.AddListener(AcceptPendingMoneyDeal);
-        if (dealDeclineButton != null) dealDeclineButton.onClick.AddListener(HideDealPopup);
+        if (dealAcceptButton != null) dealAcceptButton.onClick.AddListener(() => { PlayClickSfx(); AcceptPendingMoneyDeal(); });
+        if (dealDeclineButton != null) dealDeclineButton.onClick.AddListener(() => { PlayClickSfx(); HideDealPopup(); });
     }
 
     private void OnInterrogationOpened(NetworkId npcId, string npcName)
@@ -152,14 +169,14 @@ public sealed class InterrogationGameCanvasUI : MonoBehaviour
         _isAiMode = false;
         HideDealPopup();
 
-        if (titleText != null) titleText.text = $"Interrogation - {npcName}";
-        if (modeBadgeText != null) modeBadgeText.text = "[Street NPC]";
+        if (titleText != null) titleText.text = npcName;
+        if (modeBadgeText != null) modeBadgeText.text = "STREET NPC";
         if (statsText != null) statsText.text = string.Empty;
         if (dealStatusText != null) dealStatusText.text = string.Empty;
-        if (statusText != null) statusText.text = "Ready";
+        SetStatus("READY", StatusReadyColor, BorderActiveColor);
 
         ApplyModeVisibility(false);
-        AppendLine($"<i>Started questioning {npcName}.</i>");
+        AppendLine($"<color=#8DAFD6><i>Started questioning {npcName}.</i></color>");
 
         // Wait for Rpc_SyncAiInterrogation(isAiMode: true) before overriding PlayerUI's native panel.
         InteractionHUD.UseExternalUI = false;
@@ -188,10 +205,19 @@ public sealed class InterrogationGameCanvasUI : MonoBehaviour
         if (isAiMode)
         {
             if (panelRoot != null && InteractionHUD.InterrogationOpen) panelRoot.SetActive(true);
-            if (modeBadgeText != null) modeBadgeText.text = $"[AI: {profileId}]";
-            if (statsText != null) statsText.text = $"Cash: ${currency}  |  {strategy}";
-            if (dealStatusText != null) dealStatusText.text = dealSummary ?? string.Empty;
-            if (statusText != null) statusText.text = "Ready";
+            if (modeBadgeText != null) modeBadgeText.text = $"AI • {profileId}";
+            if (statsText != null)
+            {
+                string strat = string.IsNullOrWhiteSpace(strategy) ? "-" : strategy;
+                statsText.text = $"<color=#69F542><b>${currency}</b></color>  <color=#5A7CA8>|</color>  <color=#C8E4FF>{strat}</color>";
+            }
+            if (dealStatusText != null)
+            {
+                dealStatusText.text = string.IsNullOrWhiteSpace(dealSummary)
+                    ? "<color=#8DAFD6>No active deal</color>"
+                    : $"<color=#78F566>{dealSummary}</color>";
+            }
+            SetStatus("READY", StatusReadyColor, BorderActiveColor);
 
             RefreshEvidenceDropdown(collectedEvidenceCsv);
         }
@@ -215,7 +241,14 @@ public sealed class InterrogationGameCanvasUI : MonoBehaviour
             AppendLine($"<color=#FFE082>{text}</color>");
         }
 
-        if (statusText != null) statusText.text = end ? "Closed" : "Ready";
+        if (end)
+        {
+            SetStatus("CLOSED", StatusClosedColor, StatusClosedColor);
+        }
+        else
+        {
+            SetStatus("READY", StatusReadyColor, BorderActiveColor);
+        }
     }
 
     private void OnInterrogationClosed()
@@ -238,13 +271,14 @@ public sealed class InterrogationGameCanvasUI : MonoBehaviour
         _pendingDealPrice = price;
 
         bool canAfford = _lastCurrency >= price;
+        string cashColor = canAfford ? "#69F542" : "#FF6B5A";
         if (dealPopupTitleText != null)
         {
             dealPopupTitleText.text = $"Đề nghị thỏa thuận: {dealTitle}";
         }
         if (dealPopupDescText != null)
         {
-            dealPopupDescText.text = $"{offerDescription}\n\nChi phí: <b>${price}</b>  (Tiền hiện có: <b>${_lastCurrency}</b>)";
+            dealPopupDescText.text = $"{offerDescription}\n\n<color=#FCE100>Chi phí:</color> <b>${price}</b>   <color=#5A7CA8>|</color>   <color=#C8E4FF>Tiền hiện có:</color> <color={cashColor}><b>${_lastCurrency}</b></color>";
         }
         if (dealAcceptButton != null)
         {
@@ -269,9 +303,9 @@ public sealed class InterrogationGameCanvasUI : MonoBehaviour
 
         if (InteractionHUD.AcceptAiDeal(dealId))
         {
-            AppendLine($"<color=#88FF99><b>[Deal]</b> Chấp nhận '{title}' (-${price})</color>");
+            AppendLine($"<color=#78F566><b>[DEAL]</b> Chấp nhận '{title}' (-${price})</color>");
             _waitingReply = true;
-            if (statusText != null) statusText.text = "Processing deal...";
+            SetStatus("DEAL...", StatusBusyColor, StatusBusyColor);
             UpdateInteractability();
         }
     }
@@ -304,10 +338,12 @@ public sealed class InterrogationGameCanvasUI : MonoBehaviour
 
             if (InteractionHUD.SendAiTurn(msg, selectedEv, proposedPrice))
             {
-                string evSuffix = !string.IsNullOrEmpty(selectedEv) ? $" <i>[Presenting {selectedEv}]</i>" : string.Empty;
-                AppendLine($"<color=#7CC6FF><b>[You]</b></color>{evSuffix} {msg}");
+                string evSuffix = !string.IsNullOrEmpty(selectedEv)
+                    ? $" <color=#FFB85A><i>[Evidence: {selectedEv}]</i></color>"
+                    : string.Empty;
+                AppendLine($"<color=#53C8FF><b>[You]</b></color>{evSuffix} <color=#F5FAFF>{msg}</color>");
                 _waitingReply = true;
-                if (statusText != null) statusText.text = "Waiting for AI response...";
+                SetStatus("THINKING...", StatusBusyColor, StatusBusyColor);
                 UpdateInteractability();
                 chatInput.SetTextWithoutNotify(string.Empty);
                 chatInput.ActivateInputField();
@@ -317,7 +353,7 @@ public sealed class InterrogationGameCanvasUI : MonoBehaviour
         {
             if (InteractionHUD.SendChat(msg))
             {
-                AppendLine($"<color=#7CC6FF><b>[You]</b></color> {msg}");
+                AppendLine($"<color=#53C8FF><b>[You]</b></color> <color=#F5FAFF>{msg}</color>");
                 chatInput.SetTextWithoutNotify(string.Empty);
                 chatInput.ActivateInputField();
             }
@@ -375,9 +411,30 @@ public sealed class InterrogationGameCanvasUI : MonoBehaviour
         }
     }
 
+    private void SetStatus(string label, Color textColor, Color borderColor)
+    {
+        if (statusText != null)
+        {
+            statusText.text = label;
+            statusText.color = textColor;
+        }
+        if (statusBadgeBorder != null)
+        {
+            statusBadgeBorder.color = borderColor;
+        }
+    }
+
     private void UpdateInteractability()
     {
         if (sendButton != null) sendButton.interactable = !_waitingReply;
+    }
+
+    private void PlayClickSfx()
+    {
+        if (uiAudioSource != null && buttonClickSfx != null)
+        {
+            uiAudioSource.PlayOneShot(buttonClickSfx);
+        }
     }
 
     private static void SetChatLock(bool locked)
