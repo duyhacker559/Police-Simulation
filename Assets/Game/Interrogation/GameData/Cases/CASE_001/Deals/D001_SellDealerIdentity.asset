@@ -26,9 +26,13 @@ MonoBehaviour:
   - cash
   - buy
   - pay
+  - info
+  - lead
   - tien
   - mua tin
   - tra tien
+  - thong tin
+  - vu an
   offerDescription: The informant offers to sell the drug dealer's identity for cash.
   initialPrice: 200
   minimumPrice: 100

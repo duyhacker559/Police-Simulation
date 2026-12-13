@@ -308,7 +308,8 @@ namespace PoliceInterrogation
             bool isNodeLocked = false,
             string lockedCoverLine = null,
             bool runLegacyProgression = true,
-            CancellationToken externalToken = default)
+            CancellationToken externalToken = default,
+            string verifiedLeadFact = null)
         {
             if (_initTask != null && !_initTask.IsCompleted)
             {
@@ -337,7 +338,8 @@ namespace PoliceInterrogation
                     ct,
                     isNodeLocked,
                     lockedCoverLine,
-                    runLegacyProgression);
+                    runLegacyProgression,
+                    verifiedLeadFact);
 
                 return BuildOutcome(npcProfileId, result);
             }
@@ -348,7 +350,8 @@ namespace PoliceInterrogation
             string dealId,
             int playerCash,
             bool runLegacyProgression = true,
-            CancellationToken externalToken = default)
+            CancellationToken externalToken = default,
+            string verifiedLeadFact = null)
         {
             if (_initTask != null && !_initTask.IsCompleted)
             {
@@ -373,7 +376,8 @@ namespace PoliceInterrogation
                     npcProfileId,
                     dealId,
                     ct,
-                    runLegacyProgression);
+                    runLegacyProgression,
+                    verifiedLeadFact);
 
                 return BuildOutcome(npcProfileId, result);
             }

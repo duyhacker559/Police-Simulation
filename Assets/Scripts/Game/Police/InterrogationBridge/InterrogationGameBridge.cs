@@ -444,7 +444,8 @@ public sealed class InterrogationGameBridge : MonoBehaviour
                 isNodeLocked: isMajorNode && majorInfo.IsLocked,
                 lockedCoverLine: isMajorNode ? majorInfo.Node?.lockedLine : null,
                 runLegacyProgression: !isMajorNode,
-                externalToken: ct);
+                externalToken: ct,
+                verifiedLeadFact: isMajorNode ? majorInfo.VerifiedLeadSummary : null);
 
             if (ct.IsCancellationRequested || npc == null || player == null || !npc.IsTalkingTo(player))
             {
@@ -466,29 +467,29 @@ public sealed class InterrogationGameBridge : MonoBehaviour
                 player.Rpc_Toast("New case lead unlocked!");
             }
 
-            npc.SayToTalker(player, $"{npc.DisplayName}: {outcome.Reply}", outcome.ShouldEndConversation);
+            SayChunkedToTalker(npc, player, $"{npc.DisplayName}: ", outcome.Reply, outcome.ShouldEndConversation);
 
             string strategyLabel = completedNow || (isMajorNode && majorInfo.IsDone)
                 ? "Lead Obtained"
                 : (isMajorNode && majorInfo.IsLocked ? "Locked (Need more leads)" : outcome.Strategy);
 
             player.Rpc_SyncAiInterrogation(
-                profileId,
+                TruncateUtf8(profileId, 64),
                 outcome.Fear,
                 outcome.Trust,
                 player.cash,
-                strategyLabel,
-                outcome.Emotion,
-                outcome.CollectedEvidenceCsv,
-                outcome.DealSummary,
+                TruncateUtf8(strategyLabel, 64),
+                TruncateUtf8(outcome.Emotion, 32),
+                TruncateUtf8(outcome.CollectedEvidenceCsv, 128),
+                TruncateUtf8(outcome.DealSummary, 128),
                 isAiMode: true);
 
             if (outcome.HasPendingMoneyDeal && !(isMajorNode && majorInfo.IsLocked))
             {
                 player.Rpc_OfferAiMoneyDeal(
-                    outcome.PendingDealId,
-                    outcome.PendingDealTitle,
-                    outcome.PendingDealDescription,
+                    TruncateUtf8(outcome.PendingDealId, 48),
+                    TruncateUtf8(outcome.PendingDealTitle, 96),
+                    TruncateUtf8(outcome.PendingDealDescription, 240),
                     outcome.PendingDealPrice);
             }
         }
@@ -539,7 +540,8 @@ public sealed class InterrogationGameBridge : MonoBehaviour
                 dealId,
                 player.cash,
                 runLegacyProgression: !isMajorNode,
-                externalToken: ct);
+                externalToken: ct,
+                verifiedLeadFact: isMajorNode ? majorInfo.VerifiedLeadSummary : null);
 
             if (ct.IsCancellationRequested || npc == null || player == null || !npc.IsTalkingTo(player))
             {
@@ -561,21 +563,21 @@ public sealed class InterrogationGameBridge : MonoBehaviour
                 player.Rpc_Toast("New case lead unlocked!");
             }
 
-            npc.SayToTalker(player, $"{npc.DisplayName}: {outcome.Reply}", outcome.ShouldEndConversation);
+            SayChunkedToTalker(npc, player, $"{npc.DisplayName}: ", outcome.Reply, outcome.ShouldEndConversation);
 
             string strategyLabel = completedNow || (isMajorNode && majorInfo.IsDone)
                 ? "Lead Obtained"
                 : outcome.Strategy;
 
             player.Rpc_SyncAiInterrogation(
-                profileId,
+                TruncateUtf8(profileId, 64),
                 outcome.Fear,
                 outcome.Trust,
                 player.cash,
-                strategyLabel,
-                outcome.Emotion,
-                outcome.CollectedEvidenceCsv,
-                outcome.DealSummary,
+                TruncateUtf8(strategyLabel, 64),
+                TruncateUtf8(outcome.Emotion, 32),
+                TruncateUtf8(outcome.CollectedEvidenceCsv, 128),
+                TruncateUtf8(outcome.DealSummary, 128),
                 isAiMode: true);
         }
         catch (OperationCanceledException)
@@ -590,5 +592,99 @@ public sealed class InterrogationGameBridge : MonoBehaviour
                 npc.SayToTalker(player, $"{npc.DisplayName}: (...Could not process deal right now.)");
             }
         }
+    }
+
+    private const int MaxRpcMessageBytes = 360;
+
+    /// <summary>
+    /// Splits long AI replies (especially multi-byte Vietnamese UTF-8 text) into chunks safely below
+    /// Photon Fusion's 512-byte default RPC payload limit without modifying Player.cs.
+    /// </summary>
+    private static void SayChunkedToTalker(Npc npc, Player player, string prefix, string reply, bool endConversation)
+    {
+        if (npc == null || player == null) return;
+        string safePrefix = prefix ?? string.Empty;
+        string body = string.IsNullOrWhiteSpace(reply) ? "..." : reply.Trim();
+        string full = safePrefix + body;
+
+        if (System.Text.Encoding.UTF8.GetByteCount(full) <= MaxRpcMessageBytes)
+        {
+            npc.SayToTalker(player, full, endConversation);
+            return;
+        }
+
+        var chunks = SplitIntoUtf8Chunks(full, MaxRpcMessageBytes);
+        for (int i = 0; i < chunks.Count; i++)
+        {
+            bool isLast = i == chunks.Count - 1;
+            npc.SayToTalker(player, chunks[i], isLast && endConversation);
+        }
+    }
+
+    private static List<string> SplitIntoUtf8Chunks(string text, int maxBytes)
+    {
+        var result = new List<string>();
+        if (string.IsNullOrEmpty(text)) return result;
+
+        char[] chars = text.ToCharArray();
+        int pos = 0;
+        while (pos < chars.Length)
+        {
+            while (pos < chars.Length && char.IsWhiteSpace(chars[pos])) pos++;
+            if (pos >= chars.Length) break;
+
+            int bytes = 0;
+            int end = pos;
+            int lastSpace = -1;
+            int lastSentenceEnd = -1;
+
+            while (end < chars.Length)
+            {
+                int charBytes = System.Text.Encoding.UTF8.GetByteCount(chars, end, 1);
+                if (bytes + charBytes > maxBytes) break;
+
+                char ch = chars[end];
+                bytes += charBytes;
+                if (char.IsWhiteSpace(ch)) lastSpace = end;
+                if ((ch == '.' || ch == '!' || ch == '?') &&
+                    (end + 1 >= chars.Length || char.IsWhiteSpace(chars[end + 1])))
+                {
+                    lastSentenceEnd = end + 1;
+                }
+                end++;
+            }
+
+            if (end < chars.Length)
+            {
+                if (lastSentenceEnd > pos + 20) end = lastSentenceEnd;
+                else if (lastSpace > pos) end = lastSpace;
+                else if (end == pos) end = pos + 1;
+            }
+
+            string piece = text.Substring(pos, end - pos).Trim();
+            if (!string.IsNullOrEmpty(piece)) result.Add(piece);
+            pos = end;
+        }
+
+        if (result.Count == 0) result.Add("...");
+        return result;
+    }
+
+    private static string TruncateUtf8(string text, int maxBytes)
+    {
+        if (string.IsNullOrEmpty(text) || maxBytes <= 0) return string.Empty;
+        if (System.Text.Encoding.UTF8.GetByteCount(text) <= maxBytes) return text;
+
+        char[] chars = text.ToCharArray();
+        int bytes = 0;
+        int len = 0;
+        while (len < chars.Length)
+        {
+            int charBytes = System.Text.Encoding.UTF8.GetByteCount(chars, len, 1);
+            if (bytes + charBytes > maxBytes) break;
+            bytes += charBytes;
+            len++;
+        }
+        return text.Substring(0, len);
     }
 }

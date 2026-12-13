@@ -32,6 +32,7 @@ public struct MajorCaseAiNodeInfo
     public string RunId;
     public bool IsLocked;
     public bool IsDone;
+    public string VerifiedLeadSummary;
 
     public string AiProfileId => Node != null ? Node.AiProfileId : "";
     public bool UsesAi => Node != null && Node.UsesAi;
@@ -873,11 +874,46 @@ public static class MajorCaseSystem
                 Node = n.def,
                 RunId = run.runId,
                 IsLocked = n.status == NodeStatus.Locked,
-                IsDone = n.status == NodeStatus.Done
+                IsDone = n.status == NodeStatus.Done,
+                VerifiedLeadSummary = BuildVerifiedLeadSummary(run, n)
             };
             return true;
         }
         return false;
+    }
+
+    private static string BuildVerifiedLeadSummary(Run r, NodeState ns)
+    {
+        if (r == null || ns == null || ns.def == null) return string.Empty;
+
+        var targets = new List<string>();
+        var seen = new HashSet<string>(System.StringComparer.Ordinal);
+
+        void AppendTarget(NodeState target)
+        {
+            if (target == null || target.def == null || !seen.Add(target.def.id)) return;
+            string label = target.def.IsNpc && IsAlive(target.npc) ? target.npc.DisplayName : target.def.Title;
+            if (!string.IsNullOrWhiteSpace(target.zoneName))
+                targets.Add($"{label} at {target.zoneName}");
+            else
+                targets.Add(label);
+        }
+
+        if (ns.def.reveals != null)
+        {
+            foreach (string id in ns.def.reveals)
+                if (r.byId.TryGetValue(id, out NodeState target)) AppendTarget(target);
+        }
+
+        // Also include direct parent nodes unlocked by this node (e.g. cctv, safe, or boss when reveals is empty).
+        foreach (NodeState candidate in r.nodes)
+        {
+            if (candidate == null || candidate.def?.requires == null) continue;
+            if (candidate.def.requires.Contains(ns.def.id)) AppendTarget(candidate);
+        }
+
+        if (targets.Count == 0) return string.Empty;
+        return "Verified lead location(s) on the city map: " + string.Join("; ", targets) + ".";
     }
 
     /// <summary>Host: danh sách bằng chứng thật đã thu thập được trong vụ án lớn hiện tại.</summary>

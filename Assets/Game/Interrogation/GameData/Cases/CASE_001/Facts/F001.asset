@@ -25,10 +25,14 @@ MonoBehaviour:
   - seller
   - supplier
   - outskirts
+  - info
+  - lead
   - ma tuy
   - nguoi ban
   - ngoai o
   - dau moi
+  - thong tin
+  - vu an
   searchAliases: []
   importance: 0.85
   indexable: 1

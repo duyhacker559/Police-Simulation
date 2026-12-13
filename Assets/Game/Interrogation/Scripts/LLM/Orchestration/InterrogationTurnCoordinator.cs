@@ -118,7 +118,8 @@ namespace PoliceInterrogation
             CancellationToken cancellationToken = default,
             bool isNodeLocked = false,
             string lockedCoverLine = null,
-            bool runLegacyProgression = true)
+            bool runLegacyProgression = true,
+            string verifiedLeadFact = null)
         {
             if (IsNpcBusy(npcId))
             {
@@ -144,7 +145,7 @@ namespace PoliceInterrogation
                 PromoteEligibleEvidenceStages(npcState, session);
 
                 // Step 1: Call 1 Intent Analyzer
-                var preContext = new RuleContext(CaseState, npcState, session, isNodeLocked: isNodeLocked, lockedCoverLine: lockedCoverLine);
+                var preContext = new RuleContext(CaseState, npcState, session, isNodeLocked: isNodeLocked, lockedCoverLine: lockedCoverLine, verifiedLeadFact: verifiedLeadFact);
                 var intentRequest = new IntentRequest
                 {
                     caseId = CaseState.CaseId,
@@ -190,7 +191,7 @@ namespace PoliceInterrogation
                 float appliedTrustDelta = 0f;
 
                 // Step 3: Deterministic Negotiation (disabled while MajorCase node is Locked)
-                var ruleContext = new RuleContext(CaseState, npcState, session, isNodeLocked: isNodeLocked, lockedCoverLine: lockedCoverLine);
+                var ruleContext = new RuleContext(CaseState, npcState, session, isNodeLocked: isNodeLocked, lockedCoverLine: lockedCoverLine, verifiedLeadFact: verifiedLeadFact);
                 NegotiationTurnResult negotiationResult = isNodeLocked
                     ? null
                     : EvaluateNegotiation(
@@ -437,7 +438,8 @@ namespace PoliceInterrogation
             string npcId,
             string dealId,
             CancellationToken cancellationToken = default,
-            bool runLegacyProgression = true)
+            bool runLegacyProgression = true,
+            string verifiedLeadFact = null)
         {
             if (IsNpcBusy(npcId))
             {
@@ -468,7 +470,7 @@ namespace PoliceInterrogation
                 NPCState npcState = CaseState.GetOrCreateNPCState(profile);
                 PromoteEligibleEvidenceStages(npcState, session);
 
-                var ruleContext = new RuleContext(CaseState, npcState, session);
+                var ruleContext = new RuleContext(CaseState, npcState, session, verifiedLeadFact: verifiedLeadFact);
                 float prevTrust = npcState.Trust;
                 NegotiationTurnResult negotiationResult = _negotiationEngine.ConfirmAndFulfillMoneyDeal(
                     deal,

@@ -17,7 +17,7 @@ MonoBehaviour:
   bossMode: 0
   announcement: A drug ring is operating in the city. Find the street informant and
     follow the trail to the boss.
-  aiCase: {fileID: 0}
+  aiCase: {fileID: 11400000, guid: bd565c22a77e5624f8cf149e0aeec348, type: 2}
   startLocations:
   - Zone_Street
   mustArrestAllSuspects: 0
@@ -50,10 +50,11 @@ MonoBehaviour:
     lockedLine: Do I look like a snitch? Move along.
     revealLine: Fine. The dealer works the outskirts. Ask around there, but you didn't
       hear it from me.
-    aiChat: 0
-    aiProfile: {fileID: 0}
-    aiProfileId: 
-    completeOnFactIds: []
+    aiChat: 1
+    aiProfile: {fileID: 11400000, guid: fd1d7888402870a4690fe25730d3c102, type: 2}
+    aiProfileId: NPC_INFORMANT
+    completeOnFactIds:
+    - F001
     objectType: 0
     buildingId: 
     anyBuilding: 0
@@ -86,10 +87,11 @@ MonoBehaviour:
     lockedLine: I don't talk to strangers. Who sent you?
     revealLine: Alright! The goods are staged in a warehouse. Night guard at the
       gate, he sees everything.
-    aiChat: 0
-    aiProfile: {fileID: 0}
-    aiProfileId: 
-    completeOnFactIds: []
+    aiChat: 1
+    aiProfile: {fileID: 11400000, guid: 7b4238466da93964ca4995e4484ab94d, type: 2}
+    aiProfileId: NPC_DEALER
+    completeOnFactIds:
+    - F002
     objectType: 0
     buildingId: 
     anyBuilding: 0
@@ -122,10 +124,11 @@ MonoBehaviour:
     lockedLine: Private property. Nothing to see here.
     revealLine: The cameras caught a man hauling crates every night. The books are
       done by an accountant downtown.
-    aiChat: 0
-    aiProfile: {fileID: 0}
-    aiProfileId: 
-    completeOnFactIds: []
+    aiChat: 1
+    aiProfile: {fileID: 11400000, guid: d50e210bdc51ec54c8f2d9fcc23cc8f4, type: 2}
+    aiProfileId: NPC_GUARD
+    completeOnFactIds:
+    - F004
     objectType: 0
     buildingId: 
     anyBuilding: 0
@@ -194,10 +197,12 @@ MonoBehaviour:
     lockedLine: I just keep numbers. I know nothing about any warehouse.
     revealLine: The ledgers are in a safe at his office. Only his wife knows the
       password. His bodyguard knows more than he says.
-    aiChat: 0
-    aiProfile: {fileID: 0}
-    aiProfileId: 
-    completeOnFactIds: []
+    aiChat: 1
+    aiProfile: {fileID: 11400000, guid: 61595dae4fcfeda4b9ec5c2aa3fcfda8, type: 2}
+    aiProfileId: NPC_ACCOUNTANT
+    completeOnFactIds:
+    - F007
+    - F009
     objectType: 0
     buildingId: 
     anyBuilding: 0
@@ -227,10 +232,11 @@ MonoBehaviour:
     favorAmount: 1
     lockedLine: My husband's business is none of my concern.
     revealLine: I'll give you the password. I'm done being kept in the dark.
-    aiChat: 0
-    aiProfile: {fileID: 0}
-    aiProfileId: 
-    completeOnFactIds: []
+    aiChat: 1
+    aiProfile: {fileID: 11400000, guid: b757cf43a70a3364ca876ef2c73e759a, type: 2}
+    aiProfileId: NPC_WIFE
+    completeOnFactIds:
+    - F011
     objectType: 0
     buildingId: 
     anyBuilding: 0
@@ -260,10 +266,12 @@ MonoBehaviour:
     favorAmount: 1
     lockedLine: Back off. I don't talk to cops.
     revealLine: The next deal is tonight. The boss will be there in person.
-    aiChat: 0
-    aiProfile: {fileID: 0}
-    aiProfileId: 
-    completeOnFactIds: []
+    aiChat: 1
+    aiProfile: {fileID: 11400000, guid: 3f26865960a80814297bf84938708ffa, type: 2}
+    aiProfileId: NPC_BODYGUARD
+    completeOnFactIds:
+    - F012
+    - F013
     objectType: 0
     buildingId: 
     anyBuilding: 0

@@ -39,6 +39,7 @@ namespace PoliceInterrogation
             public string currentStatus = string.Empty;
             public string directiveType = string.Empty;
             public string offerSummary = string.Empty;
+            public int proposedPrice = -1;
             public int counterOfferPrice = -1;
         }
 
@@ -113,6 +114,7 @@ namespace PoliceInterrogation
                     currentStatus = context.validatedDealDirective.currentStatus.ToString(),
                     directiveType = context.validatedDealDirective.directiveType ?? string.Empty,
                     offerSummary = context.validatedDealDirective.offerSummary ?? string.Empty,
+                    proposedPrice = context.validatedDealDirective.proposedPrice > 0 ? context.validatedDealDirective.proposedPrice : -1,
                     counterOfferPrice = context.validatedDealDirective.counterOfferPrice ?? -1
                 };
             }

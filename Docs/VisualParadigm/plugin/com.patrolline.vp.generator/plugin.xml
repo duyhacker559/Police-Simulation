@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<plugin
+    id="com.patrolline.vp.generator"
+    name="Patrol Line UML Generator"
+    description="Generates Patrol Line UML diagrams and exports PNGs via VP 18.0 OpenAPI"
+    provider="Patrol Line Team"
+    class="com.patrolline.vp.PatrolLineGeneratorPlugin">
+
+    <runtime>
+        <library path="classes" relativePath="true"/>
+    </runtime>
+</plugin>

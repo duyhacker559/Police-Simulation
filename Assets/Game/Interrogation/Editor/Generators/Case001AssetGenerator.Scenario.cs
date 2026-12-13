@@ -111,7 +111,7 @@ namespace PoliceInterrogation.Editor
             // Core facts (bilingual EN + VI keywords, all structured values properly configured)
             AddFact("F001", "Dealer Identity", FactCategory.Identity,
                 "The street informant confirms the drug dealer's identity and tells you where to track him down.",
-                0.85f, new[] { "dealer", "seller", "supplier", "outskirts", "ma tuy", "nguoi ban", "ngoai o", "dau moi" });
+                0.85f, new[] { "dealer", "seller", "supplier", "outskirts", "info", "lead", "ma tuy", "nguoi ban", "ngoai o", "dau moi", "thong tin", "vu an" });
 
             AddFact("F002", "Warehouse Location", FactCategory.Location,
                 "The dealer reveals the goods are staged at the warehouse (Storage:Storage_Computer), watched by a night guard at the gate.",
@@ -288,7 +288,7 @@ namespace PoliceInterrogation.Editor
                 n.personalityDescription = "Greedy, opportunistic, actively offers to sell intel for cash.";
                 n.background = "Buys from the dealer and knows where the dealer operates, though he doesn't know the warehouse location.";
                 n.motivation = "Make quick cash by selling tips.";
-                n.speechStyle = "Casual, transactional, always naming a price.";
+                n.speechStyle = "Casual, street-smart, transactional when negotiating a deal.";
                 n.selfPronoun = "I";
                 n.playerPronoun = "detective";
                 n.traits = new List<NPCTrait> { NPCTrait.Greedy, NPCTrait.Opportunistic };
@@ -664,7 +664,7 @@ namespace PoliceInterrogation.Editor
                 d.targetNPC = npcs["NPC_INFORMANT"];
                 d.initiative = NegotiationInitiative.NPCInitiated;
                 d.benefitType = DealBenefitType.Money;
-                d.triggerKeywords = new List<string> { "dealer", "money", "cash", "buy", "pay", "tien", "mua tin", "tra tien" };
+                d.triggerKeywords = new List<string> { "dealer", "money", "cash", "buy", "pay", "info", "lead", "tien", "mua tin", "tra tien", "thong tin", "vu an" };
                 d.offerDescription = "The informant offers to sell the drug dealer's identity for cash.";
                 d.initialPrice = 200;
                 d.minimumPrice = 100;

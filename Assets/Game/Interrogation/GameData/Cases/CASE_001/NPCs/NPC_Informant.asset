@@ -24,7 +24,7 @@ MonoBehaviour:
   background: Buys from the dealer and knows where the dealer operates, though he
     doesn't know the warehouse location.
   motivation: Make quick cash by selling tips.
-  speechStyle: Casual, transactional, always naming a price.
+  speechStyle: Casual, street-smart, transactional when negotiating a deal.
   selfPronoun: I
   playerPronoun: detective
   maxResponseSentences: 3
