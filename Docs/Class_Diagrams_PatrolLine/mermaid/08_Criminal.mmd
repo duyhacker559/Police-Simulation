@@ -1,0 +1,99 @@
+classDiagram
+direction LR
+class CriminalSystem {
+ +CriminalSystem Instance
+ +CriminalPackage defaultPackage
+ +GameObject cluePrefab
+ +int maxCriminals
+ +Assign(package, count)
+ +SpawnClues(npc, package)
+}
+class CriminalPackage {
+ <<ScriptableObject>>
+ +string caseName
+ +float timeLimitHours
+ +DeadlineEnd deadlineEnd
+ +int failReputationPenalty
+ +bool escapeOnTimeout
+ +List~ClueEntry~ clues
+ +int detectionPoints
+ +float stubbornness
+ +int reputationThreshold
+ +int TotalPoints
+}
+class ClueEntry {
+ <<nested>>
+ +ClueData clue
+ +int amount
+}
+class CriminalPackageList {
+ <<ScriptableObject>>
+ +List~Entry~ entries
+}
+class ReputationSystem {
+ +int Value
+ +ReputationConfig Config
+ +int DailyIncome
+ +Reset()
+ +Add(delta, reason, source)
+ +ApplyFromHost(value, delta, reason)
+ +PayDailyIncome(day)
+}
+class ReputationConfig {
+ <<ScriptableObject>>
+ +int startReputation
+ +int minReputation
+ +int maxReputation
+ +int gameOverReputation
+ +int baseIncome
+ +float incomePerReputation
+ +int donationCashPerStep
+ +int donationReputationPerStep
+ +int witnessPenalty
+ +float witnessRadius
+}
+class DropOffZone {
+ +ZoneType zone
+ +float radius
+ +List~DropOffZone~ All
+ +Contains(point)
+ +FindByType(type)
+ +Find(point)
+}
+class DonationPoint {
+ +string displayName
+ +CanInteract(player, action)
+ +Interact(player, action)
+}
+class Npc {
+ +BecomeCriminal(package)
+ +Detain(player)
+ +Hold(anchor)
+ +Release()
+ +ClearCriminal()
+}
+class ClueData
+class ClueObject
+class GameManager {
+ +BroadcastReputation(value, delta, reason)
+ +TriggerGameOver()
+}
+class Player
+class IInteractable {
+ <<interface>>
+}
+CriminalSystem --> CriminalPackage : defaultPackage
+CriminalSystem ..> Npc : gán tội phạm
+CriminalSystem ..> ClueObject : tạo manh mối
+CriminalPackage "1" *-- "0..*" ClueEntry
+ClueEntry --> ClueData
+CriminalPackageList "1" o-- "0..*" CriminalPackage
+ReputationSystem "1" --> "1" ReputationConfig
+ReputationSystem ..> GameManager : phát điểm danh tiếng
+Npc "0..*" --> "0..1" CriminalPackage
+Npc ..> DropOffZone : giao nộp
+Player ..> Npc : bắt giữ / áp giải
+DonationPoint ..|> IInteractable
+DonationPoint ..> ReputationSystem : tiền đổi danh tiếng
+DonationPoint ..> ReputationConfig
+DropOffZone ..> ReputationSystem : thưởng giao nộp

@@ -1,0 +1,8417 @@
+[
+  {
+    "type": "usecase",
+    "name": "Hinh_3_01_UseCase_TongQuan",
+    "system": {
+      "name": "Hệ thống trò chơi Patrol Line",
+      "x": 225,
+      "y": 25,
+      "w": 820,
+      "h": 720
+    },
+    "actors": [
+      {
+        "id": "player",
+        "name": "Người chơi",
+        "x": 55,
+        "y": 250,
+        "w": 45,
+        "h": 70
+      },
+      {
+        "id": "host",
+        "name": "Chủ phòng",
+        "x": 55,
+        "y": 625,
+        "w": 45,
+        "h": 70
+      }
+    ],
+    "usecases": [
+      {
+        "id": "uc_join",
+        "name": "Tham gia phòng và chọn lớp nhân vật",
+        "x": 270,
+        "y": 68,
+        "w": 300,
+        "h": 56
+      },
+      {
+        "id": "uc_patrol",
+        "name": "Tuần tra thành phố và hỗ trợ đồng đội",
+        "x": 270,
+        "y": 158,
+        "w": 300,
+        "h": 56
+      },
+      {
+        "id": "uc_inv",
+        "name": "Quản lý kho đồ, trang bị và cửa hàng",
+        "x": 270,
+        "y": 248,
+        "w": 300,
+        "h": 56
+      },
+      {
+        "id": "uc_minor",
+        "name": "Tiếp nhận và xử lý vụ án nhỏ tuần tra",
+        "x": 270,
+        "y": 345,
+        "w": 300,
+        "h": 58
+      },
+      {
+        "id": "uc_major",
+        "name": "Điều tra chuyên án lớn và bỏ phiếu kết thúc phiên",
+        "x": 270,
+        "y": 480,
+        "w": 300,
+        "h": 62
+      },
+      {
+        "id": "uc_create",
+        "name": "Tạo phòng và bắt đầu ca trực",
+        "x": 270,
+        "y": 635,
+        "w": 300,
+        "h": 56
+      },
+      {
+        "id": "uc_arrest",
+        "name": "Chiến đấu, khống chế và\nbàn giao nghi phạm",
+        "x": 725,
+        "y": 385,
+        "w": 280,
+        "h": 64
+      },
+      {
+        "id": "uc_inter",
+        "name": "Thẩm vấn nhân vật\nbằng tiếng Việt",
+        "x": 725,
+        "y": 535,
+        "w": 280,
+        "h": 64
+      }
+    ],
+    "rels": [
+      {
+        "kind": "generalization",
+        "from": "host",
+        "to": "player"
+      },
+      {
+        "kind": "assoc",
+        "from": "player",
+        "to": "uc_join"
+      },
+      {
+        "kind": "assoc",
+        "from": "player",
+        "to": "uc_patrol"
+      },
+      {
+        "kind": "assoc",
+        "from": "player",
+        "to": "uc_inv"
+      },
+      {
+        "kind": "assoc",
+        "from": "player",
+        "to": "uc_minor"
+      },
+      {
+        "kind": "assoc",
+        "from": "player",
+        "to": "uc_major"
+      },
+      {
+        "kind": "assoc",
+        "from": "host",
+        "to": "uc_create"
+      },
+      {
+        "kind": "extend",
+        "from": "uc_arrest",
+        "to": "uc_minor"
+      },
+      {
+        "kind": "include",
+        "from": "uc_major",
+        "to": "uc_arrest"
+      },
+      {
+        "kind": "include",
+        "from": "uc_major",
+        "to": "uc_inter"
+      }
+    ]
+  },
+  {
+    "type": "usecase",
+    "name": "Hinh_3_02_UseCase_SanhCho",
+    "system": {
+      "name": "Phân hệ sảnh chờ và khởi tạo ca trực",
+      "x": 220,
+      "y": 25,
+      "w": 760,
+      "h": 540
+    },
+    "actors": [
+      {
+        "id": "player",
+        "name": "Người chơi",
+        "x": 55,
+        "y": 150,
+        "w": 45,
+        "h": 70
+      },
+      {
+        "id": "host",
+        "name": "Chủ phòng",
+        "x": 55,
+        "y": 420,
+        "w": 45,
+        "h": 70
+      }
+    ],
+    "usecases": [
+      {
+        "id": "uc_join",
+        "name": "Tham gia phòng và\nchọn lớp nhân vật",
+        "x": 265,
+        "y": 155,
+        "w": 240,
+        "h": 66
+      },
+      {
+        "id": "uc_name",
+        "name": "Nhập tên hiển thị\nvà chọn phòng",
+        "x": 675,
+        "y": 65,
+        "w": 250,
+        "h": 58
+      },
+      {
+        "id": "uc_cls",
+        "name": "Chọn lớp nhân vật\ncảnh sát",
+        "x": 675,
+        "y": 160,
+        "w": 250,
+        "h": 58
+      },
+      {
+        "id": "uc_chat",
+        "name": "Trò chuyện tại\nsảnh chờ",
+        "x": 675,
+        "y": 255,
+        "w": 250,
+        "h": 58
+      },
+      {
+        "id": "uc_create",
+        "name": "Tạo phòng và\nbắt đầu ca trực",
+        "x": 265,
+        "y": 420,
+        "w": 240,
+        "h": 66
+      },
+      {
+        "id": "uc_cfg",
+        "name": "Thiết lập tên phòng\nvà chế độ chơi",
+        "x": 675,
+        "y": 370,
+        "w": 250,
+        "h": 58
+      },
+      {
+        "id": "uc_start",
+        "name": "Khởi động ca trực\nvào bản đồ thành phố",
+        "x": 675,
+        "y": 470,
+        "w": 250,
+        "h": 58
+      }
+    ],
+    "rels": [
+      {
+        "kind": "generalization",
+        "from": "host",
+        "to": "player"
+      },
+      {
+        "kind": "assoc",
+        "from": "player",
+        "to": "uc_join"
+      },
+      {
+        "kind": "assoc",
+        "from": "host",
+        "to": "uc_create"
+      },
+      {
+        "kind": "include",
+        "from": "uc_join",
+        "to": "uc_name"
+      },
+      {
+        "kind": "include",
+        "from": "uc_join",
+        "to": "uc_cls"
+      },
+      {
+        "kind": "extend",
+        "from": "uc_chat",
+        "to": "uc_join"
+      },
+      {
+        "kind": "include",
+        "from": "uc_create",
+        "to": "uc_cfg"
+      },
+      {
+        "kind": "include",
+        "from": "uc_create",
+        "to": "uc_start"
+      }
+    ]
+  },
+  {
+    "type": "usecase",
+    "name": "Hinh_3_03_UseCase_TuanTra_KhoDo",
+    "system": {
+      "name": "Phân hệ tuần tra, kho đồ và hỗ trợ đồng đội",
+      "x": 220,
+      "y": 25,
+      "w": 770,
+      "h": 480
+    },
+    "actors": [
+      {
+        "id": "player",
+        "name": "Người chơi",
+        "x": 55,
+        "y": 225,
+        "w": 45,
+        "h": 70
+      }
+    ],
+    "usecases": [
+      {
+        "id": "uc_main",
+        "name": "Tuần tra thành phố và\nquản lý trang bị",
+        "x": 265,
+        "y": 225,
+        "w": 245,
+        "h": 68
+      },
+      {
+        "id": "uc_move",
+        "name": "Di chuyển, ra vào công trình\nvà xem bản đồ thành phố",
+        "x": 670,
+        "y": 65,
+        "w": 270,
+        "h": 60
+      },
+      {
+        "id": "uc_inv",
+        "name": "Nhặt vật phẩm, sắp xếp\nkho đồ và trang bị",
+        "x": 670,
+        "y": 170,
+        "w": 270,
+        "h": 60
+      },
+      {
+        "id": "uc_shop",
+        "name": "Mua và nâng cấp trang bị\ntại cửa hàng",
+        "x": 670,
+        "y": 280,
+        "w": 270,
+        "h": 60
+      },
+      {
+        "id": "uc_rev",
+        "name": "Hồi sinh đồng đội\nbị hạ gục",
+        "x": 670,
+        "y": 390,
+        "w": 270,
+        "h": 60
+      }
+    ],
+    "rels": [
+      {
+        "kind": "assoc",
+        "from": "player",
+        "to": "uc_main"
+      },
+      {
+        "kind": "include",
+        "from": "uc_main",
+        "to": "uc_move"
+      },
+      {
+        "kind": "include",
+        "from": "uc_main",
+        "to": "uc_inv"
+      },
+      {
+        "kind": "extend",
+        "from": "uc_shop",
+        "to": "uc_main"
+      },
+      {
+        "kind": "extend",
+        "from": "uc_rev",
+        "to": "uc_main"
+      }
+    ]
+  },
+  {
+    "type": "usecase",
+    "name": "Hinh_3_04_UseCase_VuAnNho_BatGiu",
+    "system": {
+      "name": "Phân hệ xử lý vụ án nhỏ và bắt giữ nghi phạm",
+      "x": 220,
+      "y": 25,
+      "w": 770,
+      "h": 480
+    },
+    "actors": [
+      {
+        "id": "player",
+        "name": "Người chơi",
+        "x": 55,
+        "y": 225,
+        "w": 45,
+        "h": 70
+      }
+    ],
+    "usecases": [
+      {
+        "id": "uc_main",
+        "name": "Tiếp nhận và xử lý\nvụ án nhỏ tuần tra",
+        "x": 265,
+        "y": 225,
+        "w": 245,
+        "h": 68
+      },
+      {
+        "id": "uc_goto",
+        "name": "Tiếp nhận thông báo và\ndi chuyển tới hiện trường",
+        "x": 670,
+        "y": 65,
+        "w": 270,
+        "h": 60
+      },
+      {
+        "id": "uc_clue",
+        "name": "Thu thập đầu mối hoặc\nthu giữ hàng cấm",
+        "x": 670,
+        "y": 170,
+        "w": 270,
+        "h": 60
+      },
+      {
+        "id": "uc_combat",
+        "name": "Chiến đấu, gây choáng\nvà yêu cầu đầu hàng",
+        "x": 670,
+        "y": 280,
+        "w": 270,
+        "h": 60
+      },
+      {
+        "id": "uc_dropoff",
+        "name": "Còng tay, áp giải và bàn giao\nnghi phạm tại trụ sở",
+        "x": 670,
+        "y": 390,
+        "w": 270,
+        "h": 60
+      }
+    ],
+    "rels": [
+      {
+        "kind": "assoc",
+        "from": "player",
+        "to": "uc_main"
+      },
+      {
+        "kind": "include",
+        "from": "uc_main",
+        "to": "uc_goto"
+      },
+      {
+        "kind": "include",
+        "from": "uc_main",
+        "to": "uc_clue"
+      },
+      {
+        "kind": "extend",
+        "from": "uc_combat",
+        "to": "uc_main"
+      },
+      {
+        "kind": "extend",
+        "from": "uc_dropoff",
+        "to": "uc_main"
+      }
+    ]
+  },
+  {
+    "type": "usecase",
+    "name": "Hinh_3_05_UseCase_ThamVanAI",
+    "system": {
+      "name": "Phân hệ thẩm vấn nhân vật bằng tiếng Việt",
+      "x": 220,
+      "y": 25,
+      "w": 770,
+      "h": 480
+    },
+    "actors": [
+      {
+        "id": "player",
+        "name": "Người chơi",
+        "x": 55,
+        "y": 225,
+        "w": 45,
+        "h": 70
+      }
+    ],
+    "usecases": [
+      {
+        "id": "uc_main",
+        "name": "Thẩm vấn nhân vật\nbằng tiếng Việt",
+        "x": 265,
+        "y": 225,
+        "w": 245,
+        "h": 68
+      },
+      {
+        "id": "uc_ask",
+        "name": "Nhập câu hỏi tiếng Việt\nvà nhận lời đáp nhân vật",
+        "x": 670,
+        "y": 65,
+        "w": 270,
+        "h": 60
+      },
+      {
+        "id": "uc_ev",
+        "name": "Xuất trình vật chứng\nđể đối chất",
+        "x": 670,
+        "y": 170,
+        "w": 270,
+        "h": 60
+      },
+      {
+        "id": "uc_deal",
+        "name": "Đề xuất và xác nhận\nthỏa thuận đổi thông tin",
+        "x": 670,
+        "y": 280,
+        "w": 270,
+        "h": 60
+      },
+      {
+        "id": "uc_end",
+        "name": "Yêu cầu đầu hàng hoặc\nkết thúc thẩm vấn",
+        "x": 670,
+        "y": 390,
+        "w": 270,
+        "h": 60
+      }
+    ],
+    "rels": [
+      {
+        "kind": "assoc",
+        "from": "player",
+        "to": "uc_main"
+      },
+      {
+        "kind": "include",
+        "from": "uc_main",
+        "to": "uc_ask"
+      },
+      {
+        "kind": "extend",
+        "from": "uc_ev",
+        "to": "uc_main"
+      },
+      {
+        "kind": "extend",
+        "from": "uc_deal",
+        "to": "uc_main"
+      },
+      {
+        "kind": "extend",
+        "from": "uc_end",
+        "to": "uc_main"
+      }
+    ]
+  },
+  {
+    "type": "usecase",
+    "name": "Hinh_3_06_UseCase_ChuyenAnLon",
+    "system": {
+      "name": "Phân hệ điều tra chuyên án lớn và kết thúc phiên",
+      "x": 220,
+      "y": 25,
+      "w": 770,
+      "h": 480
+    },
+    "actors": [
+      {
+        "id": "player",
+        "name": "Người chơi",
+        "x": 55,
+        "y": 225,
+        "w": 45,
+        "h": 70
+      }
+    ],
+    "usecases": [
+      {
+        "id": "uc_main",
+        "name": "Điều tra chuyên án lớn\nvà bỏ phiếu kết thúc phiên",
+        "x": 265,
+        "y": 225,
+        "w": 245,
+        "h": 68
+      },
+      {
+        "id": "uc_file",
+        "name": "Xem hồ sơ chuyên án và\ncác đầu mối đã mở khóa",
+        "x": 670,
+        "y": 65,
+        "w": 270,
+        "h": 60
+      },
+      {
+        "id": "uc_ev",
+        "name": "Thu giữ vật chứng và\nkhai thác lời khai liên kết",
+        "x": 670,
+        "y": 170,
+        "w": 270,
+        "h": 60
+      },
+      {
+        "id": "uc_boss",
+        "name": "Xác định và bắt giữ\nnghi phạm chủ mưu",
+        "x": 670,
+        "y": 280,
+        "w": 270,
+        "h": 60
+      },
+      {
+        "id": "uc_vote",
+        "name": "Bỏ phiếu tiếp tục chuyên án\nmới hoặc kết thúc phiên",
+        "x": 670,
+        "y": 390,
+        "w": 270,
+        "h": 60
+      }
+    ],
+    "rels": [
+      {
+        "kind": "assoc",
+        "from": "player",
+        "to": "uc_main"
+      },
+      {
+        "kind": "include",
+        "from": "uc_main",
+        "to": "uc_file"
+      },
+      {
+        "kind": "include",
+        "from": "uc_main",
+        "to": "uc_ev"
+      },
+      {
+        "kind": "include",
+        "from": "uc_main",
+        "to": "uc_boss"
+      },
+      {
+        "kind": "include",
+        "from": "uc_main",
+        "to": "uc_vote"
+      }
+    ]
+  },
+  {
+    "type": "class",
+    "name": "Hinh_3_07_LopThucThe_PhanTich",
+    "showTypes": false,
+    "classes": [
+      {
+        "id": "lpd",
+        "name": "LobbyPlayerData",
+        "x": 30,
+        "y": 30,
+        "w": 210,
+        "h": 125,
+        "stereotype": "entity",
+        "attrs": [
+          "-nick",
+          "-classIndex",
+          "-isHost"
+        ],
+        "ops": []
+      },
+      {
+        "id": "pcls",
+        "name": "PlayerClass",
+        "x": 300,
+        "y": 30,
+        "w": 210,
+        "h": 165,
+        "stereotype": "entity",
+        "attrs": [
+          "-className",
+          "-cash",
+          "-health",
+          "-mana",
+          "-armor",
+          "-speed"
+        ],
+        "ops": []
+      },
+      {
+        "id": "pl",
+        "name": "Player",
+        "x": 570,
+        "y": 30,
+        "w": 210,
+        "h": 165,
+        "stereotype": "entity",
+        "attrs": [
+          "-cash",
+          "-currentMana",
+          "-fallen",
+          "-isCarrying",
+          "-isDriving",
+          "-position"
+        ],
+        "ops": []
+      },
+      {
+        "id": "rep",
+        "name": "ReputationSystem",
+        "x": 840,
+        "y": 30,
+        "w": 210,
+        "h": 115,
+        "stereotype": "entity",
+        "attrs": [
+          "-value",
+          "-dailyIncome"
+        ],
+        "ops": []
+      },
+      {
+        "id": "maj",
+        "name": "MajorCaseData",
+        "x": 1110,
+        "y": 30,
+        "w": 210,
+        "h": 115,
+        "stereotype": "entity",
+        "attrs": [
+          "-title",
+          "-bossMode"
+        ],
+        "ops": []
+      },
+      {
+        "id": "node",
+        "name": "MajorCaseNode",
+        "x": 1380,
+        "y": 30,
+        "w": 220,
+        "h": 145,
+        "stereotype": "entity",
+        "attrs": [
+          "-title",
+          "-kind",
+          "-requiredCount",
+          "-startKnown"
+        ],
+        "ops": []
+      },
+      {
+        "id": "hp",
+        "name": "HealthSystem",
+        "x": 30,
+        "y": 280,
+        "w": 210,
+        "h": 155,
+        "stereotype": "entity",
+        "attrs": [
+          "-currentHealth",
+          "-maxHealth",
+          "-currentArmor",
+          "-maxArmor",
+          "-defense"
+        ],
+        "ops": []
+      },
+      {
+        "id": "inv",
+        "name": "PlayerInventory",
+        "x": 300,
+        "y": 280,
+        "w": 210,
+        "h": 120,
+        "stereotype": "entity",
+        "attrs": [
+          "-pickUpRange",
+          "-currentWearing"
+        ],
+        "ops": []
+      },
+      {
+        "id": "inst",
+        "name": "ItemInstance",
+        "x": 570,
+        "y": 280,
+        "w": 210,
+        "h": 165,
+        "stereotype": "entity",
+        "attrs": [
+          "-amount",
+          "-holder",
+          "-storage",
+          "-ammo",
+          "-clueId",
+          "-caseInfo"
+        ],
+        "ops": []
+      },
+      {
+        "id": "min",
+        "name": "MinorCaseData",
+        "x": 840,
+        "y": 280,
+        "w": 210,
+        "h": 165,
+        "stereotype": "entity",
+        "attrs": [
+          "-caseName",
+          "-subType",
+          "-timeLimitHours",
+          "-rewardReputation",
+          "-failPenalty",
+          "-district"
+        ],
+        "ops": []
+      },
+      {
+        "id": "cs",
+        "name": "CaseState",
+        "x": 1110,
+        "y": 280,
+        "w": 210,
+        "h": 125,
+        "stereotype": "entity",
+        "attrs": [
+          "-unlockedLocations",
+          "-completedInteractions"
+        ],
+        "ops": []
+      },
+      {
+        "id": "npc",
+        "name": "Npc",
+        "x": 1380,
+        "y": 280,
+        "w": 220,
+        "h": 130,
+        "stereotype": "entity",
+        "attrs": [
+          "-displayName",
+          "-state",
+          "-interrogationProfileId"
+        ],
+        "ops": []
+      },
+      {
+        "id": "bs",
+        "name": "BlackSmithData",
+        "x": 30,
+        "y": 540,
+        "w": 210,
+        "h": 165,
+        "stereotype": "entity",
+        "attrs": [
+          "-cost",
+          "-canUpgrade",
+          "-canRepair",
+          "-canExchangeCashForRep",
+          "-addHP"
+        ],
+        "ops": []
+      },
+      {
+        "id": "shop",
+        "name": "ShopData",
+        "x": 300,
+        "y": 540,
+        "w": 210,
+        "h": 105,
+        "stereotype": "entity",
+        "attrs": [
+          "-canSell"
+        ],
+        "ops": []
+      },
+      {
+        "id": "trd",
+        "name": "Trade",
+        "x": 300,
+        "y": 725,
+        "w": 210,
+        "h": 100,
+        "stereotype": "entity",
+        "attrs": [
+          "-cost"
+        ],
+        "ops": []
+      },
+      {
+        "id": "item",
+        "name": "Item",
+        "x": 570,
+        "y": 540,
+        "w": 210,
+        "h": 130,
+        "stereotype": "entity",
+        "attrs": [
+          "-displayName",
+          "-power",
+          "-canStack"
+        ],
+        "ops": []
+      },
+      {
+        "id": "ev",
+        "name": "EvidenceItem",
+        "x": 840,
+        "y": 540,
+        "w": 210,
+        "h": 130,
+        "stereotype": "entity",
+        "attrs": [
+          "-displayName",
+          "-guiltValue",
+          "-publicDescription"
+        ],
+        "ops": []
+      },
+      {
+        "id": "npcs",
+        "name": "NPCState",
+        "x": 1110,
+        "y": 540,
+        "w": 210,
+        "h": 150,
+        "stereotype": "entity",
+        "attrs": [
+          "-fear",
+          "-trust",
+          "-interactionCount",
+          "-currentBehaviorState"
+        ],
+        "ops": []
+      },
+      {
+        "id": "deal",
+        "name": "DealState",
+        "x": 1380,
+        "y": 540,
+        "w": 220,
+        "h": 160,
+        "stereotype": "entity",
+        "attrs": [
+          "-dealTitle",
+          "-status",
+          "-agreedPrice",
+          "-isPaymentProcessed",
+          "-isFulfilled"
+        ],
+        "ops": []
+      },
+      {
+        "id": "fact",
+        "name": "CaseFactSO",
+        "x": 1110,
+        "y": 760,
+        "w": 490,
+        "h": 130,
+        "stereotype": "entity",
+        "attrs": [
+          "-factTitle",
+          "-category",
+          "-content",
+          "-importance"
+        ],
+        "ops": []
+      }
+    ],
+    "rels": [
+      {
+        "kind": "aggregation",
+        "from": "lpd",
+        "to": "pcls",
+        "label": "",
+        "fromMult": "0..*",
+        "toMult": "1",
+        "pts": []
+      },
+      {
+        "kind": "aggregation",
+        "from": "pl",
+        "to": "pcls",
+        "label": "",
+        "fromMult": "0..*",
+        "toMult": "1",
+        "pts": []
+      },
+      {
+        "kind": "composition",
+        "from": "pl",
+        "to": "hp",
+        "label": "",
+        "fromMult": "1",
+        "toMult": "1",
+        "pts": [
+          [
+            620,
+            235
+          ],
+          [
+            135,
+            235
+          ]
+        ]
+      },
+      {
+        "kind": "composition",
+        "from": "pl",
+        "to": "inv",
+        "label": "",
+        "fromMult": "1",
+        "toMult": "1",
+        "pts": [
+          [
+            680,
+            252
+          ],
+          [
+            405,
+            252
+          ]
+        ]
+      },
+      {
+        "kind": "composition",
+        "from": "inv",
+        "to": "inst",
+        "label": "",
+        "fromMult": "1",
+        "toMult": "0..*",
+        "pts": []
+      },
+      {
+        "kind": "aggregation",
+        "from": "inst",
+        "to": "item",
+        "label": "",
+        "fromMult": "0..*",
+        "toMult": "1",
+        "pts": []
+      },
+      {
+        "kind": "composition",
+        "from": "shop",
+        "to": "trd",
+        "label": "",
+        "fromMult": "1",
+        "toMult": "1..*",
+        "pts": []
+      },
+      {
+        "kind": "aggregation",
+        "from": "trd",
+        "to": "item",
+        "label": "",
+        "fromMult": "0..*",
+        "toMult": "1",
+        "pts": [
+          [
+            675,
+            775
+          ]
+        ]
+      },
+      {
+        "kind": "assoc",
+        "from": "bs",
+        "to": "rep",
+        "label": "",
+        "fromMult": "0..*",
+        "toMult": "1",
+        "pts": [
+          [
+            15,
+            620
+          ],
+          [
+            15,
+            215
+          ],
+          [
+            900,
+            215
+          ]
+        ]
+      },
+      {
+        "kind": "assoc",
+        "from": "min",
+        "to": "rep",
+        "label": "",
+        "fromMult": "0..*",
+        "toMult": "1",
+        "pts": []
+      },
+      {
+        "kind": "aggregation",
+        "from": "min",
+        "to": "npc",
+        "label": "",
+        "fromMult": "0..*",
+        "toMult": "0..*",
+        "pts": [
+          [
+            945,
+            490
+          ],
+          [
+            1350,
+            490
+          ],
+          [
+            1350,
+            355
+          ]
+        ]
+      },
+      {
+        "kind": "composition",
+        "from": "maj",
+        "to": "node",
+        "label": "",
+        "fromMult": "1",
+        "toMult": "1..*",
+        "pts": []
+      },
+      {
+        "kind": "composition",
+        "from": "maj",
+        "to": "cs",
+        "label": "",
+        "fromMult": "1",
+        "toMult": "1",
+        "pts": []
+      },
+      {
+        "kind": "aggregation",
+        "from": "node",
+        "to": "npc",
+        "label": "",
+        "fromMult": "0..*",
+        "toMult": "0..*",
+        "pts": []
+      },
+      {
+        "kind": "aggregation",
+        "from": "node",
+        "to": "ev",
+        "label": "",
+        "fromMult": "0..*",
+        "toMult": "0..*",
+        "pts": [
+          [
+            1430,
+            225
+          ],
+          [
+            1080,
+            225
+          ],
+          [
+            1080,
+            505
+          ],
+          [
+            945,
+            505
+          ]
+        ]
+      },
+      {
+        "kind": "composition",
+        "from": "cs",
+        "to": "npcs",
+        "label": "",
+        "fromMult": "1",
+        "toMult": "0..*",
+        "pts": []
+      },
+      {
+        "kind": "composition",
+        "from": "cs",
+        "to": "deal",
+        "label": "",
+        "fromMult": "1",
+        "toMult": "0..*",
+        "pts": [
+          [
+            1265,
+            468
+          ],
+          [
+            1490,
+            468
+          ]
+        ]
+      },
+      {
+        "kind": "composition",
+        "from": "cs",
+        "to": "fact",
+        "label": "",
+        "fromMult": "1",
+        "toMult": "0..*",
+        "pts": [
+          [
+            1088,
+            345
+          ],
+          [
+            1088,
+            820
+          ]
+        ]
+      },
+      {
+        "kind": "assoc",
+        "from": "npcs",
+        "to": "npc",
+        "label": "",
+        "fromMult": "1",
+        "toMult": "1",
+        "pts": [
+          [
+            1345,
+            615
+          ],
+          [
+            1345,
+            330
+          ]
+        ]
+      },
+      {
+        "kind": "aggregation",
+        "from": "ev",
+        "to": "fact",
+        "label": "",
+        "fromMult": "0..*",
+        "toMult": "0..*",
+        "pts": [
+          [
+            945,
+            840
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "type": "class",
+    "name": "Hinh_3_08_LopPhanTich_SanhCho",
+    "showTypes": false,
+    "classes": [
+      {
+        "id": "ui1",
+        "name": "MainMenuUI",
+        "x": 30,
+        "y": 30,
+        "w": 230,
+        "h": 150,
+        "stereotype": "boundary",
+        "attrs": [
+          "-subPlayButton",
+          "-subShowSoloPanel",
+          "-subShowMultiplayerPanel",
+          "-subBackToMain"
+        ],
+        "ops": []
+      },
+      {
+        "id": "ui2",
+        "name": "LobbyNetworkManager",
+        "x": 305,
+        "y": 30,
+        "w": 260,
+        "h": 215,
+        "stereotype": "boundary",
+        "attrs": [
+          "-inPlayerNameInput",
+          "-inRoomNameInput",
+          "-outStatusText",
+          "-outsubRoomListWindow",
+          "-outsubSoloClassContainer",
+          "-subStartGameBtn",
+          "-subStartSoloBtn",
+          "-subLeaveRoomBtn"
+        ],
+        "ops": []
+      },
+      {
+        "id": "ui3",
+        "name": "RoomEntryUI",
+        "x": 610,
+        "y": 30,
+        "w": 210,
+        "h": 140,
+        "stereotype": "boundary",
+        "attrs": [
+          "-outRoomName",
+          "-outPlayerCount",
+          "-subJoinRoom"
+        ],
+        "ops": []
+      },
+      {
+        "id": "ui4",
+        "name": "MenuChat",
+        "x": 865,
+        "y": 30,
+        "w": 215,
+        "h": 155,
+        "stereotype": "boundary",
+        "attrs": [
+          "-inChatText",
+          "-outChats",
+          "-outNotification",
+          "-subChat"
+        ],
+        "ops": []
+      },
+      {
+        "id": "pcls",
+        "name": "PlayerClass",
+        "x": 60,
+        "y": 340,
+        "w": 250,
+        "h": 215,
+        "stereotype": "entity",
+        "attrs": [
+          "-className",
+          "-cash",
+          "-health",
+          "-mana",
+          "-armor",
+          "-speed"
+        ],
+        "ops": [
+          "+GetClassByIndex()"
+        ]
+      },
+      {
+        "id": "lpd",
+        "name": "LobbyPlayerData",
+        "x": 420,
+        "y": 340,
+        "w": 255,
+        "h": 200,
+        "stereotype": "entity",
+        "attrs": [
+          "-nick",
+          "-classIndex",
+          "-isHost"
+        ],
+        "ops": [
+          "+Submit()",
+          "+TryGet()",
+          "+OnSessionListUpdated()"
+        ]
+      },
+      {
+        "id": "pl",
+        "name": "Player",
+        "x": 785,
+        "y": 340,
+        "w": 265,
+        "h": 195,
+        "stereotype": "entity",
+        "attrs": [
+          "-cash",
+          "-currentMana",
+          "-position"
+        ],
+        "ops": [
+          "+ApplyClass()",
+          "+Spawned()"
+        ]
+      }
+    ],
+    "rels": [
+      {
+        "kind": "directed_assoc",
+        "from": "ui1",
+        "to": "ui2",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": []
+      },
+      {
+        "kind": "composition",
+        "from": "ui2",
+        "to": "ui3",
+        "label": "",
+        "fromMult": "1",
+        "toMult": "0..*",
+        "pts": []
+      },
+      {
+        "kind": "assoc",
+        "from": "ui3",
+        "to": "ui4",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": []
+      },
+      {
+        "kind": "directed_assoc",
+        "from": "ui2",
+        "to": "pcls",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": [
+          [
+            360,
+            290
+          ],
+          [
+            185,
+            290
+          ]
+        ]
+      },
+      {
+        "kind": "directed_assoc",
+        "from": "ui2",
+        "to": "lpd",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": [
+          [
+            510,
+            290
+          ],
+          [
+            510,
+            340
+          ]
+        ]
+      },
+      {
+        "kind": "directed_assoc",
+        "from": "ui3",
+        "to": "lpd",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": [
+          [
+            715,
+            290
+          ],
+          [
+            585,
+            290
+          ]
+        ]
+      },
+      {
+        "kind": "directed_assoc",
+        "from": "ui4",
+        "to": "lpd",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": [
+          [
+            930,
+            305
+          ],
+          [
+            635,
+            305
+          ]
+        ]
+      },
+      {
+        "kind": "directed_assoc",
+        "from": "ui4",
+        "to": "pl",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": [
+          [
+            975,
+            340
+          ]
+        ]
+      },
+      {
+        "kind": "aggregation",
+        "from": "lpd",
+        "to": "pcls",
+        "label": "",
+        "fromMult": "0..*",
+        "toMult": "1",
+        "pts": []
+      },
+      {
+        "kind": "aggregation",
+        "from": "pl",
+        "to": "pcls",
+        "label": "",
+        "fromMult": "0..*",
+        "toMult": "1",
+        "pts": [
+          [
+            915,
+            600
+          ],
+          [
+            185,
+            600
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "type": "class",
+    "name": "Hinh_3_09_LopPhanTich_TuanTra_KhoDo",
+    "showTypes": false,
+    "classes": [
+      {
+        "id": "ui1",
+        "name": "PlayerUI",
+        "x": 30,
+        "y": 30,
+        "w": 240,
+        "h": 225,
+        "stereotype": "boundary",
+        "attrs": [
+          "-outHP_Txt",
+          "-outMP_Txt",
+          "-outAP_Txt",
+          "-outCash_Txt",
+          "-outsubStorage",
+          "-outsubShopStorage",
+          "-subToggleInventory",
+          "-subOpenShop",
+          "-subBuyItem"
+        ],
+        "ops": []
+      },
+      {
+        "id": "ui2",
+        "name": "CityMapUI",
+        "x": 315,
+        "y": 30,
+        "w": 225,
+        "h": 155,
+        "stereotype": "boundary",
+        "attrs": [
+          "-outHintText",
+          "-outWaypointText",
+          "-subCloseButton",
+          "-subClearButton"
+        ],
+        "ops": []
+      },
+      {
+        "id": "ui3",
+        "name": "PromptHUD",
+        "x": 585,
+        "y": 30,
+        "w": 220,
+        "h": 140,
+        "stereotype": "boundary",
+        "attrs": [
+          "-outPromptText",
+          "-outHoldProgress",
+          "-subInteractKey"
+        ],
+        "ops": []
+      },
+      {
+        "id": "ui4",
+        "name": "InventoryDragHandler",
+        "x": 850,
+        "y": 30,
+        "w": 235,
+        "h": 125,
+        "stereotype": "boundary",
+        "attrs": [
+          "-outCurrentDraggedIcon",
+          "-subDragDropSlot"
+        ],
+        "ops": []
+      },
+      {
+        "id": "bs",
+        "name": "BlackSmithData",
+        "x": 30,
+        "y": 340,
+        "w": 235,
+        "h": 180,
+        "stereotype": "entity",
+        "attrs": [
+          "-cost",
+          "-canUpgrade",
+          "-canExchangeCashForRep",
+          "-addHP"
+        ],
+        "ops": [
+          "+UseBlackSmith()"
+        ]
+      },
+      {
+        "id": "pl",
+        "name": "Player",
+        "x": 310,
+        "y": 340,
+        "w": 230,
+        "h": 195,
+        "stereotype": "entity",
+        "attrs": [
+          "-cash",
+          "-currentMana",
+          "-fallen",
+          "-position"
+        ],
+        "ops": [
+          "+FixedUpdateNetwork()",
+          "+OnPromptTriggered()"
+        ]
+      },
+      {
+        "id": "inv",
+        "name": "PlayerInventory",
+        "x": 585,
+        "y": 340,
+        "w": 235,
+        "h": 185,
+        "stereotype": "entity",
+        "attrs": [
+          "-pickUpRange",
+          "-currentWearing"
+        ],
+        "ops": [
+          "+TakeItem()",
+          "+UseItem()",
+          "+UseShop()"
+        ]
+      },
+      {
+        "id": "shop",
+        "name": "ShopData",
+        "x": 865,
+        "y": 340,
+        "w": 220,
+        "h": 145,
+        "stereotype": "entity",
+        "attrs": [
+          "-canSell"
+        ],
+        "ops": [
+          "+GetTrades()"
+        ]
+      },
+      {
+        "id": "hp",
+        "name": "HealthSystem",
+        "x": 30,
+        "y": 610,
+        "w": 235,
+        "h": 175,
+        "stereotype": "entity",
+        "attrs": [
+          "-currentHealth",
+          "-maxHealth",
+          "-currentArmor"
+        ],
+        "ops": [
+          "+TakeDamage()",
+          "+Heal()"
+        ]
+      },
+      {
+        "id": "inst",
+        "name": "ItemInstance",
+        "x": 310,
+        "y": 610,
+        "w": 230,
+        "h": 180,
+        "stereotype": "entity",
+        "attrs": [
+          "-amount",
+          "-holder",
+          "-ammo",
+          "-clueId"
+        ],
+        "ops": [
+          "+DropItem()"
+        ]
+      },
+      {
+        "id": "item",
+        "name": "Item",
+        "x": 585,
+        "y": 610,
+        "w": 235,
+        "h": 165,
+        "stereotype": "entity",
+        "attrs": [
+          "-displayName",
+          "-power",
+          "-canStack"
+        ],
+        "ops": [
+          "+HasPassiveModifiers()"
+        ]
+      },
+      {
+        "id": "trd",
+        "name": "Trade",
+        "x": 865,
+        "y": 610,
+        "w": 220,
+        "h": 140,
+        "stereotype": "entity",
+        "attrs": [
+          "-cost"
+        ],
+        "ops": [
+          "+GetCost()"
+        ]
+      }
+    ],
+    "rels": [
+      {
+        "kind": "assoc",
+        "from": "ui1",
+        "to": "ui2",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": []
+      },
+      {
+        "kind": "assoc",
+        "from": "ui2",
+        "to": "ui3",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": []
+      },
+      {
+        "kind": "assoc",
+        "from": "ui3",
+        "to": "ui4",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": []
+      },
+      {
+        "kind": "directed_assoc",
+        "from": "ui1",
+        "to": "bs",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": [
+          [
+            105,
+            300
+          ],
+          [
+            145,
+            300
+          ]
+        ]
+      },
+      {
+        "kind": "directed_assoc",
+        "from": "ui1",
+        "to": "pl",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": [
+          [
+            205,
+            290
+          ],
+          [
+            380,
+            290
+          ]
+        ]
+      },
+      {
+        "kind": "directed_assoc",
+        "from": "ui2",
+        "to": "pl",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": []
+      },
+      {
+        "kind": "directed_assoc",
+        "from": "ui3",
+        "to": "inv",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": []
+      },
+      {
+        "kind": "directed_assoc",
+        "from": "ui4",
+        "to": "inv",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": [
+          [
+            920,
+            290
+          ],
+          [
+            760,
+            290
+          ]
+        ]
+      },
+      {
+        "kind": "directed_assoc",
+        "from": "ui4",
+        "to": "shop",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": []
+      },
+      {
+        "kind": "composition",
+        "from": "pl",
+        "to": "inv",
+        "label": "",
+        "fromMult": "1",
+        "toMult": "1",
+        "pts": []
+      },
+      {
+        "kind": "composition",
+        "from": "pl",
+        "to": "hp",
+        "label": "",
+        "fromMult": "1",
+        "toMult": "1",
+        "pts": [
+          [
+            360,
+            570
+          ],
+          [
+            145,
+            570
+          ]
+        ]
+      },
+      {
+        "kind": "composition",
+        "from": "inv",
+        "to": "inst",
+        "label": "",
+        "fromMult": "1",
+        "toMult": "0..*",
+        "pts": [
+          [
+            655,
+            575
+          ],
+          [
+            425,
+            575
+          ]
+        ]
+      },
+      {
+        "kind": "aggregation",
+        "from": "inst",
+        "to": "item",
+        "label": "",
+        "fromMult": "0..*",
+        "toMult": "1",
+        "pts": []
+      },
+      {
+        "kind": "aggregation",
+        "from": "trd",
+        "to": "item",
+        "label": "",
+        "fromMult": "0..*",
+        "toMult": "1",
+        "pts": []
+      },
+      {
+        "kind": "composition",
+        "from": "shop",
+        "to": "trd",
+        "label": "",
+        "fromMult": "1",
+        "toMult": "1..*",
+        "pts": []
+      }
+    ]
+  },
+  {
+    "type": "class",
+    "name": "Hinh_3_10_LopPhanTich_VuAnNho",
+    "showTypes": false,
+    "classes": [
+      {
+        "id": "ui1",
+        "name": "MinorCaseHUD",
+        "x": 30,
+        "y": 30,
+        "w": 230,
+        "h": 125,
+        "stereotype": "boundary",
+        "attrs": [
+          "-outHeaderText",
+          "-outEntryList"
+        ],
+        "ops": []
+      },
+      {
+        "id": "ui2",
+        "name": "NotificationUI",
+        "x": 305,
+        "y": 30,
+        "w": 225,
+        "h": 110,
+        "stereotype": "boundary",
+        "attrs": [
+          "-outNotificationText"
+        ],
+        "ops": []
+      },
+      {
+        "id": "ui3",
+        "name": "PlayerUI",
+        "x": 575,
+        "y": 30,
+        "w": 225,
+        "h": 155,
+        "stereotype": "boundary",
+        "attrs": [
+          "-outHP_Txt",
+          "-outCash_Txt",
+          "-subAttack",
+          "-subInteract"
+        ],
+        "ops": []
+      },
+      {
+        "id": "ui4",
+        "name": "PromptHUD",
+        "x": 845,
+        "y": 30,
+        "w": 225,
+        "h": 125,
+        "stereotype": "boundary",
+        "attrs": [
+          "-outPromptText",
+          "-subHoldInteract"
+        ],
+        "ops": []
+      },
+      {
+        "id": "min",
+        "name": "MinorCaseData",
+        "x": 30,
+        "y": 270,
+        "w": 240,
+        "h": 230,
+        "stereotype": "entity",
+        "attrs": [
+          "-caseName",
+          "-subType",
+          "-timeLimitHours",
+          "-rewardReputation",
+          "-failPenalty"
+        ],
+        "ops": [
+          "+StartPursuit()",
+          "+StartContraband()",
+          "+ReportIncident()"
+        ]
+      },
+      {
+        "id": "pl",
+        "name": "Player",
+        "x": 315,
+        "y": 270,
+        "w": 225,
+        "h": 195,
+        "stereotype": "entity",
+        "attrs": [
+          "-fallen",
+          "-isCarrying",
+          "-position"
+        ],
+        "ops": [
+          "+PlayHandAttack()",
+          "+OnPromptTriggered()"
+        ]
+      },
+      {
+        "id": "npc",
+        "name": "Npc",
+        "x": 585,
+        "y": 270,
+        "w": 230,
+        "h": 210,
+        "stereotype": "entity",
+        "attrs": [
+          "-displayName",
+          "-state"
+        ],
+        "ops": [
+          "+BecomeCriminal()",
+          "+Hold()",
+          "+Release()",
+          "+CollectClue()"
+        ]
+      },
+      {
+        "id": "rep",
+        "name": "ReputationSystem",
+        "x": 860,
+        "y": 270,
+        "w": 215,
+        "h": 175,
+        "stereotype": "entity",
+        "attrs": [
+          "-value",
+          "-dailyIncome"
+        ],
+        "ops": [
+          "+Add()",
+          "+PayDailyIncome()"
+        ]
+      },
+      {
+        "id": "hp",
+        "name": "HealthSystem",
+        "x": 315,
+        "y": 555,
+        "w": 225,
+        "h": 150,
+        "stereotype": "entity",
+        "attrs": [
+          "-currentHealth",
+          "-maxHealth"
+        ],
+        "ops": [
+          "+TakeDamage()"
+        ]
+      }
+    ],
+    "rels": [
+      {
+        "kind": "assoc",
+        "from": "ui1",
+        "to": "ui2",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": []
+      },
+      {
+        "kind": "assoc",
+        "from": "ui2",
+        "to": "ui3",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": []
+      },
+      {
+        "kind": "assoc",
+        "from": "ui3",
+        "to": "ui4",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": []
+      },
+      {
+        "kind": "directed_assoc",
+        "from": "ui1",
+        "to": "min",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": []
+      },
+      {
+        "kind": "directed_assoc",
+        "from": "ui2",
+        "to": "min",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": [
+          [
+            415,
+            220
+          ],
+          [
+            210,
+            220
+          ]
+        ]
+      },
+      {
+        "kind": "directed_assoc",
+        "from": "ui3",
+        "to": "pl",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": [
+          [
+            685,
+            220
+          ],
+          [
+            425,
+            220
+          ]
+        ]
+      },
+      {
+        "kind": "directed_assoc",
+        "from": "ui4",
+        "to": "npc",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": [
+          [
+            910,
+            230
+          ],
+          [
+            700,
+            230
+          ]
+        ]
+      },
+      {
+        "kind": "directed_assoc",
+        "from": "ui4",
+        "to": "rep",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": []
+      },
+      {
+        "kind": "composition",
+        "from": "pl",
+        "to": "hp",
+        "label": "",
+        "fromMult": "1",
+        "toMult": "1",
+        "pts": []
+      },
+      {
+        "kind": "aggregation",
+        "from": "min",
+        "to": "npc",
+        "label": "",
+        "fromMult": "0..*",
+        "toMult": "0..*",
+        "pts": [
+          [
+            215,
+            530
+          ],
+          [
+            700,
+            530
+          ]
+        ]
+      },
+      {
+        "kind": "assoc",
+        "from": "min",
+        "to": "rep",
+        "label": "",
+        "fromMult": "0..*",
+        "toMult": "1",
+        "pts": [
+          [
+            115,
+            740
+          ],
+          [
+            965,
+            740
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "type": "class",
+    "name": "Hinh_3_11_LopPhanTich_ThamVanAI",
+    "showTypes": false,
+    "classes": [
+      {
+        "id": "ui1",
+        "name": "PromptHUD",
+        "x": 30,
+        "y": 30,
+        "w": 220,
+        "h": 125,
+        "stereotype": "boundary",
+        "attrs": [
+          "-outPromptText",
+          "-subHoldChatKey"
+        ],
+        "ops": []
+      },
+      {
+        "id": "ui2",
+        "name": "InterrogationGameCanvasUI",
+        "x": 310,
+        "y": 30,
+        "w": 355,
+        "h": 245,
+        "stereotype": "boundary",
+        "attrs": [
+          "-outTitleText",
+          "-outStatsText",
+          "-outTranscriptText",
+          "-outDealStatusText",
+          "-inoutEvidenceDropdown",
+          "-inPriceInput",
+          "-inChatInput",
+          "-subSubmitChat",
+          "-subDemandSurrender",
+          "-subEndConversation"
+        ],
+        "ops": []
+      },
+      {
+        "id": "ui3",
+        "name": "DealPopup",
+        "x": 725,
+        "y": 30,
+        "w": 290,
+        "h": 155,
+        "stereotype": "boundary",
+        "attrs": [
+          "-outDealPopupTitleText",
+          "-outDealPopupDescText",
+          "-subAcceptPendingMoneyDeal",
+          "-subHideDealPopup"
+        ],
+        "ops": []
+      },
+      {
+        "id": "pl",
+        "name": "Player",
+        "x": 30,
+        "y": 355,
+        "w": 220,
+        "h": 140,
+        "stereotype": "entity",
+        "attrs": [
+          "-cash"
+        ],
+        "ops": [
+          "+SpendCash()"
+        ]
+      },
+      {
+        "id": "cs",
+        "name": "CaseState",
+        "x": 320,
+        "y": 355,
+        "w": 340,
+        "h": 185,
+        "stereotype": "entity",
+        "attrs": [
+          "-unlockedLocations",
+          "-completedInteractions"
+        ],
+        "ops": [
+          "+StartInterrogation()",
+          "+ProcessTurn()",
+          "+EndInterrogation()"
+        ]
+      },
+      {
+        "id": "deal",
+        "name": "DealState",
+        "x": 725,
+        "y": 355,
+        "w": 290,
+        "h": 200,
+        "stereotype": "entity",
+        "attrs": [
+          "-dealTitle",
+          "-status",
+          "-agreedPrice",
+          "-isPaymentProcessed"
+        ],
+        "ops": [
+          "+ProposeDeal()",
+          "+AcceptDeal()"
+        ]
+      },
+      {
+        "id": "ev",
+        "name": "EvidenceItem",
+        "x": 30,
+        "y": 625,
+        "w": 250,
+        "h": 165,
+        "stereotype": "entity",
+        "attrs": [
+          "-displayName",
+          "-publicDescription"
+        ],
+        "ops": [
+          "+GetCollectedEvidence()",
+          "+PresentEvidence()"
+        ]
+      },
+      {
+        "id": "npcs",
+        "name": "NPCState",
+        "x": 340,
+        "y": 625,
+        "w": 295,
+        "h": 200,
+        "stereotype": "entity",
+        "attrs": [
+          "-fear",
+          "-trust",
+          "-interactionCount",
+          "-currentBehaviorState"
+        ],
+        "ops": [
+          "+UpdatePsychology()",
+          "+RecordEvidence()"
+        ]
+      },
+      {
+        "id": "fact",
+        "name": "CaseFactSO",
+        "x": 695,
+        "y": 625,
+        "w": 320,
+        "h": 185,
+        "stereotype": "entity",
+        "attrs": [
+          "-factTitle",
+          "-category",
+          "-content",
+          "-importance"
+        ],
+        "ops": [
+          "+EvaluateDisclosure()"
+        ]
+      }
+    ],
+    "rels": [
+      {
+        "kind": "directed_assoc",
+        "from": "ui1",
+        "to": "ui2",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": []
+      },
+      {
+        "kind": "composition",
+        "from": "ui2",
+        "to": "ui3",
+        "label": "",
+        "fromMult": "1",
+        "toMult": "0..1",
+        "pts": []
+      },
+      {
+        "kind": "directed_assoc",
+        "from": "ui1",
+        "to": "pl",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": []
+      },
+      {
+        "kind": "directed_assoc",
+        "from": "ui2",
+        "to": "cs",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": []
+      },
+      {
+        "kind": "directed_assoc",
+        "from": "ui3",
+        "to": "deal",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": []
+      },
+      {
+        "kind": "composition",
+        "from": "cs",
+        "to": "deal",
+        "label": "",
+        "fromMult": "1",
+        "toMult": "0..*",
+        "pts": []
+      },
+      {
+        "kind": "composition",
+        "from": "cs",
+        "to": "npcs",
+        "label": "",
+        "fromMult": "1",
+        "toMult": "0..*",
+        "pts": []
+      },
+      {
+        "kind": "composition",
+        "from": "cs",
+        "to": "fact",
+        "label": "",
+        "fromMult": "1",
+        "toMult": "0..*",
+        "pts": [
+          [
+            610,
+            585
+          ],
+          [
+            855,
+            585
+          ]
+        ]
+      },
+      {
+        "kind": "aggregation",
+        "from": "cs",
+        "to": "ev",
+        "label": "",
+        "fromMult": "0..*",
+        "toMult": "0..*",
+        "pts": [
+          [
+            360,
+            585
+          ],
+          [
+            155,
+            585
+          ]
+        ]
+      },
+      {
+        "kind": "aggregation",
+        "from": "ev",
+        "to": "fact",
+        "label": "",
+        "fromMult": "0..*",
+        "toMult": "0..*",
+        "pts": [
+          [
+            155,
+            855
+          ],
+          [
+            785,
+            855
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "type": "class",
+    "name": "Hinh_3_12_LopPhanTich_ChuyenAnLon",
+    "showTypes": false,
+    "classes": [
+      {
+        "id": "ui1",
+        "name": "MajorCaseHUD",
+        "x": 30,
+        "y": 30,
+        "w": 245,
+        "h": 170,
+        "stereotype": "boundary",
+        "attrs": [
+          "-outBodyText",
+          "-outBoardText",
+          "-subOpenBoardButton",
+          "-subTabButtons",
+          "-subCloseBoardButton"
+        ],
+        "ops": []
+      },
+      {
+        "id": "ui2",
+        "name": "InterrogationGameCanvasUI",
+        "x": 315,
+        "y": 30,
+        "w": 260,
+        "h": 155,
+        "stereotype": "boundary",
+        "attrs": [
+          "-inChatInput",
+          "-inoutEvidenceDropdown",
+          "-outTranscriptText",
+          "-subSubmitChat"
+        ],
+        "ops": []
+      },
+      {
+        "id": "ui3",
+        "name": "MajorCaseWinUI",
+        "x": 615,
+        "y": 30,
+        "w": 225,
+        "h": 155,
+        "stereotype": "boundary",
+        "attrs": [
+          "-outTally",
+          "-outTimer",
+          "-subContinueBtn",
+          "-subLeaveBtn"
+        ],
+        "ops": []
+      },
+      {
+        "id": "ui4",
+        "name": "FallenScreen",
+        "x": 880,
+        "y": 30,
+        "w": 210,
+        "h": 125,
+        "stereotype": "boundary",
+        "attrs": [
+          "-outResultText",
+          "-subReturnMenu"
+        ],
+        "ops": []
+      },
+      {
+        "id": "maj",
+        "name": "MajorCaseData",
+        "x": 30,
+        "y": 290,
+        "w": 275,
+        "h": 185,
+        "stereotype": "entity",
+        "attrs": [
+          "-title",
+          "-bossMode"
+        ],
+        "ops": [
+          "+Start()",
+          "+ContinueAfterVote()",
+          "+EndSession()"
+        ]
+      },
+      {
+        "id": "node",
+        "name": "MajorCaseNode",
+        "x": 375,
+        "y": 290,
+        "w": 290,
+        "h": 200,
+        "stereotype": "entity",
+        "attrs": [
+          "-title",
+          "-kind",
+          "-requiredCount",
+          "-startKnown"
+        ],
+        "ops": [
+          "+CompleteNodeFromAi()",
+          "+UnlockNextNodes()"
+        ]
+      },
+      {
+        "id": "rep",
+        "name": "ReputationSystem",
+        "x": 735,
+        "y": 290,
+        "w": 355,
+        "h": 175,
+        "stereotype": "entity",
+        "attrs": [
+          "-value",
+          "-dailyIncome"
+        ],
+        "ops": [
+          "+Add()",
+          "+CheckDefeat()"
+        ]
+      },
+      {
+        "id": "cs",
+        "name": "CaseState",
+        "x": 30,
+        "y": 575,
+        "w": 275,
+        "h": 155,
+        "stereotype": "entity",
+        "attrs": [
+          "-unlockedLocations",
+          "-completedInteractions"
+        ],
+        "ops": [
+          "+SyncProgress()"
+        ]
+      },
+      {
+        "id": "ev",
+        "name": "EvidenceItem",
+        "x": 375,
+        "y": 575,
+        "w": 290,
+        "h": 155,
+        "stereotype": "entity",
+        "attrs": [
+          "-displayName",
+          "-guiltValue"
+        ],
+        "ops": [
+          "+GetCompletedEvidence()"
+        ]
+      },
+      {
+        "id": "npc",
+        "name": "Npc",
+        "x": 735,
+        "y": 575,
+        "w": 355,
+        "h": 185,
+        "stereotype": "entity",
+        "attrs": [
+          "-displayName",
+          "-state",
+          "-interrogationProfileId"
+        ],
+        "ops": [
+          "+TriggerSurrenderFromInterrogation()",
+          "+Release()"
+        ]
+      }
+    ],
+    "rels": [
+      {
+        "kind": "assoc",
+        "from": "ui1",
+        "to": "ui2",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": []
+      },
+      {
+        "kind": "assoc",
+        "from": "ui2",
+        "to": "ui3",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": []
+      },
+      {
+        "kind": "assoc",
+        "from": "ui3",
+        "to": "ui4",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": []
+      },
+      {
+        "kind": "directed_assoc",
+        "from": "ui1",
+        "to": "maj",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": []
+      },
+      {
+        "kind": "directed_assoc",
+        "from": "ui2",
+        "to": "node",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": []
+      },
+      {
+        "kind": "directed_assoc",
+        "from": "ui3",
+        "to": "maj",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": [
+          [
+            690,
+            235
+          ],
+          [
+            240,
+            235
+          ]
+        ]
+      },
+      {
+        "kind": "directed_assoc",
+        "from": "ui3",
+        "to": "rep",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": [
+          [
+            765,
+            250
+          ],
+          [
+            855,
+            250
+          ]
+        ]
+      },
+      {
+        "kind": "directed_assoc",
+        "from": "ui4",
+        "to": "rep",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": []
+      },
+      {
+        "kind": "composition",
+        "from": "maj",
+        "to": "node",
+        "label": "",
+        "fromMult": "1",
+        "toMult": "1..*",
+        "pts": []
+      },
+      {
+        "kind": "composition",
+        "from": "maj",
+        "to": "cs",
+        "label": "",
+        "fromMult": "1",
+        "toMult": "1",
+        "pts": []
+      },
+      {
+        "kind": "aggregation",
+        "from": "node",
+        "to": "ev",
+        "label": "",
+        "fromMult": "0..*",
+        "toMult": "0..*",
+        "pts": []
+      },
+      {
+        "kind": "aggregation",
+        "from": "node",
+        "to": "npc",
+        "label": "",
+        "fromMult": "0..*",
+        "toMult": "0..*",
+        "pts": [
+          [
+            610,
+            535
+          ],
+          [
+            910,
+            535
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "type": "state",
+    "name": "Hinh_3_13_TrangThai_PhanTich_SanhCho",
+    "nodes": [
+      {
+        "id": "s0",
+        "kind": "initial",
+        "name": "",
+        "x": 130,
+        "y": 30,
+        "w": 24,
+        "h": 24
+      },
+      {
+        "id": "st1",
+        "kind": "state",
+        "name": "Hiển thị\nGDChinh",
+        "x": 50,
+        "y": 110,
+        "w": 185,
+        "h": 68
+      },
+      {
+        "id": "st2",
+        "kind": "state",
+        "name": "Hiển thị\nGDDanhSachPhong",
+        "x": 385,
+        "y": 110,
+        "w": 225,
+        "h": 68
+      },
+      {
+        "id": "st3",
+        "kind": "state",
+        "name": "Hiển thị\nGDSanhCho",
+        "x": 765,
+        "y": 110,
+        "w": 210,
+        "h": 68
+      },
+      {
+        "id": "st4",
+        "kind": "state",
+        "name": "Hiển thị\nGDTuanTra",
+        "x": 765,
+        "y": 315,
+        "w": 210,
+        "h": 68
+      },
+      {
+        "id": "se",
+        "kind": "final",
+        "name": "",
+        "x": 485,
+        "y": 335,
+        "w": 28,
+        "h": 28
+      }
+    ],
+    "transitions": [
+      {
+        "from": "s0",
+        "to": "st1",
+        "label": "",
+        "pts": []
+      },
+      {
+        "from": "st1",
+        "to": "st2",
+        "label": "[chọn chơi hợp tác]",
+        "pts": []
+      },
+      {
+        "from": "st2",
+        "to": "st3",
+        "label": "[tạo / chọn phòng]",
+        "pts": []
+      },
+      {
+        "from": "st3",
+        "to": "st3",
+        "label": "[chọn lớp / gửi tin chat]",
+        "pts": []
+      },
+      {
+        "from": "st3",
+        "to": "st4",
+        "label": "[chủ phòng nhấn bắt đầu]",
+        "pts": []
+      },
+      {
+        "from": "st1",
+        "to": "st4",
+        "label": "[chọn chơi đơn]",
+        "pts": [
+          [
+            142,
+            435
+          ],
+          [
+            870,
+            435
+          ]
+        ]
+      },
+      {
+        "from": "st4",
+        "to": "se",
+        "label": "[khởi tạo xong ca trực]",
+        "pts": []
+      },
+      {
+        "from": "st2",
+        "to": "st1",
+        "label": "[chọn quay lại]",
+        "pts": [
+          [
+            495,
+            235
+          ],
+          [
+            185,
+            235
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "type": "sequence",
+    "name": "Hinh_3_14_TuanTu_PhanTich_SanhCho",
+    "showStereoLabel": true,
+    "lifelines": [
+      {
+        "id": "act",
+        "kind": "actor",
+        "name": "Chủ phòng /\nNgười chơi"
+      },
+      {
+        "id": "gd1",
+        "kind": "boundary",
+        "name": "GDChinh"
+      },
+      {
+        "id": "gd2",
+        "kind": "boundary",
+        "name": "GDDanhSach\nPhong"
+      },
+      {
+        "id": "gd3",
+        "kind": "boundary",
+        "name": "GDSanhCho"
+      },
+      {
+        "id": "room",
+        "kind": "entity",
+        "name": "Room"
+      },
+      {
+        "id": "pcls",
+        "kind": "entity",
+        "name": "PlayerClass"
+      },
+      {
+        "id": "pl",
+        "kind": "entity",
+        "name": "Player"
+      }
+    ],
+    "messages": [
+      {
+        "from": "act",
+        "to": "gd1",
+        "label": "nhập tên, chọn chơi hợp tác",
+        "kind": "call"
+      },
+      {
+        "from": "gd1",
+        "to": "gd2",
+        "label": "gọi",
+        "kind": "call"
+      },
+      {
+        "from": "gd2",
+        "to": "room",
+        "label": "gọi",
+        "kind": "call"
+      },
+      {
+        "from": "room",
+        "to": "room",
+        "label": "getDSPhong()",
+        "kind": "self"
+      },
+      {
+        "from": "room",
+        "to": "gd2",
+        "label": "trả danh sách phòng",
+        "kind": "return"
+      },
+      {
+        "from": "gd2",
+        "to": "act",
+        "label": "hiển thị",
+        "kind": "return"
+      },
+      {
+        "from": "act",
+        "to": "gd2",
+        "label": "nhập tên phòng, nhấn tạo/tham gia",
+        "kind": "call"
+      },
+      {
+        "from": "gd2",
+        "to": "room",
+        "label": "gọi",
+        "kind": "call"
+      },
+      {
+        "from": "room",
+        "to": "room",
+        "label": "taoPhong() / thamGiaPhong()",
+        "kind": "self"
+      },
+      {
+        "from": "room",
+        "to": "gd2",
+        "label": "trả kết quả phòng",
+        "kind": "return"
+      },
+      {
+        "from": "gd2",
+        "to": "gd3",
+        "label": "gọi",
+        "kind": "call"
+      },
+      {
+        "from": "gd3",
+        "to": "pcls",
+        "label": "gọi",
+        "kind": "call"
+      },
+      {
+        "from": "pcls",
+        "to": "pcls",
+        "label": "getDSLopNhanVat()",
+        "kind": "self"
+      },
+      {
+        "from": "pcls",
+        "to": "gd3",
+        "label": "trả bốn lớp cảnh sát",
+        "kind": "return"
+      },
+      {
+        "from": "gd3",
+        "to": "act",
+        "label": "hiển thị sảnh chờ",
+        "kind": "return"
+      },
+      {
+        "from": "act",
+        "to": "gd3",
+        "label": "chọn lớp nhân vật, gửi tin chat",
+        "kind": "call"
+      },
+      {
+        "from": "gd3",
+        "to": "pl",
+        "label": "gọi",
+        "kind": "call"
+      },
+      {
+        "from": "pl",
+        "to": "pl",
+        "label": "chonLopNhanVat() / guiTinNhan()",
+        "kind": "self"
+      },
+      {
+        "from": "pl",
+        "to": "gd3",
+        "label": "trả trạng thái mới",
+        "kind": "return"
+      },
+      {
+        "from": "gd3",
+        "to": "act",
+        "label": "cập nhật sảnh chờ",
+        "kind": "return"
+      },
+      {
+        "from": "act",
+        "to": "gd3",
+        "label": "chủ phòng nhấn bắt đầu",
+        "kind": "call"
+      },
+      {
+        "from": "gd3",
+        "to": "room",
+        "label": "gọi",
+        "kind": "call"
+      },
+      {
+        "from": "room",
+        "to": "room",
+        "label": "batDauCaTruc()",
+        "kind": "self"
+      },
+      {
+        "from": "room",
+        "to": "gd3",
+        "label": "trả xác nhận vào trận",
+        "kind": "return"
+      },
+      {
+        "from": "gd3",
+        "to": "act",
+        "label": "chuyển sang bản đồ tuần tra",
+        "kind": "return"
+      }
+    ]
+  },
+  {
+    "type": "state",
+    "name": "Hinh_3_15_TrangThai_PhanTich_TuanTra",
+    "nodes": [
+      {
+        "id": "s0",
+        "kind": "initial",
+        "name": "",
+        "x": 135,
+        "y": 30,
+        "w": 24,
+        "h": 24
+      },
+      {
+        "id": "st1",
+        "kind": "state",
+        "name": "Hiển thị\nGDTuanTra",
+        "x": 40,
+        "y": 200,
+        "w": 215,
+        "h": 68
+      },
+      {
+        "id": "st2",
+        "kind": "state",
+        "name": "Hiển thị\nGDBanDoThanhPho",
+        "x": 480,
+        "y": 60,
+        "w": 215,
+        "h": 68
+      },
+      {
+        "id": "st3",
+        "kind": "state",
+        "name": "Hiển thị\nGDKhoDo",
+        "x": 480,
+        "y": 200,
+        "w": 215,
+        "h": 68
+      },
+      {
+        "id": "st4",
+        "kind": "state",
+        "name": "Hiển thị\nGDCuaHang",
+        "x": 480,
+        "y": 345,
+        "w": 215,
+        "h": 68
+      },
+      {
+        "id": "se",
+        "kind": "final",
+        "name": "",
+        "x": 133,
+        "y": 415,
+        "w": 28,
+        "h": 28
+      }
+    ],
+    "transitions": [
+      {
+        "from": "s0",
+        "to": "st1",
+        "label": "",
+        "pts": []
+      },
+      {
+        "from": "st1",
+        "to": "st1",
+        "label": "[di chuyển / nhặt đồ / hồi sinh đồng đội]",
+        "pts": []
+      },
+      {
+        "from": "st1",
+        "to": "st2",
+        "label": "[mở bản đồ]",
+        "pts": [
+          [
+            325,
+            215
+          ],
+          [
+            325,
+            82
+          ]
+        ]
+      },
+      {
+        "from": "st2",
+        "to": "st1",
+        "label": "[đóng bản đồ]",
+        "pts": [
+          [
+            360,
+            108
+          ],
+          [
+            360,
+            228
+          ]
+        ]
+      },
+      {
+        "from": "st1",
+        "to": "st3",
+        "label": "[mở kho đồ]",
+        "pts": []
+      },
+      {
+        "from": "st3",
+        "to": "st1",
+        "label": "[trang bị / đóng kho đồ]",
+        "pts": [
+          [
+            370,
+            255
+          ]
+        ]
+      },
+      {
+        "from": "st1",
+        "to": "st4",
+        "label": "[tới cửa hàng]",
+        "pts": [
+          [
+            325,
+            258
+          ],
+          [
+            325,
+            368
+          ]
+        ]
+      },
+      {
+        "from": "st4",
+        "to": "st1",
+        "label": "[mua xong / đóng]",
+        "pts": [
+          [
+            290,
+            396
+          ],
+          [
+            290,
+            265
+          ]
+        ]
+      },
+      {
+        "from": "st1",
+        "to": "se",
+        "label": "[kết thúc tuần tra]",
+        "pts": []
+      }
+    ]
+  },
+  {
+    "type": "sequence",
+    "name": "Hinh_3_16_TuanTu_PhanTich_TuanTra",
+    "showStereoLabel": true,
+    "lifelines": [
+      {
+        "id": "act",
+        "kind": "actor",
+        "name": "Người chơi"
+      },
+      {
+        "id": "gd1",
+        "kind": "boundary",
+        "name": "GDTuanTra"
+      },
+      {
+        "id": "gd2",
+        "kind": "boundary",
+        "name": "GDBanDo\nThanhPho"
+      },
+      {
+        "id": "gd3",
+        "kind": "boundary",
+        "name": "GDKhoDo"
+      },
+      {
+        "id": "gd4",
+        "kind": "boundary",
+        "name": "GDCuaHang"
+      },
+      {
+        "id": "pl",
+        "kind": "entity",
+        "name": "Player"
+      },
+      {
+        "id": "slot",
+        "kind": "entity",
+        "name": "Inventory\nSlot"
+      },
+      {
+        "id": "shop",
+        "kind": "entity",
+        "name": "Shop"
+      }
+    ],
+    "messages": [
+      {
+        "from": "act",
+        "to": "gd1",
+        "label": "di chuyển, tương tác nhặt vật phẩm",
+        "kind": "call"
+      },
+      {
+        "from": "gd1",
+        "to": "pl",
+        "label": "gọi",
+        "kind": "call"
+      },
+      {
+        "from": "pl",
+        "to": "pl",
+        "label": "diChuyen()",
+        "kind": "self"
+      },
+      {
+        "from": "gd1",
+        "to": "slot",
+        "label": "gọi",
+        "kind": "call"
+      },
+      {
+        "from": "slot",
+        "to": "slot",
+        "label": "nhatVatPham()",
+        "kind": "self"
+      },
+      {
+        "from": "slot",
+        "to": "gd1",
+        "label": "trả kết quả nhặt",
+        "kind": "return"
+      },
+      {
+        "from": "act",
+        "to": "gd1",
+        "label": "nhấn mở bản đồ thành phố",
+        "kind": "call"
+      },
+      {
+        "from": "gd1",
+        "to": "gd2",
+        "label": "gọi",
+        "kind": "call"
+      },
+      {
+        "from": "gd2",
+        "to": "act",
+        "label": "hiển thị vị trí đội và vụ việc",
+        "kind": "return"
+      },
+      {
+        "from": "act",
+        "to": "gd1",
+        "label": "mở kho đồ, kéo thả trang bị",
+        "kind": "call"
+      },
+      {
+        "from": "gd1",
+        "to": "gd3",
+        "label": "gọi",
+        "kind": "call"
+      },
+      {
+        "from": "gd3",
+        "to": "slot",
+        "label": "gọi",
+        "kind": "call"
+      },
+      {
+        "from": "slot",
+        "to": "slot",
+        "label": "sapXepTrangBi()",
+        "kind": "self"
+      },
+      {
+        "from": "slot",
+        "to": "gd3",
+        "label": "trả trạng thái trang bị",
+        "kind": "return"
+      },
+      {
+        "from": "gd3",
+        "to": "act",
+        "label": "hiển thị kho đồ mới",
+        "kind": "return"
+      },
+      {
+        "from": "act",
+        "to": "gd1",
+        "label": "mở cửa hàng",
+        "kind": "call"
+      },
+      {
+        "from": "gd1",
+        "to": "gd4",
+        "label": "gọi",
+        "kind": "call"
+      },
+      {
+        "from": "gd4",
+        "to": "shop",
+        "label": "gọi",
+        "kind": "call"
+      },
+      {
+        "from": "shop",
+        "to": "shop",
+        "label": "getDSVatPham()",
+        "kind": "self"
+      },
+      {
+        "from": "shop",
+        "to": "gd4",
+        "label": "trả danh sách mặt hàng",
+        "kind": "return"
+      },
+      {
+        "from": "gd4",
+        "to": "act",
+        "label": "hiển thị cửa hàng",
+        "kind": "return"
+      },
+      {
+        "from": "act",
+        "to": "gd4",
+        "label": "chọn vật phẩm, nhấn mua",
+        "kind": "call"
+      },
+      {
+        "from": "gd4",
+        "to": "shop",
+        "label": "gọi",
+        "kind": "call"
+      },
+      {
+        "from": "shop",
+        "to": "shop",
+        "label": "muaVatPham()",
+        "kind": "self"
+      },
+      {
+        "from": "shop",
+        "to": "gd4",
+        "label": "trả kết quả giao dịch",
+        "kind": "return"
+      },
+      {
+        "from": "gd4",
+        "to": "act",
+        "label": "cập nhật số dư và kho đồ",
+        "kind": "return"
+      },
+      {
+        "from": "act",
+        "to": "gd1",
+        "label": "giữ phím hồi sinh đồng đội",
+        "kind": "call"
+      },
+      {
+        "from": "gd1",
+        "to": "pl",
+        "label": "gọi",
+        "kind": "call"
+      },
+      {
+        "from": "pl",
+        "to": "pl",
+        "label": "hoiSinhDongDoi()",
+        "kind": "self"
+      },
+      {
+        "from": "pl",
+        "to": "gd1",
+        "label": "trả trạng thái đồng đội",
+        "kind": "return"
+      },
+      {
+        "from": "gd1",
+        "to": "act",
+        "label": "hiển thị hồi sinh thành công",
+        "kind": "return"
+      }
+    ]
+  },
+  {
+    "type": "state",
+    "name": "Hinh_3_17_TrangThai_PhanTich_VuAnNho",
+    "nodes": [
+      {
+        "id": "s0",
+        "kind": "initial",
+        "name": "",
+        "x": 135,
+        "y": 30,
+        "w": 24,
+        "h": 24
+      },
+      {
+        "id": "st1",
+        "kind": "state",
+        "name": "Hiển thị\nGDThongBaoVuAn",
+        "x": 40,
+        "y": 120,
+        "w": 215,
+        "h": 68
+      },
+      {
+        "id": "st2",
+        "kind": "state",
+        "name": "Hiển thị\nGDTuanTra",
+        "x": 390,
+        "y": 120,
+        "w": 215,
+        "h": 68
+      },
+      {
+        "id": "st3",
+        "kind": "state",
+        "name": "Hiển thị\nGDKhuVucBanGiao",
+        "x": 750,
+        "y": 120,
+        "w": 215,
+        "h": 68
+      },
+      {
+        "id": "se",
+        "kind": "final",
+        "name": "",
+        "x": 843,
+        "y": 305,
+        "w": 28,
+        "h": 28
+      }
+    ],
+    "transitions": [
+      {
+        "from": "s0",
+        "to": "st1",
+        "label": "",
+        "pts": []
+      },
+      {
+        "from": "st1",
+        "to": "st2",
+        "label": "[di chuyển tới hiện trường]",
+        "pts": []
+      },
+      {
+        "from": "st2",
+        "to": "st2",
+        "label": "[thu thập đầu mối / chiến đấu, còng tay]",
+        "pts": []
+      },
+      {
+        "from": "st2",
+        "to": "st3",
+        "label": "[áp giải về trụ sở]",
+        "pts": []
+      },
+      {
+        "from": "st3",
+        "to": "se",
+        "label": "[xác nhận bàn giao]",
+        "pts": []
+      },
+      {
+        "from": "st2",
+        "to": "se",
+        "label": "[hoàn thành thu giữ / quá hạn]",
+        "pts": [
+          [
+            497,
+            319
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "type": "sequence",
+    "name": "Hinh_3_18_TuanTu_PhanTich_VuAnNho",
+    "showStereoLabel": true,
+    "lifelines": [
+      {
+        "id": "act",
+        "kind": "actor",
+        "name": "Người chơi"
+      },
+      {
+        "id": "gd1",
+        "kind": "boundary",
+        "name": "GDThongBao\nVuAn"
+      },
+      {
+        "id": "gd2",
+        "kind": "boundary",
+        "name": "GDTuanTra"
+      },
+      {
+        "id": "gd3",
+        "kind": "boundary",
+        "name": "GDKhuVuc\nBanGiao"
+      },
+      {
+        "id": "mc",
+        "kind": "entity",
+        "name": "MinorCase"
+      },
+      {
+        "id": "pl",
+        "kind": "entity",
+        "name": "Player"
+      },
+      {
+        "id": "npc",
+        "kind": "entity",
+        "name": "NPC"
+      },
+      {
+        "id": "room",
+        "kind": "entity",
+        "name": "Room"
+      }
+    ],
+    "messages": [
+      {
+        "from": "gd1",
+        "to": "mc",
+        "label": "gọi",
+        "kind": "call"
+      },
+      {
+        "from": "mc",
+        "to": "mc",
+        "label": "kichHoatVuAn()",
+        "kind": "self"
+      },
+      {
+        "from": "mc",
+        "to": "gd1",
+        "label": "trả thông tin vụ án nhỏ",
+        "kind": "return"
+      },
+      {
+        "from": "gd1",
+        "to": "act",
+        "label": "hiển thị thông báo và vị trí",
+        "kind": "return"
+      },
+      {
+        "from": "act",
+        "to": "gd2",
+        "label": "tới hiện trường, thu thập đầu mối",
+        "kind": "call"
+      },
+      {
+        "from": "gd2",
+        "to": "mc",
+        "label": "gọi",
+        "kind": "call"
+      },
+      {
+        "from": "mc",
+        "to": "mc",
+        "label": "thuGiuTangVat()",
+        "kind": "self"
+      },
+      {
+        "from": "mc",
+        "to": "gd2",
+        "label": "trả kết quả xác định nghi phạm",
+        "kind": "return"
+      },
+      {
+        "from": "act",
+        "to": "gd2",
+        "label": "tấn công gây choáng, yêu cầu đầu hàng",
+        "kind": "call"
+      },
+      {
+        "from": "gd2",
+        "to": "pl",
+        "label": "gọi",
+        "kind": "call"
+      },
+      {
+        "from": "pl",
+        "to": "pl",
+        "label": "tanCongGayChoang()",
+        "kind": "self"
+      },
+      {
+        "from": "gd2",
+        "to": "npc",
+        "label": "gọi",
+        "kind": "call"
+      },
+      {
+        "from": "npc",
+        "to": "npc",
+        "label": "capNhatTrangThai()",
+        "kind": "self"
+      },
+      {
+        "from": "npc",
+        "to": "gd2",
+        "label": "trả trạng thái đầu hàng/gục",
+        "kind": "return"
+      },
+      {
+        "from": "act",
+        "to": "gd2",
+        "label": "nhấn còng tay và áp giải",
+        "kind": "call"
+      },
+      {
+        "from": "gd2",
+        "to": "npc",
+        "label": "gọi",
+        "kind": "call"
+      },
+      {
+        "from": "npc",
+        "to": "npc",
+        "label": "biCongTay()",
+        "kind": "self"
+      },
+      {
+        "from": "gd2",
+        "to": "pl",
+        "label": "gọi",
+        "kind": "call"
+      },
+      {
+        "from": "pl",
+        "to": "pl",
+        "label": "apGiaiNghiPham()",
+        "kind": "self"
+      },
+      {
+        "from": "gd2",
+        "to": "gd3",
+        "label": "gọi khi vào vùng bàn giao",
+        "kind": "call"
+      },
+      {
+        "from": "act",
+        "to": "gd3",
+        "label": "nhấn bàn giao nghi phạm",
+        "kind": "call"
+      },
+      {
+        "from": "gd3",
+        "to": "npc",
+        "label": "gọi",
+        "kind": "call"
+      },
+      {
+        "from": "npc",
+        "to": "npc",
+        "label": "xacNhanBanGiao()",
+        "kind": "self"
+      },
+      {
+        "from": "gd3",
+        "to": "mc",
+        "label": "gọi",
+        "kind": "call"
+      },
+      {
+        "from": "mc",
+        "to": "mc",
+        "label": "hoanThanhVuAn()",
+        "kind": "self"
+      },
+      {
+        "from": "gd3",
+        "to": "room",
+        "label": "gọi",
+        "kind": "call"
+      },
+      {
+        "from": "room",
+        "to": "room",
+        "label": "capNhatUyTin()",
+        "kind": "self"
+      },
+      {
+        "from": "room",
+        "to": "gd3",
+        "label": "trả uy tín mới",
+        "kind": "return"
+      },
+      {
+        "from": "gd3",
+        "to": "act",
+        "label": "hiển thị hoàn thành và cộng thưởng",
+        "kind": "return"
+      }
+    ]
+  },
+  {
+    "type": "state",
+    "name": "Hinh_3_19_TrangThai_PhanTich_ThamVanAI",
+    "nodes": [
+      {
+        "id": "s0",
+        "kind": "initial",
+        "name": "",
+        "x": 135,
+        "y": 30,
+        "w": 24,
+        "h": 24
+      },
+      {
+        "id": "st1",
+        "kind": "state",
+        "name": "Hiển thị\nGDTuanTra",
+        "x": 40,
+        "y": 130,
+        "w": 215,
+        "h": 68
+      },
+      {
+        "id": "st2",
+        "kind": "state",
+        "name": "Hiển thị\nGDThamVan",
+        "x": 390,
+        "y": 130,
+        "w": 225,
+        "h": 68
+      },
+      {
+        "id": "st3",
+        "kind": "state",
+        "name": "Hiển thị\nGDXacNhanThoaThuan",
+        "x": 760,
+        "y": 130,
+        "w": 235,
+        "h": 68
+      },
+      {
+        "id": "se",
+        "kind": "final",
+        "name": "",
+        "x": 488,
+        "y": 320,
+        "w": 28,
+        "h": 28
+      }
+    ],
+    "transitions": [
+      {
+        "from": "s0",
+        "to": "st1",
+        "label": "",
+        "pts": []
+      },
+      {
+        "from": "st1",
+        "to": "st2",
+        "label": "[tương tác NPC chuyên án]",
+        "pts": []
+      },
+      {
+        "from": "st2",
+        "to": "st2",
+        "label": "[nhập câu hỏi / trình vật chứng & nhận lời đáp]",
+        "pts": []
+      },
+      {
+        "from": "st2",
+        "to": "st3",
+        "label": "[phát sinh đề nghị thỏa thuận]",
+        "pts": [
+          [
+            690,
+            148
+          ]
+        ]
+      },
+      {
+        "from": "st3",
+        "to": "st2",
+        "label": "[chấp nhận / để sau]",
+        "pts": [
+          [
+            690,
+            184
+          ]
+        ]
+      },
+      {
+        "from": "st2",
+        "to": "se",
+        "label": "[nhấn kết thúc / yêu cầu đầu hàng]",
+        "pts": []
+      }
+    ]
+  },
+  {
+    "type": "sequence",
+    "name": "Hinh_3_20_TuanTu_PhanTich_ThamVanAI",
+    "showStereoLabel": true,
+    "lifelines": [
+      {
+        "id": "act",
+        "kind": "actor",
+        "name": "Người chơi"
+      },
+      {
+        "id": "gd1",
+        "kind": "boundary",
+        "name": "GDTuanTra"
+      },
+      {
+        "id": "gd2",
+        "kind": "boundary",
+        "name": "GDThamVan"
+      },
+      {
+        "id": "gd3",
+        "kind": "boundary",
+        "name": "GDXacNhan\nThoaThuan"
+      },
+      {
+        "id": "sess",
+        "kind": "entity",
+        "name": "Interrogation\nSession"
+      },
+      {
+        "id": "ev",
+        "kind": "entity",
+        "name": "Evidence"
+      },
+      {
+        "id": "fact",
+        "kind": "entity",
+        "name": "CaseFact"
+      },
+      {
+        "id": "deal",
+        "kind": "entity",
+        "name": "Deal"
+      },
+      {
+        "id": "pl",
+        "kind": "entity",
+        "name": "Player"
+      }
+    ],
+    "messages": [
+      {
+        "from": "act",
+        "to": "gd1",
+        "label": "nhấn mở thẩm vấn NPC",
+        "kind": "call"
+      },
+      {
+        "from": "gd1",
+        "to": "gd2",
+        "label": "gọi",
+        "kind": "call"
+      },
+      {
+        "from": "gd2",
+        "to": "sess",
+        "label": "gọi",
+        "kind": "call"
+      },
+      {
+        "from": "sess",
+        "to": "sess",
+        "label": "batDauThamVan()",
+        "kind": "self"
+      },
+      {
+        "from": "gd2",
+        "to": "ev",
+        "label": "gọi",
+        "kind": "call"
+      },
+      {
+        "from": "ev",
+        "to": "ev",
+        "label": "getDSVatChung()",
+        "kind": "self"
+      },
+      {
+        "from": "ev",
+        "to": "gd2",
+        "label": "trả danh sách vật chứng",
+        "kind": "return"
+      },
+      {
+        "from": "gd2",
+        "to": "act",
+        "label": "hiển thị khung thẩm vấn",
+        "kind": "return"
+      },
+      {
+        "from": "act",
+        "to": "gd2",
+        "label": "gõ câu hỏi, chọn vật chứng, nhấn gửi",
+        "kind": "call"
+      },
+      {
+        "from": "gd2",
+        "to": "ev",
+        "label": "gọi",
+        "kind": "call"
+      },
+      {
+        "from": "ev",
+        "to": "ev",
+        "label": "xuatTrinhVatChung()",
+        "kind": "self"
+      },
+      {
+        "from": "gd2",
+        "to": "sess",
+        "label": "gọi",
+        "kind": "call"
+      },
+      {
+        "from": "sess",
+        "to": "fact",
+        "label": "gọi kiểm tra điều kiện",
+        "kind": "call"
+      },
+      {
+        "from": "fact",
+        "to": "fact",
+        "label": "kiemTraDieuKienTietLo()",
+        "kind": "self"
+      },
+      {
+        "from": "fact",
+        "to": "sess",
+        "label": "trả danh sách tình tiết được mở",
+        "kind": "return"
+      },
+      {
+        "from": "sess",
+        "to": "sess",
+        "label": "xuLyLuotHoi()",
+        "kind": "self"
+      },
+      {
+        "from": "sess",
+        "to": "gd2",
+        "label": "trả lời đáp và đề nghị thỏa thuận",
+        "kind": "return"
+      },
+      {
+        "from": "gd2",
+        "to": "act",
+        "label": "hiển thị lời đáp tiếng Việt",
+        "kind": "return"
+      },
+      {
+        "from": "gd2",
+        "to": "gd3",
+        "label": "gọi mở hộp thoại thỏa thuận",
+        "kind": "call"
+      },
+      {
+        "from": "gd3",
+        "to": "act",
+        "label": "hiển thị chi phí thỏa thuận",
+        "kind": "return"
+      },
+      {
+        "from": "act",
+        "to": "gd3",
+        "label": "nhấn chấp nhận thỏa thuận",
+        "kind": "call"
+      },
+      {
+        "from": "gd3",
+        "to": "deal",
+        "label": "gọi",
+        "kind": "call"
+      },
+      {
+        "from": "deal",
+        "to": "deal",
+        "label": "xacNhanThanhToan()",
+        "kind": "self"
+      },
+      {
+        "from": "gd3",
+        "to": "pl",
+        "label": "gọi",
+        "kind": "call"
+      },
+      {
+        "from": "pl",
+        "to": "pl",
+        "label": "truTienThoaThuan()",
+        "kind": "self"
+      },
+      {
+        "from": "deal",
+        "to": "gd3",
+        "label": "trả xác nhận mở tình tiết",
+        "kind": "return"
+      },
+      {
+        "from": "gd3",
+        "to": "gd2",
+        "label": "cập nhật hội thoại",
+        "kind": "return"
+      },
+      {
+        "from": "act",
+        "to": "gd2",
+        "label": "nhấn kết thúc thẩm vấn",
+        "kind": "call"
+      },
+      {
+        "from": "gd2",
+        "to": "sess",
+        "label": "gọi",
+        "kind": "call"
+      },
+      {
+        "from": "sess",
+        "to": "sess",
+        "label": "ketThucThamVan()",
+        "kind": "self"
+      },
+      {
+        "from": "sess",
+        "to": "gd2",
+        "label": "trả kết quả đóng phiên",
+        "kind": "return"
+      },
+      {
+        "from": "gd2",
+        "to": "act",
+        "label": "đóng khung thẩm vấn",
+        "kind": "return"
+      }
+    ]
+  },
+  {
+    "type": "state",
+    "name": "Hinh_3_21_TrangThai_PhanTich_ChuyenAnLon",
+    "nodes": [
+      {
+        "id": "s0",
+        "kind": "initial",
+        "name": "",
+        "x": 135,
+        "y": 30,
+        "w": 24,
+        "h": 24
+      },
+      {
+        "id": "st1",
+        "kind": "state",
+        "name": "Hiển thị\nGDHoSoChuyenAn",
+        "x": 40,
+        "y": 140,
+        "w": 215,
+        "h": 68
+      },
+      {
+        "id": "st2",
+        "kind": "state",
+        "name": "Hiển thị\nGDThamVan",
+        "x": 390,
+        "y": 140,
+        "w": 215,
+        "h": 68
+      },
+      {
+        "id": "st3",
+        "kind": "state",
+        "name": "Hiển thị\nGDKetThucPhien",
+        "x": 750,
+        "y": 140,
+        "w": 215,
+        "h": 68
+      },
+      {
+        "id": "se",
+        "kind": "final",
+        "name": "",
+        "x": 843,
+        "y": 330,
+        "w": 28,
+        "h": 28
+      }
+    ],
+    "transitions": [
+      {
+        "from": "s0",
+        "to": "st1",
+        "label": "",
+        "pts": []
+      },
+      {
+        "from": "st1",
+        "to": "st2",
+        "label": "[tìm chứng cứ & thẩm vấn]",
+        "pts": [
+          [
+            322,
+            160
+          ]
+        ]
+      },
+      {
+        "from": "st2",
+        "to": "st1",
+        "label": "[mở khóa đầu mối mới]",
+        "pts": [
+          [
+            322,
+            195
+          ]
+        ]
+      },
+      {
+        "from": "st2",
+        "to": "st3",
+        "label": "[bắt giữ chủ mưu]",
+        "pts": []
+      },
+      {
+        "from": "st3",
+        "to": "st1",
+        "label": "[bỏ phiếu tiếp tục chuyên án mới]",
+        "pts": [
+          [
+            857,
+            62
+          ],
+          [
+            185,
+            62
+          ]
+        ]
+      },
+      {
+        "from": "st3",
+        "to": "se",
+        "label": "[bỏ phiếu kết thúc phiên]",
+        "pts": []
+      }
+    ]
+  },
+  {
+    "type": "sequence",
+    "name": "Hinh_3_22_TuanTu_PhanTich_ChuyenAnLon",
+    "showStereoLabel": true,
+    "lifelines": [
+      {
+        "id": "act",
+        "kind": "actor",
+        "name": "Người chơi"
+      },
+      {
+        "id": "gd1",
+        "kind": "boundary",
+        "name": "GDHoSo\nChuyenAn"
+      },
+      {
+        "id": "gd2",
+        "kind": "boundary",
+        "name": "GDThamVan"
+      },
+      {
+        "id": "gd3",
+        "kind": "boundary",
+        "name": "GDKetThuc\nPhien"
+      },
+      {
+        "id": "maj",
+        "kind": "entity",
+        "name": "MajorCase"
+      },
+      {
+        "id": "node",
+        "kind": "entity",
+        "name": "CaseNode"
+      },
+      {
+        "id": "ev",
+        "kind": "entity",
+        "name": "Evidence"
+      },
+      {
+        "id": "npc",
+        "kind": "entity",
+        "name": "NPC"
+      },
+      {
+        "id": "room",
+        "kind": "entity",
+        "name": "Room"
+      }
+    ],
+    "messages": [
+      {
+        "from": "act",
+        "to": "gd1",
+        "label": "mở bảng hồ sơ chuyên án",
+        "kind": "call"
+      },
+      {
+        "from": "gd1",
+        "to": "maj",
+        "label": "gọi",
+        "kind": "call"
+      },
+      {
+        "from": "maj",
+        "to": "maj",
+        "label": "getHoSoChuyenAn()",
+        "kind": "self"
+      },
+      {
+        "from": "maj",
+        "to": "gd1",
+        "label": "trả danh sách đầu mối đang mở",
+        "kind": "return"
+      },
+      {
+        "from": "gd1",
+        "to": "act",
+        "label": "hiển thị hồ sơ chuyên án",
+        "kind": "return"
+      },
+      {
+        "from": "act",
+        "to": "gd2",
+        "label": "thu giữ vật chứng và thẩm vấn liên kết",
+        "kind": "call"
+      },
+      {
+        "from": "gd2",
+        "to": "ev",
+        "label": "gọi",
+        "kind": "call"
+      },
+      {
+        "from": "ev",
+        "to": "ev",
+        "label": "xacNhanVatChungDauMoi()",
+        "kind": "self"
+      },
+      {
+        "from": "gd2",
+        "to": "node",
+        "label": "gọi",
+        "kind": "call"
+      },
+      {
+        "from": "node",
+        "to": "node",
+        "label": "hoanThanhDauMoi()",
+        "kind": "self"
+      },
+      {
+        "from": "node",
+        "to": "node",
+        "label": "kiemTraMoKhoaDauMoi()",
+        "kind": "self"
+      },
+      {
+        "from": "node",
+        "to": "gd1",
+        "label": "cập nhật đầu mối mới cho tổ đội",
+        "kind": "return"
+      },
+      {
+        "from": "act",
+        "to": "gd1",
+        "label": "bắt giữ và bàn giao nghi phạm chủ mưu",
+        "kind": "call"
+      },
+      {
+        "from": "gd1",
+        "to": "npc",
+        "label": "gọi",
+        "kind": "call"
+      },
+      {
+        "from": "npc",
+        "to": "npc",
+        "label": "xacNhanBatChuMuu()",
+        "kind": "self"
+      },
+      {
+        "from": "npc",
+        "to": "gd3",
+        "label": "gọi mở màn hình chiến thắng",
+        "kind": "call"
+      },
+      {
+        "from": "gd3",
+        "to": "act",
+        "label": "hiển thị lựa chọn bỏ phiếu",
+        "kind": "return"
+      },
+      {
+        "from": "act",
+        "to": "gd3",
+        "label": "nhấn bỏ phiếu tiếp tục hoặc kết thúc",
+        "kind": "call"
+      },
+      {
+        "from": "gd3",
+        "to": "maj",
+        "label": "gọi",
+        "kind": "call"
+      },
+      {
+        "from": "maj",
+        "to": "maj",
+        "label": "ghiNhanPhieuBau()",
+        "kind": "self"
+      },
+      {
+        "from": "maj",
+        "to": "maj",
+        "label": "chuyenChuyenAnMoi()",
+        "kind": "self"
+      },
+      {
+        "from": "gd3",
+        "to": "room",
+        "label": "gọi khi chọn kết thúc",
+        "kind": "call"
+      },
+      {
+        "from": "room",
+        "to": "room",
+        "label": "ketThucPhienChoi()",
+        "kind": "self"
+      },
+      {
+        "from": "room",
+        "to": "gd3",
+        "label": "trả kết quả chuyển màn hình",
+        "kind": "return"
+      },
+      {
+        "from": "gd3",
+        "to": "act",
+        "label": "chuyển chuyên án mới hoặc sảnh chờ",
+        "kind": "return"
+      }
+    ]
+  },
+  {
+    "type": "component",
+    "name": "Hinh_3_23_KienTruc_5Tang_PatrolLine",
+    "packages": [
+      {
+        "id": "l1",
+        "name": "Tầng 1: Trình diễn và giao diện người dùng (uGUI / TextMeshPro)",
+        "x": 30,
+        "y": 25,
+        "w": 1140,
+        "h": 120,
+        "comps": [
+          {
+            "id": "c_hud",
+            "name": "MainMenuUI / PlayerUI / CityMapUI",
+            "x": 55,
+            "y": 72,
+            "w": 320,
+            "h": 56
+          },
+          {
+            "id": "c_chud",
+            "name": "MinorCaseHUD / MajorCaseHUD / MajorCaseWinUI",
+            "x": 415,
+            "y": 72,
+            "w": 360,
+            "h": 56
+          },
+          {
+            "id": "c_aiui",
+            "name": "InterrogationGameCanvasUI / DealPopup",
+            "x": 815,
+            "y": 72,
+            "w": 330,
+            "h": 56
+          }
+        ]
+      },
+      {
+        "id": "l2",
+        "name": "Tầng 2: Gameplay, mô phỏng và cầu nối tích hợp (Assembly-CSharp)",
+        "x": 30,
+        "y": 195,
+        "w": 1140,
+        "h": 125,
+        "comps": [
+          {
+            "id": "c_pl",
+            "name": "Player / PlayerInventory / HealthSystem",
+            "x": 55,
+            "y": 244,
+            "w": 320,
+            "h": 58
+          },
+          {
+            "id": "c_sys",
+            "name": "GameManager / MajorCaseSystem / MinorCaseSystem",
+            "x": 415,
+            "y": 244,
+            "w": 360,
+            "h": 58
+          },
+          {
+            "id": "c_br",
+            "name": "InterrogationGameBridge / InterrogationSessionRunner",
+            "x": 815,
+            "y": 244,
+            "w": 330,
+            "h": 58
+          }
+        ]
+      },
+      {
+        "id": "l3",
+        "name": "Tầng 3: Dịch vụ thẩm vấn AI (Game.Interrogation — Pure C#)",
+        "x": 30,
+        "y": 370,
+        "w": 1140,
+        "h": 135,
+        "comps": [
+          {
+            "id": "c_coord",
+            "name": "InterrogationTurnCoordinator\n(IntentAnalyzer & NegotiationEngine)",
+            "x": 55,
+            "y": 418,
+            "w": 330,
+            "h": 68
+          },
+          {
+            "id": "c_rag",
+            "name": "HybridRAGService & InMemoryVectorStore\n(VietnameseKeywordMatcher: BM25+RRF)",
+            "x": 415,
+            "y": 418,
+            "w": 350,
+            "h": 68
+          },
+          {
+            "id": "c_guard",
+            "name": "DisclosureEngine / StrategyDirector\nNPCActorService & ResponseGuard",
+            "x": 795,
+            "y": 418,
+            "w": 350,
+            "h": 68
+          }
+        ]
+      },
+      {
+        "id": "l4",
+        "name": "Tầng 4: Mạng nhiều người chơi Host-authoritative (Photon Fusion v2)",
+        "x": 30,
+        "y": 555,
+        "w": 1140,
+        "h": 115,
+        "comps": [
+          {
+            "id": "c_net",
+            "name": "LobbyNetworkManager / PlayerRegistry / SpawnPlayers",
+            "x": 55,
+            "y": 602,
+            "w": 520,
+            "h": 52
+          },
+          {
+            "id": "c_rpc",
+            "name": "NetworkRunner / RPC & [Networked] State Sync",
+            "x": 625,
+            "y": 602,
+            "w": 520,
+            "h": 52
+          }
+        ]
+      },
+      {
+        "id": "l5",
+        "name": "Tầng 5: Dữ liệu cấu hình, lưu trữ cục bộ và dịch vụ ngoài",
+        "x": 30,
+        "y": 720,
+        "w": 1140,
+        "h": 125,
+        "comps": [
+          {
+            "id": "c_so",
+            "name": "ScriptableObjects\n(CaseDefinitionSO, MajorCaseData, MinorCaseData)",
+            "x": 55,
+            "y": 768,
+            "w": 350,
+            "h": 60
+          },
+          {
+            "id": "c_json",
+            "name": "CaseSaveRepository & JsonEmbeddingCache\n(JSON Local Storage)",
+            "x": 435,
+            "y": 768,
+            "w": 320,
+            "h": 60
+          },
+          {
+            "id": "c_ext",
+            "name": "Photon Cloud & LM Studio Server\n(localhost:1234 — /v1/embeddings, /v1/chat/completions)",
+            "x": 785,
+            "y": 768,
+            "w": 360,
+            "h": 60
+          }
+        ]
+      }
+    ],
+    "deps": [
+      {
+        "from": "c_hud",
+        "to": "c_pl",
+        "label": "Input / HUD"
+      },
+      {
+        "from": "c_chud",
+        "to": "c_sys",
+        "label": "HUD Sync"
+      },
+      {
+        "from": "c_aiui",
+        "to": "c_br",
+        "label": "Rpc_AiTurn"
+      },
+      {
+        "from": "c_sys",
+        "to": "c_br",
+        "label": "Node / Evidence"
+      },
+      {
+        "from": "c_br",
+        "to": "c_coord",
+        "label": "ExecuteTurnAsync"
+      },
+      {
+        "from": "c_coord",
+        "to": "c_rag",
+        "label": "RetrieveAsync"
+      },
+      {
+        "from": "c_rag",
+        "to": "c_guard",
+        "label": "Authorize & Reply"
+      },
+      {
+        "from": "c_pl",
+        "to": "c_net",
+        "label": "PlayerNetworkInput"
+      },
+      {
+        "from": "c_sys",
+        "to": "c_rpc",
+        "label": "Host State Sync"
+      },
+      {
+        "from": "c_rag",
+        "to": "c_so",
+        "label": "CaseDataRepository"
+      },
+      {
+        "from": "c_coord",
+        "to": "c_json",
+        "label": "Snapshot / Commit"
+      },
+      {
+        "from": "c_guard",
+        "to": "c_ext",
+        "label": "HTTP / JSON"
+      },
+      {
+        "from": "c_rpc",
+        "to": "c_ext",
+        "label": "Fusion Cloud"
+      }
+    ]
+  },
+  {
+    "type": "sequence",
+    "name": "Hinh_3_24_LuongDieuKhien_5Tang",
+    "lifelines": [
+      {
+        "id": "act",
+        "kind": "actor",
+        "name": "Người chơi"
+      },
+      {
+        "id": "t1",
+        "kind": "boundary",
+        "name": "Tầng 1: UI\n(InterrogationGameCanvasUI)"
+      },
+      {
+        "id": "t4",
+        "kind": "control",
+        "name": "Tầng 4: Mạng Fusion\n(RPC Host/Client)"
+      },
+      {
+        "id": "t2",
+        "kind": "control",
+        "name": "Tầng 2 + Cầu nối\n(Bridge & SessionRunner)"
+      },
+      {
+        "id": "t3",
+        "kind": "control",
+        "name": "Tầng 3: Dịch vụ AI\n(TurnCoordinator & RAG)"
+      },
+      {
+        "id": "t5",
+        "kind": "entity",
+        "name": "Tầng 5: Dữ liệu\n& LM Studio"
+      }
+    ],
+    "messages": [
+      {
+        "from": "act",
+        "to": "t1",
+        "label": "1. Nhập câu hỏi, chọn vật chứng và gửi",
+        "kind": "call"
+      },
+      {
+        "from": "t1",
+        "to": "t4",
+        "label": "2. Rpc_AiInterrogationTurn(text, evId, price)",
+        "kind": "call"
+      },
+      {
+        "from": "t4",
+        "to": "t2",
+        "label": "3. Tiếp nhận tại Host, kiểm tra nút chuyên án",
+        "kind": "call"
+      },
+      {
+        "from": "t2",
+        "to": "t3",
+        "label": "4. Khóa NPC, chụp preTurnSnapshot, IntentAnalyzer",
+        "kind": "call"
+      },
+      {
+        "from": "t3",
+        "to": "t5",
+        "label": "5a. HTTP /v1/chat/completions (Call 1: Intent)",
+        "kind": "call"
+      },
+      {
+        "from": "t5",
+        "to": "t3",
+        "label": "5b. JSON phân tích ý định & thỏa thuận",
+        "kind": "return"
+      },
+      {
+        "from": "t3",
+        "to": "t5",
+        "label": "6a. HybridRAGService (/v1/embeddings + Vector/BM25)",
+        "kind": "call"
+      },
+      {
+        "from": "t5",
+        "to": "t3",
+        "label": "6b. Tài liệu liên quan -> DisclosureEngine lọc khóa",
+        "kind": "return"
+      },
+      {
+        "from": "t3",
+        "to": "t5",
+        "label": "7a. NPCActorService (/v1/chat/completions Call 2)",
+        "kind": "call"
+      },
+      {
+        "from": "t5",
+        "to": "t3",
+        "label": "7b. Phản hồi tiếng Việt -> ResponseGuard hậu kiểm",
+        "kind": "return"
+      },
+      {
+        "from": "t3",
+        "to": "t5",
+        "label": "8. Commit nguyên tử CaseState (hoặc Rollback)",
+        "kind": "call"
+      },
+      {
+        "from": "t3",
+        "to": "t2",
+        "label": "9. Cập nhật đầu mối MajorCaseSystem",
+        "kind": "return"
+      },
+      {
+        "from": "t2",
+        "to": "t4",
+        "label": "10. Rpc_SyncAiInterrogation về Client",
+        "kind": "call"
+      },
+      {
+        "from": "t4",
+        "to": "t1",
+        "label": "11. Cập nhật lịch sử thoại & DealPopup",
+        "kind": "return"
+      },
+      {
+        "from": "t1",
+        "to": "act",
+        "label": "12. Hiển thị lời đáp NPC tiếng Việt",
+        "kind": "return"
+      }
+    ]
+  },
+  {
+    "type": "class",
+    "name": "Hinh_3_25_LopThucThe_ThietKe",
+    "showTypes": true,
+    "classes": [
+      {
+        "id": "lpd",
+        "name": "LobbyPlayerData",
+        "x": 30,
+        "y": 30,
+        "w": 260,
+        "h": 155,
+        "stereotype": "entity",
+        "attrs": [
+          "-playerRef : PlayerRef",
+          "-nick : string",
+          "-classIndex : int",
+          "-isHost : bool",
+          "-playerClass : PlayerClass"
+        ],
+        "ops": []
+      },
+      {
+        "id": "pcls",
+        "name": "PlayerClass",
+        "x": 340,
+        "y": 30,
+        "w": 235,
+        "h": 190,
+        "stereotype": "entity",
+        "attrs": [
+          "-id : int",
+          "-class_Name : string",
+          "-cash : int",
+          "-health : float",
+          "-mana : float",
+          "-armor : float",
+          "-speed : float"
+        ],
+        "ops": []
+      },
+      {
+        "id": "pl",
+        "name": "Player",
+        "x": 625,
+        "y": 30,
+        "w": 275,
+        "h": 240,
+        "stereotype": "entity",
+        "attrs": [
+          "-networkId : NetworkId",
+          "-cash : int",
+          "-currentMana : float",
+          "-fallen : bool",
+          "-isCarrying : bool",
+          "-isDriving : bool",
+          "-position : Vector2",
+          "-playerClass : PlayerClass",
+          "-health : HealthSystem",
+          "-inventory : PlayerInventory"
+        ],
+        "ops": []
+      },
+      {
+        "id": "rep",
+        "name": "ReputationSystem",
+        "x": 950,
+        "y": 30,
+        "w": 245,
+        "h": 125,
+        "stereotype": "entity",
+        "attrs": [
+          "-value : int",
+          "-dailyIncome : int",
+          "-config : ReputationConfig"
+        ],
+        "ops": []
+      },
+      {
+        "id": "maj",
+        "name": "MajorCaseData",
+        "x": 1245,
+        "y": 30,
+        "w": 265,
+        "h": 155,
+        "stereotype": "entity",
+        "attrs": [
+          "-caseId : string",
+          "-title : string",
+          "-bossMode : MajorBossMode",
+          "-nodes : List<MajorCaseNode>",
+          "-caseState : CaseState"
+        ],
+        "ops": []
+      },
+      {
+        "id": "node",
+        "name": "MajorCaseNode",
+        "x": 1560,
+        "y": 30,
+        "w": 265,
+        "h": 205,
+        "stereotype": "entity",
+        "attrs": [
+          "-id : string",
+          "-title : string",
+          "-kind : MajorNodeKind",
+          "-requires : List<string>",
+          "-requiredCount : int",
+          "-startKnown : bool",
+          "-npcs : List<Npc>",
+          "-evidences : List<EvidenceItem>"
+        ],
+        "ops": []
+      },
+      {
+        "id": "hp",
+        "name": "HealthSystem",
+        "x": 30,
+        "y": 345,
+        "w": 260,
+        "h": 155,
+        "stereotype": "entity",
+        "attrs": [
+          "-currentHealth : float",
+          "-maxHealth : float",
+          "-currentArmor : float",
+          "-maxArmor : float",
+          "-defense : float"
+        ],
+        "ops": []
+      },
+      {
+        "id": "inv",
+        "name": "PlayerInventory",
+        "x": 340,
+        "y": 345,
+        "w": 250,
+        "h": 155,
+        "stereotype": "entity",
+        "attrs": [
+          "-pickUpRange : float",
+          "-items : List<ItemInstance>",
+          "-armor : List<ItemInstance>",
+          "-holdingItem : ItemInstance",
+          "-currentWearing : List<string>"
+        ],
+        "ops": []
+      },
+      {
+        "id": "inst",
+        "name": "ItemInstance",
+        "x": 640,
+        "y": 345,
+        "w": 260,
+        "h": 205,
+        "stereotype": "entity",
+        "attrs": [
+          "-itemID : int",
+          "-amount : int",
+          "-holder : int",
+          "-storage : int",
+          "-ammo : int",
+          "-clueId : string",
+          "-caseInfo : string",
+          "-item : Item"
+        ],
+        "ops": []
+      },
+      {
+        "id": "min",
+        "name": "MinorCaseData",
+        "x": 950,
+        "y": 345,
+        "w": 265,
+        "h": 205,
+        "stereotype": "entity",
+        "attrs": [
+          "-caseName : string",
+          "-subType : MinorCaseSubType",
+          "-timeLimitHours : float",
+          "-rewardReputation : int",
+          "-failReputationPenalty : int",
+          "-district : DistrictType",
+          "-npcs : List<Npc>",
+          "-requestItem : Item"
+        ],
+        "ops": []
+      },
+      {
+        "id": "cs",
+        "name": "CaseState",
+        "x": 1265,
+        "y": 345,
+        "w": 290,
+        "h": 195,
+        "stereotype": "entity",
+        "attrs": [
+          "-caseId : string",
+          "-saveGameId : string",
+          "-unlockedLocations : HashSet<string>",
+          "-completedInteractions : HashSet<string>",
+          "-npcStates : Dict<string, NPCState>",
+          "-dealStates : Dict<string, DealState>",
+          "-facts : List<CaseFactSO>"
+        ],
+        "ops": []
+      },
+      {
+        "id": "npc",
+        "name": "Npc",
+        "x": 1605,
+        "y": 345,
+        "w": 245,
+        "h": 160,
+        "stereotype": "entity",
+        "attrs": [
+          "-npcId : string",
+          "-displayName : string",
+          "-state : NpcState",
+          "-interrogationProfileId : string",
+          "-data : NpcData"
+        ],
+        "ops": []
+      },
+      {
+        "id": "bs",
+        "name": "BlackSmithData",
+        "x": 30,
+        "y": 635,
+        "w": 260,
+        "h": 190,
+        "stereotype": "entity",
+        "attrs": [
+          "-cost : int",
+          "-canUpgrade : bool",
+          "-canRepair : bool",
+          "-canExchangeCashForRep : bool",
+          "-addHP : bool",
+          "-health : int",
+          "-mana : int"
+        ],
+        "ops": []
+      },
+      {
+        "id": "shop",
+        "name": "ShopData",
+        "x": 340,
+        "y": 635,
+        "w": 250,
+        "h": 110,
+        "stereotype": "entity",
+        "attrs": [
+          "-canSell : bool",
+          "-shop : List<Trade>"
+        ],
+        "ops": []
+      },
+      {
+        "id": "trd",
+        "name": "Trade",
+        "x": 340,
+        "y": 810,
+        "w": 250,
+        "h": 110,
+        "stereotype": "entity",
+        "attrs": [
+          "-cost : int",
+          "-item : Item"
+        ],
+        "ops": []
+      },
+      {
+        "id": "item",
+        "name": "Item",
+        "x": 640,
+        "y": 635,
+        "w": 260,
+        "h": 155,
+        "stereotype": "entity",
+        "attrs": [
+          "-id : string",
+          "-displayName : string",
+          "-power : int",
+          "-canStack : bool",
+          "-effects : List<Modify>"
+        ],
+        "ops": []
+      },
+      {
+        "id": "ev",
+        "name": "EvidenceItem",
+        "x": 950,
+        "y": 635,
+        "w": 265,
+        "h": 155,
+        "stereotype": "entity",
+        "attrs": [
+          "-evidenceId : string",
+          "-displayName : string",
+          "-guiltValue : int",
+          "-publicDescription : string",
+          "-relatedFacts : List<CaseFactSO>"
+        ],
+        "ops": []
+      },
+      {
+        "id": "npcs",
+        "name": "NPCState",
+        "x": 1265,
+        "y": 635,
+        "w": 300,
+        "h": 195,
+        "stereotype": "entity",
+        "attrs": [
+          "-npcId : string",
+          "-fear : float",
+          "-trust : float",
+          "-interactionCount : int",
+          "-currentBehaviorState : string",
+          "-presentedEvidenceIds : HashSet<string>",
+          "-disclosedFactLevels : Dict<string, Level>"
+        ],
+        "ops": []
+      },
+      {
+        "id": "deal",
+        "name": "DealState",
+        "x": 1605,
+        "y": 635,
+        "w": 245,
+        "h": 195,
+        "stereotype": "entity",
+        "attrs": [
+          "-dealId : string",
+          "-npcId : string",
+          "-dealTitle : string",
+          "-status : DealStatus",
+          "-agreedPrice : int",
+          "-isPaymentProcessed : bool",
+          "-isFulfilled : bool"
+        ],
+        "ops": []
+      },
+      {
+        "id": "fact",
+        "name": "CaseFactSO",
+        "x": 1265,
+        "y": 890,
+        "w": 585,
+        "h": 155,
+        "stereotype": "entity",
+        "attrs": [
+          "-id : string",
+          "-factTitle : string",
+          "-category : FactCategory",
+          "-content : string",
+          "-importance : float"
+        ],
+        "ops": []
+      }
+    ],
+    "rels": [
+      {
+        "kind": "aggregation",
+        "from": "lpd",
+        "to": "pcls",
+        "label": "",
+        "fromMult": "0..*",
+        "toMult": "1",
+        "pts": []
+      },
+      {
+        "kind": "aggregation",
+        "from": "pl",
+        "to": "pcls",
+        "label": "",
+        "fromMult": "0..*",
+        "toMult": "1",
+        "pts": []
+      },
+      {
+        "kind": "composition",
+        "from": "pl",
+        "to": "hp",
+        "label": "",
+        "fromMult": "1",
+        "toMult": "1",
+        "pts": [
+          [
+            690,
+            305
+          ],
+          [
+            160,
+            305
+          ]
+        ]
+      },
+      {
+        "kind": "composition",
+        "from": "pl",
+        "to": "inv",
+        "label": "",
+        "fromMult": "1",
+        "toMult": "1",
+        "pts": [
+          [
+            760,
+            322
+          ],
+          [
+            465,
+            322
+          ]
+        ]
+      },
+      {
+        "kind": "composition",
+        "from": "inv",
+        "to": "inst",
+        "label": "",
+        "fromMult": "1",
+        "toMult": "0..*",
+        "pts": []
+      },
+      {
+        "kind": "aggregation",
+        "from": "inst",
+        "to": "item",
+        "label": "",
+        "fromMult": "0..*",
+        "toMult": "1",
+        "pts": []
+      },
+      {
+        "kind": "composition",
+        "from": "shop",
+        "to": "trd",
+        "label": "",
+        "fromMult": "1",
+        "toMult": "1..*",
+        "pts": []
+      },
+      {
+        "kind": "aggregation",
+        "from": "trd",
+        "to": "item",
+        "label": "",
+        "fromMult": "0..*",
+        "toMult": "1",
+        "pts": [
+          [
+            770,
+            865
+          ]
+        ]
+      },
+      {
+        "kind": "assoc",
+        "from": "bs",
+        "to": "rep",
+        "label": "",
+        "fromMult": "0..*",
+        "toMult": "1",
+        "pts": [
+          [
+            12,
+            725
+          ],
+          [
+            12,
+            285
+          ],
+          [
+            1035,
+            285
+          ]
+        ]
+      },
+      {
+        "kind": "assoc",
+        "from": "min",
+        "to": "rep",
+        "label": "",
+        "fromMult": "0..*",
+        "toMult": "1",
+        "pts": []
+      },
+      {
+        "kind": "aggregation",
+        "from": "min",
+        "to": "npc",
+        "label": "",
+        "fromMult": "0..*",
+        "toMult": "0..*",
+        "pts": [
+          [
+            1080,
+            585
+          ],
+          [
+            1585,
+            585
+          ],
+          [
+            1585,
+            435
+          ]
+        ]
+      },
+      {
+        "kind": "composition",
+        "from": "maj",
+        "to": "node",
+        "label": "",
+        "fromMult": "1",
+        "toMult": "1..*",
+        "pts": []
+      },
+      {
+        "kind": "composition",
+        "from": "maj",
+        "to": "cs",
+        "label": "",
+        "fromMult": "1",
+        "toMult": "1",
+        "pts": []
+      },
+      {
+        "kind": "aggregation",
+        "from": "node",
+        "to": "npc",
+        "label": "",
+        "fromMult": "0..*",
+        "toMult": "0..*",
+        "pts": []
+      },
+      {
+        "kind": "aggregation",
+        "from": "node",
+        "to": "ev",
+        "label": "",
+        "fromMult": "0..*",
+        "toMult": "0..*",
+        "pts": [
+          [
+            1640,
+            290
+          ],
+          [
+            1235,
+            290
+          ],
+          [
+            1235,
+            600
+          ],
+          [
+            1080,
+            600
+          ]
+        ]
+      },
+      {
+        "kind": "composition",
+        "from": "cs",
+        "to": "npcs",
+        "label": "",
+        "fromMult": "1",
+        "toMult": "0..*",
+        "pts": []
+      },
+      {
+        "kind": "composition",
+        "from": "cs",
+        "to": "deal",
+        "label": "",
+        "fromMult": "1",
+        "toMult": "0..*",
+        "pts": [
+          [
+            1460,
+            575
+          ],
+          [
+            1725,
+            575
+          ]
+        ]
+      },
+      {
+        "kind": "composition",
+        "from": "cs",
+        "to": "fact",
+        "label": "",
+        "fromMult": "1",
+        "toMult": "0..*",
+        "pts": [
+          [
+            1242,
+            440
+          ],
+          [
+            1242,
+            960
+          ]
+        ]
+      },
+      {
+        "kind": "assoc",
+        "from": "npcs",
+        "to": "npc",
+        "label": "",
+        "fromMult": "1",
+        "toMult": "1",
+        "pts": [
+          [
+            1588,
+            725
+          ],
+          [
+            1588,
+            410
+          ]
+        ]
+      },
+      {
+        "kind": "aggregation",
+        "from": "ev",
+        "to": "fact",
+        "label": "",
+        "fromMult": "0..*",
+        "toMult": "0..*",
+        "pts": [
+          [
+            1080,
+            975
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "type": "component",
+    "name": "Hinh_3_26_KienTruc_ThamVanAI_ChiTiet",
+    "packages": [
+      {
+        "id": "p_unity",
+        "name": "Ứng dụng Game Unity (Host)",
+        "x": 30,
+        "y": 25,
+        "w": 1180,
+        "h": 485,
+        "comps": [
+          {
+            "id": "ai_repo",
+            "name": "CaseDefinitionSO &\nCaseDataRepository",
+            "x": 55,
+            "y": 78,
+            "w": 220,
+            "h": 68
+          },
+          {
+            "id": "ai_idx",
+            "name": "RAGDocumentBuilder\nCaseEmbeddingIndexer\n(JsonEmbeddingCache)",
+            "x": 325,
+            "y": 78,
+            "w": 240,
+            "h": 76
+          },
+          {
+            "id": "ai_rag",
+            "name": "HybridRAGService &\nInMemoryVectorStore\n(VietnameseKeywordMatcher: BM25+RRF)",
+            "x": 615,
+            "y": 78,
+            "w": 285,
+            "h": 110
+          },
+          {
+            "id": "ai_state",
+            "name": "CaseState &\nCaseSaveRepository\n(preTurnSnapshot)",
+            "x": 950,
+            "y": 78,
+            "w": 235,
+            "h": 76
+          },
+          {
+            "id": "ai_ui",
+            "name": "InterrogationGameCanvasUI\nInterrogationGameBridge\nInterrogationSessionRunner\nInterrogationTurnCoordinator",
+            "x": 55,
+            "y": 235,
+            "w": 245,
+            "h": 110
+          },
+          {
+            "id": "ai_intent",
+            "name": "IntentAnalyzer &\nNegotiationEngine\n(Bước 1–2)",
+            "x": 345,
+            "y": 245,
+            "w": 225,
+            "h": 90
+          },
+          {
+            "id": "ai_disc",
+            "name": "DisclosureEngine\nStrategyDirector\nActorContextBuilder\nNPCActorService",
+            "x": 625,
+            "y": 235,
+            "w": 245,
+            "h": 110
+          },
+          {
+            "id": "ai_guard",
+            "name": "ResponseGuard\nProgressionEvaluator\nMemoryRecord\n(Commit / Rollback)",
+            "x": 925,
+            "y": 235,
+            "w": 260,
+            "h": 110
+          },
+          {
+            "id": "ai_emb",
+            "name": "LMStudioEmbeddingProvider\n(HTTP Unity -> /v1/embeddings)",
+            "x": 510,
+            "y": 410,
+            "w": 295,
+            "h": 74
+          },
+          {
+            "id": "ai_chat",
+            "name": "LMStudioChatClient\n(HTTP Unity -> /v1/chat/completions, 30s)",
+            "x": 850,
+            "y": 410,
+            "w": 335,
+            "h": 74
+          }
+        ]
+      },
+      {
+        "id": "p_lm",
+        "name": "Máy chủ LM Studio cục bộ (localhost:1234)",
+        "x": 490,
+        "y": 565,
+        "w": 720,
+        "h": 135,
+        "comps": [
+          {
+            "id": "lm_emb",
+            "name": "/v1/embeddings\nDịch vụ nhúng ngữ nghĩa",
+            "x": 510,
+            "y": 615,
+            "w": 295,
+            "h": 64
+          },
+          {
+            "id": "lm_chat",
+            "name": "/v1/chat/completions\nDịch vụ phân tích ý định & sinh thoại",
+            "x": 850,
+            "y": 615,
+            "w": 335,
+            "h": 64
+          }
+        ]
+      }
+    ],
+    "deps": [
+      {
+        "from": "ai_repo",
+        "to": "ai_idx",
+        "label": ""
+      },
+      {
+        "from": "ai_idx",
+        "to": "ai_rag",
+        "label": "Index"
+      },
+      {
+        "from": "ai_ui",
+        "to": "ai_intent",
+        "label": "Turn"
+      },
+      {
+        "from": "ai_intent",
+        "to": "ai_rag",
+        "label": "Query"
+      },
+      {
+        "from": "ai_rag",
+        "to": "ai_disc",
+        "label": "Top-K"
+      },
+      {
+        "from": "ai_state",
+        "to": "ai_disc",
+        "label": "Rules/State"
+      },
+      {
+        "from": "ai_disc",
+        "to": "ai_chat",
+        "label": "Call 2"
+      },
+      {
+        "from": "ai_intent",
+        "to": "ai_chat",
+        "label": "Call 1"
+      },
+      {
+        "from": "ai_rag",
+        "to": "ai_emb",
+        "label": "Embed"
+      },
+      {
+        "from": "ai_chat",
+        "to": "ai_guard",
+        "label": "Reply"
+      },
+      {
+        "from": "ai_guard",
+        "to": "ai_state",
+        "label": "Commit/Rollback"
+      },
+      {
+        "from": "ai_emb",
+        "to": "lm_emb",
+        "label": "HTTP"
+      },
+      {
+        "from": "ai_chat",
+        "to": "lm_chat",
+        "label": "HTTP"
+      }
+    ]
+  },
+  {
+    "type": "class",
+    "name": "Hinh_3_28_LopThietKe_SanhCho",
+    "showTypes": true,
+    "classes": [
+      {
+        "id": "ui1",
+        "name": "MainMenuUI",
+        "x": 30,
+        "y": 30,
+        "w": 260,
+        "h": 175,
+        "stereotype": "boundary",
+        "attrs": [
+          "-soloPanel : GameObject",
+          "-multiPanel : GameObject"
+        ],
+        "ops": [
+          "+PlayButton() : void",
+          "+ShowSoloPanel() : void",
+          "+ShowMultiplayerPanel() : void",
+          "+BackToMain() : void"
+        ]
+      },
+      {
+        "id": "ui2",
+        "name": "LobbyNetworkManager",
+        "x": 335,
+        "y": 30,
+        "w": 345,
+        "h": 250,
+        "stereotype": "boundary",
+        "attrs": [
+          "-playerNameInput : TMP_InputField",
+          "-roomNameInput : TMP_InputField",
+          "-_roomListWindow : GameObject",
+          "-soloClassContainer : Transform",
+          "-_startGameBtn : Button",
+          "-_startSoloBtn : Button"
+        ],
+        "ops": [
+          "+OnSessionListUpdated(runner, list) : void",
+          "+OnPlayerJoined(runner, player) : void",
+          "+OnPlayerLeft(runner, player) : void",
+          "+OnShutdown(runner, reason) : void"
+        ]
+      },
+      {
+        "id": "ui3",
+        "name": "RoomEntryUI",
+        "x": 725,
+        "y": 30,
+        "w": 275,
+        "h": 165,
+        "stereotype": "boundary",
+        "attrs": [
+          "-roomNameText : TMP_Text",
+          "-countText : TMP_Text"
+        ],
+        "ops": [
+          "+setName(name : string) : void",
+          "+SetPlayerCount(n : float) : void",
+          "+OnJoinClicked() : void"
+        ]
+      },
+      {
+        "id": "ui4",
+        "name": "MenuChat",
+        "x": 1045,
+        "y": 30,
+        "w": 265,
+        "h": 185,
+        "stereotype": "boundary",
+        "attrs": [
+          "-Chat_UI : GameObject",
+          "-ChatText : GameObject",
+          "-Chats : GameObject",
+          "-Notification : GameObject"
+        ],
+        "ops": [
+          "+Chat() : void",
+          "+ToggleChatUI() : void"
+        ]
+      },
+      {
+        "id": "ctl1",
+        "name": "PlayerRegistry",
+        "x": 335,
+        "y": 355,
+        "w": 385,
+        "h": 190,
+        "stereotype": "control",
+        "attrs": [
+          "-Entries : NetworkDictionary<PlayerRef, LobbyPlayerData>",
+          "-MAX_CHAT_LENGTH : int"
+        ],
+        "ops": [
+          "+Submit(nick : string, classIndex : int) : void",
+          "+TryGet(p : PlayerRef, out data : LobbyPlayerData) : bool",
+          "+SendChat(message : string) : void",
+          "+PlayerLeft(player : PlayerRef) : void"
+        ]
+      },
+      {
+        "id": "ctl2",
+        "name": "SpawnPlayers",
+        "x": 820,
+        "y": 355,
+        "w": 360,
+        "h": 170,
+        "stereotype": "control",
+        "attrs": [
+          "-playerPrefab : NetworkObject",
+          "-runner : NetworkRunner"
+        ],
+        "ops": [
+          "+Rebind(newRunner : NetworkRunner) : void",
+          "+OnPlayerJoined(runner, player : PlayerRef) : void",
+          "+OnPlayerLeft(runner, player : PlayerRef) : void"
+        ]
+      },
+      {
+        "id": "pcls",
+        "name": "PlayerClass",
+        "x": 30,
+        "y": 625,
+        "w": 265,
+        "h": 195,
+        "stereotype": "entity",
+        "attrs": [
+          "-id : int",
+          "-class_Name : string",
+          "-cash : int",
+          "-health : float",
+          "-mana : float",
+          "-armor : float",
+          "-speed : float"
+        ],
+        "ops": []
+      },
+      {
+        "id": "lpd",
+        "name": "LobbyPlayerData",
+        "x": 385,
+        "y": 625,
+        "w": 295,
+        "h": 165,
+        "stereotype": "entity",
+        "attrs": [
+          "-playerRef : PlayerRef",
+          "-nick : string",
+          "-classIndex : int",
+          "-isHost : bool",
+          "-playerClass : PlayerClass"
+        ],
+        "ops": []
+      },
+      {
+        "id": "pl",
+        "name": "Player",
+        "x": 820,
+        "y": 625,
+        "w": 360,
+        "h": 210,
+        "stereotype": "entity",
+        "attrs": [
+          "-networkId : NetworkId",
+          "-cash : int",
+          "-currentMana : float",
+          "-fallen : bool",
+          "-position : Vector2",
+          "-playerClass : PlayerClass"
+        ],
+        "ops": [
+          "+Spawned() : void",
+          "+ApplyClass(cls : PlayerClass) : void"
+        ]
+      }
+    ],
+    "rels": [
+      {
+        "kind": "directed_assoc",
+        "from": "ui1",
+        "to": "ui2",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": []
+      },
+      {
+        "kind": "composition",
+        "from": "ui2",
+        "to": "ui3",
+        "label": "",
+        "fromMult": "1",
+        "toMult": "0..*",
+        "pts": []
+      },
+      {
+        "kind": "directed_assoc",
+        "from": "ui4",
+        "to": "ctl1",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": [
+          [
+            1175,
+            305
+          ],
+          [
+            645,
+            305
+          ]
+        ]
+      },
+      {
+        "kind": "directed_assoc",
+        "from": "ui2",
+        "to": "ctl1",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": []
+      },
+      {
+        "kind": "dependency",
+        "from": "ctl2",
+        "to": "ctl1",
+        "label": "TryGet",
+        "fromMult": "",
+        "toMult": "",
+        "pts": []
+      },
+      {
+        "kind": "composition",
+        "from": "ctl1",
+        "to": "lpd",
+        "label": "",
+        "fromMult": "1",
+        "toMult": "0..*",
+        "pts": []
+      },
+      {
+        "kind": "dependency",
+        "from": "ctl2",
+        "to": "pl",
+        "label": "spawn",
+        "fromMult": "",
+        "toMult": "",
+        "pts": []
+      },
+      {
+        "kind": "aggregation",
+        "from": "lpd",
+        "to": "pcls",
+        "label": "",
+        "fromMult": "0..*",
+        "toMult": "1",
+        "pts": []
+      },
+      {
+        "kind": "aggregation",
+        "from": "pl",
+        "to": "pcls",
+        "label": "",
+        "fromMult": "0..*",
+        "toMult": "1",
+        "pts": [
+          [
+            1000,
+            880
+          ],
+          [
+            162,
+            880
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "type": "class",
+    "name": "Hinh_3_29_LopThietKe_TuanTra_KhoDo",
+    "showTypes": true,
+    "classes": [
+      {
+        "id": "ui1",
+        "name": "PlayerUI",
+        "x": 30,
+        "y": 30,
+        "w": 315,
+        "h": 215,
+        "stereotype": "boundary",
+        "attrs": [
+          "-HP_Txt : TMP_Text",
+          "-MP_Txt : TMP_Text",
+          "-Cash_Txt : TMP_Text",
+          "-Storage : GameObject",
+          "-ShopStorage : GameObject"
+        ],
+        "ops": [
+          "+InitPlayer(playerGO : GameObject) : void",
+          "+OpenShop(shopIndex : int) : void",
+          "+CloseShop() : void",
+          "+DropItem(amount : int) : void"
+        ]
+      },
+      {
+        "id": "ui2",
+        "name": "CityMapUI",
+        "x": 390,
+        "y": 30,
+        "w": 300,
+        "h": 195,
+        "stereotype": "boundary",
+        "attrs": [
+          "-root : GameObject",
+          "-hintText : TMP_Text",
+          "-waypointText : TMP_Text",
+          "-closeButton : Button"
+        ],
+        "ops": [
+          "+Init(owner : CityMapUI) : void",
+          "+OnPointerClick(e : PointerEventData) : void",
+          "+OnScroll(e : PointerEventData) : void"
+        ]
+      },
+      {
+        "id": "ui3",
+        "name": "InventoryDragHandler",
+        "x": 735,
+        "y": 30,
+        "w": 330,
+        "h": 170,
+        "stereotype": "boundary",
+        "attrs": [
+          "-CurrentDraggedIcon : GameObject",
+          "-dragger : GameObject"
+        ],
+        "ops": [
+          "+OnPointerDown(e : PointerEventData) : void",
+          "+OnPointerUp(e : PointerEventData) : void",
+          "+FollowPointer(rt : RectTransform, pos : Vector2) : void"
+        ]
+      },
+      {
+        "id": "ui4",
+        "name": "PromptHUD",
+        "x": 1110,
+        "y": 30,
+        "w": 310,
+        "h": 145,
+        "stereotype": "boundary",
+        "attrs": [
+          "-entries : List<PromptEntryUI>",
+          "-promptSystem : PromptSystem"
+        ],
+        "ops": [
+          "+RefreshPrompts(p : Player) : void"
+        ]
+      },
+      {
+        "id": "c_bs",
+        "name": "BlackSmith",
+        "x": 30,
+        "y": 335,
+        "w": 330,
+        "h": 170,
+        "stereotype": "control",
+        "attrs": [
+          "-data : BlackSmithData",
+          "-promptRange : float",
+          "-holdTime : float"
+        ],
+        "ops": [
+          "+TryGetPrompt(p : Player, out info : PromptInfo) : bool",
+          "+OnPromptTriggered(p : Player) : void"
+        ]
+      },
+      {
+        "id": "pl",
+        "name": "Player",
+        "x": 400,
+        "y": 335,
+        "w": 315,
+        "h": 235,
+        "stereotype": "entity",
+        "attrs": [
+          "-networkId : NetworkId",
+          "-cash : int",
+          "-currentMana : float",
+          "-fallen : bool",
+          "-position : Vector2",
+          "-health : HealthSystem",
+          "-inventory : PlayerInventory"
+        ],
+        "ops": [
+          "+FixedUpdateNetwork() : void",
+          "+OnPromptTriggered(p : Player) : void"
+        ]
+      },
+      {
+        "id": "inv",
+        "name": "PlayerInventory",
+        "x": 755,
+        "y": 335,
+        "w": 345,
+        "h": 225,
+        "stereotype": "entity",
+        "attrs": [
+          "-Items : List<ItemInstance>",
+          "-Armor : List<ItemInstance>",
+          "-holdingItem : ItemInstance",
+          "-pickUpRange : float"
+        ],
+        "ops": [
+          "+TakeItem(item : Item, amount : int) : bool",
+          "+Holding(item : ItemInstance) : void",
+          "+Wearing(item : ItemInstance, slot : int) : void",
+          "+UseShop(shop : Shop) : void",
+          "+UseBlackSmith(bs : BlackSmith) : void"
+        ]
+      },
+      {
+        "id": "c_sh",
+        "name": "Shop",
+        "x": 1140,
+        "y": 335,
+        "w": 315,
+        "h": 170,
+        "stereotype": "control",
+        "attrs": [
+          "-data : ShopData",
+          "-promptRange : float",
+          "-holdTime : float"
+        ],
+        "ops": [
+          "+TryGetPrompt(p : Player, out info : PromptInfo) : bool",
+          "+OnPromptTriggered(p : Player) : void"
+        ]
+      },
+      {
+        "id": "bsd",
+        "name": "BlackSmithData",
+        "x": 30,
+        "y": 650,
+        "w": 260,
+        "h": 165,
+        "stereotype": "entity",
+        "attrs": [
+          "-cost : int",
+          "-canUpgrade : bool",
+          "-canRepair : bool",
+          "-canExchangeCashForRep : bool",
+          "-addHP : bool"
+        ],
+        "ops": []
+      },
+      {
+        "id": "hp",
+        "name": "HealthSystem",
+        "x": 330,
+        "y": 650,
+        "w": 265,
+        "h": 165,
+        "stereotype": "entity",
+        "attrs": [
+          "-CurrentHealth : float",
+          "-MaxHealth : float",
+          "-CurrentArmor : float",
+          "-_defense : float"
+        ],
+        "ops": [
+          "+TakeDamage(info : DamageInfo) : void"
+        ]
+      },
+      {
+        "id": "inst",
+        "name": "ItemInstance",
+        "x": 635,
+        "y": 650,
+        "w": 265,
+        "h": 180,
+        "stereotype": "entity",
+        "attrs": [
+          "-itemID : int",
+          "-amount : int",
+          "-holder : int",
+          "-ammo : int",
+          "-clueId : string",
+          "-item : Item"
+        ],
+        "ops": []
+      },
+      {
+        "id": "item",
+        "name": "Item",
+        "x": 940,
+        "y": 650,
+        "w": 240,
+        "h": 145,
+        "stereotype": "entity",
+        "attrs": [
+          "-id : string",
+          "-displayName : string",
+          "-power : int",
+          "-canStack : bool"
+        ],
+        "ops": []
+      },
+      {
+        "id": "shd",
+        "name": "ShopData",
+        "x": 1220,
+        "y": 650,
+        "w": 235,
+        "h": 110,
+        "stereotype": "entity",
+        "attrs": [
+          "-canSell : bool",
+          "-shop : List<Trade>"
+        ],
+        "ops": []
+      },
+      {
+        "id": "trd",
+        "name": "Trade",
+        "x": 1220,
+        "y": 825,
+        "w": 235,
+        "h": 110,
+        "stereotype": "entity",
+        "attrs": [
+          "-cost : int",
+          "-item : Item"
+        ],
+        "ops": []
+      }
+    ],
+    "rels": [
+      {
+        "kind": "directed_assoc",
+        "from": "ui1",
+        "to": "pl",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": [
+          [
+            185,
+            290
+          ],
+          [
+            490,
+            290
+          ]
+        ]
+      },
+      {
+        "kind": "directed_assoc",
+        "from": "ui2",
+        "to": "pl",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": []
+      },
+      {
+        "kind": "directed_assoc",
+        "from": "ui3",
+        "to": "inv",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": []
+      },
+      {
+        "kind": "directed_assoc",
+        "from": "ui4",
+        "to": "c_sh",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": []
+      },
+      {
+        "kind": "directed_assoc",
+        "from": "ui4",
+        "to": "c_bs",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": [
+          [
+            1180,
+            270
+          ],
+          [
+            195,
+            270
+          ]
+        ]
+      },
+      {
+        "kind": "aggregation",
+        "from": "c_bs",
+        "to": "bsd",
+        "label": "",
+        "fromMult": "1",
+        "toMult": "1",
+        "pts": []
+      },
+      {
+        "kind": "composition",
+        "from": "pl",
+        "to": "hp",
+        "label": "",
+        "fromMult": "1",
+        "toMult": "1",
+        "pts": [
+          [
+            520,
+            605
+          ],
+          [
+            462,
+            605
+          ]
+        ]
+      },
+      {
+        "kind": "composition",
+        "from": "pl",
+        "to": "inv",
+        "label": "",
+        "fromMult": "1",
+        "toMult": "1",
+        "pts": []
+      },
+      {
+        "kind": "composition",
+        "from": "inv",
+        "to": "inst",
+        "label": "",
+        "fromMult": "1",
+        "toMult": "0..*",
+        "pts": [
+          [
+            855,
+            610
+          ],
+          [
+            767,
+            610
+          ]
+        ]
+      },
+      {
+        "kind": "aggregation",
+        "from": "inst",
+        "to": "item",
+        "label": "",
+        "fromMult": "0..*",
+        "toMult": "1",
+        "pts": []
+      },
+      {
+        "kind": "aggregation",
+        "from": "c_sh",
+        "to": "shd",
+        "label": "",
+        "fromMult": "1",
+        "toMult": "1",
+        "pts": []
+      },
+      {
+        "kind": "composition",
+        "from": "shd",
+        "to": "trd",
+        "label": "",
+        "fromMult": "1",
+        "toMult": "1..*",
+        "pts": []
+      },
+      {
+        "kind": "aggregation",
+        "from": "trd",
+        "to": "item",
+        "label": "",
+        "fromMult": "0..*",
+        "toMult": "1",
+        "pts": [
+          [
+            1060,
+            880
+          ]
+        ]
+      },
+      {
+        "kind": "dependency",
+        "from": "c_sh",
+        "to": "inv",
+        "label": "UseShop",
+        "fromMult": "",
+        "toMult": "",
+        "pts": []
+      }
+    ]
+  },
+  {
+    "type": "class",
+    "name": "Hinh_3_30_LopThietKe_VuAnNho",
+    "showTypes": true,
+    "classes": [
+      {
+        "id": "ui1",
+        "name": "MinorCaseHUD",
+        "x": 30,
+        "y": 30,
+        "w": 285,
+        "h": 165,
+        "stereotype": "boundary",
+        "attrs": [
+          "-root : GameObject",
+          "-headerText : TMP_Text",
+          "-entryPrefab : TMP_Text"
+        ],
+        "ops": [
+          "+Apply(payload : string) : void",
+          "+NotifyMajorChanged() : void"
+        ]
+      },
+      {
+        "id": "ui2",
+        "name": "NotificationUI",
+        "x": 360,
+        "y": 30,
+        "w": 280,
+        "h": 125,
+        "stereotype": "boundary",
+        "attrs": [
+          "-notificationText : TMP_Text"
+        ],
+        "ops": [
+          "+ShowNotification(msg : string) : void"
+        ]
+      },
+      {
+        "id": "ui3",
+        "name": "PlayerUI",
+        "x": 685,
+        "y": 30,
+        "w": 285,
+        "h": 140,
+        "stereotype": "boundary",
+        "attrs": [
+          "-HP_Txt : TMP_Text",
+          "-Cash_Txt : TMP_Text"
+        ],
+        "ops": [
+          "+PrintNotif(text : string) : void"
+        ]
+      },
+      {
+        "id": "ui4",
+        "name": "PromptHUD",
+        "x": 1015,
+        "y": 30,
+        "w": 290,
+        "h": 125,
+        "stereotype": "boundary",
+        "attrs": [
+          "-entries : List<PromptEntryUI>"
+        ],
+        "ops": [
+          "+RefreshPrompts(p : Player) : void"
+        ]
+      },
+      {
+        "id": "ctl1",
+        "name": "MinorCaseSystem",
+        "x": 30,
+        "y": 280,
+        "w": 395,
+        "h": 220,
+        "stereotype": "control",
+        "attrs": [
+          "-activeCases : List<ActiveMinorCase>",
+          "-dayCycle : DayNightCycle2D"
+        ],
+        "ops": [
+          "+StartPursuit(mc : MinorCaseData) : void",
+          "+StartBrawl(mc : MinorCaseData) : void",
+          "+StartContraband(mc : MinorCaseData) : void",
+          "+StartAtmRobbery(mc : MinorCaseData) : void",
+          "+Tick(dt : float) : void"
+        ]
+      },
+      {
+        "id": "ctl2",
+        "name": "DropOffZone",
+        "x": 480,
+        "y": 280,
+        "w": 355,
+        "h": 185,
+        "stereotype": "control",
+        "attrs": [
+          "-zone : ZoneType",
+          "-radius : float",
+          "-_col : Collider2D"
+        ],
+        "ops": [
+          "+Contains(p : Vector2) : bool",
+          "+FindByType(type : ZoneType) : DropOffZone",
+          "+Find(p : Vector2) : DropOffZone"
+        ]
+      },
+      {
+        "id": "rep",
+        "name": "ReputationSystem",
+        "x": 890,
+        "y": 280,
+        "w": 415,
+        "h": 190,
+        "stereotype": "entity",
+        "attrs": [
+          "-Value : int",
+          "-DailyIncome : int",
+          "-Config : ReputationConfig"
+        ],
+        "ops": [
+          "+Add(delta : int, reason : string) : void",
+          "+ApplyFromHost(val : int, delta : int, r : string) : void",
+          "+PayDailyIncome(day : int) : void"
+        ]
+      },
+      {
+        "id": "min",
+        "name": "MinorCaseData",
+        "x": 30,
+        "y": 595,
+        "w": 325,
+        "h": 195,
+        "stereotype": "entity",
+        "attrs": [
+          "-caseName : string",
+          "-subType : MinorCaseSubType",
+          "-timeLimitHours : float",
+          "-rewardReputation : int",
+          "-failReputationPenalty : int",
+          "-district : DistrictType",
+          "-npcs : List<Npc>"
+        ],
+        "ops": []
+      },
+      {
+        "id": "pl",
+        "name": "Player",
+        "x": 400,
+        "y": 595,
+        "w": 285,
+        "h": 200,
+        "stereotype": "entity",
+        "attrs": [
+          "-networkId : NetworkId",
+          "-fallen : bool",
+          "-isCarrying : bool",
+          "-position : Vector2",
+          "-health : HealthSystem"
+        ],
+        "ops": [
+          "+PlayHandAttack() : void",
+          "+OnPromptTriggered(p : Player) : void"
+        ]
+      },
+      {
+        "id": "hp",
+        "name": "HealthSystem",
+        "x": 730,
+        "y": 595,
+        "w": 250,
+        "h": 140,
+        "stereotype": "entity",
+        "attrs": [
+          "-CurrentHealth : float",
+          "-MaxHealth : float"
+        ],
+        "ops": [
+          "+TakeDamage(i : DamageInfo) : void"
+        ]
+      },
+      {
+        "id": "npc",
+        "name": "Npc",
+        "x": 1020,
+        "y": 595,
+        "w": 325,
+        "h": 215,
+        "stereotype": "entity",
+        "attrs": [
+          "-npcId : string",
+          "-displayName : string",
+          "-state : NpcState",
+          "-data : NpcData"
+        ],
+        "ops": [
+          "+BecomeCriminal(pkg : CriminalPackage) : void",
+          "+Hold(anchor : Vector2) : void",
+          "+Release() : void",
+          "+CollectClue() : void"
+        ]
+      }
+    ],
+    "rels": [
+      {
+        "kind": "dependency",
+        "from": "ui1",
+        "to": "ctl1",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": []
+      },
+      {
+        "kind": "dependency",
+        "from": "ui2",
+        "to": "ctl1",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": [
+          [
+            500,
+            225
+          ],
+          [
+            310,
+            225
+          ]
+        ]
+      },
+      {
+        "kind": "dependency",
+        "from": "ui3",
+        "to": "rep",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": [
+          [
+            825,
+            225
+          ],
+          [
+            1005,
+            225
+          ]
+        ]
+      },
+      {
+        "kind": "directed_assoc",
+        "from": "ui4",
+        "to": "npc",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": [
+          [
+            1375,
+            215
+          ],
+          [
+            1375,
+            700
+          ]
+        ]
+      },
+      {
+        "kind": "aggregation",
+        "from": "ctl1",
+        "to": "min",
+        "label": "",
+        "fromMult": "1",
+        "toMult": "0..*",
+        "pts": []
+      },
+      {
+        "kind": "dependency",
+        "from": "ctl1",
+        "to": "ctl2",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": []
+      },
+      {
+        "kind": "dependency",
+        "from": "ctl2",
+        "to": "rep",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": []
+      },
+      {
+        "kind": "dependency",
+        "from": "ctl2",
+        "to": "pl",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": [
+          [
+            605,
+            540
+          ],
+          [
+            540,
+            540
+          ]
+        ]
+      },
+      {
+        "kind": "dependency",
+        "from": "ctl2",
+        "to": "npc",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": [
+          [
+            715,
+            540
+          ],
+          [
+            1180,
+            540
+          ]
+        ]
+      },
+      {
+        "kind": "composition",
+        "from": "pl",
+        "to": "hp",
+        "label": "",
+        "fromMult": "1",
+        "toMult": "1",
+        "pts": []
+      },
+      {
+        "kind": "aggregation",
+        "from": "min",
+        "to": "npc",
+        "label": "",
+        "fromMult": "0..*",
+        "toMult": "0..*",
+        "pts": [
+          [
+            190,
+            865
+          ],
+          [
+            1180,
+            865
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "type": "class",
+    "name": "Hinh_3_31_LopThietKe_ThamVanAI",
+    "showTypes": true,
+    "classes": [
+      {
+        "id": "ui1",
+        "name": "PromptHUD",
+        "x": 30,
+        "y": 30,
+        "w": 275,
+        "h": 130,
+        "stereotype": "boundary",
+        "attrs": [
+          "-entries : List<PromptEntryUI>"
+        ],
+        "ops": [
+          "+RefreshPrompts(p : Player) : void"
+        ]
+      },
+      {
+        "id": "ui2",
+        "name": "InterrogationGameCanvasUI",
+        "x": 355,
+        "y": 30,
+        "w": 580,
+        "h": 235,
+        "stereotype": "boundary",
+        "attrs": [
+          "-titleText : TMP_Text",
+          "-statsText : TMP_Text",
+          "-transcriptText : TMP_Text",
+          "-evidenceDropdown : TMP_Dropdown",
+          "-priceInput : TMP_InputField",
+          "-chatInput : TMP_InputField",
+          "-dealPopupRoot : GameObject",
+          "-dealPopupTitleText : TMP_Text"
+        ],
+        "ops": [
+          "+OnInterrogationOpened(npcId : NetworkId, npcName : string) : void",
+          "+SubmitChat() : void",
+          "+AcceptPendingMoneyDeal() : void",
+          "+HideDealPopup() : void",
+          "+OnMessageReceived(text : string, end : bool) : void",
+          "+OnInterrogationClosed() : void"
+        ]
+      },
+      {
+        "id": "pl",
+        "name": "Player",
+        "x": 995,
+        "y": 30,
+        "w": 305,
+        "h": 140,
+        "stereotype": "entity",
+        "attrs": [
+          "-networkId : NetworkId",
+          "-cash : int"
+        ],
+        "ops": [
+          "+SpendCash(amount : int) : bool"
+        ]
+      },
+      {
+        "id": "br1",
+        "name": "InterrogationGameBridge",
+        "x": 30,
+        "y": 340,
+        "w": 405,
+        "h": 195,
+        "stereotype": "control",
+        "attrs": [
+          "-sessionRunner : InterrogationSessionRunner",
+          "-activeCaseData : MajorCaseData"
+        ],
+        "ops": [
+          "+OnMajorCaseStarted(data : MajorCaseData, runId : string) : void",
+          "+OnNpcInterrogationStarted(npc : Npc, p : Player) : void",
+          "+HandleNpcTurn(npc, p, text, evId, price) : bool",
+          "+OnEvidenceCollected(evidenceId : string) : void"
+        ]
+      },
+      {
+        "id": "br2",
+        "name": "InterrogationSessionRunner",
+        "x": 480,
+        "y": 340,
+        "w": 395,
+        "h": 195,
+        "stereotype": "control",
+        "attrs": [
+          "-coordinator : InterrogationTurnCoordinator",
+          "-caseState : CaseState"
+        ],
+        "ops": [
+          "+LoadCaseAsync(c : CaseDefinitionSO, runId : string) : Task",
+          "+IsNpcBusy(npcProfileId : string) : bool",
+          "+CollectEvidence(evidenceId : string) : void",
+          "+SaveProgress() : void"
+        ]
+      },
+      {
+        "id": "br3",
+        "name": "InterrogationTurnCoordinator",
+        "x": 920,
+        "y": 340,
+        "w": 415,
+        "h": 210,
+        "stereotype": "control",
+        "attrs": [
+          "-ragService : HybridRAGService",
+          "-disclosureEngine : DisclosureEngine",
+          "-responseGuard : ResponseGuard"
+        ],
+        "ops": [
+          "+IsNpcBusy(npcId : string) : bool",
+          "+GetOrCreateSession(npcId : string) : InterrogationSessionState",
+          "+BuildRagQueryText(msg, ev, deal) : string",
+          "+CommitDisclosedClaims(ctx, state : NPCState) : void"
+        ]
+      },
+      {
+        "id": "ev",
+        "name": "EvidenceItem",
+        "x": 30,
+        "y": 640,
+        "w": 290,
+        "h": 155,
+        "stereotype": "entity",
+        "attrs": [
+          "-evidenceId : string",
+          "-displayName : string",
+          "-guiltValue : int",
+          "-relatedFacts : List<CaseFactSO>"
+        ],
+        "ops": []
+      },
+      {
+        "id": "cs",
+        "name": "CaseState",
+        "x": 365,
+        "y": 640,
+        "w": 325,
+        "h": 175,
+        "stereotype": "entity",
+        "attrs": [
+          "-caseId : string",
+          "-saveGameId : string",
+          "-npcStates : Dict<string, NPCState>",
+          "-dealStates : Dict<string, DealState>",
+          "-facts : List<CaseFactSO>"
+        ],
+        "ops": []
+      },
+      {
+        "id": "npcs",
+        "name": "NPCState",
+        "x": 735,
+        "y": 640,
+        "w": 305,
+        "h": 190,
+        "stereotype": "entity",
+        "attrs": [
+          "-npcId : string",
+          "-fear : float",
+          "-trust : float",
+          "-interactionCount : int",
+          "-presentedEvidenceIds : HashSet<string>",
+          "-disclosedFactLevels : Dict<string, Level>"
+        ],
+        "ops": []
+      },
+      {
+        "id": "deal",
+        "name": "DealState",
+        "x": 1085,
+        "y": 640,
+        "w": 275,
+        "h": 190,
+        "stereotype": "entity",
+        "attrs": [
+          "-dealId : string",
+          "-npcId : string",
+          "-status : DealStatus",
+          "-agreedPrice : int",
+          "-isPaymentProcessed : bool",
+          "-isFulfilled : bool"
+        ],
+        "ops": []
+      },
+      {
+        "id": "fact",
+        "name": "CaseFactSO",
+        "x": 365,
+        "y": 895,
+        "w": 675,
+        "h": 150,
+        "stereotype": "entity",
+        "attrs": [
+          "-id : string",
+          "-factTitle : string",
+          "-category : FactCategory",
+          "-content : string",
+          "-importance : float"
+        ],
+        "ops": []
+      }
+    ],
+    "rels": [
+      {
+        "kind": "directed_assoc",
+        "from": "ui1",
+        "to": "br1",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": []
+      },
+      {
+        "kind": "directed_assoc",
+        "from": "ui2",
+        "to": "br1",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": [
+          [
+            460,
+            295
+          ],
+          [
+            320,
+            295
+          ]
+        ]
+      },
+      {
+        "kind": "dependency",
+        "from": "ui2",
+        "to": "pl",
+        "label": "SpendCash",
+        "fromMult": "",
+        "toMult": "",
+        "pts": []
+      },
+      {
+        "kind": "aggregation",
+        "from": "br1",
+        "to": "br2",
+        "label": "",
+        "fromMult": "1",
+        "toMult": "1",
+        "pts": []
+      },
+      {
+        "kind": "composition",
+        "from": "br2",
+        "to": "br3",
+        "label": "",
+        "fromMult": "1",
+        "toMult": "1",
+        "pts": []
+      },
+      {
+        "kind": "composition",
+        "from": "br2",
+        "to": "cs",
+        "label": "",
+        "fromMult": "1",
+        "toMult": "1",
+        "pts": []
+      },
+      {
+        "kind": "dependency",
+        "from": "br1",
+        "to": "ev",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": []
+      },
+      {
+        "kind": "composition",
+        "from": "cs",
+        "to": "npcs",
+        "label": "",
+        "fromMult": "1",
+        "toMult": "0..*",
+        "pts": []
+      },
+      {
+        "kind": "composition",
+        "from": "cs",
+        "to": "deal",
+        "label": "",
+        "fromMult": "1",
+        "toMult": "0..*",
+        "pts": [
+          [
+            640,
+            590
+          ],
+          [
+            1220,
+            590
+          ]
+        ]
+      },
+      {
+        "kind": "composition",
+        "from": "cs",
+        "to": "fact",
+        "label": "",
+        "fromMult": "1",
+        "toMult": "0..*",
+        "pts": []
+      },
+      {
+        "kind": "aggregation",
+        "from": "ev",
+        "to": "fact",
+        "label": "",
+        "fromMult": "0..*",
+        "toMult": "0..*",
+        "pts": [
+          [
+            175,
+            965
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "type": "class",
+    "name": "Hinh_3_32_LopThietKe_ChuyenAnLon",
+    "showTypes": true,
+    "classes": [
+      {
+        "id": "ui1",
+        "name": "MajorCaseHUD",
+        "x": 30,
+        "y": 30,
+        "w": 315,
+        "h": 200,
+        "stereotype": "boundary",
+        "attrs": [
+          "-root : GameObject",
+          "-bodyText : TMP_Text",
+          "-boardRoot : GameObject",
+          "-openBoardButton : Button"
+        ],
+        "ops": [
+          "+Apply(payload : string) : void",
+          "+ApplyChunk(part, parts, chunk) : void",
+          "+TryGetKnownLocation(zone, out cleared) : bool"
+        ]
+      },
+      {
+        "id": "ui2",
+        "name": "InterrogationGameCanvasUI",
+        "x": 390,
+        "y": 30,
+        "w": 330,
+        "h": 150,
+        "stereotype": "boundary",
+        "attrs": [
+          "-evidenceDropdown : TMP_Dropdown",
+          "-chatInput : TMP_InputField"
+        ],
+        "ops": [
+          "+SubmitChat() : void",
+          "+RefreshEvidenceDropdown(csv : string) : void"
+        ]
+      },
+      {
+        "id": "ui3",
+        "name": "MajorCaseWinUI",
+        "x": 765,
+        "y": 30,
+        "w": 325,
+        "h": 195,
+        "stereotype": "boundary",
+        "attrs": [
+          "-_tally : TMP_Text",
+          "-_timer : TMP_Text",
+          "-_continueBtn : Button",
+          "-_leaveBtn : Button"
+        ],
+        "ops": [
+          "+Show(title, hex, sec : int) : void",
+          "+UpdateVotes(cont, leave, total, sec) : void",
+          "+Hide() : void"
+        ]
+      },
+      {
+        "id": "ui4",
+        "name": "FallenScreen",
+        "x": 1135,
+        "y": 30,
+        "w": 240,
+        "h": 140,
+        "stereotype": "boundary",
+        "attrs": [
+          "-resultText : TMP_Text"
+        ],
+        "ops": [
+          "+Next() : void",
+          "+Back() : void"
+        ]
+      },
+      {
+        "id": "ctl1",
+        "name": "MajorCaseSystem",
+        "x": 30,
+        "y": 305,
+        "w": 580,
+        "h": 220,
+        "stereotype": "control",
+        "attrs": [
+          "-CaseData : MajorCaseData",
+          "-RunId : string",
+          "-activeNodes : List<NodeRuntime>"
+        ],
+        "ops": [
+          "+StartRandom() : bool",
+          "+Tick(dt : float) : void",
+          "+OnItemCollected(itemObj : NetworkId, by : Player) : void",
+          "+CompleteNodeFromAi(nodeId : string) : void",
+          "+ContinueAfterVote() : void",
+          "+EndSession() : void"
+        ]
+      },
+      {
+        "id": "ctl2",
+        "name": "GameManager",
+        "x": 685,
+        "y": 305,
+        "w": 690,
+        "h": 210,
+        "stereotype": "control",
+        "attrs": [
+          "-reputation : ReputationSystem",
+          "-winVoteActive : bool"
+        ],
+        "ops": [
+          "+BroadcastReputation(val : int, delta : int, reason : string) : void",
+          "+SyncMajorHud(payload : string) : void",
+          "+TriggerGameOver() : void",
+          "+BeginWinVote(caseTitle : string, colorHex : string) : void",
+          "+CastWinVote(continuePlaying : bool) : void"
+        ]
+      },
+      {
+        "id": "maj",
+        "name": "MajorCaseData",
+        "x": 30,
+        "y": 620,
+        "w": 290,
+        "h": 175,
+        "stereotype": "entity",
+        "attrs": [
+          "-caseId : string",
+          "-title : string",
+          "-bossMode : MajorBossMode",
+          "-nodes : List<MajorCaseNode>",
+          "-caseState : CaseState"
+        ],
+        "ops": []
+      },
+      {
+        "id": "node",
+        "name": "MajorCaseNode",
+        "x": 365,
+        "y": 620,
+        "w": 315,
+        "h": 200,
+        "stereotype": "entity",
+        "attrs": [
+          "-id : string",
+          "-title : string",
+          "-kind : MajorNodeKind",
+          "-requires : List<string>",
+          "-requiredCount : int",
+          "-npcs : List<Npc>",
+          "-evidences : List<EvidenceItem>"
+        ],
+        "ops": []
+      },
+      {
+        "id": "cs",
+        "name": "CaseState",
+        "x": 30,
+        "y": 865,
+        "w": 290,
+        "h": 130,
+        "stereotype": "entity",
+        "attrs": [
+          "-caseId : string",
+          "-saveGameId : string",
+          "-unlockedLocations : HashSet<string>"
+        ],
+        "ops": []
+      },
+      {
+        "id": "ev",
+        "name": "EvidenceItem",
+        "x": 725,
+        "y": 620,
+        "w": 285,
+        "h": 155,
+        "stereotype": "entity",
+        "attrs": [
+          "-evidenceId : string",
+          "-displayName : string",
+          "-guiltValue : int",
+          "-relatedFacts : List<CaseFactSO>"
+        ],
+        "ops": []
+      },
+      {
+        "id": "npc",
+        "name": "Npc",
+        "x": 1055,
+        "y": 620,
+        "w": 320,
+        "h": 195,
+        "stereotype": "entity",
+        "attrs": [
+          "-npcId : string",
+          "-displayName : string",
+          "-state : NpcState",
+          "-interrogationProfileId : string"
+        ],
+        "ops": [
+          "+TriggerSurrenderFromInterrogation() : void",
+          "+Release() : void"
+        ]
+      },
+      {
+        "id": "rep",
+        "name": "ReputationSystem",
+        "x": 725,
+        "y": 865,
+        "w": 355,
+        "h": 150,
+        "stereotype": "entity",
+        "attrs": [
+          "-Value : int",
+          "-DailyIncome : int",
+          "-Config : ReputationConfig"
+        ],
+        "ops": [
+          "+Add(delta : int, reason : string) : void"
+        ]
+      }
+    ],
+    "rels": [
+      {
+        "kind": "dependency",
+        "from": "ui1",
+        "to": "ctl1",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": []
+      },
+      {
+        "kind": "dependency",
+        "from": "ui2",
+        "to": "ctl1",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": []
+      },
+      {
+        "kind": "directed_assoc",
+        "from": "ui3",
+        "to": "ctl2",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": []
+      },
+      {
+        "kind": "directed_assoc",
+        "from": "ui4",
+        "to": "ctl2",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": []
+      },
+      {
+        "kind": "dependency",
+        "from": "ctl1",
+        "to": "ctl2",
+        "label": "",
+        "fromMult": "",
+        "toMult": "",
+        "pts": []
+      },
+      {
+        "kind": "aggregation",
+        "from": "ctl1",
+        "to": "maj",
+        "label": "",
+        "fromMult": "1",
+        "toMult": "1",
+        "pts": []
+      },
+      {
+        "kind": "composition",
+        "from": "maj",
+        "to": "node",
+        "label": "",
+        "fromMult": "1",
+        "toMult": "1..*",
+        "pts": []
+      },
+      {
+        "kind": "composition",
+        "from": "maj",
+        "to": "cs",
+        "label": "",
+        "fromMult": "1",
+        "toMult": "1",
+        "pts": []
+      },
+      {
+        "kind": "aggregation",
+        "from": "node",
+        "to": "ev",
+        "label": "",
+        "fromMult": "0..*",
+        "toMult": "0..*",
+        "pts": []
+      },
+      {
+        "kind": "aggregation",
+        "from": "node",
+        "to": "npc",
+        "label": "",
+        "fromMult": "0..*",
+        "toMult": "0..*",
+        "pts": [
+          [
+            610,
+            575
+          ],
+          [
+            1215,
+            575
+          ]
+        ]
+      },
+      {
+        "kind": "composition",
+        "from": "ctl2",
+        "to": "rep",
+        "label": "",
+        "fromMult": "1",
+        "toMult": "1",
+        "pts": [
+          [
+            1035,
+            555
+          ],
+          [
+            1035,
+            865
+          ]
+        ]
+      }
+    ]
+  },
+  {
+    "type": "sequence",
+    "name": "Hinh_3_33_TuanTu_ThietKe_SanhCho",
+    "lifelines": [
+      {
+        "id": "act",
+        "kind": "actor",
+        "name": "Chủ phòng /\nNgười chơi"
+      },
+      {
+        "id": "ui1",
+        "kind": "boundary",
+        "name": "MainMenuUI"
+      },
+      {
+        "id": "ui2",
+        "kind": "boundary",
+        "name": "LobbyNetworkManager"
+      },
+      {
+        "id": "ui3",
+        "kind": "boundary",
+        "name": "RoomEntryUI"
+      },
+      {
+        "id": "ui4",
+        "kind": "boundary",
+        "name": "MenuChat"
+      },
+      {
+        "id": "ctl1",
+        "kind": "control",
+        "name": "PlayerRegistry"
+      },
+      {
+        "id": "ctl2",
+        "kind": "control",
+        "name": "SpawnPlayers"
+      },
+      {
+        "id": "pl",
+        "kind": "entity",
+        "name": "Player"
+      }
+    ],
+    "messages": [
+      {
+        "from": "act",
+        "to": "ui1",
+        "label": "ShowMultiplayerPanel()",
+        "kind": "call"
+      },
+      {
+        "from": "ui1",
+        "to": "ui2",
+        "label": "mở LobbyPanel",
+        "kind": "call"
+      },
+      {
+        "from": "ui2",
+        "to": "ui2",
+        "label": "OnSessionListUpdated(runner, list)",
+        "kind": "self"
+      },
+      {
+        "from": "ui2",
+        "to": "ui3",
+        "label": "setName(name) / SetPlayerCount(n)",
+        "kind": "call"
+      },
+      {
+        "from": "act",
+        "to": "ui3",
+        "label": "OnJoinClicked()",
+        "kind": "call"
+      },
+      {
+        "from": "ui3",
+        "to": "ui2",
+        "label": "OnPlayerJoined(runner, player)",
+        "kind": "call"
+      },
+      {
+        "from": "ui2",
+        "to": "ctl1",
+        "label": "Submit(nick, classIndex)",
+        "kind": "call"
+      },
+      {
+        "from": "ctl1",
+        "to": "ui2",
+        "label": "cập nhật LobbyPlayerData",
+        "kind": "return"
+      },
+      {
+        "from": "act",
+        "to": "ui4",
+        "label": "Chat()",
+        "kind": "call"
+      },
+      {
+        "from": "ui4",
+        "to": "ctl1",
+        "label": "SendChat(message)",
+        "kind": "call"
+      },
+      {
+        "from": "ctl1",
+        "to": "ui4",
+        "label": "hiển thị tin nhắn sảnh chờ",
+        "kind": "return"
+      },
+      {
+        "from": "act",
+        "to": "ui2",
+        "label": "nhấn _startGameBtn",
+        "kind": "call"
+      },
+      {
+        "from": "ui2",
+        "to": "ctl2",
+        "label": "OnPlayerJoined(runner, player)",
+        "kind": "call"
+      },
+      {
+        "from": "ctl2",
+        "to": "ctl1",
+        "label": "TryGet(p, out data)",
+        "kind": "call"
+      },
+      {
+        "from": "ctl1",
+        "to": "ctl2",
+        "label": "trả LobbyPlayerData (classIndex)",
+        "kind": "return"
+      },
+      {
+        "from": "ctl2",
+        "to": "pl",
+        "label": "Spawned()",
+        "kind": "call"
+      },
+      {
+        "from": "ctl2",
+        "to": "pl",
+        "label": "ApplyClass(cls : PlayerClass)",
+        "kind": "call"
+      },
+      {
+        "from": "pl",
+        "to": "act",
+        "label": "sẵn sàng tuần tra trên bản đồ",
+        "kind": "return"
+      }
+    ]
+  },
+  {
+    "type": "sequence",
+    "name": "Hinh_3_34_TuanTu_ThietKe_TuanTra_KhoDo",
+    "lifelines": [
+      {
+        "id": "act",
+        "kind": "actor",
+        "name": "Người chơi"
+      },
+      {
+        "id": "ui1",
+        "kind": "boundary",
+        "name": "PlayerUI"
+      },
+      {
+        "id": "ui2",
+        "kind": "boundary",
+        "name": "CityMapUI"
+      },
+      {
+        "id": "ui3",
+        "kind": "boundary",
+        "name": "InventoryDragHandler"
+      },
+      {
+        "id": "ui4",
+        "kind": "boundary",
+        "name": "PromptHUD"
+      },
+      {
+        "id": "sh",
+        "kind": "control",
+        "name": "Shop /\nBlackSmith"
+      },
+      {
+        "id": "inv",
+        "kind": "entity",
+        "name": "PlayerInventory"
+      },
+      {
+        "id": "pl",
+        "kind": "entity",
+        "name": "Player"
+      },
+      {
+        "id": "hp",
+        "kind": "entity",
+        "name": "HealthSystem"
+      }
+    ],
+    "messages": [
+      {
+        "from": "act",
+        "to": "ui1",
+        "label": "InitPlayer(playerGO)",
+        "kind": "call"
+      },
+      {
+        "from": "act",
+        "to": "pl",
+        "label": "FixedUpdateNetwork()",
+        "kind": "call"
+      },
+      {
+        "from": "act",
+        "to": "ui2",
+        "label": "OnPointerClick(e)",
+        "kind": "call"
+      },
+      {
+        "from": "ui2",
+        "to": "act",
+        "label": "cập nhật waypointText",
+        "kind": "return"
+      },
+      {
+        "from": "act",
+        "to": "inv",
+        "label": "TakeItem(item, amount)",
+        "kind": "call"
+      },
+      {
+        "from": "inv",
+        "to": "ui1",
+        "label": "cập nhật Storage",
+        "kind": "return"
+      },
+      {
+        "from": "act",
+        "to": "ui3",
+        "label": "OnPointerDown(e) / OnPointerUp(e)",
+        "kind": "call"
+      },
+      {
+        "from": "ui3",
+        "to": "inv",
+        "label": "Holding(item) / Wearing(item, slot)",
+        "kind": "call"
+      },
+      {
+        "from": "ui4",
+        "to": "sh",
+        "label": "TryGetPrompt(p, out info)",
+        "kind": "call"
+      },
+      {
+        "from": "sh",
+        "to": "ui4",
+        "label": "trả PromptInfo (E)",
+        "kind": "return"
+      },
+      {
+        "from": "act",
+        "to": "sh",
+        "label": "OnPromptTriggered(p)",
+        "kind": "call"
+      },
+      {
+        "from": "sh",
+        "to": "inv",
+        "label": "UseShop(shop)",
+        "kind": "call"
+      },
+      {
+        "from": "inv",
+        "to": "ui1",
+        "label": "OpenShop(shopIndex)",
+        "kind": "call"
+      },
+      {
+        "from": "act",
+        "to": "ui1",
+        "label": "mua Trade -> CloseShop()",
+        "kind": "call"
+      },
+      {
+        "from": "act",
+        "to": "sh",
+        "label": "OnPromptTriggered(p) [BlackSmith]",
+        "kind": "call"
+      },
+      {
+        "from": "sh",
+        "to": "inv",
+        "label": "UseBlackSmith(bs)",
+        "kind": "call"
+      },
+      {
+        "from": "inv",
+        "to": "hp",
+        "label": "cập nhật MaxHealth / CurrentHealth",
+        "kind": "call"
+      },
+      {
+        "from": "act",
+        "to": "pl",
+        "label": "OnPromptTriggered(p) [hồi sinh]",
+        "kind": "call"
+      },
+      {
+        "from": "pl",
+        "to": "ui1",
+        "label": "cập nhật HP_Txt và trạng thái đội",
+        "kind": "return"
+      }
+    ]
+  },
+  {
+    "type": "sequence",
+    "name": "Hinh_3_35_TuanTu_ThietKe_VuAnNho",
+    "lifelines": [
+      {
+        "id": "act",
+        "kind": "actor",
+        "name": "Người chơi"
+      },
+      {
+        "id": "ui1",
+        "kind": "boundary",
+        "name": "MinorCaseHUD /\nNotificationUI"
+      },
+      {
+        "id": "ui2",
+        "kind": "boundary",
+        "name": "PlayerUI /\nPromptHUD"
+      },
+      {
+        "id": "ctl1",
+        "kind": "control",
+        "name": "MinorCaseSystem"
+      },
+      {
+        "id": "ctl2",
+        "kind": "control",
+        "name": "DropOffZone"
+      },
+      {
+        "id": "pl",
+        "kind": "entity",
+        "name": "Player"
+      },
+      {
+        "id": "hp",
+        "kind": "entity",
+        "name": "HealthSystem"
+      },
+      {
+        "id": "npc",
+        "kind": "entity",
+        "name": "Npc"
+      },
+      {
+        "id": "rep",
+        "kind": "entity",
+        "name": "ReputationSystem"
+      }
+    ],
+    "messages": [
+      {
+        "from": "ctl1",
+        "to": "ctl1",
+        "label": "StartPursuit(mc) / StartContraband(mc)",
+        "kind": "self"
+      },
+      {
+        "from": "ctl1",
+        "to": "npc",
+        "label": "BecomeCriminal(pkg)",
+        "kind": "call"
+      },
+      {
+        "from": "ctl1",
+        "to": "ui1",
+        "label": "Apply(payload) & ShowNotification(msg)",
+        "kind": "call"
+      },
+      {
+        "from": "ui1",
+        "to": "act",
+        "label": "hiển thị mục tiêu vụ án nhỏ",
+        "kind": "return"
+      },
+      {
+        "from": "act",
+        "to": "npc",
+        "label": "CollectClue()",
+        "kind": "call"
+      },
+      {
+        "from": "act",
+        "to": "pl",
+        "label": "PlayHandAttack()",
+        "kind": "call"
+      },
+      {
+        "from": "pl",
+        "to": "hp",
+        "label": "TakeDamage(info)",
+        "kind": "call"
+      },
+      {
+        "from": "hp",
+        "to": "npc",
+        "label": "chuyển trạng thái Surrender / Down",
+        "kind": "return"
+      },
+      {
+        "from": "ui2",
+        "to": "act",
+        "label": "RefreshPrompts(p) [còng tay]",
+        "kind": "return"
+      },
+      {
+        "from": "act",
+        "to": "npc",
+        "label": "Hold(anchor)",
+        "kind": "call"
+      },
+      {
+        "from": "act",
+        "to": "ctl2",
+        "label": "áp giải vào PoliceStation",
+        "kind": "call"
+      },
+      {
+        "from": "ctl2",
+        "to": "ctl2",
+        "label": "Contains(p : Vector2)",
+        "kind": "self"
+      },
+      {
+        "from": "ctl2",
+        "to": "npc",
+        "label": "Release()",
+        "kind": "call"
+      },
+      {
+        "from": "ctl1",
+        "to": "ctl1",
+        "label": "Tick(dt) [xác nhận hoàn thành]",
+        "kind": "self"
+      },
+      {
+        "from": "ctl1",
+        "to": "rep",
+        "label": "Add(delta, reason)",
+        "kind": "call"
+      },
+      {
+        "from": "rep",
+        "to": "ui2",
+        "label": "PrintNotif(text)",
+        "kind": "call"
+      },
+      {
+        "from": "ui2",
+        "to": "act",
+        "label": "hiển thị cộng uy tín và hoàn tất",
+        "kind": "return"
+      }
+    ]
+  },
+  {
+    "type": "sequence",
+    "name": "Hinh_3_36_TuanTu_ThietKe_ThamVanAI",
+    "lifelines": [
+      {
+        "id": "act",
+        "kind": "actor",
+        "name": "Người chơi"
+      },
+      {
+        "id": "ui",
+        "kind": "boundary",
+        "name": "Interrogation\nGameCanvasUI"
+      },
+      {
+        "id": "br",
+        "kind": "control",
+        "name": "Interrogation\nGameBridge"
+      },
+      {
+        "id": "run",
+        "kind": "control",
+        "name": "Interrogation\nSessionRunner"
+      },
+      {
+        "id": "coord",
+        "kind": "control",
+        "name": "Interrogation\nTurnCoordinator"
+      },
+      {
+        "id": "cs",
+        "kind": "entity",
+        "name": "CaseState /\nNPCState"
+      },
+      {
+        "id": "deal",
+        "kind": "entity",
+        "name": "DealState"
+      },
+      {
+        "id": "pl",
+        "kind": "entity",
+        "name": "Player"
+      }
+    ],
+    "messages": [
+      {
+        "from": "act",
+        "to": "br",
+        "label": "OnNpcInterrogationStarted(npc, p)",
+        "kind": "call"
+      },
+      {
+        "from": "br",
+        "to": "ui",
+        "label": "OnInterrogationOpened(npcId, npcName)",
+        "kind": "call"
+      },
+      {
+        "from": "ui",
+        "to": "act",
+        "label": "hiển thị khung thẩm vấn",
+        "kind": "return"
+      },
+      {
+        "from": "act",
+        "to": "ui",
+        "label": "SubmitChat() [text, evId, price]",
+        "kind": "call"
+      },
+      {
+        "from": "ui",
+        "to": "br",
+        "label": "HandleNpcTurn(npc, p, text, evId, price)",
+        "kind": "call"
+      },
+      {
+        "from": "br",
+        "to": "run",
+        "label": "IsNpcBusy(npcProfileId)",
+        "kind": "call"
+      },
+      {
+        "from": "run",
+        "to": "coord",
+        "label": "GetOrCreateSession(npcId)",
+        "kind": "call"
+      },
+      {
+        "from": "coord",
+        "to": "coord",
+        "label": "BuildRagQueryText(msg, ev, deal)",
+        "kind": "self"
+      },
+      {
+        "from": "coord",
+        "to": "cs",
+        "label": "CommitDisclosedClaims(ctx, npcState)",
+        "kind": "call"
+      },
+      {
+        "from": "cs",
+        "to": "coord",
+        "label": "cập nhật fear, trust, disclosedFactLevels",
+        "kind": "return"
+      },
+      {
+        "from": "run",
+        "to": "run",
+        "label": "SaveProgress()",
+        "kind": "self"
+      },
+      {
+        "from": "br",
+        "to": "ui",
+        "label": "OnMessageReceived(text, end)",
+        "kind": "call"
+      },
+      {
+        "from": "ui",
+        "to": "act",
+        "label": "hiển thị lời đáp & mở dealPopupRoot",
+        "kind": "return"
+      },
+      {
+        "from": "act",
+        "to": "ui",
+        "label": "AcceptPendingMoneyDeal()",
+        "kind": "call"
+      },
+      {
+        "from": "ui",
+        "to": "pl",
+        "label": "SpendCash(amount)",
+        "kind": "call"
+      },
+      {
+        "from": "ui",
+        "to": "deal",
+        "label": "cập nhật status, isPaymentProcessed",
+        "kind": "call"
+      },
+      {
+        "from": "ui",
+        "to": "ui",
+        "label": "HideDealPopup()",
+        "kind": "self"
+      },
+      {
+        "from": "act",
+        "to": "ui",
+        "label": "nhấn kết thúc -> OnInterrogationClosed()",
+        "kind": "call"
+      },
+      {
+        "from": "ui",
+        "to": "act",
+        "label": "đóng khung thẩm vấn",
+        "kind": "return"
+      }
+    ]
+  },
+  {
+    "type": "sequence",
+    "name": "Hinh_3_37_TuanTu_ThietKe_ChuyenAnLon",
+    "lifelines": [
+      {
+        "id": "act",
+        "kind": "actor",
+        "name": "Người chơi"
+      },
+      {
+        "id": "ui1",
+        "kind": "boundary",
+        "name": "MajorCaseHUD"
+      },
+      {
+        "id": "ui2",
+        "kind": "boundary",
+        "name": "Interrogation\nGameCanvasUI"
+      },
+      {
+        "id": "ui3",
+        "kind": "boundary",
+        "name": "MajorCaseWinUI"
+      },
+      {
+        "id": "ctl1",
+        "kind": "control",
+        "name": "MajorCaseSystem"
+      },
+      {
+        "id": "ctl2",
+        "kind": "control",
+        "name": "GameManager"
+      },
+      {
+        "id": "node",
+        "kind": "entity",
+        "name": "MajorCaseNode /\nNpc"
+      },
+      {
+        "id": "rep",
+        "kind": "entity",
+        "name": "ReputationSystem"
+      }
+    ],
+    "messages": [
+      {
+        "from": "ctl1",
+        "to": "ctl1",
+        "label": "StartRandom()",
+        "kind": "self"
+      },
+      {
+        "from": "ctl1",
+        "to": "ctl2",
+        "label": "SyncMajorHud(payload)",
+        "kind": "call"
+      },
+      {
+        "from": "ctl2",
+        "to": "ui1",
+        "label": "Apply(payload)",
+        "kind": "call"
+      },
+      {
+        "from": "ui1",
+        "to": "act",
+        "label": "hiển thị hồ sơ & đầu mối mở",
+        "kind": "return"
+      },
+      {
+        "from": "act",
+        "to": "ctl1",
+        "label": "OnItemCollected(itemObj, by)",
+        "kind": "call"
+      },
+      {
+        "from": "ctl1",
+        "to": "ui2",
+        "label": "RefreshEvidenceDropdown(csv)",
+        "kind": "call"
+      },
+      {
+        "from": "act",
+        "to": "ui2",
+        "label": "SubmitChat() [khai thác đầu mối]",
+        "kind": "call"
+      },
+      {
+        "from": "ctl1",
+        "to": "node",
+        "label": "CompleteNodeFromAi(nodeId)",
+        "kind": "call"
+      },
+      {
+        "from": "ctl1",
+        "to": "ctl2",
+        "label": "SyncMajorHud(payload) [mở đầu mối mới]",
+        "kind": "call"
+      },
+      {
+        "from": "act",
+        "to": "node",
+        "label": "TriggerSurrenderFromInterrogation() -> Release()",
+        "kind": "call"
+      },
+      {
+        "from": "ctl1",
+        "to": "ctl2",
+        "label": "BroadcastReputation(val, delta, reason)",
+        "kind": "call"
+      },
+      {
+        "from": "ctl2",
+        "to": "rep",
+        "label": "Add(delta, reason)",
+        "kind": "call"
+      },
+      {
+        "from": "ctl1",
+        "to": "ctl2",
+        "label": "BeginWinVote(caseTitle, colorHex)",
+        "kind": "call"
+      },
+      {
+        "from": "ctl2",
+        "to": "ui3",
+        "label": "Show(title, hex, sec)",
+        "kind": "call"
+      },
+      {
+        "from": "ui3",
+        "to": "act",
+        "label": "hiển thị màn hình bỏ phiếu",
+        "kind": "return"
+      },
+      {
+        "from": "act",
+        "to": "ctl2",
+        "label": "CastWinVote(continuePlaying)",
+        "kind": "call"
+      },
+      {
+        "from": "ctl2",
+        "to": "ui3",
+        "label": "UpdateVotes(cont, leave, total, sec)",
+        "kind": "call"
+      },
+      {
+        "from": "ctl2",
+        "to": "ctl1",
+        "label": "ContinueAfterVote() / EndSession()",
+        "kind": "call"
+      },
+      {
+        "from": "ctl2",
+        "to": "ui3",
+        "label": "Hide()",
+        "kind": "call"
+      },
+      {
+        "from": "ui3",
+        "to": "act",
+        "label": "chuyển chuyên án mới hoặc về menu",
+        "kind": "return"
+      }
+    ]
+  },
+  {
+    "type": "state",
+    "name": "Hinh_3_38_MayTrangThai_NpcState",
+    "nodes": [
+      {
+        "id": "init",
+        "kind": "initial",
+        "name": "",
+        "x": 45,
+        "y": 92,
+        "w": 24,
+        "h": 24
+      },
+      {
+        "id": "idle",
+        "kind": "state",
+        "name": "Idle\n(NavMeshPlus tuần tra khu vực)",
+        "x": 155,
+        "y": 65,
+        "w": 270,
+        "h": 74
+      },
+      {
+        "id": "talking",
+        "kind": "state",
+        "name": "Talking\n(Khóa di chuyển; thẩm vấn Standard / AI)",
+        "x": 610,
+        "y": 65,
+        "w": 290,
+        "h": 74
+      },
+      {
+        "id": "fleeing",
+        "kind": "state",
+        "name": "Fleeing\n(Bỏ chạy theo tốc độ thoát thân)",
+        "x": 155,
+        "y": 265,
+        "w": 270,
+        "h": 74
+      },
+      {
+        "id": "aggro",
+        "kind": "state",
+        "name": "Aggro\n(Đánh trả Player hoặc tấn công Building)",
+        "x": 610,
+        "y": 265,
+        "w": 290,
+        "h": 74
+      },
+      {
+        "id": "surrender",
+        "kind": "state",
+        "name": "Surrender\n(Đầu hàng; cho phép bế qua CarrierId)",
+        "x": 155,
+        "y": 465,
+        "w": 270,
+        "h": 74
+      },
+      {
+        "id": "down",
+        "kind": "state",
+        "name": "Down\n(Hết máu / bị choáng; cho phép bế [Q])",
+        "x": 610,
+        "y": 465,
+        "w": 290,
+        "h": 74
+      },
+      {
+        "id": "arrested",
+        "kind": "final",
+        "name": "Npc.Arrested (DropOffZone)",
+        "x": 1030,
+        "y": 485,
+        "w": 32,
+        "h": 32
+      }
+    ],
+    "transitions": [
+      {
+        "from": "init",
+        "to": "idle",
+        "label": "Spawn",
+        "pts": []
+      },
+      {
+        "from": "idle",
+        "to": "talking",
+        "label": "[E] Tương tác",
+        "pts": []
+      },
+      {
+        "from": "talking",
+        "to": "idle",
+        "label": "Kết thúc / Rời vùng",
+        "pts": [
+          [
+            755,
+            25
+          ],
+          [
+            290,
+            25
+          ]
+        ]
+      },
+      {
+        "from": "idle",
+        "to": "fleeing",
+        "label": "Guilt >= ngưỡng (Bravery thấp)",
+        "pts": []
+      },
+      {
+        "from": "talking",
+        "to": "aggro",
+        "label": "TriggerAggroFromInterrogation()",
+        "pts": []
+      },
+      {
+        "from": "talking",
+        "to": "surrender",
+        "label": "TriggerSurrenderFromInterrogation()",
+        "pts": [
+          [
+            515,
+            102
+          ],
+          [
+            515,
+            502
+          ]
+        ]
+      },
+      {
+        "from": "aggro",
+        "to": "fleeing",
+        "label": "Hoảng loạn / Mất tinh thần",
+        "pts": []
+      },
+      {
+        "from": "fleeing",
+        "to": "surrender",
+        "label": "ForcedSurrender / Khống chế",
+        "pts": []
+      },
+      {
+        "from": "fleeing",
+        "to": "down",
+        "label": "Bị bắn hạ / Choáng",
+        "pts": []
+      },
+      {
+        "from": "aggro",
+        "to": "down",
+        "label": "Health = 0 / Stun",
+        "pts": []
+      },
+      {
+        "from": "surrender",
+        "to": "arrested",
+        "label": "Bế [Q] -> DropOffZone",
+        "pts": [
+          [
+            290,
+            585
+          ],
+          [
+            1046,
+            585
+          ]
+        ]
+      },
+      {
+        "from": "down",
+        "to": "arrested",
+        "label": "Bế [Q] -> DropOffZone",
+        "pts": []
+      }
+    ]
+  }
+]

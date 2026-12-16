@@ -1,0 +1,98 @@
+classDiagram
+direction LR
+class NetworkBehaviour {
+ <<Fusion>>
+}
+class INetworkRunnerCallbacks {
+ <<interface>>
+}
+class INetworkInput {
+ <<interface>>
+}
+class IStunnable {
+ <<interface>>
+ +Stunned(duration)
+}
+class IPromptSource {
+ <<interface>>
+ +TryGetPrompt(player, info)
+}
+class Player {
+ +NetworkString PlayerNick
+ +int ClassIndex
+ +int cash
+ +float CurrentMana
+ +float MaxMana
+ +bool Sprinting
+ +bool IsTalking
+ +bool fallen
+ +Vehicle CurrentVehicle
+ +ApplyClass(PlayerClass)
+ +FixedUpdateNetwork()
+ +TickMana()
+ +Stunned(duration)
+ +Knockback(dir, force)
+ +RequestInteract()
+ +RequestEmote()
+ +AdminTeleport(pos)
+}
+class PlayerClass {
+ <<ScriptableObject>>
+ +int id
+ +string class_Name
+ +float health
+ +float mana
+ +float speed
+ +float sprintSpeedMultiplier
+ +float manaRegenPerSecond
+ +float reputationGainMultiplier
+ +List~ItemInstance~ loadout
+}
+class PlayerNetworkInput {
+ <<struct>>
+ +Vector2 Movement
+ +Vector2 MouseWorldPos
+ +NetworkBool Dash
+ +NetworkBool Sprint
+ +NetworkBool Fire
+ +NetworkBool Reload
+ +NetworkBool Interact
+}
+class PlayerInputCollector {
+ -NetworkRunner _runner
+ +OnInput(runner, input)
+}
+class SpawnPlayers {
+ +GameObject playerPrefab
+ -HashSet~PlayerRef~ _spawnedPlayers
+ +OnPlayerJoined(runner, player)
+ +OnPlayerLeft(runner, player)
+ -DoSpawn(player)
+}
+class PlayerData {
+ +PlayerData Instance
+ +List~PlayerRoomStats~ items
+}
+class PlayerRoomStats {
+ +int id
+ +int user_class
+}
+class HealthSystem
+class PlayerInventory
+class Vehicle
+class PlayerRegistry
+NetworkBehaviour <|-- Player
+IStunnable <|.. Player
+IPromptSource <|.. Player
+INetworkRunnerCallbacks <|.. PlayerInputCollector
+INetworkRunnerCallbacks <|.. SpawnPlayers
+INetworkInput <|.. PlayerNetworkInput
+PlayerInputCollector ..> PlayerNetworkInput : tạo
+Player ..> PlayerNetworkInput : GetInput
+Player "1" --> "1" PlayerClass : Class
+Player "1" *-- "1" HealthSystem
+Player "1" *-- "1" PlayerInventory
+Player "0..1" --> "0..1" Vehicle : đang lái
+SpawnPlayers ..> Player : Spawn
+SpawnPlayers ..> PlayerRegistry : đọc lớp nhân vật
+PlayerData "1" *-- "0..*" PlayerRoomStats

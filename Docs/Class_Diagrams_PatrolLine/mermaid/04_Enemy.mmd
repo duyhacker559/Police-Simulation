@@ -1,0 +1,109 @@
+classDiagram
+direction LR
+class IInteractable {
+ <<interface>>
+ +CanInteract(player, action)
+ +Interact(player, action)
+}
+class IStunnable {
+ <<interface>>
+ +Stunned(duration)
+}
+class Enemy {
+ +EnemyData data
+ +EnemyAI ai_movement
+ +HealthSystem health
+ +Vector3 lookAtPos
+ +float Morale
+ +AggroWeight(playerTransform)
+ +Surrender()
+ +TriggerSwing(angle)
+ +TriggerRecoil(intensity)
+ +Dying()
+ +Interact(player, action)
+}
+class EnemyAI {
+ +Transform target
+ +NavMeshAgent agent
+ +float chaseTimer
+ +List~AttackData~ meleeAttacks
+ +List~AttackData~ rangedAttacks
+ +Stunned(duration)
+}
+class EnemyDeathCall {
+ +Enemy enemy
+ +Death()
+}
+class EnemyData {
+ <<ScriptableObject>>
+ +string ID
+ +float Health
+ +float Speed
+ +int Armor
+ +int Defense
+ +bool isBoss
+ +float Detection_Range
+ +float stun_Resistance
+ +bool canExplode
+ +bool canSurrender
+ +int reputation
+ +List~EnemyMeleeAttack~ meleeAttacks
+ +List~EnemyRangedAttack~ rangedAttacks
+ +List~WeightedItem~ Loot
+}
+class EnemyMeleeAttack {
+ +float Damage
+ +float Range
+ +float Attack_Rate
+ +float Attack_KB
+ +TargetMask targets
+ +GetTargets()
+}
+class EnemyRangedAttack {
+ +float Damage
+ +float Range
+ +float ranged_bulletSpeed
+ +int clipSize
+ +TargetMask targets
+}
+class AttackData {
+ +float timer
+ +int ammo
+}
+class LootPackage {
+ <<ScriptableObject>>
+ +List~ItemInstance~ Items
+}
+class EnemyGroup {
+ <<ScriptableObject>>
+ +List~WeightedItem~ groups
+}
+class EnemyPackage {
+ <<ScriptableObject>>
+ +List~Entry~ entries
+}
+class HealthSystem
+class PlayerInventory
+class GameManager {
+ +SpawnEnemy(id, pos)
+ +TrySpawnEnemy(data, pos)
+}
+class DayNightCycle2D {
+ +List~DaySpawn~ daySpawn
+}
+IInteractable <|.. Enemy
+IStunnable <|.. EnemyAI
+Enemy "1" --> "1" EnemyData
+Enemy "1" *-- "1" EnemyAI
+Enemy "1" *-- "1" HealthSystem
+Enemy "1" *-- "1" PlayerInventory
+EnemyAI "1" --> "1" EnemyData
+EnemyAI "1" *-- "0..*" AttackData
+EnemyDeathCall "1" --> "1" Enemy
+EnemyData "1" *-- "0..*" EnemyMeleeAttack
+EnemyData "1" *-- "0..*" EnemyRangedAttack
+EnemyData "1" o-- "0..*" LootPackage
+EnemyGroup "1" o-- "0..*" EnemyData
+EnemyPackage "1" o-- "0..*" EnemyGroup
+GameManager ..> Enemy : sinh
+DayNightCycle2D ..> GameManager : yêu cầu sinh kẻ địch

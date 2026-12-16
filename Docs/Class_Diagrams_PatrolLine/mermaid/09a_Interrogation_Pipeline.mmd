@@ -1,0 +1,123 @@
+classDiagram
+direction TB
+class InterrogationGameBridge {
+ +InterrogationGameBridge Instance
+ +InterrogationSessionRunner runner
+ +GameObject evidencePrefab
+ +SpawnAllInterrogationNpcs()
+ +SpawnAllCaseEvidence()
+ +SpawnAllTestObjects()
+}
+class InterrogationSessionRunner {
+ +CaseDefinitionSO caseDefinition
+ +AISettingsSO aiSettings
+ +bool useLiveLlm
+ +bool useLiveEmbeddings
+ +bool IsBusy
+ +string ActiveCaseId
+ +LoadCaseAsync(case, runId)
+ +UnloadCase()
+ +InitializeAsync()
+ +CollectEvidence(evidenceId)
+ +CollectEvidenceForMajorNode(nodeId)
+ +MarkFactsDiscovered(factIds, level)
+ +SaveProgress()
+ +GetNpcSnapshot(npcId, cash)
+}
+class InterrogationTurnCoordinator {
+ -HashSet~string~ _busyNpcIds
+ +CaseState CaseState
+ +List~MemoryRecord~ RuntimeMemories
+ +IsNpcBusy(npcId)
+ +GetOrCreateSession(npcId)
+ +ExecuteTurnAsync(...) InterrogationTurnResult
+ +AcceptPendingDealAsync(...)
+ +LoadState(...)
+}
+class IntentAnalyzer {
+ -ILlmChatClient _chatClient
+ +AnalyzeAsync(...) IntentResult
+}
+class StrategyDirector {
+ +BehaviorSettings defaultBehavior
+ +Decide(...) DirectorDecision
+}
+class ActorContextBuilder {
+ -int _contextTokenBudget
+ +Build(...) ActorContext
+ +DeriveEmotion(profile, fear, trust)
+}
+class NPCActorService {
+ -ILlmChatClient _chatClient
+ +GenerateReplyAsync(...) ActorResponse
+}
+class ResponseGuard {
+ +ValidateAndSanitize(...) ActorResponse
+}
+class PsychologyEngine {
+ +ApplyTurnImpact(...)
+}
+class NegotiationEngine {
+ +FindNpcInitiatedOffer(...)
+ +FindPlayerTargetDeal(...)
+ +ProcessDealAction(...)
+ +ConfirmAndFulfillMoneyDeal(...)
+ +ProposeDeal(deal, caseState, npcState)
+ +ApplyBrokenPromise(deal, caseState, npcState)
+}
+class ProgressionEvaluator {
+ +Evaluate(...) ProgressionUpdateResult
+}
+class IRAGService {
+ <<interface>>
+ +RetrieveAsync(query, token)
+}
+class IDisclosureEngine {
+ <<interface>>
+}
+class ILlmChatClient {
+ <<interface>>
+ +CompleteJsonAsync(system, user, temp, maxTokens, token)
+}
+class CaseSaveRepository {
+ +Save(...)
+ +TryLoad(...)
+ +GetSaveFilePath(saveGameId)
+ +Delete(saveGameId)
+}
+class CaseDataRepository {
+ +GetNPC(id)
+ +GetFact(id)
+ +GetEvidence(id)
+ +GetDeal(id)
+}
+class Npc
+class Player
+class MajorCaseSystem
+class InteractionHUD
+class InterrogationGameCanvasUI
+InterrogationGameBridge --> InterrogationSessionRunner
+InterrogationGameBridge ..> Npc : sinh NPC thẩm vấn
+Player ..> InterrogationGameBridge : Rpc thẩm vấn
+Npc ..> InterrogationGameBridge : sự kiện
+MajorCaseSystem ..> InterrogationSessionRunner : mở / đóng vụ án
+InterrogationGameBridge ..> InteractionHUD : trả kết quả (RPC)
+InteractionHUD ..> InterrogationGameCanvasUI
+InterrogationSessionRunner "1" *-- "1" InterrogationTurnCoordinator
+InterrogationSessionRunner "1" *-- "1" CaseDataRepository
+InterrogationSessionRunner "1" *-- "1" CaseSaveRepository
+InterrogationSessionRunner "1" *-- "1" ILlmChatClient
+InterrogationTurnCoordinator "1" *-- "1" IntentAnalyzer
+InterrogationTurnCoordinator "1" *-- "1" StrategyDirector
+InterrogationTurnCoordinator "1" *-- "1" ActorContextBuilder
+InterrogationTurnCoordinator "1" *-- "1" NPCActorService
+InterrogationTurnCoordinator "1" *-- "1" ResponseGuard
+InterrogationTurnCoordinator "1" *-- "1" PsychologyEngine
+InterrogationTurnCoordinator "1" *-- "1" NegotiationEngine
+InterrogationTurnCoordinator "1" *-- "1" ProgressionEvaluator
+InterrogationTurnCoordinator "1" --> "1" IRAGService
+InterrogationTurnCoordinator "1" --> "1" IDisclosureEngine
+InterrogationTurnCoordinator "1" --> "1" CaseDataRepository
+InterrogationTurnCoordinator ..> CaseSaveRepository : snapshot / rollback
+IntentAnalyzer --> ILlmChatClient
+NPCActorService --> ILlmChatClient
