@@ -401,6 +401,8 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
 
     public async void JoinRoom(string roomName)
     {
+        loadingScreen.SetBool("Loading", true);
+
         Debug.Log($"[Action] JoinRoom('{roomName}'), _isTransitioning={_isTransitioning}");
         if (_isTransitioning || string.IsNullOrEmpty(roomName)) return;
         _isTransitioning = true;
@@ -444,6 +446,8 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
         {
             _isTransitioning = false;
         }
+
+        loadingScreen.SetBool("Loading", false);
     }
 
     // ── Solo / Offline ───────────────────────────────────────────────────────
@@ -673,6 +677,12 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
         }
     }
 
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    public void RPC_StartGameLoading()
+    {
+        MainMenuUI.Instance.LoadingScene();
+    }
+
     public async void OnStartGamePressed()
     {
         Debug.Log($"[Action] OnStartGamePressed(), _runner={(_runner != null)}, IsServer={(_runner != null && _runner.IsServer)}");
@@ -684,6 +694,9 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
         try
         {
             // Đóng phòng trước rồi mới đếm, để không ai vào thêm giữa chừng
+
+            RPC_StartGameLoading();
+
             _runner.SessionInfo.IsOpen = false;
             _runner.SessionInfo.IsVisible = false;
 
