@@ -1,0 +1,42 @@
+classDiagram
+direction LR
+class Admin {
+ +List~Transform~ buttons
+ +List~GameObject~ vehiclePrefabs
+ +List~AdminCommandRow~ commands
+ +string[] NpcStates
+ +string[] Zones
+ +ActiveVehiclePrefabs()
+ +FindVehiclePrefab(vehicleID)
+}
+class AdminCommands {
+ +Run(cmd, arg, value)
+ +AddCash(amount)
+}
+class AdminCmd {
+ <<enumeration>>
+}
+class AdminPoliceUI {
+ -List~Action~ _refreshers
+ -Transform _content
+ +Build(admin, templates)
+ +Refresh()
+}
+class AdminCommandRow
+class AdminButton
+class GameManager
+class Player
+class Npc
+class Building
+class ReputationSystem
+Admin "1" *-- "0..*" AdminCommandRow
+Admin "1" --> "1" AdminPoliceUI
+Admin ..> AdminCommands : gọi lệnh
+AdminCommands ..> AdminCmd
+AdminPoliceUI ..> Admin
+AdminButton ..> Admin
+AdminCommands ..> Player : AdminTeleport, cash
+AdminCommands ..> Npc : AdminSetCriminal, AdminSetBravery
+AdminCommands ..> Building : AdminCollapse, AdminUpgrade
+AdminCommands ..> ReputationSystem
+AdminCommands ..> GameManager : spawn xe, NPC, kẻ địch

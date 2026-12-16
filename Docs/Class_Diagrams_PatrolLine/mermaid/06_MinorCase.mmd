@@ -1,0 +1,111 @@
+classDiagram
+direction LR
+class MinorCaseSystem {
+ -List~Case~ cases
+ -List~Incident~ incidents
+ +int ActiveCount
+ +Reset()
+ +Tick(dt)
+ +StartPursuit(data)
+ +StartBrawl(data)
+ +StartInvestigation(data, area)
+ +StartVandalism(data)
+ +StartAtmRobbery(data)
+ +StartContraband(data, items)
+ +StartObtain(npc, request)
+ +CompleteObtain(npc)
+ +ReportIncident(npc, injured, msg)
+ +IsWitness(npc)
+}
+class Case {
+ <<nested>>
+ +MinorCaseData data
+ +string title
+ +float hoursLeft
+ +List~Npc~ npcs
+ +List~NetworkId~ items
+ +List~Npc~ guards
+ +int total
+ +int done
+ +int lost
+}
+class Incident {
+ <<nested>>
+ +Npc npc
+ +bool injured
+ +float hoursLeft
+ +int marker
+}
+class MinorCaseData {
+ <<ScriptableObject>>
+ +MinorCaseSubType subType
+ +string caseName
+ +string announcement
+ +float timeLimitHours
+ +int rewardReputation
+ +int failReputationPenalty
+ +DistrictType district
+ +int amount
+ +int cluesNeeded
+ +ScaledAmount(min)
+ +ScaledGuards()
+}
+class MinorCaseSubType {
+ <<enumeration>>
+ Pursuit Brawl Investigation Vandalism AtmRobbery Contraband Obtain
+}
+class ClueObject {
+ +NetworkString ClueId
+ +NetworkId OwnerNpc
+ +ClueData data
+ +InitOnSpawn(clueId, owner, pos)
+ +TryGetPrompt(player, info)
+ +Collect(player)
+}
+class ClueData {
+ <<ScriptableObject>>
+ +string ID
+ +string clueName
+ +Item item
+ +int points
+ +string[] worldKeys
+ +GetAnswer(npcName)
+ +Matches(message)
+ +Find(id)
+}
+class EvidenceItem {
+ +string evidenceId
+ +int guiltValue
+ +string displayName
+ +InitOnSpawn(id, title)
+ +Interact(player, action)
+}
+class MinorCaseHUD {
+ +Apply(payload)
+ +NotifyMajorChanged()
+}
+class Npc
+class Building
+class CriminalPackage
+class ReputationSystem
+class GameManager {
+ +SyncCaseHud(payload)
+}
+class MapMarkers
+class ItemGroup
+MinorCaseSystem "1" *-- "0..*" Case
+MinorCaseSystem "1" *-- "0..*" Incident
+Case "1" --> "1" MinorCaseData
+MinorCaseData --> MinorCaseSubType
+MinorCaseData "1" --> "0..1" ItemGroup
+Incident "1" --> "1" Npc
+MinorCaseSystem ..> Npc : điều khiển
+MinorCaseSystem ..> Building : phá hoại / cướp
+MinorCaseSystem ..> CriminalPackage : gán tội phạm
+MinorCaseSystem ..> ReputationSystem : thưởng / phạt
+MinorCaseSystem ..> MapMarkers : đặt marker
+MinorCaseSystem ..> GameManager : đồng bộ HUD
+GameManager ..> MinorCaseHUD : gửi payload
+ClueObject "0..*" --> "1" ClueData
+ClueObject "0..*" --> "1" Npc : OwnerNpc
+EvidenceItem ..> Npc : tăng Guilt

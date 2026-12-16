@@ -1,0 +1,112 @@
+classDiagram
+direction LR
+class Vehicle {
+ +List~Vehicle~ All
+ +string displayName
+ +float maxSpeed
+ +float acceleration
+ +float tankCapacity
+ +float litersPerUnit
+ +bool allowPlayerPassenger
+ +AddFuel(liters)
+ +NearestTo(pos, extraRange)
+ +SnapToDriver(pos)
+ +TryGetPrompt(player, info)
+ +Interact(player, action)
+}
+class VehicleSpawnPoint {
+ +string vehicleID
+ +float respawnDelay
+ -Vehicle _spawned
+}
+class District {
+ +DistrictType type
+ +string displayName
+ +int npcTarget
+ +List~Transform~ enemyZones
+ +List~Transform~ itemZones
+ +List~BoxCollider2D~ npcZones
+ +List~District~ All
+ +Find(type)
+ +DesiredNpcCount(loop)
+ +Contains(point)
+ +RandomEnemyZone()
+ +RandomItemZone()
+ +RandomNpcZone()
+}
+class DistrictType {
+ <<enumeration>>
+ Any Hometown Mall Storage
+}
+class DayNightCycle2D {
+ +float timeOfDay
+ +float DayDuration
+ +Light2D globalLight
+ +List~DaySpawn~ daySpawn
+ +List~DailyTask~ dailyTasks
+ +int CycleLength
+ +Action~int~ LoopCompleted
+ +GetRandomPositionInBarrier(area, size)
+}
+class DailyTask {
+ <<ScriptableObject>>
+ +List~Task~ tasks
+ +SortByTime()
+ +FormatTime(t)
+}
+class RoofTile {
+ +List~Tilemap~ roofTilemaps
+ +float fadeOutTime
+ +float hiddenAlpha
+ +float touchRadius
+}
+class MapMarkers {
+ +MapMarkers Instance
+ +NetworkArray~MapMarkerState~ Slots
+ +bool HasWaypoint
+ +Vector2 WaypointPosition
+ +SetWaypoint(pos)
+ +ClearWaypoint()
+ +AddLocation(pos, style)
+ +AddEntity(target, style)
+ +Move(id, pos)
+ +Remove(id)
+ +ClearAll()
+}
+class CityMapUI {
+ +KeyCode toggleKey
+ +float maxZoom
+ +RawImage mapImage
+ +RectTransform cellsParent
+}
+class DropOffZone {
+ +ZoneType zone
+ +float radius
+ +Contains(point)
+ +FindByType(type)
+}
+class IInteractable {
+ <<interface>>
+}
+class IPromptSource {
+ <<interface>>
+}
+class GameManager {
+ +SpawnVehicle(name, pos)
+ +SpawnEnemy(id, pos)
+}
+class NpcSpawner
+class Player
+IInteractable <|.. Vehicle
+IPromptSource <|.. Vehicle
+VehicleSpawnPoint "1" --> "0..1" Vehicle
+VehicleSpawnPoint ..> GameManager : SpawnVehicle
+Player "0..1" --> "0..1" Vehicle : lái / ngồi
+District --> DistrictType
+DayNightCycle2D "1" o-- "0..*" DailyTask
+DayNightCycle2D ..> GameManager : sinh theo ngày
+NpcSpawner ..> District : vùng sinh NPC
+RoofTile ..> Player : mờ mái khi vào nhà
+MapMarkers ..> DropOffZone : marker căn cứ
+CityMapUI ..> MapMarkers : đọc / đặt waypoint
+CityMapUI ..> District : vẽ khu vực

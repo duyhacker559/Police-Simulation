@@ -1,0 +1,188 @@
+classDiagram
+direction TB
+class Player {
+ +string PlayerNick
+ +int ClassIndex
+ +int cash
+ +float CurrentMana
+ +bool fallen
+}
+class PlayerClass {
+ +int id
+ +string class_Name
+ +float health
+ +float mana
+ +float speed
+ +List~ItemInstance~ loadout
+}
+class HealthSystem {
+ +float CurrentHealth
+ +float MaxHealth
+ +float CurrentArmor
+ +TargetMask faction
+}
+class DamageEffect {
+ +string id
+ +int power
+ +float lifeTime
+ +bool canStack
+}
+class Modify {
+ +string modify_ID
+ +ModifyMode modify_Mode
+ +float NumericValue
+}
+class Item {
+ +string itemID
+ +string itemName
+ +ItemType itemType
+ +int value
+ +float weight
+ +float armor
+}
+class ItemInstance {
+ +int itemID
+ +int amount
+ +int ammo
+ +bool IsBroken
+ +string clueId
+}
+class ItemAttack {
+ +List~EnemyMeleeAttack~ meleeAttacks
+ +List~EnemyRangedAttack~ rangedAttacks
+}
+class ShopData {
+ +bool canSell
+ +List~Trade~ shop
+}
+class Enemy {
+ +EnemyData data
+}
+class EnemyData {
+ +string ID
+ +float Health
+ +float Speed
+ +int Armor
+ +bool isBoss
+ +int reputation
+}
+class Npc {
+ +NpcID NpcID
+ +NpcState State
+ +int Guilt
+ +float Bravery
+}
+class NpcData {
+ +string ID
+ +float health
+ +float bravery
+ +bool isDangerous
+ +float surrenderHealthRatio
+}
+class NpcGenderProfile {
+ +NpcGender gender
+ +int spawnWeight
+ +List~Sprite~ hairs
+}
+class ClueData {
+ +string ID
+ +string clueName
+ +int points
+ +string[] worldKeys
+}
+class CriminalPackage {
+ +string caseName
+ +float timeLimitHours
+ +int detectionPoints
+ +float stubbornness
+}
+class MinorCaseData {
+ +MinorCaseSubType subType
+ +string caseName
+ +int rewardReputation
+ +float timeLimitHours
+}
+class MajorCaseData {
+ +string caseName
+ +MajorBossMode bossMode
+ +int rewardReputation
+ +List~Node~ nodes
+}
+class ReputationConfig {
+ +int startReputation
+ +int gameOverReputation
+ +int baseIncome
+}
+class Building {
+ +string buildingId
+ +BuildingSubType subType
+ +int Level
+ +bool Collapsed
+}
+class Vehicle {
+ +string displayName
+ +float maxSpeed
+ +float tankCapacity
+}
+class District {
+ +DistrictType type
+ +string displayName
+ +int npcTarget
+}
+class CaseDefinitionSO {
+ +string caseTitle
+ +List~NPCProfileSO~ npcs
+ +List~CaseFactSO~ facts
+}
+class NPCProfileSO {
+ +string displayName
+ +PersonalityStats personality
+ +List~KnowledgeEntry~ knowledge
+}
+class EvidenceSO {
+ +string evidenceTitle
+ +EvidenceType evidenceType
+ +List~CaseFactSO~ relatedFacts
+}
+class CaseFactSO {
+ +string factTitle
+ +FactCategory category
+ +float importance
+}
+class DealSO {
+ +string dealTitle
+ +int initialPrice
+ +int minimumPrice
+ +DealBenefitType benefitType
+}
+Player "1" --> "1" PlayerClass : thuộc lớp
+Player "1" *-- "1" HealthSystem
+Player "1" *-- "0..*" ItemInstance : túi đồ
+PlayerClass "1" o-- "0..*" ItemInstance : trang bị ban đầu
+ItemInstance "0..*" --> "1" Item : itemRef
+Item "1" o-- "0..1" ItemAttack
+Item "1" *-- "0..*" DamageEffect
+DamageEffect "1" *-- "0..*" Modify
+ShopData "1" o-- "0..*" Item : bán
+Enemy "1" --> "1" EnemyData
+Enemy "1" *-- "1" HealthSystem
+EnemyData "1" o-- "0..*" Item : loot
+Npc "1" --> "1" NpcData
+Npc "1" *-- "1" HealthSystem
+Npc "0..*" --> "0..1" CriminalPackage : tội phạm
+Npc "1" o-- "0..*" ClueData : manh mối
+NpcData "0..*" --> "1" NpcGenderProfile
+CriminalPackage "1" o-- "0..*" ClueData
+MinorCaseData "0..*" --> "0..1" NpcData
+MinorCaseData "0..*" --> "0..1" District
+MajorCaseData "0..1" --> "0..1" CaseDefinitionSO : aiCase
+MajorCaseData "1" o-- "0..*" NpcData
+MajorCaseData "1" o-- "0..*" CriminalPackage
+Building "0..*" --> "1" District : nằm trong
+CaseDefinitionSO "1" *-- "1..*" NPCProfileSO
+CaseDefinitionSO "1" *-- "1..*" CaseFactSO
+CaseDefinitionSO "1" *-- "0..*" EvidenceSO
+CaseDefinitionSO "1" *-- "0..*" DealSO
+EvidenceSO "0..*" --> "0..*" CaseFactSO : relatedFacts
+DealSO "0..*" --> "1" NPCProfileSO : targetNPC
+Npc "0..1" --> "0..1" NPCProfileSO : InterrogationProfileId

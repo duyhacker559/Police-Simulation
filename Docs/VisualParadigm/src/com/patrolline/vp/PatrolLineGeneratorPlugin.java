@@ -14,7 +14,9 @@ import com.vp.plugin.model.factory.IModelElementFactory;
 
 import java.io.File;
 import java.util.ArrayList;
+import java.util.Collections;
 import java.util.List;
+import java.util.Set;
 
 public class PatrolLineGeneratorPlugin implements VPPlugin, VPPluginCommandLineSupport {
 
@@ -31,12 +33,21 @@ public class PatrolLineGeneratorPlugin implements VPPlugin, VPPluginCommandLineS
     @Override
     public void invoke(String[] args) {
         System.out.println("[PatrolLineVP] invoke() started.");
+        String mode = "chuong3";
+        String specPath = "E:\\Unity\\Project\\Police-Simulation\\Docs\\VisualParadigm\\tools\\ch3_spec.json";
+        String mmdDirPath = "E:\\Unity\\Project\\Police-Simulation\\Docs\\Class_Diagrams_PatrolLine\\mermaid";
         String outVppPath = "E:\\Unity\\Project\\Police-Simulation\\Docs\\VisualParadigm\\PatrolLine_UML_VP18.vpp";
         String outPngDir = "E:\\Unity\\Project\\Police-Simulation\\Docs\\VisualParadigm\\png";
 
         if (args != null) {
             for (int i = 0; i + 1 < args.length; i++) {
-                if ("-vpp".equals(args[i])) {
+                if ("-mode".equals(args[i])) {
+                    mode = stripQuotes(args[i + 1]);
+                } else if ("-spec".equals(args[i])) {
+                    specPath = stripQuotes(args[i + 1]);
+                } else if ("-mmddir".equals(args[i])) {
+                    mmdDirPath = stripQuotes(args[i + 1]);
+                } else if ("-vpp".equals(args[i])) {
                     outVppPath = stripQuotes(args[i + 1]);
                 } else if ("-pngdir".equals(args[i])) {
                     outPngDir = stripQuotes(args[i + 1]);
@@ -49,8 +60,12 @@ public class PatrolLineGeneratorPlugin implements VPPlugin, VPPluginCommandLineS
             ProjectManager pm = app.getProjectManager();
             boolean created = pm.newProject();
             IProject project = pm.getProject();
-            System.out.println("[PatrolLineVP] pm.newProject()=" + created);
-            project.setName("PatrolLine_UML");
+            System.out.println("[PatrolLineVP] pm.newProject()=" + created + " mode=" + mode);
+            project.setName("ch3all".equalsIgnoreCase(mode)
+                    ? "PatrolLine_Chuong3_Full"
+                    : ("mermaid11".equalsIgnoreCase(mode)
+                    ? "PatrolLine_ClassDiagrams"
+                    : ("seq9".equalsIgnoreCase(mode) ? "PatrolLine_SequenceDiagrams" : "PatrolLine_UML")));
 
             DiagramManager dm = app.getDiagramManager();
             ModelConvertionManager mcm = app.getModelConvertionManager();
@@ -60,15 +75,43 @@ public class PatrolLineGeneratorPlugin implements VPPlugin, VPPluginCommandLineS
             pngDir.mkdirs();
 
             List<IDiagramUIModel> diagrams = new ArrayList<>();
-            diagrams.add(UseCaseBuilder.build(dm, f));
-            diagrams.add(ClassDiagramBuilder.buildAnalysisEntities(dm, f));
-            diagrams.add(SequenceDiagramBuilder.buildAnalysisSequence(dm, f));
-            diagrams.add(StateDiagramBuilder.buildCaseAndSessionStates(dm, f));
-            diagrams.add(ComponentDiagramBuilder.buildFiveLayerArch(dm, f));
-            diagrams.add(ClassDiagramBuilder.buildRuntimeEntities(dm, f));
-            diagrams.add(ClassDiagramBuilder.buildAiDesignClasses(dm, f));
-            diagrams.add(SequenceDiagramBuilder.buildDesignExecuteTurn(dm, f));
-            diagrams.add(StateDiagramBuilder.buildNpcStateMachine(dm, f));
+            if ("ch3all".equalsIgnoreCase(mode)) {
+                diagrams.addAll(Chapter3SpecBuilder.buildFromJson(dm, f, new File(specPath)));
+            } else if ("mermaid11".equalsIgnoreCase(mode)) {
+                String[] stems = new String[]{
+                        "02_Inventory",
+                        "03_Combat",
+                        "04_Enemy",
+                        "05_NPC",
+                        "06_MinorCase",
+                        "07_MajorCase",
+                        "08_Criminal",
+                        "09a_Interrogation_Pipeline",
+                        "09b_Interrogation_RAG",
+                        "09c_Interrogation_Data",
+                        "11_Network"
+                };
+                File mmdDir = new File(mmdDirPath);
+                for (String stem : stems) {
+                    File mmdFile = new File(mmdDir, stem + ".mmd");
+                    Set<String> excluded = "11_Network".equals(stem)
+                            ? Collections.singleton("HostMigrationManager")
+                            : Collections.emptySet();
+                    diagrams.add(MermaidClassDiagramBuilder.buildFromFile(dm, f, mmdFile, stem, excluded));
+                }
+            } else if ("seq9".equalsIgnoreCase(mode)) {
+                diagrams.addAll(ModuleSequenceDiagramBuilder.buildAll(dm, f));
+            } else {
+                diagrams.add(UseCaseBuilder.build(dm, f));
+                diagrams.add(ClassDiagramBuilder.buildAnalysisEntities(dm, f));
+                diagrams.add(SequenceDiagramBuilder.buildAnalysisSequence(dm, f));
+                diagrams.add(StateDiagramBuilder.buildCaseAndSessionStates(dm, f));
+                diagrams.add(ComponentDiagramBuilder.buildFiveLayerArch(dm, f));
+                diagrams.add(ClassDiagramBuilder.buildRuntimeEntities(dm, f));
+                diagrams.add(ClassDiagramBuilder.buildAiDesignClasses(dm, f));
+                diagrams.add(SequenceDiagramBuilder.buildDesignExecuteTurn(dm, f));
+                diagrams.add(StateDiagramBuilder.buildNpcStateMachine(dm, f));
+            }
 
             ExportDiagramAsImageOption opt = new ExportDiagramAsImageOption(ExportDiagramAsImageOption.IMAGE_TYPE_PNG);
             for (IDiagramUIModel diag : diagrams) {

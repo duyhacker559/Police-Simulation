@@ -1,0 +1,126 @@
+classDiagram
+direction LR
+class IPromptSource {
+ <<interface>>
+}
+class Player
+class PlayerInventory {
+ +List~ItemInstance~ Items
+ +List~ItemInstance~ Armor
+ +ItemInstance holdingItem
+ +float pickUpRange
+ +AddItem(item)
+ +TakeItem(item, amount)
+ +Holding(item)
+ +Wearing(item, slot)
+ +UseItem(item)
+ +DropItem(item, amount)
+ +DropEverything()
+ +PickUpItem(itemObject)
+ +SellItem(item)
+ +UseShop(shop)
+ +UseBlackSmith(blackSmith)
+ +CollectClue(clue)
+ +TryRevive(target)
+}
+class ItemInstance {
+ +int itemID
+ +int amount
+ +int ammo
+ +bool reloading
+ +List~string~ attachments
+ +bool IsStackable
+ +bool IsBroken
+ +ToJson()
+ +FromJson(json)
+}
+class Item {
+ <<ScriptableObject>>
+ +string itemID
+ +string itemName
+ +ItemType itemType
+ +Sprite icon
+ +int value
+ +float weight
+ +bool canSell
+ +float armor
+ +float defense
+ +ItemAttack attack
+ +List~Modify~ modifiers
+}
+class ItemObject {
+ +ItemInstance Data
+ +int ItemID
+ +float promptRange
+ +InitNetworkData(json, itemID, pos)
+ +TryGetPrompt(player, info)
+}
+class ItemHolder {
+ +string ItemType
+ +int SlotType
+ +ItemInstance item
+ +Unequip(update)
+ +Select()
+}
+class Shop {
+ +ShopData data
+ +float holdTime
+ +TryGetPrompt(player, info)
+}
+class ShopData {
+ <<ScriptableObject>>
+ +bool canSell
+ +List~Trade~ shop
+}
+class BlackSmith {
+ +BlackSmithData data
+ +TryGetPrompt(player, info)
+}
+class BlackSmithData {
+ <<ScriptableObject>>
+ +int cost
+ +bool canUpgrade
+ +bool canRepair
+ +int health
+ +int mana
+}
+class Modify {
+ +string modify_ID
+ +ModifyMode modify_Mode
+ +float NumericValue
+ +Clone()
+}
+class StatModifiers {
+ +ModifierSet equip
+ +ModifierSet timed
+ +GetValue(key, base)
+}
+class ItemAttack {
+ <<ScriptableObject>>
+ +List~EnemyMeleeAttack~ meleeAttacks
+ +List~EnemyRangedAttack~ rangedAttacks
+}
+class ItemGroup {
+ <<ScriptableObject>>
+ +List~WeightedItem~ Items
+}
+class ClueObject
+Player "1" *-- "1" PlayerInventory
+PlayerInventory "1" *-- "0..*" ItemInstance
+ItemInstance "0..*" --> "1" Item : itemRef
+Item "1" *-- "0..*" Modify
+Item "1" o-- "0..1" ItemAttack
+ItemObject "1" *-- "1" ItemInstance
+IPromptSource <|.. ItemObject
+IPromptSource <|.. Shop
+IPromptSource <|.. BlackSmith
+Shop "1" --> "1" ShopData
+ShopData "1" o-- "0..*" Item
+BlackSmith "1" --> "1" BlackSmithData
+ItemHolder "0..*" --> "0..1" ItemInstance
+PlayerInventory ..> ItemObject : thả / nhặt
+PlayerInventory ..> Shop : mua bán
+PlayerInventory ..> BlackSmith : nâng cấp
+PlayerInventory ..> ClueObject : nhặt manh mối
+PlayerInventory ..> StatModifiers : áp dụng trang bị
+ItemGroup "1" o-- "0..*" ItemInstance

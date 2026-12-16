@@ -1,0 +1,189 @@
+classDiagram
+direction LR
+class GameDataSO {
+ <<ScriptableObject>>
+ +string id
+ +int dataVersion
+ +string displayTitle
+ +string designerNotes
+}
+class CaseDefinitionSO {
+ +string caseTitle
+ +List~NPCProfileSO~ npcs
+ +List~CaseFactSO~ facts
+ +List~EvidenceSO~ evidence
+ +List~DealSO~ deals
+ +List~LocationData~ locations
+ +List~ProgressionRuleData~ progression
+ +List~ObjectiveData~ objectives
+ +List~EndingData~ endings
+}
+class NPCProfileSO {
+ +string displayName
+ +string occupation
+ +string personalityDescription
+ +string speechStyle
+ +int maxResponseSentences
+ +PersonalityStats personality
+ +PsychologyStats initialPsychology
+ +List~KnowledgeEntry~ knowledge
+ +List~VulnerabilityData~ vulnerabilities
+ +BehaviorSettings behaviorSettings
+ +FindKnowledgeForFact(factId, caseId)
+}
+class CaseFactSO {
+ +string factTitle
+ +FactCategory category
+ +string content
+ +List~string~ keywords
+ +float importance
+ +bool indexable
+}
+class EvidenceSO {
+ +string evidenceTitle
+ +EvidenceType evidenceType
+ +string publicDescription
+ +List~CaseFactSO~ relatedFacts
+ +List~EvidenceAnalysisStage~ analysisStages
+ +List~EvidenceLeverage~ leverage
+}
+class DealSO {
+ +string dealTitle
+ +NPCProfileSO targetNPC
+ +DealBenefitType benefitType
+ +int initialPrice
+ +int minimumPrice
+ +int maximumPrice
+ +ConditionSet acceptanceConditions
+ +List~CaseFactSO~ authorizedFacts
+ +List~GameplayEffect~ rewards
+}
+class AISettingsSO {
+ +LLMSettingsData llm
+ +EmbeddingSettingsData embedding
+ +RAGSettingsData rag
+ +List~PsychologyRuleData~ psychologyRules
+ +BehaviorSettings defaultBehavior
+ +PromptSettingsData prompts
+}
+class CaseState {
+ +string CaseId
+ +string SaveGameId
+ +PlayerKnowledgeState PlayerKnowledge
+ +HashSet~string~ UnlockedNPCs
+ +int PlayerCurrency
+ +CreateFromCase(case, saveId)
+ +GetOrCreateNPCState(profile)
+ +CollectEvidence(id, stage)
+ +PresentEvidenceToNPC(evidenceId, npcId)
+ +TryProcessDealPayment(dealId, price)
+ +ApplyEffect(effect)
+}
+class NPCState {
+ +string NPCId
+ +float Fear
+ +float Trust
+ +int InteractionCount
+ +string CurrentBehaviorState
+ +HashSet~string~ PresentedEvidenceIds
+ +AdjustFear(delta)
+ +AdjustTrust(delta)
+ +RecordDisclosedFact(factId, level)
+}
+class DealState {
+ +string DealId
+ +string NPCId
+ +DealStatus Status
+ +int AgreedPrice
+ +bool IsPaymentProcessed
+ +bool IsFulfilled
+ +Propose(price, terms)
+ +Accept(price, terms)
+ +MarkBrokenPromise()
+}
+class EvidenceState {
+ +string EvidenceId
+ +bool IsCollected
+ +string CurrentStageId
+}
+class PlayerKnowledgeState {
+ +DiscoverFact(factId, level)
+ +GetDisclosureLevel(factId)
+ +IsFactDiscovered(factId, min)
+}
+class InterrogationSessionState {
+ +string SessionId
+ +string NPCId
+ +int TurnNumber
+ +string ActiveDealId
+ +bool IsActive
+ +List~SessionTurnSummary~ RecentTurns
+}
+class MemoryRecord {
+ +string MemoryId
+ +string NPCId
+ +int TurnId
+ +MemoryType MemoryType
+ +string Content
+ +float Importance
+}
+class TestimonyRecord {
+ +string TestimonyId
+ +string NPCId
+ +string ClaimText
+ +TruthStatus InternalTruthStatus
+ +VerificationStatus PlayerVerificationStatus
+}
+class RuleContext {
+ +CaseState CaseState
+ +NPCState CurrentNPCState
+ +InterrogationSessionState SessionState
+ +int TurnNumber
+ +GetStat(stat)
+ +HasEvidence(id)
+ +IsFactDiscovered(id, level)
+}
+class ConditionEvaluator {
+ +Evaluate(set, context)
+ +Evaluate(group, context)
+ +Evaluate(condition, context)
+ +IsEndingSatisfied(ending, context)
+}
+class CaseDataRepository {
+ +GetNPC(id)
+ +GetFact(id)
+ +GetEvidence(id)
+ +GetDeal(id)
+ +GetKnowledgeEntries(npcId)
+ +ResolveBestEnding(context)
+}
+class CaseSaveRepository {
+ +GetSaveFilePath(saveId)
+ +Delete(saveId)
+}
+GameDataSO <|-- CaseDefinitionSO
+GameDataSO <|-- NPCProfileSO
+GameDataSO <|-- CaseFactSO
+GameDataSO <|-- EvidenceSO
+GameDataSO <|-- DealSO
+GameDataSO <|-- AISettingsSO
+CaseDefinitionSO "1" *-- "1..*" NPCProfileSO
+CaseDefinitionSO "1" *-- "1..*" CaseFactSO
+CaseDefinitionSO "1" *-- "0..*" EvidenceSO
+CaseDefinitionSO "1" *-- "0..*" DealSO
+EvidenceSO "0..*" --> "0..*" CaseFactSO
+DealSO "0..*" --> "1" NPCProfileSO : targetNPC
+NPCProfileSO "1" o-- "0..*" DealSO : availableDeals
+CaseState "1" *-- "0..*" NPCState
+CaseState "1" *-- "0..*" EvidenceState
+CaseState "1" *-- "0..*" DealState
+CaseState "1" *-- "1" PlayerKnowledgeState
+RuleContext --> CaseState
+RuleContext --> NPCState
+RuleContext --> InterrogationSessionState
+ConditionEvaluator ..> RuleContext
+CaseDataRepository "1" --> "1" CaseDefinitionSO
+CaseSaveRepository ..> CaseState : lưu / đọc
+CaseSaveRepository ..> MemoryRecord
+CaseSaveRepository ..> TestimonyRecord
+CaseState ..> CaseDefinitionSO : CreateFromCase

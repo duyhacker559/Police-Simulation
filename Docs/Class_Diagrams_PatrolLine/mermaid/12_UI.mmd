@@ -1,0 +1,133 @@
+classDiagram
+direction LR
+class PlayerUI {
+ +PlayerUI Instance
+ +bool isChatting
+ +bool inInventory
+ +bool inShop
+ +InitPlayer(playerGO)
+ +PrintNotif(text)
+ +SetPoliceHUD(reputation, prompt, show)
+ +ToggleInventory()
+ +OpenShop(index)
+ +CloseShop()
+ +BuyItem(amount)
+ +SellItem(item)
+ +UseItem(holder)
+ +UpdateInventory()
+ +UpdateLoadOut()
+ +Chat()
+ +ExitInterrogation()
+ +WIN_Game()
+}
+class PromptSystem {
+ +float ScanInterval
+ +IReadOnlyList~PromptEntry~ Entries
+ +Register(source)
+ +Unregister(source)
+ +Tick(player)
+ +Clear()
+}
+class PromptEntry {
+ +IPromptSource source
+ +PromptInfo info
+ +float distance
+ +bool isActive
+ +float fill
+}
+class PromptHUD {
+ +PromptHUD Instance
+ +int maxEntries
+ +KeyIconSet keyIcons
+}
+class PromptEntryUI
+class KeyIconSet
+class IPromptSource {
+ <<interface>>
+ +PromptPoint
+ +PromptRange
+ +PromptGroup
+ +TryGetPrompt(player, info)
+}
+class InteractionSystem {
+ +KeyCode KeyPrimary
+ +KeyCode KeyCarry
+ +IInteractable Current
+ +Register(i)
+ +Unregister(i)
+ +Tick(player)
+}
+class IInteractable {
+ <<interface>>
+ +CanInteract(player, action)
+ +GetPrompt(player)
+ +Interact(player, action)
+}
+class InteractionHUD {
+ +bool InterrogationOpen
+ +NetworkId CurrentNpcId
+ +string CurrentNpcName
+ +ShowToast(text)
+ +OpenInterrogation(npcId, name)
+ +InterrogationMessage(text, end)
+ +Choose(choice)
+ +SendChat(text)
+ +SendAiTurn(text, evidenceId, price)
+ +AcceptAiDeal(dealId)
+ +Close()
+}
+class InterrogationGameCanvasUI {
+ +TMP_InputField chatInput
+ +TMP_Dropdown evidenceDropdown
+ +Button sendButton
+ +GameObject dealPopupRoot
+}
+class NotificationUI {
+ +TMP_Text notificationText
+ +float displayTime
+ +ShowNotification(message)
+}
+class PauseMenu {
+ +GameObject pausePanel
+ +BackToMenu()
+}
+class MainMenuUI {
+ +PlayButton()
+ +ShowSoloPanel()
+ +ShowMultiplayerPanel()
+ +BackToMain()
+ +LoadingScene()
+}
+class MinorCaseHUD {
+ +Apply(payload)
+}
+class MajorCaseHUD {
+ +Apply(payload)
+}
+class MajorCaseWinUI {
+ +Show(...)
+ +UpdateVotes(...)
+}
+class CityMapUI
+class ItemHolder
+class Player
+IPromptSource <|.. PromptEntry : dùng
+PromptSystem "1" o-- "0..*" PromptEntry
+PromptSystem "1" --> "0..*" IPromptSource
+PromptHUD "1" *-- "0..*" PromptEntryUI
+PromptHUD --> KeyIconSet
+PromptHUD ..> PromptSystem : đọc Entries
+InteractionSystem "1" --> "0..*" IInteractable
+InteractionHUD ..> InterrogationGameCanvasUI
+InteractionHUD ..> PlayerUI : Tick(ui)
+PlayerUI "1" --> "1" Player : Current_Player
+PlayerUI "1" *-- "0..*" ItemHolder
+PlayerUI ..> NotificationUI
+PlayerUI ..> PauseMenu
+PlayerUI ..> MinorCaseHUD
+PlayerUI ..> MajorCaseHUD
+PlayerUI ..> MajorCaseWinUI
+PlayerUI ..> CityMapUI
+Player ..> PromptSystem
+Player ..> InteractionSystem
+Player ..> InteractionHUD

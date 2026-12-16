@@ -1,0 +1,107 @@
+classDiagram
+direction LR
+class IStunnable {
+ <<interface>>
+ +Stunned(duration)
+}
+class TargetMask {
+ <<enumeration>>
+ None Player Enemy Civilian Suspect Police Object Building All
+}
+class HealthSystem {
+ +float CurrentHealth
+ +float MaxHealth
+ +float CurrentArmor
+ +float MaxArmor
+ +TargetMask _faction
+ +TargetMask _hostileTo
+ +ModifierSet _equipModifiers
+ +ModifierSet _timedModifiers
+ +Heal(amount)
+ +AddArmor(amount)
+ +SetHealth(amount)
+ +SetFaction(mask)
+ +IsTargetedBy(mask)
+ +addEffect(effect, refresh)
+ +calculateArmor(items, held)
+ +GetValue(key, base)
+}
+class DamageEffect {
+ +string id
+ +int power
+ +float timer
+ +float tick
+ +float lifeTime
+ +bool canStack
+ +string particleId
+ +List~Modify~ effects
+}
+class Modify {
+ +string modify_ID
+ +ModifyMode modify_Mode
+ +float NumericValue
+}
+class Projectile {
+ +ProjectileData itemData
+ +Initialize(data)
+}
+class ProjectileData {
+ +float speed
+ +float damage
+ +float lifeTime
+ +float kb
+ +float stun
+ +float moraleDamage
+ +TargetMask targets
+ +HealthSystem attacker
+}
+class AreaAttack {
+ +AreaInstance data
+ +Initiate(areaInstance)
+ +Attack()
+}
+class AreaInstance {
+ +float damage
+ +float kb
+ +float stun
+ +TargetMask targets
+ +HealthSystem attacker
+ +List~DamageEffect~ effects
+}
+class Effect {
+ +ParticleSystem particle
+ +int emitAmount
+ +SelfDestruct()
+}
+class EffectTable {
+ <<ScriptableObject>>
+ +Get(particleId)
+}
+class DamageIndicator {
+ +int damage
+ +Destroy()
+}
+class GameManager {
+ +ShowDamage(pos, damage)
+ +ShowHeal(pos, amount)
+ +SummonAttackArea()
+ +SummonEffect(id, pos)
+}
+HealthSystem --> TargetMask
+HealthSystem "1" *-- "0..*" DamageEffect : hiệu ứng đang chạy
+DamageEffect "1" *-- "0..*" Modify
+Projectile "1" --> "1" ProjectileData
+AreaAttack "1" --> "1" AreaInstance
+ProjectileData --> TargetMask
+AreaInstance --> TargetMask
+ProjectileData "1" o-- "0..*" DamageEffect
+AreaInstance "1" o-- "0..*" DamageEffect
+Projectile ..> HealthSystem : gây sát thương
+AreaAttack ..> HealthSystem : gây sát thương
+Projectile ..> IStunnable : làm choáng
+AreaAttack ..> IStunnable : làm choáng
+GameManager ..> Projectile
+GameManager ..> AreaAttack
+GameManager ..> Effect : tạo
+GameManager ..> DamageIndicator : tạo
+Effect ..> EffectTable : tra cứu
