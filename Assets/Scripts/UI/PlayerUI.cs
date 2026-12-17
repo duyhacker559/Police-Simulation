@@ -76,6 +76,10 @@ public class PlayerUI : NetworkBehaviour
     [SerializeField] List<CanvasGroup> HideWhileInterrogating = new List<CanvasGroup>();
     [Tooltip("Các CanvasGroup bị ẩn khi màn hình Win hoặc Fallen đang hiện, tự hiện lại khi đóng. Đừng đưa chính Win/Fallen UI vào đây")]
     [SerializeField] List<CanvasGroup> HideWhileEndScreen = new List<CanvasGroup>();
+    [Tooltip("Các CanvasGroup chỉ bị ẩn khi màn hình Win đang hiện, tự hiện lại khi Win đóng")]
+    [SerializeField] List<CanvasGroup> HideWhileWin = new List<CanvasGroup>();
+    [Tooltip("Các CanvasGroup chỉ bị ẩn khi màn hình Fallen đang hiện, tự hiện lại khi Fallen đóng")]
+    [SerializeField] List<CanvasGroup> HideWhileFallen = new List<CanvasGroup>();
     [Tooltip("Ô nhập chat với NPC (cần ít nhất 2 từ). Có thể để trống nếu chưa dùng chat")]
     [SerializeField] TMPro.TMP_InputField Interrogation_Input = null;
     [SerializeField] UnityEngine.UI.Button Interrogation_SendButton = null;
@@ -365,12 +369,14 @@ public class PlayerUI : NetworkBehaviour
     /// </summary>
     private void RefreshHiddenGroups()
     {
-        bool endScreen = (Win_UI != null && Win_UI.gameObject.activeSelf)
-                      || (Fallen_UI != null && Fallen_UI.gameObject.activeSelf);
+        bool winOpen = Win_UI != null && Win_UI.gameObject.activeSelf;
+        bool fallenOpen = Fallen_UI != null && Fallen_UI.gameObject.activeSelf;
 
         _wantHidden.Clear();
         if (_interrogationOpen) AddGroups(HideWhileInterrogating);
-        if (endScreen) AddGroups(HideWhileEndScreen);
+        if (winOpen || fallenOpen) AddGroups(HideWhileEndScreen);
+        if (winOpen) AddGroups(HideWhileWin);
+        if (fallenOpen) AddGroups(HideWhileFallen);
 
         // Hiện lại những group không còn lý do bị ẩn
         _restoreTmp.Clear();

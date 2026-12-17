@@ -1,0 +1,4654 @@
+fileFormatVersion: 2
+guid: 02577a1c2c71da24190a54cd1ec51fd4
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -5597718256716178162
+    second: MenuCityMask_0
+  - first:
+      213: 4890618433571261072
+    second: MenuCityMask_1
+  - first:
+      213: 5958157209983572084
+    second: MenuCityMask_2
+  - first:
+      213: 3809043904472597100
+    second: MenuCityMask_3
+  - first:
+      213: -8548919519124304345
+    second: MenuCityMask_4
+  - first:
+      213: -935264864481723690
+    second: MenuCityMask_5
+  - first:
+      213: 8376724105743085152
+    second: MenuCityMask_6
+  - first:
+      213: -7128888572288921993
+    second: MenuCityMask_7
+  - first:
+      213: 4646288953296200372
+    second: MenuCityMask_8
+  - first:
+      213: 2194257577657160723
+    second: MenuCityMask_9
+  - first:
+      213: 2524247910724222726
+    second: MenuCityMask_10
+  - first:
+      213: -7486419535244398919
+    second: MenuCityMask_11
+  - first:
+      213: 3399903433809570391
+    second: MenuCityMask_12
+  - first:
+      213: -565963152136000982
+    second: MenuCityMask_13
+  - first:
+      213: 3541363806922317392
+    second: MenuCityMask_14
+  - first:
+      213: -1119609734077392692
+    second: MenuCityMask_15
+  - first:
+      213: 7584053268928137234
+    second: MenuCityMask_16
+  - first:
+      213: 6138663850382709166
+    second: MenuCityMask_17
+  - first:
+      213: 1185776878166023339
+    second: MenuCityMask_18
+  - first:
+      213: -2742333717813179086
+    second: MenuCityMask_19
+  - first:
+      213: 2878074097265358956
+    second: MenuCityMask_20
+  - first:
+      213: -5108710844506297870
+    second: MenuCityMask_21
+  - first:
+      213: -5865047655483211416
+    second: MenuCityMask_22
+  - first:
+      213: -8310075719890444132
+    second: MenuCityMask_23
+  - first:
+      213: -2294050521584354937
+    second: MenuCityMask_24
+  - first:
+      213: -3314039959270417221
+    second: MenuCityMask_25
+  - first:
+      213: 2417927169345346038
+    second: MenuCityMask_26
+  - first:
+      213: -5013409997053349616
+    second: MenuCityMask_27
+  - first:
+      213: -5932099640531837431
+    second: MenuCityMask_28
+  - first:
+      213: -974608348366646838
+    second: MenuCityMask_29
+  - first:
+      213: -2823420156133599861
+    second: MenuCityMask_30
+  - first:
+      213: -2689564000608146904
+    second: MenuCityMask_31
+  - first:
+      213: -5185587757660762454
+    second: MenuCityMask_32
+  - first:
+      213: 8307259068292916022
+    second: MenuCityMask_33
+  - first:
+      213: -5738207934033056391
+    second: MenuCityMask_34
+  - first:
+      213: 8012038801278464904
+    second: MenuCityMask_35
+  - first:
+      213: -2307490345000764386
+    second: MenuCityMask_36
+  - first:
+      213: -463236701254254296
+    second: MenuCityMask_37
+  - first:
+      213: -3509806694776079027
+    second: MenuCityMask_38
+  - first:
+      213: 7227789092966853071
+    second: MenuCityMask_39
+  - first:
+      213: -4414194827307198038
+    second: MenuCityMask_40
+  - first:
+      213: -5058093178762434761
+    second: MenuCityMask_41
+  - first:
+      213: 1085731089962415931
+    second: MenuCityMask_42
+  - first:
+      213: -3414266192882880619
+    second: MenuCityMask_43
+  - first:
+      213: -361298767996190948
+    second: MenuCityMask_44
+  - first:
+      213: -5868849221459201600
+    second: MenuCityMask_45
+  - first:
+      213: 4173981561715939138
+    second: MenuCityMask_46
+  - first:
+      213: -209962197647686989
+    second: MenuCityMask_47
+  - first:
+      213: -4536857500371558970
+    second: MenuCityMask_48
+  - first:
+      213: -4954449016395527127
+    second: MenuCityMask_49
+  - first:
+      213: -7360305944536185003
+    second: MenuCityMask_50
+  - first:
+      213: 4170112007103626192
+    second: MenuCityMask_51
+  - first:
+      213: 8545330747249721011
+    second: MenuCityMask_52
+  - first:
+      213: -4254350599772008108
+    second: MenuCityMask_53
+  - first:
+      213: 2898713717379707321
+    second: MenuCityMask_54
+  - first:
+      213: 6601417472629046818
+    second: MenuCityMask_55
+  - first:
+      213: -3229371324333196924
+    second: MenuCityMask_56
+  - first:
+      213: -5472123095506324973
+    second: MenuCityMask_57
+  - first:
+      213: -915548417474305198
+    second: MenuCityMask_58
+  - first:
+      213: -3229963545554030102
+    second: MenuCityMask_59
+  - first:
+      213: -8700553377042161370
+    second: MenuCityMask_60
+  - first:
+      213: -8583497584721741557
+    second: MenuCityMask_61
+  - first:
+      213: 3014906190803486782
+    second: MenuCityMask_62
+  - first:
+      213: -7217823472589225956
+    second: MenuCityMask_63
+  - first:
+      213: 618521928065190509
+    second: MenuCityMask_64
+  - first:
+      213: 6089939458010138507
+    second: MenuCityMask_65
+  - first:
+      213: -6832320449171967218
+    second: MenuCityMask_66
+  - first:
+      213: 3782101639658267889
+    second: MenuCityMask_67
+  - first:
+      213: 2871506057848645737
+    second: MenuCityMask_68
+  - first:
+      213: -5803123323387441029
+    second: MenuCityMask_69
+  - first:
+      213: 8340744229328577092
+    second: MenuCityMask_70
+  - first:
+      213: 8711063230476089131
+    second: MenuCityMask_71
+  - first:
+      213: -2141973379085369324
+    second: MenuCityMask_72
+  - first:
+      213: 7483969609510827359
+    second: MenuCityMask_73
+  - first:
+      213: 6615604004791848825
+    second: MenuCityMask_74
+  - first:
+      213: -8758361480430961965
+    second: MenuCityMask_75
+  - first:
+      213: 4958168526286589786
+    second: MenuCityMask_76
+  - first:
+      213: -2396090999873478218
+    second: MenuCityMask_77
+  - first:
+      213: 3306536992217885258
+    second: MenuCityMask_78
+  - first:
+      213: -5414125341375042525
+    second: MenuCityMask_79
+  - first:
+      213: -4675579399734292224
+    second: MenuCityMask_80
+  - first:
+      213: 8975885762304706032
+    second: MenuCityMask_81
+  - first:
+      213: 5394789260162693246
+    second: MenuCityMask_82
+  - first:
+      213: 613317631585667009
+    second: MenuCityMask_83
+  - first:
+      213: -5339031624481769820
+    second: MenuCityMask_84
+  - first:
+      213: 6354302301934457483
+    second: MenuCityMask_85
+  - first:
+      213: 278026787090851696
+    second: MenuCityMask_86
+  - first:
+      213: 3423468140464647783
+    second: MenuCityMask_87
+  - first:
+      213: -1655018141793614054
+    second: MenuCityMask_88
+  - first:
+      213: 5446896720524403635
+    second: MenuCityMask_89
+  - first:
+      213: -5936580876987718798
+    second: MenuCityMask_90
+  - first:
+      213: -3451106227190971800
+    second: MenuCityMask_91
+  - first:
+      213: 1501943458499602472
+    second: MenuCityMask_92
+  - first:
+      213: -67845178441340193
+    second: MenuCityMask_93
+  - first:
+      213: 5862075353199387521
+    second: MenuCityMask_94
+  - first:
+      213: -5118081074530136639
+    second: MenuCityMask_95
+  - first:
+      213: -8483479884803450640
+    second: MenuCityMask_96
+  - first:
+      213: -2976235748197487653
+    second: MenuCityMask_97
+  - first:
+      213: 5021686931136199482
+    second: MenuCityMask_98
+  - first:
+      213: -921283346963606848
+    second: MenuCityMask_99
+  - first:
+      213: 2361665845555618280
+    second: MenuCityMask_100
+  - first:
+      213: -1928649991739248625
+    second: MenuCityMask_101
+  - first:
+      213: -5292880986225615515
+    second: MenuCityMask_102
+  - first:
+      213: 4730196843157468177
+    second: MenuCityMask_103
+  - first:
+      213: 5091593399003492752
+    second: MenuCityMask_104
+  - first:
+      213: 3004146029187593915
+    second: MenuCityMask_105
+  - first:
+      213: 7796266405304223103
+    second: MenuCityMask_106
+  - first:
+      213: 4438183111650591797
+    second: MenuCityMask_107
+  - first:
+      213: -5786748057926155491
+    second: MenuCityMask_108
+  - first:
+      213: 7298631208858397760
+    second: MenuCityMask_109
+  - first:
+      213: 7773010969672063614
+    second: MenuCityMask_110
+  - first:
+      213: -396711079881091409
+    second: MenuCityMask_111
+  - first:
+      213: 6711816546381188061
+    second: MenuCityMask_112
+  - first:
+      213: 416428401428741259
+    second: MenuCityMask_113
+  - first:
+      213: 6240875696875071241
+    second: MenuCityMask_114
+  - first:
+      213: -6116090132756312772
+    second: MenuCityMask_115
+  - first:
+      213: -5719313633628916463
+    second: MenuCityMask_116
+  - first:
+      213: 1723121619956727540
+    second: MenuCityMask_117
+  - first:
+      213: -8593532989033186048
+    second: MenuCityMask_118
+  - first:
+      213: 4871086679981024832
+    second: MenuCityMask_119
+  - first:
+      213: -1502706452755043752
+    second: MenuCityMask_120
+  - first:
+      213: -8383031618473246712
+    second: MenuCityMask_121
+  - first:
+      213: 6185150376993729751
+    second: MenuCityMask_122
+  - first:
+      213: -4922365013008345633
+    second: MenuCityMask_123
+  - first:
+      213: -6116888159055808641
+    second: MenuCityMask_124
+  - first:
+      213: 2505204757497277474
+    second: MenuCityMask_125
+  - first:
+      213: -3928770519454734561
+    second: MenuCityMask_126
+  - first:
+      213: 197964084251502004
+    second: MenuCityMask_127
+  - first:
+      213: 3551439167082013320
+    second: MenuCityMask_128
+  - first:
+      213: 4069393395505239995
+    second: MenuCityMask_129
+  - first:
+      213: -5208116842844637128
+    second: MenuCityMask_130
+  - first:
+      213: -2402205505820792586
+    second: MenuCityMask_131
+  - first:
+      213: -1824633028929136524
+    second: MenuCityMask_132
+  - first:
+      213: 350653868975832601
+    second: MenuCityMask_133
+  - first:
+      213: -1315019868716907467
+    second: MenuCityMask_134
+  - first:
+      213: 376758274681759245
+    second: MenuCityMask_135
+  - first:
+      213: -7736772995034278756
+    second: MenuCityMask_136
+  - first:
+      213: 7414722662946566720
+    second: MenuCityMask_137
+  - first:
+      213: 1782663267964006318
+    second: MenuCityMask_138
+  - first:
+      213: -5692672918594845390
+    second: MenuCityMask_139
+  - first:
+      213: 2273446667624922552
+    second: MenuCityMask_140
+  - first:
+      213: 4348004258868618794
+    second: MenuCityMask_141
+  - first:
+      213: 1194984907777370432
+    second: MenuCityMask_142
+  - first:
+      213: 5363602928795832857
+    second: MenuCityMask_143
+  - first:
+      213: -551664132098384065
+    second: MenuCityMask_144
+  - first:
+      213: -2681022446454484116
+    second: MenuCityMask_145
+  - first:
+      213: -7931829745236724213
+    second: MenuCityMask_146
+  - first:
+      213: 156889440890171553
+    second: MenuCityMask_147
+  - first:
+      213: -1834140885134212823
+    second: MenuCityMask_148
+  - first:
+      213: 934949078027250017
+    second: MenuCityMask_149
+  - first:
+      213: -3656254587932690709
+    second: MenuCityMask_150
+  - first:
+      213: 756745224410672904
+    second: MenuCityMask_151
+  - first:
+      213: -7031771224689249347
+    second: MenuCityMask_152
+  - first:
+      213: -4425506852585230504
+    second: MenuCityMask_153
+  - first:
+      213: 8220179103166925494
+    second: MenuCityMask_154
+  - first:
+      213: -2413374659914876233
+    second: MenuCityMask_155
+  - first:
+      213: 2983653432974802333
+    second: MenuCityMask_156
+  - first:
+      213: -749154585998375021
+    second: MenuCityMask_157
+  - first:
+      213: 6590671957975954209
+    second: MenuCityMask_158
+  - first:
+      213: 9184507385473593312
+    second: MenuCityMask_159
+  - first:
+      213: 8516496158127956582
+    second: MenuCityMask_160
+  - first:
+      213: -7050371937235521587
+    second: MenuCityMask_161
+  - first:
+      213: -7412892048739821626
+    second: MenuCityMask_162
+  - first:
+      213: -5047000522222446935
+    second: MenuCityMask_163
+  - first:
+      213: -5542594877378995983
+    second: MenuCityMask_164
+  - first:
+      213: 2029153618731180948
+    second: MenuCityMask_165
+  - first:
+      213: 5906029735967449960
+    second: MenuCityMask_166
+  - first:
+      213: -6402900974527482666
+    second: MenuCityMask_167
+  - first:
+      213: 5903732349667338506
+    second: MenuCityMask_168
+  - first:
+      213: -7690169431640185629
+    second: MenuCityMask_169
+  - first:
+      213: -3455324549322549710
+    second: MenuCityMask_170
+  - first:
+      213: -8050883767086570322
+    second: MenuCityMask_171
+  - first:
+      213: 8941078330761156350
+    second: MenuCityMask_172
+  - first:
+      213: -6278082893435223850
+    second: MenuCityMask_173
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 1
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 0
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 2
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 32
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 0
+  spriteTessellationDetail: -1
+  textureType: 0
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 8192
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 0
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: MenuCityMask_0
+      rect:
+        serializedVersion: 2
+        x: 2003
+        y: 255
+        width: 18
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e0d96bb47e8e052b0800000000000000
+      internalID: -5597718256716178162
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_1
+      rect:
+        serializedVersion: 2
+        x: 2023
+        y: 255
+        width: 18
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 09a0ef0cd87fed340800000000000000
+      internalID: 4890618433571261072
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_2
+      rect:
+        serializedVersion: 2
+        x: 2063
+        y: 255
+        width: 18
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 478d0013a60afa250800000000000000
+      internalID: 5958157209983572084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_3
+      rect:
+        serializedVersion: 2
+        x: 2083
+        y: 255
+        width: 18
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c62c4fbff317cd430800000000000000
+      internalID: 3809043904472597100
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_4
+      rect:
+        serializedVersion: 2
+        x: 2123
+        y: 255
+        width: 18
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72e4131ddf22c5980800000000000000
+      internalID: -8548919519124304345
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_5
+      rect:
+        serializedVersion: 2
+        x: 2143
+        y: 255
+        width: 18
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6dab9ad9f854503f0800000000000000
+      internalID: -935264864481723690
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_6
+      rect:
+        serializedVersion: 2
+        x: 2003
+        y: 235
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 06ea440413a104470800000000000000
+      internalID: 8376724105743085152
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_7
+      rect:
+        serializedVersion: 2
+        x: 2023
+        y: 235
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 77e806d2d99111d90800000000000000
+      internalID: -7128888572288921993
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_8
+      rect:
+        serializedVersion: 2
+        x: 2063
+        y: 235
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b2aa099f2fea7040800000000000000
+      internalID: 4646288953296200372
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_9
+      rect:
+        serializedVersion: 2
+        x: 2083
+        y: 235
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 314d6f524a1937e10800000000000000
+      internalID: 2194257577657160723
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_10
+      rect:
+        serializedVersion: 2
+        x: 2123
+        y: 235
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 60f3dbbc91ee70320800000000000000
+      internalID: 2524247910724222726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_11
+      rect:
+        serializedVersion: 2
+        x: 2143
+        y: 235
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9be6632f815ea1890800000000000000
+      internalID: -7486419535244398919
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_12
+      rect:
+        serializedVersion: 2
+        x: 2003
+        y: 199
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75aa9dad822ee2f20800000000000000
+      internalID: 3399903433809570391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_13
+      rect:
+        serializedVersion: 2
+        x: 2023
+        y: 199
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2a29f0038b4528f0800000000000000
+      internalID: -565963152136000982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_14
+      rect:
+        serializedVersion: 2
+        x: 2063
+        y: 199
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 05e97049e93752130800000000000000
+      internalID: 3541363806922317392
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_15
+      rect:
+        serializedVersion: 2
+        x: 2083
+        y: 199
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc85f39f0e85670f0800000000000000
+      internalID: -1119609734077392692
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_16
+      rect:
+        serializedVersion: 2
+        x: 2123
+        y: 199
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2180a1c1448ff3960800000000000000
+      internalID: 7584053268928137234
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_17
+      rect:
+        serializedVersion: 2
+        x: 2143
+        y: 199
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea1d7957f3ae03550800000000000000
+      internalID: 6138663850382709166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_18
+      rect:
+        serializedVersion: 2
+        x: 2599
+        y: 203
+        width: 22
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bac15f5c9c9b47010800000000000000
+      internalID: 1185776878166023339
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_19
+      rect:
+        serializedVersion: 2
+        x: 2623
+        y: 203
+        width: 22
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23d4b2e530641f9d0800000000000000
+      internalID: -2742333717813179086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_20
+      rect:
+        serializedVersion: 2
+        x: 2671
+        y: 203
+        width: 22
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6831cc8429f0f720800000000000000
+      internalID: 2878074097265358956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_21
+      rect:
+        serializedVersion: 2
+        x: 2695
+        y: 203
+        width: 22
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2f92405dd863a19b0800000000000000
+      internalID: -5108710844506297870
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_22
+      rect:
+        serializedVersion: 2
+        x: 2743
+        y: 203
+        width: 22
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8618f205b3a2b9ea0800000000000000
+      internalID: -5865047655483211416
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_23
+      rect:
+        serializedVersion: 2
+        x: 2767
+        y: 203
+        width: 22
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c90e453592eacac80800000000000000
+      internalID: -8310075719890444132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_24
+      rect:
+        serializedVersion: 2
+        x: 1015
+        y: 163
+        width: 30
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7893a2c7435e920e0800000000000000
+      internalID: -2294050521584354937
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_25
+      rect:
+        serializedVersion: 2
+        x: 1047
+        y: 163
+        width: 26
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbc9c30373a2202d0800000000000000
+      internalID: -3314039959270417221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_26
+      rect:
+        serializedVersion: 2
+        x: 1123
+        y: 163
+        width: 30
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f9589523f33e8120800000000000000
+      internalID: 2417927169345346038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_27
+      rect:
+        serializedVersion: 2
+        x: 1155
+        y: 163
+        width: 26
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0113e3c7b2acc6ab0800000000000000
+      internalID: -5013409997053349616
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_28
+      rect:
+        serializedVersion: 2
+        x: 2003
+        y: 179
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 90e90e97ec2fcada0800000000000000
+      internalID: -5932099640531837431
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_29
+      rect:
+        serializedVersion: 2
+        x: 2023
+        y: 179
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ac1d970fede7972f0800000000000000
+      internalID: -974608348366646838
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_30
+      rect:
+        serializedVersion: 2
+        x: 2063
+        y: 179
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b859afdb35231d8d0800000000000000
+      internalID: -2823420156133599861
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_31
+      rect:
+        serializedVersion: 2
+        x: 2083
+        y: 179
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82aa2179acfbcaad0800000000000000
+      internalID: -2689564000608146904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_32
+      rect:
+        serializedVersion: 2
+        x: 2123
+        y: 179
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aae0409a8671908b0800000000000000
+      internalID: -5185587757660762454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_33
+      rect:
+        serializedVersion: 2
+        x: 2143
+        y: 179
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 633edbedb10594370800000000000000
+      internalID: 8307259068292916022
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_34
+      rect:
+        serializedVersion: 2
+        x: 2599
+        y: 183
+        width: 22
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97da1ac494acd50b0800000000000000
+      internalID: -5738207934033056391
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_35
+      rect:
+        serializedVersion: 2
+        x: 2623
+        y: 183
+        width: 22
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88379d417da703f60800000000000000
+      internalID: 8012038801278464904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_36
+      rect:
+        serializedVersion: 2
+        x: 2671
+        y: 183
+        width: 22
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1cf59fb1c52affd0800000000000000
+      internalID: -2307490345000764386
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_37
+      rect:
+        serializedVersion: 2
+        x: 2695
+        y: 183
+        width: 22
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82101deaca04299f0800000000000000
+      internalID: -463236701254254296
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_38
+      rect:
+        serializedVersion: 2
+        x: 2743
+        y: 183
+        width: 22
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d4d75972869aa4fc0800000000000000
+      internalID: -3509806694776079027
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_39
+      rect:
+        serializedVersion: 2
+        x: 2767
+        y: 183
+        width: 22
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc96bb5b2e34e4460800000000000000
+      internalID: 7227789092966853071
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_40
+      rect:
+        serializedVersion: 2
+        x: 3895
+        y: 163
+        width: 30
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa9dcf42131adb2c0800000000000000
+      internalID: -4414194827307198038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_41
+      rect:
+        serializedVersion: 2
+        x: 3927
+        y: 163
+        width: 26
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 737e9078d0b0ec9b0800000000000000
+      internalID: -5058093178762434761
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_42
+      rect:
+        serializedVersion: 2
+        x: 4003
+        y: 163
+        width: 30
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b37bec28caa411f00800000000000000
+      internalID: 1085731089962415931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_43
+      rect:
+        serializedVersion: 2
+        x: 4035
+        y: 163
+        width: 26
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59f2794bcf61e90d0800000000000000
+      internalID: -3414266192882880619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_44
+      rect:
+        serializedVersion: 2
+        x: 1015
+        y: 135
+        width: 30
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1ffccb4fa86cfaf0800000000000000
+      internalID: -361298767996190948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_45
+      rect:
+        serializedVersion: 2
+        x: 1047
+        y: 135
+        width: 26
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c1b8924ab8ad8ea0800000000000000
+      internalID: -5868849221459201600
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_46
+      rect:
+        serializedVersion: 2
+        x: 1123
+        y: 135
+        width: 30
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 247db1d9d16fce930800000000000000
+      internalID: 4173981561715939138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_47
+      rect:
+        serializedVersion: 2
+        x: 1155
+        y: 135
+        width: 26
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b203f06e70161df0800000000000000
+      internalID: -209962197647686989
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_48
+      rect:
+        serializedVersion: 2
+        x: 1631
+        y: 135
+        width: 26
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6cd59c50428d901c0800000000000000
+      internalID: -4536857500371558970
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_49
+      rect:
+        serializedVersion: 2
+        x: 1659
+        y: 135
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92c06ff8ed24e3bb0800000000000000
+      internalID: -4954449016395527127
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_50
+      rect:
+        serializedVersion: 2
+        x: 1775
+        y: 135
+        width: 26
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 55789b17db0fad990800000000000000
+      internalID: -7360305944536185003
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_51
+      rect:
+        serializedVersion: 2
+        x: 1803
+        y: 135
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0dbb009b6c63fd930800000000000000
+      internalID: 4170112007103626192
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_52
+      rect:
+        serializedVersion: 2
+        x: 2003
+        y: 143
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3befa0e1a0d179670800000000000000
+      internalID: 8545330747249721011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_53
+      rect:
+        serializedVersion: 2
+        x: 2023
+        y: 143
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4519e968ba285f4c0800000000000000
+      internalID: -4254350599772008108
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_54
+      rect:
+        serializedVersion: 2
+        x: 2063
+        y: 143
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b138f594cc4a3820800000000000000
+      internalID: 2898713717379707321
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_55
+      rect:
+        serializedVersion: 2
+        x: 2083
+        y: 143
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22e7c1e2732fc9b50800000000000000
+      internalID: 6601417472629046818
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_56
+      rect:
+        serializedVersion: 2
+        x: 2123
+        y: 143
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4897945f3e7fe23d0800000000000000
+      internalID: -3229371324333196924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_57
+      rect:
+        serializedVersion: 2
+        x: 2143
+        y: 143
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3127225890d1f04b0800000000000000
+      internalID: -5472123095506324973
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_58
+      rect:
+        serializedVersion: 2
+        x: 3895
+        y: 135
+        width: 30
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 253e5c9a0915b43f0800000000000000
+      internalID: -915548417474305198
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_59
+      rect:
+        serializedVersion: 2
+        x: 3927
+        y: 135
+        width: 26
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae17ac5b44ddc23d0800000000000000
+      internalID: -3229963545554030102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_60
+      rect:
+        serializedVersion: 2
+        x: 4003
+        y: 135
+        width: 30
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 621a3141dcc614780800000000000000
+      internalID: -8700553377042161370
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_61
+      rect:
+        serializedVersion: 2
+        x: 4035
+        y: 135
+        width: 26
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b09bc3c8c6a41e880800000000000000
+      internalID: -8583497584721741557
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_62
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 111
+        width: 25
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e38c7f5f43917d920800000000000000
+      internalID: 3014906190803486782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_63
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 111
+        width: 22
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c10c7d81bc325db90800000000000000
+      internalID: -7217823472589225956
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_64
+      rect:
+        serializedVersion: 2
+        x: 147
+        y: 115
+        width: 34
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d6a8d10aa6e659800800000000000000
+      internalID: 618521928065190509
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_65
+      rect:
+        serializedVersion: 2
+        x: 727
+        y: 115
+        width: 34
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b874452dbafc38450800000000000000
+      internalID: 6089939458010138507
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_66
+      rect:
+        serializedVersion: 2
+        x: 1419
+        y: 115
+        width: 34
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e03b77b20c8be21a0800000000000000
+      internalID: -6832320449171967218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_67
+      rect:
+        serializedVersion: 2
+        x: 1631
+        y: 115
+        width: 26
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f4e0402769bc7430800000000000000
+      internalID: 3782101639658267889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_68
+      rect:
+        serializedVersion: 2
+        x: 1659
+        y: 115
+        width: 22
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9686374bb83a9d720800000000000000
+      internalID: 2871506057848645737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_69
+      rect:
+        serializedVersion: 2
+        x: 1775
+        y: 115
+        width: 26
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b7015b9651a277fa0800000000000000
+      internalID: -5803123323387441029
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_70
+      rect:
+        serializedVersion: 2
+        x: 1803
+        y: 115
+        width: 22
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 442e4877fa640c370800000000000000
+      internalID: 8340744229328577092
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_71
+      rect:
+        serializedVersion: 2
+        x: 1883
+        y: 115
+        width: 34
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b277e7cdad9e3e870800000000000000
+      internalID: 8711063230476089131
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_72
+      rect:
+        serializedVersion: 2
+        x: 2003
+        y: 123
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 41006457f8e2642e0800000000000000
+      internalID: -2141973379085369324
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_73
+      rect:
+        serializedVersion: 2
+        x: 2023
+        y: 123
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f5536b445b66cd760800000000000000
+      internalID: 7483969609510827359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_74
+      rect:
+        serializedVersion: 2
+        x: 2063
+        y: 123
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97f05489ac85fcb50800000000000000
+      internalID: 6615604004791848825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_75
+      rect:
+        serializedVersion: 2
+        x: 2083
+        y: 123
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3dab27823ac047680800000000000000
+      internalID: -8758361480430961965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_76
+      rect:
+        serializedVersion: 2
+        x: 2123
+        y: 123
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5f85d15104fec440800000000000000
+      internalID: 4958168526286589786
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_77
+      rect:
+        serializedVersion: 2
+        x: 2143
+        y: 123
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b1e70f3eef5fbed0800000000000000
+      internalID: -2396090999873478218
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_78
+      rect:
+        serializedVersion: 2
+        x: 2247
+        y: 115
+        width: 34
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a4ae5d920ed23ed20800000000000000
+      internalID: 3306536992217885258
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_79
+      rect:
+        serializedVersion: 2
+        x: 2551
+        y: 115
+        width: 34
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 32c66e1ffa92dd4b0800000000000000
+      internalID: -5414125341375042525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_80
+      rect:
+        serializedVersion: 2
+        x: 2879
+        y: 111
+        width: 26
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00114b7ee410d1fb0800000000000000
+      internalID: -4675579399734292224
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_81
+      rect:
+        serializedVersion: 2
+        x: 2907
+        y: 111
+        width: 22
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f588a66b80c09c70800000000000000
+      internalID: 8975885762304706032
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_82
+      rect:
+        serializedVersion: 2
+        x: 3027
+        y: 115
+        width: 34
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e78f612df342eda40800000000000000
+      internalID: 5394789260162693246
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_83
+      rect:
+        serializedVersion: 2
+        x: 3607
+        y: 115
+        width: 34
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c7c52de221f28800800000000000000
+      internalID: 613317631585667009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_84
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 87
+        width: 25
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4a6ff226603f7e5b0800000000000000
+      internalID: -5339031624481769820
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_85
+      rect:
+        serializedVersion: 2
+        x: 27
+        y: 87
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b82104ee6440f2850800000000000000
+      internalID: 6354302301934457483
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_86
+      rect:
+        serializedVersion: 2
+        x: 791
+        y: 99
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 077e79ac3efbbd300800000000000000
+      internalID: 278026787090851696
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_87
+      rect:
+        serializedVersion: 2
+        x: 815
+        y: 99
+        width: 18
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 76e234ca22a928f20800000000000000
+      internalID: 3423468140464647783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_88
+      rect:
+        serializedVersion: 2
+        x: 871
+        y: 99
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a178099c4c13809e0800000000000000
+      internalID: -1655018141793614054
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_89
+      rect:
+        serializedVersion: 2
+        x: 895
+        y: 99
+        width: 18
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b3e81b55b3479b40800000000000000
+      internalID: 5446896720524403635
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_90
+      rect:
+        serializedVersion: 2
+        x: 2599
+        y: 83
+        width: 22
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 27325ce45270d9da0800000000000000
+      internalID: -5936580876987718798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_91
+      rect:
+        serializedVersion: 2
+        x: 2623
+        y: 83
+        width: 22
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 862c42ecb253b10d0800000000000000
+      internalID: -3451106227190971800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_92
+      rect:
+        serializedVersion: 2
+        x: 2671
+        y: 83
+        width: 22
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 828279c2e99f7d410800000000000000
+      internalID: 1501943458499602472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_93
+      rect:
+        serializedVersion: 2
+        x: 2695
+        y: 83
+        width: 22
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdae74f6b27fe0ff0800000000000000
+      internalID: -67845178441340193
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_94
+      rect:
+        serializedVersion: 2
+        x: 2743
+        y: 83
+        width: 22
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 183a502a9764a5150800000000000000
+      internalID: 5862075353199387521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_95
+      rect:
+        serializedVersion: 2
+        x: 2767
+        y: 83
+        width: 22
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1cd4bf4216ce8f8b0800000000000000
+      internalID: -5118081074530136639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_96
+      rect:
+        serializedVersion: 2
+        x: 2879
+        y: 87
+        width: 26
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f85e1ffdff944a80800000000000000
+      internalID: -8483479884803450640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_97
+      rect:
+        serializedVersion: 2
+        x: 2907
+        y: 87
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdbaed41b5942b6d0800000000000000
+      internalID: -2976235748197487653
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_98
+      rect:
+        serializedVersion: 2
+        x: 3671
+        y: 99
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3b389768ad90b540800000000000000
+      internalID: 5021686931136199482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_99
+      rect:
+        serializedVersion: 2
+        x: 3695
+        y: 99
+        width: 18
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0c250c65da1f633f0800000000000000
+      internalID: -921283346963606848
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_100
+      rect:
+        serializedVersion: 2
+        x: 3751
+        y: 99
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8e1e38ae29256c020800000000000000
+      internalID: 2361665845555618280
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_101
+      rect:
+        serializedVersion: 2
+        x: 3775
+        y: 99
+        width: 18
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f00725a0d0f0c35e0800000000000000
+      internalID: -1928649991739248625
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_102
+      rect:
+        serializedVersion: 2
+        x: 791
+        y: 79
+        width: 22
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 56d5a9139c8eb86b0800000000000000
+      internalID: -5292880986225615515
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_103
+      rect:
+        serializedVersion: 2
+        x: 815
+        y: 79
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 114331a97f805a140800000000000000
+      internalID: 4730196843157468177
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_104
+      rect:
+        serializedVersion: 2
+        x: 871
+        y: 79
+        width: 22
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 091b3505839f8a640800000000000000
+      internalID: 5091593399003492752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_105
+      rect:
+        serializedVersion: 2
+        x: 895
+        y: 79
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb6702b95eed0b920800000000000000
+      internalID: 3004146029187593915
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_106
+      rect:
+        serializedVersion: 2
+        x: 2599
+        y: 63
+        width: 22
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f75487e3df6e13c60800000000000000
+      internalID: 7796266405304223103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_107
+      rect:
+        serializedVersion: 2
+        x: 2623
+        y: 63
+        width: 22
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 534421a8608979d30800000000000000
+      internalID: 4438183111650591797
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_108
+      rect:
+        serializedVersion: 2
+        x: 2671
+        y: 63
+        width: 22
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d1341a20d4751bfa0800000000000000
+      internalID: -5786748057926155491
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_109
+      rect:
+        serializedVersion: 2
+        x: 2695
+        y: 63
+        width: 22
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 04ca5962a62f94560800000000000000
+      internalID: 7298631208858397760
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_110
+      rect:
+        serializedVersion: 2
+        x: 2743
+        y: 63
+        width: 22
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7a94823b484fdb60800000000000000
+      internalID: 7773010969672063614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_111
+      rect:
+        serializedVersion: 2
+        x: 2767
+        y: 63
+        width: 22
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa6d93def599e7af0800000000000000
+      internalID: -396711079881091409
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_112
+      rect:
+        serializedVersion: 2
+        x: 3671
+        y: 79
+        width: 22
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddbc3a49699252d50800000000000000
+      internalID: 6711816546381188061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_113
+      rect:
+        serializedVersion: 2
+        x: 3695
+        y: 79
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b8c3b8dbc6377c500800000000000000
+      internalID: 416428401428741259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_114
+      rect:
+        serializedVersion: 2
+        x: 3751
+        y: 79
+        width: 22
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9076b97716b0c9650800000000000000
+      internalID: 6240875696875071241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_115
+      rect:
+        serializedVersion: 2
+        x: 3775
+        y: 79
+        width: 18
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3dc9cebd684f1ba0800000000000000
+      internalID: -6116090132756312772
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_116
+      rect:
+        serializedVersion: 2
+        x: 799
+        y: 19
+        width: 22
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 115ff7c6d8ae0a0b0800000000000000
+      internalID: -5719313633628916463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_117
+      rect:
+        serializedVersion: 2
+        x: 823
+        y: 19
+        width: 18
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4fef05edbf1c9e710800000000000000
+      internalID: 1723121619956727540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_118
+      rect:
+        serializedVersion: 2
+        x: 863
+        y: 19
+        width: 26
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00d7317e643adb880800000000000000
+      internalID: -8593532989033186048
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_119
+      rect:
+        serializedVersion: 2
+        x: 891
+        y: 19
+        width: 22
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 046e76ef683999340800000000000000
+      internalID: 4871086679981024832
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_120
+      rect:
+        serializedVersion: 2
+        x: 1015
+        y: 31
+        width: 26
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85a29d16170552be0800000000000000
+      internalID: -1502706452755043752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_121
+      rect:
+        serializedVersion: 2
+        x: 1043
+        y: 31
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 800c800882d79ab80800000000000000
+      internalID: -8383031618473246712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_122
+      rect:
+        serializedVersion: 2
+        x: 1139
+        y: 3
+        width: 18
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7dca51f5f7116d550800000000000000
+      internalID: 6185150376993729751
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_123
+      rect:
+        serializedVersion: 2
+        x: 1159
+        y: 3
+        width: 22
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fd593d8b91f30bbb0800000000000000
+      internalID: -4922365013008345633
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_124
+      rect:
+        serializedVersion: 2
+        x: 1211
+        y: 23
+        width: 14
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f777fa4c0a27c1ba0800000000000000
+      internalID: -6116888159055808641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_125
+      rect:
+        serializedVersion: 2
+        x: 1275
+        y: 31
+        width: 26
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22c6e3c247644c220800000000000000
+      internalID: 2505204757497277474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_126
+      rect:
+        serializedVersion: 2
+        x: 1303
+        y: 31
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f17afdf27043a79c0800000000000000
+      internalID: -3928770519454734561
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_127
+      rect:
+        serializedVersion: 2
+        x: 1623
+        y: 23
+        width: 46
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b5a818294f4fb200800000000000000
+      internalID: 197964084251502004
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_128
+      rect:
+        serializedVersion: 2
+        x: 1671
+        y: 23
+        width: 42
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 882255b2b1f394130800000000000000
+      internalID: 3551439167082013320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_129
+      rect:
+        serializedVersion: 2
+        x: 1759
+        y: 0
+        width: 42
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb7196e8bb3697830800000000000000
+      internalID: 4069393395505239995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_130
+      rect:
+        serializedVersion: 2
+        x: 1939
+        y: 23
+        width: 26
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8383481435d09b7b0800000000000000
+      internalID: -5208116842844637128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_131
+      rect:
+        serializedVersion: 2
+        x: 1967
+        y: 23
+        width: 26
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f86014e1d6a9aed0800000000000000
+      internalID: -2402205505820792586
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_132
+      rect:
+        serializedVersion: 2
+        x: 2027
+        y: 0
+        width: 26
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 478db317de99da6e0800000000000000
+      internalID: -1824633028929136524
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_133
+      rect:
+        serializedVersion: 2
+        x: 2055
+        y: 0
+        width: 22
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91ebb6306d5cdd400800000000000000
+      internalID: 350653868975832601
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_134
+      rect:
+        serializedVersion: 2
+        x: 2111
+        y: 23
+        width: 26
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5344c8c856c10cde0800000000000000
+      internalID: -1315019868716907467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_135
+      rect:
+        serializedVersion: 2
+        x: 2139
+        y: 23
+        width: 26
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d06689897a38a3500800000000000000
+      internalID: 376758274681759245
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_136
+      rect:
+        serializedVersion: 2
+        x: 2287
+        y: 23
+        width: 66
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c949523c3f571a490800000000000000
+      internalID: -7736772995034278756
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_137
+      rect:
+        serializedVersion: 2
+        x: 2355
+        y: 23
+        width: 62
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 042f7f02af266e660800000000000000
+      internalID: 7414722662946566720
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_138
+      rect:
+        serializedVersion: 2
+        x: 2671
+        y: 15
+        width: 42
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: eafa1291cca4db810800000000000000
+      internalID: 1782663267964006318
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_139
+      rect:
+        serializedVersion: 2
+        x: 3679
+        y: 19
+        width: 22
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2350ba044209ff0b0800000000000000
+      internalID: -5692672918594845390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_140
+      rect:
+        serializedVersion: 2
+        x: 3703
+        y: 19
+        width: 18
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bd349fe2b7ec8f10800000000000000
+      internalID: 2273446667624922552
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_141
+      rect:
+        serializedVersion: 2
+        x: 3743
+        y: 19
+        width: 26
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a26efb336d6375c30800000000000000
+      internalID: 4348004258868618794
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_142
+      rect:
+        serializedVersion: 2
+        x: 3771
+        y: 19
+        width: 22
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 049e50c3170759010800000000000000
+      internalID: 1194984907777370432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_143
+      rect:
+        serializedVersion: 2
+        x: 3895
+        y: 31
+        width: 26
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 912de1732785f6a40800000000000000
+      internalID: 5363602928795832857
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_144
+      rect:
+        serializedVersion: 2
+        x: 3923
+        y: 31
+        width: 22
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3f93fa05681858f0800000000000000
+      internalID: -551664132098384065
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_145
+      rect:
+        serializedVersion: 2
+        x: 4019
+        y: 3
+        width: 18
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c635b342a481bcad0800000000000000
+      internalID: -2681022446454484116
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_146
+      rect:
+        serializedVersion: 2
+        x: 4039
+        y: 3
+        width: 22
+        height: 46
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b06b9401fda7ce190800000000000000
+      internalID: -7931829745236724213
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_147
+      rect:
+        serializedVersion: 2
+        x: 4091
+        y: 23
+        width: 14
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a0b4418d126d2200800000000000000
+      internalID: 156889440890171553
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_148
+      rect:
+        serializedVersion: 2
+        x: 4155
+        y: 31
+        width: 26
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9210e892592db86e0800000000000000
+      internalID: -1834140885134212823
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_149
+      rect:
+        serializedVersion: 2
+        x: 4183
+        y: 31
+        width: 21
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 169a4ee9b3b99fc00800000000000000
+      internalID: 934949078027250017
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_150
+      rect:
+        serializedVersion: 2
+        x: 799
+        y: 7
+        width: 22
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be631ede2df524dc0800000000000000
+      internalID: -3656254587932690709
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_151
+      rect:
+        serializedVersion: 2
+        x: 823
+        y: 7
+        width: 18
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80fa87ea5cf708a00800000000000000
+      internalID: 756745224410672904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_152
+      rect:
+        serializedVersion: 2
+        x: 863
+        y: 7
+        width: 26
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: db3759ab3512a6e90800000000000000
+      internalID: -7031771224689249347
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_153
+      rect:
+        serializedVersion: 2
+        x: 891
+        y: 7
+        width: 22
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 85fa99407f07592c0800000000000000
+      internalID: -4425506852585230504
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_154
+      rect:
+        serializedVersion: 2
+        x: 1015
+        y: 11
+        width: 26
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6ba8a5a8751f31270800000000000000
+      internalID: 8220179103166925494
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_155
+      rect:
+        serializedVersion: 2
+        x: 1043
+        y: 11
+        width: 22
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7ba38dd8888f18ed0800000000000000
+      internalID: -2413374659914876233
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_156
+      rect:
+        serializedVersion: 2
+        x: 1275
+        y: 11
+        width: 26
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d9d765d3df0186920800000000000000
+      internalID: 2983653432974802333
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_157
+      rect:
+        serializedVersion: 2
+        x: 1303
+        y: 11
+        width: 22
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39746bb8fd77a95f0800000000000000
+      internalID: -749154585998375021
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_158
+      rect:
+        serializedVersion: 2
+        x: 1623
+        y: 7
+        width: 46
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 123f8461a35c67b50800000000000000
+      internalID: 6590671957975954209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_159
+      rect:
+        serializedVersion: 2
+        x: 1671
+        y: 7
+        width: 42
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0efea143ecce57f70800000000000000
+      internalID: 9184507385473593312
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_160
+      rect:
+        serializedVersion: 2
+        x: 1939
+        y: 7
+        width: 26
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 662223c222ca03670800000000000000
+      internalID: 8516496158127956582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_161
+      rect:
+        serializedVersion: 2
+        x: 1967
+        y: 7
+        width: 26
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dcfa1bad31c082e90800000000000000
+      internalID: -7050371937235521587
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_162
+      rect:
+        serializedVersion: 2
+        x: 2111
+        y: 7
+        width: 26
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c79b84f4fd102990800000000000000
+      internalID: -7412892048739821626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_163
+      rect:
+        serializedVersion: 2
+        x: 2139
+        y: 7
+        width: 26
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9a658b3e3c375f9b0800000000000000
+      internalID: -5047000522222446935
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_164
+      rect:
+        serializedVersion: 2
+        x: 2287
+        y: 7
+        width: 66
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f8dcef235fb413b0800000000000000
+      internalID: -5542594877378995983
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_165
+      rect:
+        serializedVersion: 2
+        x: 2355
+        y: 7
+        width: 62
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 493ab2f1770092c10800000000000000
+      internalID: 2029153618731180948
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_166
+      rect:
+        serializedVersion: 2
+        x: 3679
+        y: 7
+        width: 22
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 863eb3dd0ce66f150800000000000000
+      internalID: 5906029735967449960
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_167
+      rect:
+        serializedVersion: 2
+        x: 3703
+        y: 7
+        width: 18
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d47949dc735427a0800000000000000
+      internalID: -6402900974527482666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_168
+      rect:
+        serializedVersion: 2
+        x: 3743
+        y: 7
+        width: 26
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a0967eeea454ee150800000000000000
+      internalID: 5903732349667338506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_169
+      rect:
+        serializedVersion: 2
+        x: 3771
+        y: 7
+        width: 22
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e4e48c65a7074590800000000000000
+      internalID: -7690169431640185629
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_170
+      rect:
+        serializedVersion: 2
+        x: 3895
+        y: 11
+        width: 26
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23651f521a83c00d0800000000000000
+      internalID: -3455324549322549710
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_171
+      rect:
+        serializedVersion: 2
+        x: 3923
+        y: 11
+        width: 22
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea4a8d68ed3854090800000000000000
+      internalID: -8050883767086570322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_172
+      rect:
+        serializedVersion: 2
+        x: 4155
+        y: 11
+        width: 26
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef616f5be57151c70800000000000000
+      internalID: 8941078330761156350
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: MenuCityMask_173
+      rect:
+        serializedVersion: 2
+        x: 4183
+        y: 11
+        width: 21
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d046520fd4cfd8a0800000000000000
+      internalID: -6278082893435223850
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      MenuCityMask_0: -5597718256716178162
+      MenuCityMask_1: 4890618433571261072
+      MenuCityMask_10: 2524247910724222726
+      MenuCityMask_100: 2361665845555618280
+      MenuCityMask_101: -1928649991739248625
+      MenuCityMask_102: -5292880986225615515
+      MenuCityMask_103: 4730196843157468177
+      MenuCityMask_104: 5091593399003492752
+      MenuCityMask_105: 3004146029187593915
+      MenuCityMask_106: 7796266405304223103
+      MenuCityMask_107: 4438183111650591797
+      MenuCityMask_108: -5786748057926155491
+      MenuCityMask_109: 7298631208858397760
+      MenuCityMask_11: -7486419535244398919
+      MenuCityMask_110: 7773010969672063614
+      MenuCityMask_111: -396711079881091409
+      MenuCityMask_112: 6711816546381188061
+      MenuCityMask_113: 416428401428741259
+      MenuCityMask_114: 6240875696875071241
+      MenuCityMask_115: -6116090132756312772
+      MenuCityMask_116: -5719313633628916463
+      MenuCityMask_117: 1723121619956727540
+      MenuCityMask_118: -8593532989033186048
+      MenuCityMask_119: 4871086679981024832
+      MenuCityMask_12: 3399903433809570391
+      MenuCityMask_120: -1502706452755043752
+      MenuCityMask_121: -8383031618473246712
+      MenuCityMask_122: 6185150376993729751
+      MenuCityMask_123: -4922365013008345633
+      MenuCityMask_124: -6116888159055808641
+      MenuCityMask_125: 2505204757497277474
+      MenuCityMask_126: -3928770519454734561
+      MenuCityMask_127: 197964084251502004
+      MenuCityMask_128: 3551439167082013320
+      MenuCityMask_129: 4069393395505239995
+      MenuCityMask_13: -565963152136000982
+      MenuCityMask_130: -5208116842844637128
+      MenuCityMask_131: -2402205505820792586
+      MenuCityMask_132: -1824633028929136524
+      MenuCityMask_133: 350653868975832601
+      MenuCityMask_134: -1315019868716907467
+      MenuCityMask_135: 376758274681759245
+      MenuCityMask_136: -7736772995034278756
+      MenuCityMask_137: 7414722662946566720
+      MenuCityMask_138: 1782663267964006318
+      MenuCityMask_139: -5692672918594845390
+      MenuCityMask_14: 3541363806922317392
+      MenuCityMask_140: 2273446667624922552
+      MenuCityMask_141: 4348004258868618794
+      MenuCityMask_142: 1194984907777370432
+      MenuCityMask_143: 5363602928795832857
+      MenuCityMask_144: -551664132098384065
+      MenuCityMask_145: -2681022446454484116
+      MenuCityMask_146: -7931829745236724213
+      MenuCityMask_147: 156889440890171553
+      MenuCityMask_148: -1834140885134212823
+      MenuCityMask_149: 934949078027250017
+      MenuCityMask_15: -1119609734077392692
+      MenuCityMask_150: -3656254587932690709
+      MenuCityMask_151: 756745224410672904
+      MenuCityMask_152: -7031771224689249347
+      MenuCityMask_153: -4425506852585230504
+      MenuCityMask_154: 8220179103166925494
+      MenuCityMask_155: -2413374659914876233
+      MenuCityMask_156: 2983653432974802333
+      MenuCityMask_157: -749154585998375021
+      MenuCityMask_158: 6590671957975954209
+      MenuCityMask_159: 9184507385473593312
+      MenuCityMask_16: 7584053268928137234
+      MenuCityMask_160: 8516496158127956582
+      MenuCityMask_161: -7050371937235521587
+      MenuCityMask_162: -7412892048739821626
+      MenuCityMask_163: -5047000522222446935
+      MenuCityMask_164: -5542594877378995983
+      MenuCityMask_165: 2029153618731180948
+      MenuCityMask_166: 5906029735967449960
+      MenuCityMask_167: -6402900974527482666
+      MenuCityMask_168: 5903732349667338506
+      MenuCityMask_169: -7690169431640185629
+      MenuCityMask_17: 6138663850382709166
+      MenuCityMask_170: -3455324549322549710
+      MenuCityMask_171: -8050883767086570322
+      MenuCityMask_172: 8941078330761156350
+      MenuCityMask_173: -6278082893435223850
+      MenuCityMask_18: 1185776878166023339
+      MenuCityMask_19: -2742333717813179086
+      MenuCityMask_2: 5958157209983572084
+      MenuCityMask_20: 2878074097265358956
+      MenuCityMask_21: -5108710844506297870
+      MenuCityMask_22: -5865047655483211416
+      MenuCityMask_23: -8310075719890444132
+      MenuCityMask_24: -2294050521584354937
+      MenuCityMask_25: -3314039959270417221
+      MenuCityMask_26: 2417927169345346038
+      MenuCityMask_27: -5013409997053349616
+      MenuCityMask_28: -5932099640531837431
+      MenuCityMask_29: -974608348366646838
+      MenuCityMask_3: 3809043904472597100
+      MenuCityMask_30: -2823420156133599861
+      MenuCityMask_31: -2689564000608146904
+      MenuCityMask_32: -5185587757660762454
+      MenuCityMask_33: 8307259068292916022
+      MenuCityMask_34: -5738207934033056391
+      MenuCityMask_35: 8012038801278464904
+      MenuCityMask_36: -2307490345000764386
+      MenuCityMask_37: -463236701254254296
+      MenuCityMask_38: -3509806694776079027
+      MenuCityMask_39: 7227789092966853071
+      MenuCityMask_4: -8548919519124304345
+      MenuCityMask_40: -4414194827307198038
+      MenuCityMask_41: -5058093178762434761
+      MenuCityMask_42: 1085731089962415931
+      MenuCityMask_43: -3414266192882880619
+      MenuCityMask_44: -361298767996190948
+      MenuCityMask_45: -5868849221459201600
+      MenuCityMask_46: 4173981561715939138
+      MenuCityMask_47: -209962197647686989
+      MenuCityMask_48: -4536857500371558970
+      MenuCityMask_49: -4954449016395527127
+      MenuCityMask_5: -935264864481723690
+      MenuCityMask_50: -7360305944536185003
+      MenuCityMask_51: 4170112007103626192
+      MenuCityMask_52: 8545330747249721011
+      MenuCityMask_53: -4254350599772008108
+      MenuCityMask_54: 2898713717379707321
+      MenuCityMask_55: 6601417472629046818
+      MenuCityMask_56: -3229371324333196924
+      MenuCityMask_57: -5472123095506324973
+      MenuCityMask_58: -915548417474305198
+      MenuCityMask_59: -3229963545554030102
+      MenuCityMask_6: 8376724105743085152
+      MenuCityMask_60: -8700553377042161370
+      MenuCityMask_61: -8583497584721741557
+      MenuCityMask_62: 3014906190803486782
+      MenuCityMask_63: -7217823472589225956
+      MenuCityMask_64: 618521928065190509
+      MenuCityMask_65: 6089939458010138507
+      MenuCityMask_66: -6832320449171967218
+      MenuCityMask_67: 3782101639658267889
+      MenuCityMask_68: 2871506057848645737
+      MenuCityMask_69: -5803123323387441029
+      MenuCityMask_7: -7128888572288921993
+      MenuCityMask_70: 8340744229328577092
+      MenuCityMask_71: 8711063230476089131
+      MenuCityMask_72: -2141973379085369324
+      MenuCityMask_73: 7483969609510827359
+      MenuCityMask_74: 6615604004791848825
+      MenuCityMask_75: -8758361480430961965
+      MenuCityMask_76: 4958168526286589786
+      MenuCityMask_77: -2396090999873478218
+      MenuCityMask_78: 3306536992217885258
+      MenuCityMask_79: -5414125341375042525
+      MenuCityMask_8: 4646288953296200372
+      MenuCityMask_80: -4675579399734292224
+      MenuCityMask_81: 8975885762304706032
+      MenuCityMask_82: 5394789260162693246
+      MenuCityMask_83: 613317631585667009
+      MenuCityMask_84: -5339031624481769820
+      MenuCityMask_85: 6354302301934457483
+      MenuCityMask_86: 278026787090851696
+      MenuCityMask_87: 3423468140464647783
+      MenuCityMask_88: -1655018141793614054
+      MenuCityMask_89: 5446896720524403635
+      MenuCityMask_9: 2194257577657160723
+      MenuCityMask_90: -5936580876987718798
+      MenuCityMask_91: -3451106227190971800
+      MenuCityMask_92: 1501943458499602472
+      MenuCityMask_93: -67845178441340193
+      MenuCityMask_94: 5862075353199387521
+      MenuCityMask_95: -5118081074530136639
+      MenuCityMask_96: -8483479884803450640
+      MenuCityMask_97: -2976235748197487653
+      MenuCityMask_98: 5021686931136199482
+      MenuCityMask_99: -921283346963606848
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
