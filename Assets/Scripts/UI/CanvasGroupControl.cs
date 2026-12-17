@@ -1,4 +1,4 @@
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using System.Threading.Tasks;
 using Unity.VisualScripting;
 using UnityEngine;
@@ -41,30 +41,31 @@ public class CanvasGroupControl : MonoBehaviour
         }
     }
 
-    bool isToggling = false;
-    public void Toggle()
+    int version = 0;
+    bool isClosing = false;
+    public void Open()
     {
-        if (isToggling) return;
-        isToggling=true;
-        if (gameObject.activeSelf)
-        {
-            Close();
-        } else
-        {
-            gameObject.SetActive(true);
-        }
-        isToggling = false;
+        version++;               // huỷ lệnh Close đang chờ
+        isClosing = false;
+        gameObject.SetActive(true);
+        animator.SetBool("Show", true);
     }
 
-    bool isClosing = false;
+    public void Toggle()
+    {
+        if (gameObject.activeSelf && !isClosing) Close();
+        else Open();
+    }
+
     public async void Close()
     {
-        if (isClosing) return;
-        if (this.gameObject.activeSelf == false) return;
+        if (isClosing || !gameObject.activeSelf) return;
         isClosing = true;
+        int v = ++version;
         animator.SetBool("Show", false);
         await Task.Delay((int)(closeTime * 1000));
-        this.gameObject.SetActive(false);
+        if (this == null || v != version) return;
+        gameObject.SetActive(false);
         isClosing = false;
     }
 
@@ -112,6 +113,4 @@ public class CanvasGroupControl : MonoBehaviour
             canvasGroup.blocksRaycasts = false;
         }
     }
-
-
 }

@@ -13,6 +13,22 @@ public class PlayerUI : NetworkBehaviour
     public static bool inInventory = false;
     public static bool inShop = false;
 
+    /// <summary>Frame mà phím Esc đã được dùng để đóng kho đồ / shop. PauseMenu đọc để không mở menu tạm dừng
+    /// trong cùng frame (thứ tự Update giữa PlayerUI và PauseMenu không cố định nên cờ inInventory / inShop một mình không đủ).</summary>
+    public static int EscHandledFrame = -1;
+
+    // Các cờ static này sống qua việc đổi scene: thoát trận khi đang mở kho / gõ chat thì ván sau bị kẹt, Esc và M không ăn
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics() { ResetInputFlags(); }
+
+    private static void ResetInputFlags()
+    {
+        isChatting = false;
+        inInventory = false;
+        inShop = false;
+        EscHandledFrame = -1;
+    }
+
     [SerializeField] public static Transform UI = null;
     [SerializeField] public GameObject Current_Player = null;
 
@@ -415,6 +431,7 @@ public class PlayerUI : NetworkBehaviour
     private void OnDestroy()
     {
         InteractionHUD.Close();
+        ResetInputFlags();
     }
 
     /// <summary>
@@ -596,6 +613,7 @@ public class PlayerUI : NetworkBehaviour
 
             if (Input.GetKeyDown(KeyCode.Escape))
             {
+                if (inInventory || inShop) EscHandledFrame = Time.frameCount;
                 HideInventory();
                 CloseShop();
             }

@@ -54,6 +54,12 @@ MonoBehaviour:
   isConsumable: 0
   effectDescription: 
   consumeEffect: []
+  useSound: {fileID: 0}
+  useSoundDelay: 0
+  delayEffectWithSound: 0
+  useSoundVolume: 1
+  useSoundPitchJitter: 0.05
+  useSoundMaxDistance: 15
   isWeapon: 1
   canAttack: 1
   handOffset_X: 0
@@ -61,7 +67,7 @@ MonoBehaviour:
   swing: 0
   recoil: -0.4
   swingOffset: 0
-  damage: 15
+  damage: 5
   cooldown: 0.1
   knockBack: 1
   knockBack_Duration: 0

@@ -860,7 +860,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f002485fbcf356249a408442377a8d72, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  audioMixer: {fileID: 24100000, guid: aaef74e61964f39408260125d3330fde, type: 2}
+  audioMixer: {fileID: 24100000, guid: 2cfd9a3af85741d4ca2c3228ddac0cf5, type: 2}
   VFXaudioMixer: {fileID: 24100000, guid: 5b6cd46d80e431d4fbfe04e7d8b1a39a, type: 2}
   volumeSlider: {fileID: 3171980007648759757}
   VFXvolumeSlider: {fileID: 1469791688345417631}
@@ -1901,6 +1901,7 @@ GameObject:
   - component: {fileID: 3272172067683107969}
   - component: {fileID: 5571578957221254024}
   - component: {fileID: 2486915057830610380}
+  - component: {fileID: 8235470388813781786}
   m_Layer: 0
   m_Name: OptionsPanel
   m_TagString: Untagged
@@ -1966,6 +1967,28 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
+--- !u!95 &8235470388813781786
+Animator:
+  serializedVersion: 7
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6595381902822286757}
+  m_Enabled: 1
+  m_Avatar: {fileID: 0}
+  m_Controller: {fileID: 9100000, guid: 6f6c483d3ad06cd48b075c018b032d90, type: 2}
+  m_CullingMode: 0
+  m_UpdateMode: 0
+  m_ApplyRootMotion: 0
+  m_LinearVelocityBlending: 0
+  m_StabilizeFeet: 0
+  m_AnimatePhysics: 0
+  m_WarningMessage: 
+  m_HasTransformHierarchy: 1
+  m_AllowConstantClipSamplingOptimization: 1
+  m_KeepAnimatorStateOnDisable: 0
+  m_WriteDefaultValuesOnDisable: 0
 --- !u!1 &6630988254947692789
 GameObject:
   m_ObjectHideFlags: 0

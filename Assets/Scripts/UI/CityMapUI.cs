@@ -243,7 +243,8 @@ public class CityMapUI : MonoBehaviour
 
         bool menuBlocked = PlayerUI.inInventory || PlayerUI.inShop || InteractionHUD.InterrogationOpen;
         if (IsOpen && menuBlocked) { Close(); return; }
-        if (PlayerUI.isChatting) return;
+        // isChatting có thể bị kẹt true (ô chat mất focus mà không báo) → chỉ chặn khi thật sự đang gõ trong một ô nhập
+        if (PlayerUI.isChatting && IsTypingInField()) return;
 
         if (Input.GetKeyDown(toggleKey))
         {
@@ -261,12 +262,25 @@ public class CityMapUI : MonoBehaviour
         RefreshFooter();
     }
 
+    private static bool IsTypingInField()
+    {
+        UnityEngine.EventSystems.EventSystem es = UnityEngine.EventSystems.EventSystem.current;
+        GameObject sel = es != null ? es.currentSelectedGameObject : null;
+        if (sel == null) return false;
+        TMPro.TMP_InputField tmp = sel.GetComponent<TMPro.TMP_InputField>();
+        if (tmp != null) return tmp.isFocused;
+        UnityEngine.UI.InputField legacy = sel.GetComponent<UnityEngine.UI.InputField>();
+        return legacy != null && legacy.isFocused;
+    }
+
     private void Open()
     {
         EnsureUI();
         if (!_uiReady) return;
 
-        root.SetActive(true);
+        var anim = root.GetComponent<CanvasGroupControl>();
+        if (anim != null) anim.Open();
+        else root.SetActive(true);
         Canvas.ForceUpdateCanvases();   // để viewport.rect có kích thước thật trước khi tính khung bản đồ
         if (!BuildMap()) { root.SetActive(false); return; }
 
@@ -288,7 +302,12 @@ public class CityMapUI : MonoBehaviour
         IsOpen = false;
         _closedFrame = Time.frameCount;
         if (_cam != null) _cam.enabled = false;
-        if (root != null) root.SetActive(false);
+        if (root != null)
+        {
+            var anim = root.GetComponent<CanvasGroupControl>();
+            if (anim != null) anim.Close();
+            else root.SetActive(false);
+        }
         RestoreHiddenGroups();
     }
 

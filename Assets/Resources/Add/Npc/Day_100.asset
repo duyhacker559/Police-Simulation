@@ -79,7 +79,7 @@ MonoBehaviour:
   - item:
       Items:
       - itemID: 0
-        amount: 0
+        amount: 25
         holder: {fileID: 0}
         storage: {fileID: 0}
         itemRef: {fileID: 11400000, guid: 3862a6be148332948ac0df68458a50b2, type: 2}

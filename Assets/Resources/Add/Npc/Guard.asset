@@ -29,7 +29,7 @@ MonoBehaviour:
   armorPerLoop: 0
   defensePerLoop: 0
   maxScaleLoop: 0
-  weapon: {fileID: 11400000, guid: 9c6679bb3d8c5af428be8b6e96bf590e, type: 2}
+  weapon: {fileID: 11400000, guid: 5b116e820fc78ff4dbbcc8605efe029f, type: 2}
   attackRange: 2
   bravery: 0
   braveryBonusRange: 0
@@ -79,11 +79,11 @@ MonoBehaviour:
   - item:
       Items:
       - itemID: 0
-        amount: 0
+        amount: 1
         holder: {fileID: 0}
         storage: {fileID: 0}
         itemRef: {fileID: 11400000, guid: 3862a6be148332948ac0df68458a50b2, type: 2}
-        ammo: 0
+        ammo: 10
         reloading: 0
         attachments: []
         clueId: 

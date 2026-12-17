@@ -62,21 +62,38 @@ public class MajorCaseHUD : MonoBehaviour
 
     [Header("Khung gọn (tự dựng khi không gán tham chiếu)")]
     [SerializeField] Vector2 anchoredPosition = new Vector2(16f, -140f);
-    [SerializeField] float width = 300f;
-    [SerializeField] float fontSize = 17f;
-    [SerializeField] Color background = new Color(0f, 0f, 0f, 0.55f);
+    [Tooltip("Kích thước khung gọn mặc định (đơn vị canvas 1920x1080)")]
+    [SerializeField] Vector2 compactSize = new Vector2(600f, 400f);
+    [SerializeField] float compactTitleSize = 32f;
+    [SerializeField] float compactFontSize = 24f;
     [SerializeField] int sortingOrder = 40;
+
+    [Header("Style (giống UI Storage)")]
+    [Tooltip("Tuỳ chọn. Font TMP của game (ví dụ font chữ vàng ở tiêu đề STORAGE). Trống = font mặc định")]
+    [SerializeField] TMP_FontAsset uiFont = null;
+    [SerializeField] Color frameColor = new Color(0.12f, 0.61f, 1f, 1f);        // viền xanh dương
+    [SerializeField] Color panelColor = Color.white;                             // nền khung
+    [SerializeField] Color slotColor = new Color(0.04f, 0.08f, 0.19f, 1f);       // ô navy đậm (thanh tiêu đề, ô thống kê, tab)
+    [SerializeField] Color areaColor = new Color(0.85f, 0.93f, 1f, 1f);          // nền vùng nội dung bảng vụ án
+    [SerializeField] Color buttonColor = new Color(1f, 0.58f, 0f, 1f);           // nút cam
+    [Header("Màu chữ (trên nền sáng)")]
+    [SerializeField] Color textMain = new Color(0.04f, 0.08f, 0.19f, 1f);
+    [SerializeField] Color textHeading = new Color(0.05f, 0.10f, 0.62f, 1f);
+    [SerializeField] Color textDim = new Color(0.38f, 0.43f, 0.52f, 1f);
+    [SerializeField] Color textGood = new Color(0.10f, 0.58f, 0.27f, 1f);
+    [SerializeField] Color textWarn = new Color(0.75f, 0.48f, 0f, 1f);
+    [SerializeField] Color textBad = new Color(0.84f, 0.22f, 0.17f, 1f);
+    [SerializeField] Color textLink = new Color(0.12f, 0.45f, 0.85f, 1f);
 
     [Header("Bảng vụ án")]
     [Tooltip("Phím mở / đóng bảng vụ án")]
     [SerializeField] KeyCode toggleKey = KeyCode.J;
-    [SerializeField] Vector2 boardSize = new Vector2(780f, 520f);
-    [SerializeField] float boardFontSize = 20f;
-    [SerializeField] Color boardBackground = new Color(0.06f, 0.07f, 0.10f, 0.96f);
+    [SerializeField] Vector2 boardSize = new Vector2(820f, 560f);
+    [SerializeField] float boardTextSize = 22f;
     [Tooltip("Tắt: không đụng vào màu nút trang (tự style bằng Button Transition / sprite của bạn)")]
     [SerializeField] bool useTabColors = true;
-    [SerializeField] Color tabActive = new Color(0.22f, 0.44f, 0.68f, 1f);
-    [SerializeField] Color tabInactive = new Color(0.20f, 0.23f, 0.29f, 1f);
+    [SerializeField] Color tabActiveColor = new Color(0.12f, 0.61f, 1f, 1f);
+    [SerializeField] Color tabInactiveColor = new Color(0.04f, 0.08f, 0.19f, 1f);
     [Tooltip("Hiện dòng gợi ý phím ở cuối khung gọn")]
     [SerializeField] bool showKeyHint = true;
 
@@ -116,6 +133,13 @@ public class MajorCaseHUD : MonoBehaviour
     private static int _received;
 
     private CaseView _view;
+
+    // Phần tử do UI dựng sẵn tạo ra (serialize để còn dùng được sau khi "Build Default UI" lưu vào scene)
+    [SerializeField, HideInInspector] TMP_Text compactTitle = null;
+    [SerializeField, HideInInspector] TMP_Text compactTime = null;
+    [SerializeField, HideInInspector] TMP_Text[] statTexts = new TMP_Text[3];
+    [SerializeField, HideInInspector] TMP_Text openBtnLabel = null;
+    [SerializeField, HideInInspector] TMP_Text boardTitle = null;
 
     // Bảng vụ án
     private bool _boardWired, _compactWired;
@@ -210,46 +234,166 @@ public class MajorCaseHUD : MonoBehaviour
 
     private void ToggleBoard() => SetBoardOpen(!_boardOpen);
 
-    /// <summary>Dựng khung gọn mặc định dưới <paramref name="parent"/> và gán bodyText / root.</summary>
-    private void BuildCompactUI(Transform parent)
+    private const float FrameThickness = 4f;
+
+    private static void EnsureEventSystem()
     {
-        var canvasGo = new GameObject("MajorCaseHUD_Canvas");
+        if (EventSystem.current == null)
+            new GameObject("EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
+    }
+
+    private static void Stretch(RectTransform rt, float left, float bottom, float right, float top)
+    {
+        rt.anchorMin = Vector2.zero; rt.anchorMax = Vector2.one;
+        rt.offsetMin = new Vector2(left, bottom); rt.offsetMax = new Vector2(-right, -top);
+    }
+
+    /// <summary>Khung viền xanh + nền sáng (giống panel Storage). Trả về khung ngoài; <paramref name="inner"/> là vùng nội dung.</summary>
+    private RectTransform MakeFrame(Transform parent, string name, out RectTransform inner)
+    {
+        var outer = new GameObject(name, typeof(RectTransform), typeof(Image));
+        outer.transform.SetParent(parent, false);
+        outer.GetComponent<Image>().color = frameColor;
+
+        var inn = new GameObject("Inner", typeof(RectTransform), typeof(Image));
+        inn.transform.SetParent(outer.transform, false);
+        inner = (RectTransform)inn.transform;
+        Stretch(inner, FrameThickness, FrameThickness, FrameThickness, FrameThickness);
+        inn.GetComponent<Image>().color = panelColor;
+        return (RectTransform)outer.transform;
+    }
+
+    private TextMeshProUGUI MakeText(Transform parent, string name, float size, TextAlignmentOptions align, Color color, bool bold)
+    {
+        var go = new GameObject(name, typeof(RectTransform), typeof(TextMeshProUGUI));
+        go.transform.SetParent(parent, false);
+        var t = go.GetComponent<TextMeshProUGUI>();
+        t.fontSize = size;
+        t.alignment = align;
+        t.color = color;
+        t.richText = true;
+        t.enableWordWrapping = true;
+        t.raycastTarget = false;
+        if (bold) t.fontStyle = FontStyles.Bold;
+        if (uiFont != null) t.font = uiFont;
+        return t;
+    }
+
+    private Button MakeButton(Transform parent, string label, Color bg, float fontSize, out TextMeshProUGUI labelText)
+    {
+        var go = new GameObject("Btn_" + label, typeof(RectTransform), typeof(Image), typeof(Button), typeof(LayoutElement));
+        go.transform.SetParent(parent, false);
+        go.GetComponent<Image>().color = bg;
+
+        labelText = MakeText(go.transform, "Label", fontSize, TextAlignmentOptions.Center, Color.white, true);
+        labelText.text = label;
+        labelText.enableWordWrapping = false;
+        Stretch((RectTransform)labelText.transform, 0f, 0f, 0f, 0f);
+        return go.GetComponent<Button>();
+    }
+
+    private static Canvas MakeCanvas(Transform parent, string name, int order)
+    {
+        var canvasGo = new GameObject(name);
         canvasGo.transform.SetParent(parent, false);
         var canvas = canvasGo.AddComponent<Canvas>();
         canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvas.sortingOrder = sortingOrder;
+        canvas.sortingOrder = order;
         var scaler = canvasGo.AddComponent<CanvasScaler>();
         scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
         scaler.referenceResolution = new Vector2(1920f, 1080f);
         scaler.matchWidthOrHeight = 0.5f;
+        canvasGo.AddComponent<GraphicRaycaster>();
+        return canvas;
+    }
 
-        var panel = new GameObject("Panel", typeof(RectTransform), typeof(Image), typeof(VerticalLayoutGroup), typeof(ContentSizeFitter));
-        panel.transform.SetParent(canvasGo.transform, false);
-        var rt = (RectTransform)panel.transform;
-        rt.anchorMin = rt.anchorMax = new Vector2(0f, 1f);
-        rt.pivot = new Vector2(0f, 1f);
-        rt.anchoredPosition = anchoredPosition;
-        rt.sizeDelta = new Vector2(width, 0f);
-        var img = panel.GetComponent<Image>();
-        img.color = background;
-        img.raycastTarget = false;
-        var vlg = panel.GetComponent<VerticalLayoutGroup>();
-        vlg.padding = new RectOffset(12, 12, 10, 10);
+    private static readonly Color StatNumberColor = new Color(1f, 0.82f, 0.12f, 1f);   // vàng như chữ "X20" / "STORAGE"
+
+    /// <summary>Dựng khung gọn mặc định (600x400) dưới <paramref name="parent"/> và gán bodyText / root / nút mở bảng.</summary>
+    private void BuildCompactUI(Transform parent)
+    {
+        Canvas canvas = MakeCanvas(parent, "MajorCaseHUD_Canvas", sortingOrder);
+
+        RectTransform inner;
+        RectTransform frame = MakeFrame(canvas.transform, "Panel", out inner);
+        frame.anchorMin = frame.anchorMax = new Vector2(0f, 1f);
+        frame.pivot = new Vector2(0f, 1f);
+        frame.anchoredPosition = anchoredPosition;
+        frame.sizeDelta = compactSize;
+        frame.GetComponent<Image>().raycastTarget = false;     // khung không chặn chuột; chỉ nút mới bấm được
+        inner.GetComponent<Image>().raycastTarget = false;
+
+        var vlg = inner.gameObject.AddComponent<VerticalLayoutGroup>();
+        vlg.padding = new RectOffset(10, 10, 10, 10);
+        vlg.spacing = 8f;
         vlg.childControlWidth = true; vlg.childControlHeight = true;
         vlg.childForceExpandWidth = true; vlg.childForceExpandHeight = false;
-        panel.GetComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
-        var textGo = new GameObject("Body", typeof(RectTransform), typeof(TextMeshProUGUI));
-        textGo.transform.SetParent(panel.transform, false);
-        var tmp = textGo.GetComponent<TextMeshProUGUI>();
-        tmp.fontSize = fontSize;
-        tmp.richText = true;
-        tmp.enableWordWrapping = true;
-        tmp.raycastTarget = false;
-        tmp.color = Color.white;
-        tmp.alignment = TextAlignmentOptions.TopLeft;
-        bodyText = tmp;
-        root = panel;
+        // Thanh tiêu đề navy: tên vụ (màu vụ án) + thời gian còn lại
+        var header = new GameObject("Header", typeof(RectTransform), typeof(Image), typeof(LayoutElement));
+        header.transform.SetParent(inner, false);
+        header.GetComponent<Image>().color = slotColor;
+        header.GetComponent<Image>().raycastTarget = false;
+        header.GetComponent<LayoutElement>().preferredHeight = 64f;
+
+        var title = MakeText(header.transform, "Title", compactTitleSize, TextAlignmentOptions.MidlineLeft, Color.white, true);
+        title.enableWordWrapping = false;
+        title.overflowMode = TextOverflowModes.Ellipsis;
+        Stretch((RectTransform)title.transform, 16f, 0f, 170f, 0f);
+        compactTitle = title;
+
+        var time = MakeText(header.transform, "Time", 28f, TextAlignmentOptions.MidlineRight, Color.white, true);
+        time.enableWordWrapping = false;
+        var trt = (RectTransform)time.transform;
+        trt.anchorMin = new Vector2(1f, 0f); trt.anchorMax = new Vector2(1f, 1f); trt.pivot = new Vector2(1f, 0.5f);
+        trt.sizeDelta = new Vector2(150f, 0f); trt.anchoredPosition = new Vector2(-16f, 0f);
+        compactTime = time;
+
+        // Tình trạng vụ án
+        var body = MakeText(inner, "Body", compactFontSize, TextAlignmentOptions.TopLeft, textMain, false);
+        body.overflowMode = TextOverflowModes.Ellipsis;
+        var bodyLe = body.gameObject.AddComponent<LayoutElement>();
+        bodyLe.flexibleHeight = 1f;
+        bodyLe.minHeight = 60f;
+        bodyText = body;
+
+        // Ba ô thống kê (giống ô item navy của kho đồ)
+        var stats = new GameObject("Stats", typeof(RectTransform), typeof(HorizontalLayoutGroup), typeof(LayoutElement));
+        stats.transform.SetParent(inner, false);
+        stats.GetComponent<LayoutElement>().preferredHeight = 96f;
+        var hlg = stats.GetComponent<HorizontalLayoutGroup>();
+        hlg.spacing = 8f;
+        hlg.childControlWidth = true; hlg.childControlHeight = true;
+        hlg.childForceExpandWidth = true; hlg.childForceExpandHeight = true;
+
+        statTexts = new TMP_Text[3];
+        for (int i = 0; i < 3; i++)
+        {
+            var tile = new GameObject("Stat_" + i, typeof(RectTransform), typeof(Image), typeof(LayoutElement));
+            tile.transform.SetParent(stats.transform, false);
+            tile.GetComponent<Image>().color = slotColor;
+            tile.GetComponent<Image>().raycastTarget = false;
+            tile.GetComponent<LayoutElement>().flexibleWidth = 1f;
+
+            var t = MakeText(tile.transform, "Value", 22f, TextAlignmentOptions.Center, Color.white, true);
+            Stretch((RectTransform)t.transform, 4f, 4f, 4f, 4f);
+            statTexts[i] = t;
+        }
+
+        // Nút mở bảng vụ án (cam)
+        if (openBoardButton == null)
+        {
+            TextMeshProUGUI lbl;
+            Button btn = MakeButton(inner, "CASE BOARD", buttonColor, 28f, out lbl);
+            btn.GetComponent<LayoutElement>().preferredHeight = 56f;
+            btn.onClick.AddListener(ToggleBoard);
+            openBoardButton = btn;
+            openBtnLabel = lbl;
+            EnsureEventSystem();
+        }
+
+        bodyText = body;
+        root = frame.gameObject;
     }
 
     private void Refresh()
@@ -266,7 +410,7 @@ public class MajorCaseHUD : MonoBehaviour
             bool showCompact = has && !merged;
             GameObject r = root != null ? root : bodyText.gameObject;
             if (r != gameObject) r.SetActive(showCompact);
-            bodyText.text = showCompact ? ComposeCompact(_view) : "";
+            if (showCompact) RefreshCompact(); else bodyText.text = "";
         }
 
         if (!has) SetBoardOpen(false);
@@ -277,13 +421,53 @@ public class MajorCaseHUD : MonoBehaviour
 
     // ── Bảng vụ án ──────────────────────────────────────────────────────
 
+    private static Color HexColor(string hex)
+    {
+        return ColorUtility.TryParseHtmlString("#" + hex, out Color c) ? c : Color.white;
+    }
+
+    /// <summary>Ghi chữ cho khung gọn: phần tử dựng sẵn (tiêu đề, giờ, 3 ô thống kê, nút) + bodyText.</summary>
+    private void RefreshCompact()
+    {
+        if (_view == null) return;
+        CaseView v = _view;
+        if (bodyText != null) bodyText.text = ComposeCompact(v);
+
+        if (compactTitle != null) { compactTitle.text = Esc(v.title); compactTitle.color = HexColor(v.hex); }
+        if (compactTime != null)
+        {
+            bool show = v.minutes >= 0;
+            compactTime.gameObject.SetActive(show);
+            if (show)
+            {
+                compactTime.text = FormatTime(v.minutes);
+                compactTime.color = v.minutes <= urgentMinutes ? new Color(1f, 0.42f, 0.36f, 1f) : Color.white;
+            }
+        }
+
+        if (statTexts != null && statTexts.Length >= 3 && statTexts[0] != null)
+        {
+            SetStat(statTexts[0], v.locations.Count, locationsLabel);
+            SetStat(statTexts[1], v.contacts.Count + v.suspects.Count, peopleLabel);
+            SetStat(statTexts[2], Mathf.Max(v.evidence.Count, v.evidenceCount), evidenceLabel);
+        }
+
+        if (openBtnLabel != null)
+            openBtnLabel.text = (_boardOpen ? "CLOSE BOARD" : "CASE BOARD") + "  [" + toggleKey + "]";
+    }
+
+    private static void SetStat(TMP_Text t, int n, string label)
+    {
+        t.text = "<size=170%><color=#" + ColorUtility.ToHtmlStringRGB(StatNumberColor) + ">" + n + "</color></size>\n<size=75%>" + Esc(label).ToUpperInvariant() + "</size>";
+    }
+
     private void SetBoardOpen(bool open)
     {
         if (open && _view == null) return;
         _boardOpen = open;
         if (open) { EnsureBoard(); RefreshBoard(); }
         if (boardRoot != null) boardRoot.SetActive(open);
-        if (_view != null && bodyText != null) bodyText.text = ComposeCompact(_view);   // đổi gợi ý phím
+        if (_view != null && bodyText != null) RefreshCompact();   // đổi gợi ý phím
     }
 
     private void SetPage(Page p)
@@ -298,10 +482,18 @@ public class MajorCaseHUD : MonoBehaviour
         if (boardText == null || _view == null) return;
         if (useTabColors)
             for (int i = 0; i < _tabImages.Length; i++)
-                if (_tabImages[i] != null) _tabImages[i].color = i == (int)_page ? tabActive : tabInactive;
+                if (_tabImages[i] != null) _tabImages[i].color = i == (int)_page ? tabActiveColor : tabInactiveColor;
 
         var sb = new StringBuilder();
-        sb.Append("<b><size=115%><color=#").Append(_view.hex).Append('>').Append(Esc(_view.title)).Append("</color></size></b>\n\n");
+        if (boardTitle != null)
+        {
+            boardTitle.text = Esc(_view.title);
+            boardTitle.color = HexColor(_view.hex);
+        }
+        else
+        {
+            sb.Append("<b><size=115%><color=#").Append(_view.hex).Append('>').Append(Esc(_view.title)).Append("</color></size></b>\n\n");
+        }
         switch (_page)
         {
             case Page.Locations: ComposeLocations(sb, _view); break;
@@ -317,8 +509,7 @@ public class MajorCaseHUD : MonoBehaviour
 
         if (boardRoot == null || boardText == null) BuildBoardUI(transform);   // không tự làm → dùng bảng mặc định
 
-        if (EventSystem.current == null)
-            new GameObject("EventSystem", typeof(EventSystem), typeof(StandaloneInputModule));
+        EnsureEventSystem();
 
         if (tabButtons == null || tabButtons.Length < 3) System.Array.Resize(ref tabButtons, 3);
         for (int i = 0; i < 3; i++)
@@ -339,51 +530,58 @@ public class MajorCaseHUD : MonoBehaviour
     /// <summary>Dựng bảng vụ án mặc định dưới <paramref name="parent"/> và gán boardRoot / boardText / boardScroll / nút.</summary>
     private void BuildBoardUI(Transform parent)
     {
-        var canvasGo = new GameObject("MajorCaseBoard_Canvas");
-        canvasGo.transform.SetParent(parent, false);
-        var canvas = canvasGo.AddComponent<Canvas>();
-        canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-        canvas.sortingOrder = sortingOrder + 1;
-        var scaler = canvasGo.AddComponent<CanvasScaler>();
-        scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-        scaler.referenceResolution = new Vector2(1920f, 1080f);
-        scaler.matchWidthOrHeight = 0.5f;
-        canvasGo.AddComponent<GraphicRaycaster>();
+        Canvas canvas = MakeCanvas(parent, "MajorCaseBoard_Canvas", sortingOrder + 1);
 
-        var panelGo = new GameObject("Board", typeof(RectTransform), typeof(Image));
-        panelGo.transform.SetParent(canvasGo.transform, false);
-        var prt = (RectTransform)panelGo.transform;
-        prt.anchorMin = prt.anchorMax = prt.pivot = new Vector2(0.5f, 0.5f);
-        prt.sizeDelta = boardSize;
-        panelGo.GetComponent<Image>().color = boardBackground;
+        RectTransform inner;
+        RectTransform frame = MakeFrame(canvas.transform, "Board", out inner);
+        frame.anchorMin = frame.anchorMax = frame.pivot = new Vector2(0.5f, 0.5f);
+        frame.sizeDelta = boardSize;
 
-        // Hàng tab
-        var header = new GameObject("Tabs", typeof(RectTransform), typeof(HorizontalLayoutGroup));
-        header.transform.SetParent(panelGo.transform, false);
-        var hrt = (RectTransform)header.transform;
+        // Thanh tiêu đề navy: tên vụ + nút đóng cam
+        var bar = new GameObject("TitleBar", typeof(RectTransform), typeof(Image));
+        bar.transform.SetParent(inner, false);
+        bar.GetComponent<Image>().color = slotColor;
+        var brt = (RectTransform)bar.transform;
+        brt.anchorMin = new Vector2(0f, 1f); brt.anchorMax = new Vector2(1f, 1f); brt.pivot = new Vector2(0.5f, 1f);
+        brt.offsetMin = new Vector2(8f, -72f); brt.offsetMax = new Vector2(-8f, -8f);
+
+        var title = MakeText(bar.transform, "Title", 34f, TextAlignmentOptions.MidlineLeft, Color.white, true);
+        title.enableWordWrapping = false;
+        title.overflowMode = TextOverflowModes.Ellipsis;
+        Stretch((RectTransform)title.transform, 18f, 0f, 76f, 0f);
+        boardTitle = title;
+
+        TextMeshProUGUI closeLbl;
+        closeBoardButton = MakeButton(bar.transform, "X", buttonColor, 28f, out closeLbl);
+        var crt0 = (RectTransform)closeBoardButton.transform;
+        crt0.anchorMin = new Vector2(1f, 0.5f); crt0.anchorMax = new Vector2(1f, 0.5f); crt0.pivot = new Vector2(1f, 0.5f);
+        crt0.sizeDelta = new Vector2(56f, 48f); crt0.anchoredPosition = new Vector2(-8f, 0f);
+
+        // Hàng tab (chia đều)
+        var tabs = new GameObject("Tabs", typeof(RectTransform), typeof(HorizontalLayoutGroup));
+        tabs.transform.SetParent(inner, false);
+        var hrt = (RectTransform)tabs.transform;
         hrt.anchorMin = new Vector2(0f, 1f); hrt.anchorMax = new Vector2(1f, 1f); hrt.pivot = new Vector2(0.5f, 1f);
-        hrt.offsetMin = new Vector2(12f, -52f); hrt.offsetMax = new Vector2(-12f, -10f);
-        var hlg = header.GetComponent<HorizontalLayoutGroup>();
+        hrt.offsetMin = new Vector2(8f, -128f); hrt.offsetMax = new Vector2(-8f, -80f);
+        var hlg = tabs.GetComponent<HorizontalLayoutGroup>();
         hlg.spacing = 8f;
         hlg.childControlWidth = true; hlg.childControlHeight = true;
-        hlg.childForceExpandWidth = false; hlg.childForceExpandHeight = true;
+        hlg.childForceExpandWidth = true; hlg.childForceExpandHeight = true;
 
         string[] labels = { locationsLabel, peopleLabel, evidenceLabel };
         tabButtons = new Button[3];
-        for (int i = 0; i < 3; i++) tabButtons[i] = MakeButton(header.transform, labels[i], 150f);
-        var spacer = new GameObject("Spacer", typeof(RectTransform), typeof(LayoutElement));
-        spacer.transform.SetParent(header.transform, false);
-        spacer.GetComponent<LayoutElement>().flexibleWidth = 1f;
-        closeBoardButton = MakeButton(header.transform, "X", 44f);
-        closeBoardButton.GetComponent<Image>().color = new Color(0.58f, 0.22f, 0.22f, 1f);
+        for (int i = 0; i < 3; i++)
+        {
+            TextMeshProUGUI lbl;
+            tabButtons[i] = MakeButton(tabs.transform, labels[i].ToUpperInvariant(), tabInactiveColor, 24f, out lbl);
+        }
 
         // Vùng cuộn
         var scrollGo = new GameObject("Scroll", typeof(RectTransform), typeof(Image), typeof(ScrollRect));
-        scrollGo.transform.SetParent(panelGo.transform, false);
+        scrollGo.transform.SetParent(inner, false);
         var srt = (RectTransform)scrollGo.transform;
-        srt.anchorMin = Vector2.zero; srt.anchorMax = Vector2.one;
-        srt.offsetMin = new Vector2(12f, 12f); srt.offsetMax = new Vector2(-12f, -60f);
-        scrollGo.GetComponent<Image>().color = new Color(0f, 0f, 0f, 0.25f);   // raycast target để nhận lăn chuột
+        Stretch(srt, 8f, 8f, 8f, 136f);
+        scrollGo.GetComponent<Image>().color = areaColor;   // raycast target để nhận lăn chuột
 
         var viewport = new GameObject("Viewport", typeof(RectTransform), typeof(RectMask2D));
         viewport.transform.SetParent(scrollGo.transform, false);
@@ -396,21 +594,12 @@ public class MajorCaseHUD : MonoBehaviour
         crt.anchorMin = new Vector2(0f, 1f); crt.anchorMax = new Vector2(1f, 1f); crt.pivot = new Vector2(0.5f, 1f);
         crt.offsetMin = crt.offsetMax = Vector2.zero;
         var cvlg = content.GetComponent<VerticalLayoutGroup>();
-        cvlg.padding = new RectOffset(12, 12, 10, 10);
+        cvlg.padding = new RectOffset(16, 16, 12, 12);
         cvlg.childControlWidth = true; cvlg.childControlHeight = true;
         cvlg.childForceExpandWidth = true; cvlg.childForceExpandHeight = false;
         content.GetComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
 
-        var textGo = new GameObject("Text", typeof(RectTransform), typeof(TextMeshProUGUI));
-        textGo.transform.SetParent(content.transform, false);
-        var tmp = textGo.GetComponent<TextMeshProUGUI>();
-        tmp.fontSize = boardFontSize;
-        tmp.richText = true;
-        tmp.enableWordWrapping = true;
-        tmp.raycastTarget = false;
-        tmp.color = Color.white;
-        tmp.alignment = TextAlignmentOptions.TopLeft;
-        boardText = tmp;
+        boardText = MakeText(content.transform, "Text", boardTextSize, TextAlignmentOptions.TopLeft, textMain, false);
 
         boardScroll = scrollGo.GetComponent<ScrollRect>();
         boardScroll.viewport = vrt;
@@ -420,8 +609,8 @@ public class MajorCaseHUD : MonoBehaviour
         boardScroll.movementType = ScrollRect.MovementType.Clamped;
         boardScroll.scrollSensitivity = 30f;
 
-        boardRoot = canvasGo;
-        canvasGo.SetActive(false);
+        boardRoot = canvas.gameObject;
+        canvas.gameObject.SetActive(false);
     }
 
     /// <summary>Chuột phải vào component ▸ Build Default UI: dựng phần UI còn thiếu (khung gọn / bảng vụ án) thành object thật để tự chỉnh style.</summary>
@@ -438,26 +627,6 @@ public class MajorCaseHUD : MonoBehaviour
         if (gameObject.scene.IsValid()) EditorSceneManager.MarkSceneDirty(gameObject.scene);
 #endif
         Debug.Log("[MajorCaseHUD] Đã dựng UI mặc định dưới object này. Bảng vụ án đang tắt — bật lên để chỉnh; khi chạy game tự tắt/bật đúng lúc.", this);
-    }
-
-    private static Button MakeButton(Transform parent, string label, float width)
-    {
-        var go = new GameObject("Btn_" + label, typeof(RectTransform), typeof(Image), typeof(Button), typeof(LayoutElement));
-        go.transform.SetParent(parent, false);
-        go.GetComponent<LayoutElement>().preferredWidth = width;
-        go.GetComponent<Image>().color = new Color(0.20f, 0.23f, 0.29f, 1f);
-
-        var t = new GameObject("Label", typeof(RectTransform), typeof(TextMeshProUGUI));
-        t.transform.SetParent(go.transform, false);
-        var trt = (RectTransform)t.transform;
-        trt.anchorMin = Vector2.zero; trt.anchorMax = Vector2.one; trt.offsetMin = trt.offsetMax = Vector2.zero;
-        var tmp = t.GetComponent<TextMeshProUGUI>();
-        tmp.text = label;
-        tmp.fontSize = 20f;
-        tmp.alignment = TextAlignmentOptions.Center;
-        tmp.color = Color.white;
-        tmp.raycastTarget = false;
-        return go.GetComponent<Button>();
     }
 
     // ── Phân tích payload ───────────────────────────────────────────────
@@ -495,18 +664,21 @@ public class MajorCaseHUD : MonoBehaviour
 
     // ── Soạn nội dung ───────────────────────────────────────────────────
 
+    private string Hex(Color c) => ColorUtility.ToHtmlStringRGB(c);
+    private string Col(Color c, string text) => "<color=#" + Hex(c) + ">" + text + "</color>";
+
     private string ComposeCompact(CaseView v)
     {
         var sb = new StringBuilder();
 
-        // Tiêu đề (màu riêng của vụ án) + thời gian
-        sb.Append("<b><size=115%><color=#").Append(v.hex).Append('>').Append(Esc(v.title)).Append("</color></size></b>");
-        if (v.minutes >= 0)
+        // Không có thanh tiêu đề dựng sẵn (UI tự làm) → ghi tiêu đề + giờ vào chữ
+        if (compactTitle == null)
         {
-            string col = v.minutes <= urgentMinutes ? "FF5A4D" : "D0D0D0";
-            sb.Append("   <color=#").Append(col).Append('>').Append(FormatTime(v.minutes)).Append("</color>");
+            sb.Append("<b><size=115%><color=#").Append(v.hex).Append('>').Append(Esc(v.title)).Append("</color></size></b>");
+            if (v.minutes >= 0)
+                sb.Append("   ").Append(Col(v.minutes <= urgentMinutes ? textBad : textDim, FormatTime(v.minutes)));
+            sb.Append('\n');
         }
-        sb.Append('\n');
 
         // Tình trạng chung
         if (v.mode == 0)
@@ -514,26 +686,31 @@ public class MajorCaseHUD : MonoBehaviour
             string boss = null;
             foreach (Row s in v.suspects) if (s.boss) { boss = s.a; break; }
             if (boss != null) sb.Append("Ringleader: <b>").Append(Esc(boss)).Append("</b>\n");
-            sb.Append(v.phase == 1 ? "<color=#FF8A7A>Enough evidence — make the arrest!</color>"
-                    : v.phase == 2 ? "<color=#8AE59A>Ringleader arrested.</color>"
-                    : "<color=#C8C8C8>Build the case against them.</color>").Append('\n');
+            sb.Append(v.phase == 1 ? Col(textBad, "<b>Enough evidence — make the arrest!</b>")
+                    : v.phase == 2 ? Col(textGood, "<b>Ringleader arrested.</b>")
+                    : Col(textDim, "Build the case against them.")).Append('\n');
         }
         else
         {
             sb.Append("Ringleader: <b>unknown</b>\n");
-            sb.Append(v.phase == 2 ? "<color=#8AE59A>Ringleader arrested.</color>" : "<color=#C8C8C8>Arrested so far: " + v.arrested + "</color>").Append('\n');
+            sb.Append(v.phase == 2 ? Col(textGood, "<b>Ringleader arrested.</b>") : Col(textDim, "Arrested so far: " + v.arrested)).Append('\n');
         }
 
-        int people = v.contacts.Count + v.suspects.Count;
-        int ev = Mathf.Max(v.evidence.Count, v.evidenceCount);
-        sb.Append("<color=#9A9A9A>").Append(locationsLabel).Append(' ').Append(v.locations.Count)
-          .Append("  ·  ").Append(peopleLabel).Append(' ').Append(people)
-          .Append("  ·  ").Append(evidenceLabel).Append(' ').Append(ev).Append("</color>\n");
-        if (showKeyHint) sb.Append("<color=#7FB0E0>[").Append(toggleKey).Append("] ").Append(_boardOpen ? "Close case board" : "Case board").Append("</color>");
+        // Không có ô thống kê dựng sẵn → ghi số liệu vào chữ
+        if (statTexts == null || statTexts.Length < 3 || statTexts[0] == null)
+        {
+            int people = v.contacts.Count + v.suspects.Count;
+            int ev = Mathf.Max(v.evidence.Count, v.evidenceCount);
+            sb.Append(Col(textDim, locationsLabel + " " + v.locations.Count
+                + "  ·  " + peopleLabel + " " + people
+                + "  ·  " + evidenceLabel + " " + ev)).Append('\n');
+        }
+        if (showKeyHint && openBtnLabel == null)
+            sb.Append(Col(textLink, "[" + toggleKey + "] " + (_boardOpen ? "Close case board" : "Case board")));
         return sb.ToString().TrimEnd('\n');
     }
 
-    /// <summary>Một dòng cho danh sách vụ án chung (MinorCaseHUD).</summary>
+    /// <summary>Một dòng cho danh sách vụ án chung (MinorCaseHUD). Màu sáng vì danh sách đó nền tối.</summary>
     private string ComposeSummary(CaseView v)
     {
         string status;
@@ -557,13 +734,13 @@ public class MajorCaseHUD : MonoBehaviour
 
     private void ComposeLocations(StringBuilder sb, CaseView v)
     {
-        if (v.locations.Count == 0) { sb.Append("<color=#9A9A9A>No known locations yet.</color>"); return; }
+        if (v.locations.Count == 0) { sb.Append(Col(textDim, "No known locations yet.")); return; }
 
         foreach (Row l in v.locations)
         {
             bool done = l.state == 1;
-            sb.Append("<b>").Append(done ? "<color=#8A8A8A>" : "<color=#E8E8E8>").Append(Esc(l.a)).Append("</color></b>");
-            if (done) sb.Append("  <color=#8A8A8A>[done]</color>");
+            sb.Append("<b>").Append(Col(done ? textDim : textHeading, Esc(l.a))).Append("</b>");
+            if (done) sb.Append("  ").Append(Col(textDim, "[done]"));
             sb.Append('\n');
 
             bool any = false;
@@ -571,36 +748,36 @@ public class MajorCaseHUD : MonoBehaviour
                 if (c.b == l.a) { sb.Append("   - ").Append(Esc(c.a)).Append("  ").Append(ContactState(c.state)).Append('\n'); any = true; }
             foreach (Row s in v.suspects)
                 if (s.b == l.a) { sb.Append("   - ").Append(Esc(s.a)).Append("  ").Append(SuspectState(s.state)).Append('\n'); any = true; }
-            if (!any) sb.Append("   <color=#9A9A9A>Nobody known here yet.</color>\n");
+            if (!any) sb.Append("   ").Append(Col(textDim, "Nobody known here yet.")).Append('\n');
             sb.Append('\n');
         }
     }
 
     private void ComposePeople(StringBuilder sb, CaseView v)
     {
-        if (v.contacts.Count == 0 && v.suspects.Count == 0) { sb.Append("<color=#9A9A9A>You have not identified anyone yet.</color>"); return; }
+        if (v.contacts.Count == 0 && v.suspects.Count == 0) { sb.Append(Col(textDim, "You have not identified anyone yet.")); return; }
 
         if (v.contacts.Count > 0)
         {
-            sb.Append("<b><color=#E8E8E8>").Append(Esc(contactsLabel)).Append("</color></b>\n");
+            sb.Append("<b>").Append(Col(textHeading, Esc(contactsLabel))).Append("</b>\n");
             foreach (Row c in v.contacts)
             {
                 sb.Append("- <b>").Append(Esc(c.a)).Append("</b>");
-                if (!string.IsNullOrEmpty(c.b)) sb.Append(" <color=#9A9A9A>(").Append(Esc(c.b)).Append(")</color>");
+                if (!string.IsNullOrEmpty(c.b)) sb.Append(' ').Append(Col(textDim, "(" + Esc(c.b) + ")"));
                 sb.Append("  ").Append(ContactState(c.state)).Append('\n');
-                if (!string.IsNullOrEmpty(c.quote)) sb.Append("    <i><color=#C8C8C8>“").Append(Esc(c.quote)).Append("”</color></i>\n");
+                if (!string.IsNullOrEmpty(c.quote)) sb.Append("    <i>").Append(Col(textDim, "“" + Esc(c.quote) + "”")).Append("</i>\n");
             }
             sb.Append('\n');
         }
 
         if (v.suspects.Count > 0)
         {
-            sb.Append("<b><color=#E8E8E8>").Append(Esc(suspectsLabel)).Append("</color></b>\n");
+            sb.Append("<b>").Append(Col(textHeading, Esc(suspectsLabel))).Append("</b>\n");
             foreach (Row s in v.suspects)
             {
                 sb.Append("- <b>").Append(Esc(s.a)).Append("</b>");
-                if (s.boss) sb.Append(" <color=#F2D16B>[ringleader]</color>");
-                if (!string.IsNullOrEmpty(s.b)) sb.Append(" <color=#9A9A9A>(").Append(Esc(s.b)).Append(")</color>");
+                if (s.boss) sb.Append(' ').Append(Col(textWarn, "<b>[ringleader]</b>"));
+                if (!string.IsNullOrEmpty(s.b)) sb.Append(' ').Append(Col(textDim, "(" + Esc(s.b) + ")"));
                 sb.Append("  ").Append(SuspectState(s.state)).Append('\n');
             }
         }
@@ -608,22 +785,22 @@ public class MajorCaseHUD : MonoBehaviour
 
     private void ComposeEvidence(StringBuilder sb, CaseView v)
     {
-        if (v.evidence.Count == 0) { sb.Append("<color=#9A9A9A>No evidence collected yet.</color>"); return; }
+        if (v.evidence.Count == 0) { sb.Append(Col(textDim, "No evidence collected yet.")); return; }
 
         for (int i = 0; i < v.evidence.Count; i++)
         {
             Ev e = v.evidence[i];
             sb.Append(i + 1).Append(". <b>").Append(Esc(e.label)).Append("</b>\n");
             if (!string.IsNullOrEmpty(e.from))
-                sb.Append("    <color=#9A9A9A>").Append(e.kind == 1 ? "Found: " : "Testimony: ").Append(Esc(e.from)).Append("</color>\n");
+                sb.Append("    ").Append(Col(textDim, (e.kind == 1 ? "Found: " : "Testimony: ") + Esc(e.from))).Append('\n');
         }
     }
 
-    private static string ContactState(int state) =>
-        state == 2 ? "<color=#8AE59A>gave a lead</color>" : state == 1 ? "<color=#F2D16B>talked</color>" : "<color=#C8C8C8>not met</color>";
+    private string ContactState(int state) =>
+        state == 2 ? Col(textGood, "gave a lead") : state == 1 ? Col(textWarn, "talked") : Col(textDim, "not met");
 
-    private static string SuspectState(int state) =>
-        state == 1 ? "<color=#8AE59A>arrested</color>" : "<color=#FF8A7A>at large</color>";
+    private string SuspectState(int state) =>
+        state == 1 ? Col(textGood, "arrested") : Col(textBad, "at large");
 
     private static string FormatTime(int minutes)
     {
