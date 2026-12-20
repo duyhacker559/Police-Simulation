@@ -680,7 +680,7 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
     /// <summary>Bật loading screen (animator loadingScreen, bool "Loading"). Chạy trên mọi máy khi host bấm Start.</summary>
     public void ShowStartGameLoading()
     {
-        if (loadingScreen != null) loadingScreen.SetBool("Loading", true);
+        if (loadingScreen != null) MainMenuUI.Instance.LoadingScene();
     }
 
     public async void OnStartGamePressed()
