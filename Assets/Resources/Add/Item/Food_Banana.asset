@@ -21,7 +21,9 @@ MonoBehaviour:
 
     + 25 HP
 
-    + 25 MP'
+    + 25 MP
+
+    +5 Armor'
   inputKey: 101
   model: {fileID: 7465069643171081680, guid: 2d4c247812b2622419315db70c18302e, type: 3}
   worldModelOffset: {x: 0, y: 0}
@@ -35,7 +37,7 @@ MonoBehaviour:
   heldModelOffset_L: {x: 0, y: 0}
   weight: 0
   canSell: 1
-  value: 1
+  value: 3
   amountThreshold: 1
   lifeTime: 2
   haveLifeTime: 1
@@ -76,6 +78,21 @@ MonoBehaviour:
     modify_BoolValue: 0
     modify_StringValue: 
     modify_Mode: 0
+  - _show: 0
+    modify_ID: AP
+    modify_Type: 0
+    modify_Des: 
+    modify_IntValue: 5
+    modify_FloatValue: 0
+    modify_BoolValue: 0
+    modify_StringValue: 
+    modify_Mode: 0
+  useSound: {fileID: 0}
+  useSoundDelay: 0
+  delayEffectWithSound: 0
+  useSoundVolume: 1
+  useSoundPitchJitter: 0.05
+  useSoundMaxDistance: 15
   isWeapon: 0
   canAttack: 1
   handOffset_X: 0

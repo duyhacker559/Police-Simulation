@@ -677,10 +677,10 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
         }
     }
 
-    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
-    public void RPC_StartGameLoading()
+    /// <summary>Bật loading screen (animator loadingScreen, bool "Loading"). Chạy trên mọi máy khi host bấm Start.</summary>
+    public void ShowStartGameLoading()
     {
-        MainMenuUI.Instance.LoadingScene();
+        if (loadingScreen != null) loadingScreen.SetBool("Loading", true);
     }
 
     public async void OnStartGamePressed()
@@ -695,7 +695,9 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
         {
             // Đóng phòng trước rồi mới đếm, để không ai vào thêm giữa chừng
 
-            RPC_StartGameLoading();
+            // Host + mọi client cùng hiện loading (qua PlayerRegistry vì class này không phải NetworkBehaviour)
+            ShowStartGameLoading();
+            if (PlayerRegistry.Instance != null) PlayerRegistry.Instance.BroadcastStartGameLoading();
 
             _runner.SessionInfo.IsOpen = false;
             _runner.SessionInfo.IsVisible = false;
@@ -707,7 +709,11 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
             if (_runner.ActivePlayers.Count() <= 1)
             {
                 Debug.Log("[Room] Only 1 player, switching to Single mode.");
-                if (!await StartSingleAsync()) return;
+                if (!await StartSingleAsync())
+                {
+                    if (loadingScreen != null) loadingScreen.SetBool("Loading", false);
+                    return;
+                }
             }
 
             LoadGameScene();

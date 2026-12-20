@@ -57,12 +57,18 @@ public static class ReputationSystem
         Changed?.Invoke(Value, applied, reason);
         GameManager.Instance.BroadcastReputation(Value, applied, reason ?? "");
 
-        // THUA khi uy tín cực thấp
-        if (Config.reputationGameOver && Value <= Config.gameOverReputation)
-        {
-            GameManager.Instance.NotifyAll("Your reputation has collapsed. The department is shutting you down.");
-            GameManager.Instance.TriggerGameOver();
-        }
+        // THUA khi uy tín xuống ngưỡng
+        CheckGameOver();
+    }
+
+    /// <summary>Uy tín đang ở/ dưới ngưỡng thua (gameOverReputation) và luật thua theo uy tín đang bật.</summary>
+    public static bool IsGameOverValue => Config.reputationGameOver && Value <= Config.gameOverReputation;
+
+    /// <summary>Host: nếu uy tín đã ở ngưỡng thua thì kết thúc ván. An toàn khi gọi nhiều lần (GameManager.TriggerGameOver chỉ chạy một lần).</summary>
+    public static void CheckGameOver()
+    {
+        if (!IsHost || !IsGameOverValue) return;
+        GameManager.Instance.TriggerGameOver("Your reputation has collapsed. The department is shutting you down.");
     }
 
     /// <summary>Client: nhận giá trị từ host.</summary>

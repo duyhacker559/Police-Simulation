@@ -14,5 +14,47 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   canSell: 0
   shop:
-  - cost: 20
-    item: {fileID: 11400000, guid: a46b2a6afc57ccf4ca6d502e353a3f2a, type: 2}
+  - cost: 2
+    item: {fileID: 11400000, guid: f5d10372cd62e70429870858b20ce91d, type: 2}
+  - cost: 2
+    item: {fileID: 11400000, guid: 4b8547c716c6acf468e32ff1d37538be, type: 2}
+  - cost: 2
+    item: {fileID: 11400000, guid: b68d6c1af4dd68f4cad86ea384a35b93, type: 2}
+  - cost: 2
+    item: {fileID: 11400000, guid: 03a5d9c00d253e7438bc1b36049c83eb, type: 2}
+  - cost: 2
+    item: {fileID: 11400000, guid: 420dd8ff01f6c134c8b2be4ae797ed41, type: 2}
+  - cost: 2
+    item: {fileID: 11400000, guid: 731100ba865c3b149b7d122672ac550e, type: 2}
+  - cost: 2
+    item: {fileID: 11400000, guid: a51b3c3fe58e82247bd6fbee68b9d52e, type: 2}
+  - cost: 2
+    item: {fileID: 11400000, guid: b3e24dd1037223944b6c417c8dcbb017, type: 2}
+  - cost: 2
+    item: {fileID: 11400000, guid: ebc181e6ba1da534ebcbad3e04483a8b, type: 2}
+  - cost: 2
+    item: {fileID: 11400000, guid: d4ec873f9afea284ba7cb3266838fc05, type: 2}
+  - cost: 2
+    item: {fileID: 11400000, guid: 7a7f27948d77a7e47a7062742da2f86b, type: 2}
+  - cost: 2
+    item: {fileID: 11400000, guid: 7e3903267385c364fa81f180b23372a0, type: 2}
+  - cost: 2
+    item: {fileID: 11400000, guid: 1e5e3f02935b95f4ab4bc4be80d8bc61, type: 2}
+  - cost: 2
+    item: {fileID: 11400000, guid: 55446a0dce67516409deabaa6965efda, type: 2}
+  - cost: 2
+    item: {fileID: 11400000, guid: d73b476e8a5ba744a89a2e76e06709ab, type: 2}
+  - cost: 2
+    item: {fileID: 11400000, guid: f7fb926787b939c4c9268e7e090db50c, type: 2}
+  - cost: 2
+    item: {fileID: 11400000, guid: 2636493e312cd9c42aa5f7c1d6eb19ee, type: 2}
+  - cost: 2
+    item: {fileID: 11400000, guid: 08037ac8d75793d40b36d0026c4d7735, type: 2}
+  - cost: 4
+    item: {fileID: 11400000, guid: 2393bdcf2cd69744d81ba71a7bc443cc, type: 2}
+  - cost: 4
+    item: {fileID: 11400000, guid: f8371fdcf1c46a9409f1d07631b92fec, type: 2}
+  - cost: 4
+    item: {fileID: 11400000, guid: 25da450f07b793d4fb126e86103ef727, type: 2}
+  - cost: 6
+    item: {fileID: 11400000, guid: da2d42f534180464b85f112ad02ede71, type: 2}

@@ -115,6 +115,20 @@ public class PlayerRegistry : NetworkBehaviour, IPlayerLeft
     }
 
     // Host → tất cả mọi người trong phòng
+    /// <summary>Host bấm Start: mọi máy (host + client) bật loading screen của lobby.
+    /// Phải đi qua NetworkBehaviour này vì LobbyNetworkManager là MonoBehaviour thường — [Rpc] ở đó không được weave nên chỉ chạy local.</summary>
+    public void BroadcastStartGameLoading()
+    {
+        if (HasStateAuthority) Rpc_StartGameLoading();
+    }
+
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    private void Rpc_StartGameLoading()
+    {
+        LobbyNetworkManager lobby = FindFirstObjectByType<LobbyNetworkManager>();
+        if (lobby != null) lobby.ShowStartGameLoading();
+    }
+
     [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
     private void Rpc_ReceiveChat(PlayerRef sender, string nick, string message)
     {

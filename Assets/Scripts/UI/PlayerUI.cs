@@ -554,14 +554,8 @@ public class PlayerUI : NetworkBehaviour
 
         if (player != null)
         {
-            if (player.fallen)
-            {
-                Fallen_UI.gameObject.SetActive(true);
-            }
-            else
-            {
-                Fallen_UI.gameObject.SetActive(false);
-            }
+            // Cả đội gục / thua → màn Game Over (vote restart) thay cho màn Fallen
+            Fallen_UI.gameObject.SetActive(player.fallen && !GameOverUI.IsShown);
         }
 
         timer += Time.deltaTime;

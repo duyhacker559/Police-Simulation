@@ -12,6 +12,14 @@ public class GameManager : NetworkBehaviour
     public static GameManager Instance;
 
     public GameObject gameOverUI;
+
+    [Header("Close transition (sau vote thua: đóng màn hình rồi mới Restart / về Menu)")]
+    [Tooltip("Animator của UI đóng (fade/iris...). Trống = không có hiệu ứng, chuyển ngay")]
+    [SerializeField] private Animator closeUIAnimator;
+    [Tooltip("Tên Trigger trong Animator để chạy animation đóng")]
+    [SerializeField] private string closeTrigger = "slow";
+    [Tooltip("Thời gian chờ (giây) cho animation đóng chạy xong rồi mới Restart / về Menu")]
+    [SerializeField] private float closeDelay = 2f;
     [Tooltip("Bật: tất cả Building sụp = thua (luật cũ). Tắt (mặc định): chỉ thua khi uy tín xuống ngưỡng gameOverReputation hoặc cả đội gục")]
     public bool buildingsCollapseEndsGame = false;
     public GameObject damageIndicator;
@@ -120,11 +128,15 @@ public class GameManager : NetworkBehaviour
     {
         if (!Object.HasStateAuthority) return;
         if (_winVoteActive) { UpdateWinVote(); return; }
+        if (_loseVoteActive) { UpdateLoseVote(); return; }
         if (_gameOver) return;
         if (Time.time < _nextAllDownCheck) return;
         _nextAllDownCheck = Time.time + AllDownCheckInterval;
 
-        if (AreAllPlayersDown()) TriggerGameOver();
+        if (AreAllPlayersDown()) { TriggerGameOver(); return; }
+
+        // Dự phòng: uy tín đã xuống ngưỡng thua nhưng chưa kích hoạt (đổi config, host migration, giá trị đặt trực tiếp...)
+        ReputationSystem.CheckGameOver();
     }
 
     private static bool AreAllPlayersDown()
@@ -140,13 +152,134 @@ public class GameManager : NetworkBehaviour
         return total > 0 && alive == 0;
     }
 
-    public void TriggerGameOver()
+    public void TriggerGameOver(string message = null)
     {
         if (Runner == null || !Runner.IsServer || _gameOver || _winVoteActive) return;   // đã thắng và đang vote thì không thua nữa
         _gameOver = true;
+        if (!string.IsNullOrEmpty(message)) NotifyAll(message);
         MajorCaseSystem.EndSession();
-        Rpc_GameOver();
+        BeginLoseVote(message);
     }
+
+    // ── Thua: vote chơi lại (nạp lại scene Game) hay về menu ─────────────────────────────────
+    private const float LoseVoteSeconds = 30f;
+    private bool _loseVoteActive;
+    private float _loseVoteEnd;
+    private float _nextLoseSync;
+    private readonly Dictionary<PlayerRef, bool> _loseVotes = new Dictionary<PlayerRef, bool>();   // true = chơi lại
+
+    private void BeginLoseVote(string reason)
+    {
+        _loseVoteActive = true;
+        _loseVotes.Clear();
+        _loseVoteEnd = Time.time + LoseVoteSeconds;
+        _nextLoseSync = 0f;
+        Rpc_ShowGameOver(reason ?? "", (int)LoseVoteSeconds);
+    }
+
+    /// <summary>Máy nào cũng gọi được (nút trên màn thua): gửi phiếu của mình lên host. Đổi ý được cho tới khi vote chốt.</summary>
+    public void CastLoseVote(bool restart) { Rpc_CastLoseVote(restart); }
+
+    [Rpc(RpcSources.All, RpcTargets.StateAuthority)]
+    private void Rpc_CastLoseVote(bool restart, RpcInfo info = default)
+    {
+        if (!_loseVoteActive) return;
+        _loseVotes[info.Source] = restart;
+        _nextLoseSync = 0f;
+    }
+
+    private void UpdateLoseVote()
+    {
+        int total = 0, restart = 0, menu = 0;
+        foreach (PlayerRef p in Runner.ActivePlayers)
+        {
+            total++;
+            if (_loseVotes.TryGetValue(p, out bool v)) { if (v) restart++; else menu++; }
+        }
+
+        float left = _loseVoteEnd - Time.time;
+        bool allVoted = total > 0 && restart + menu >= total;
+        bool majorityRestart = restart * 2 > total;
+        bool majorityMenu = menu * 2 > total;
+
+        if (majorityRestart || majorityMenu || allVoted || left <= 0f || total == 0)
+        {
+            // Hoà / không ai vote khi hết giờ → về menu. Chỉ chơi lại khi số phiếu chơi lại nhiều hơn
+            ResolveLoseVote(restart > menu);
+            return;
+        }
+
+        if (Time.time >= _nextLoseSync)
+        {
+            _nextLoseSync = Time.time + 1f;
+            Rpc_LoseVoteState(restart, menu, total, Mathf.Max(0, Mathf.CeilToInt(left)));
+        }
+    }
+
+    private void ResolveLoseVote(bool restart)
+    {
+        _loseVoteActive = false;
+        _loseVotes.Clear();
+        Rpc_HideGameOver();
+        StartCoroutine(CloseThenResolveLose(restart));
+    }
+
+    private System.Collections.IEnumerator CloseThenResolveLose(bool restart)
+    {
+        if (closeUIAnimator != null)
+        {
+            Rpc_PlayCloseUI();                                   // mọi máy cùng chạy animation đóng
+            yield return new WaitForSeconds(closeDelay);
+        }
+        if (restart) RestartMatch();
+        else Rpc_EndSession();
+    }
+
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    private void Rpc_PlayCloseUI()
+    {
+        if (closeUIAnimator == null || string.IsNullOrEmpty(closeTrigger)) return;
+        closeUIAnimator.gameObject.SetActive(true);
+        closeUIAnimator.SetTrigger(closeTrigger);
+    }
+
+    /// <summary>Host: dọn mọi object runtime (Fusion không tự huỷ khi đổi scene) rồi nạp lại scene Game cho mọi máy.
+    /// GameManager mới ở scene mới sẽ tự reset uy tín / Building / ngày giờ trong Spawned.</summary>
+    private void RestartMatch()
+    {
+        DespawnRuntimeObjects();
+        Runner.LoadScene(SceneRef.FromIndex(SceneManager.GetActiveScene().buildIndex));
+    }
+
+    private void DespawnRuntimeObjects()
+    {
+        var targets = new List<NetworkObject>();
+        void Collect<T>() where T : Component
+        {
+            foreach (T c in FindObjectsByType<T>(FindObjectsSortMode.None))
+            {
+                NetworkObject no = c != null ? c.GetComponent<NetworkObject>() : null;
+                if (no != null && no.IsValid && !targets.Contains(no)) targets.Add(no);
+            }
+        }
+        Collect<Player>(); Collect<Npc>(); Collect<Enemy>(); Collect<Vehicle>();
+        Collect<ItemObject>(); Collect<Building>(); Collect<ClueObject>(); Collect<EvidenceItem>();
+
+        foreach (NetworkObject no in targets)
+        {
+            try { Runner.Despawn(no); }
+            catch (Exception e) { Debug.LogWarning($"[GameManager] Không despawn được '{no.name}' khi chơi lại: {e.Message}"); }
+        }
+    }
+
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    private void Rpc_ShowGameOver(string reason, int seconds) { GameOverUI.Show(reason, seconds); }
+
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    private void Rpc_LoseVoteState(int restart, int menu, int total, int secondsLeft) { GameOverUI.UpdateVotes(restart, menu, total, secondsLeft); }
+
+    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
+    private void Rpc_HideGameOver() { GameOverUI.Hide(); }
 
     // ── Thắng: giải xong vụ án lớn → vote tiếp tục (vụ mới random) hay thôi ──────────────────
     private const float WinVoteSeconds = 45f;
@@ -251,9 +384,6 @@ public class GameManager : NetworkBehaviour
         }
         SceneManager.LoadScene("Menu");
     }
-
-    [Rpc(RpcSources.StateAuthority, RpcTargets.All)]
-    private void Rpc_GameOver() { ShowGameOver(); }
 
     /// <summary>Npc vừa được SpawnNpc tạo gần nhất (host). Dùng ngay sau khi gọi SpawnNpc để lấy tham chiếu.</summary>
     public static Npc LastSpawnedNpc;
