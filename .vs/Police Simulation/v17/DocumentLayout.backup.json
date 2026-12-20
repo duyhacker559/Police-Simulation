@@ -3,15 +3,19 @@
   "WorkspaceRootPath": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{08F42030-1D7C-56D1-4BB2-73802F22E7FA}|Assembly-CSharp-Editor.csproj|d:\\unitygame-beyond-survival\\police simulation\\assets\\scripts\\editor\\npcnamelisteditor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{08F42030-1D7C-56D1-4BB2-73802F22E7FA}|Assembly-CSharp-Editor.csproj|solutionrelative:assets\\scripts\\editor\\npcnamelisteditor.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{08F42030-1D7C-56D1-4BB2-73802F22E7FA}|Assembly-CSharp-Editor.csproj|d:\\unitygame-beyond-survival\\police simulation\\assets\\scripts\\editor\\itemdatawindow.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{08F42030-1D7C-56D1-4BB2-73802F22E7FA}|Assembly-CSharp-Editor.csproj|solutionrelative:assets\\scripts\\editor\\itemdatawindow.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{08F42030-1D7C-56D1-4BB2-73802F22E7FA}|Assembly-CSharp-Editor.csproj|d:\\unitygame-beyond-survival\\police simulation\\assets\\scripts\\editor\\shopdatawindow.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{08F42030-1D7C-56D1-4BB2-73802F22E7FA}|Assembly-CSharp-Editor.csproj|D:\\UnityGame-Beyond-Survival\\Police Simulation\\assets\\scripts\\editor\\shopdatawindow.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{08F42030-1D7C-56D1-4BB2-73802F22E7FA}|Assembly-CSharp-Editor.csproj|solutionrelative:assets\\scripts\\editor\\shopdatawindow.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{8C656E9D-1DC3-04C4-C7B0-39B9B9246DD1}|Assembly-CSharp.csproj|d:\\unitygame-beyond-survival\\police simulation\\assets\\scripts\\ui\\citymapui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "AbsoluteMoniker": "D:0:0:{8C656E9D-1DC3-04C4-C7B0-39B9B9246DD1}|Assembly-CSharp.csproj|D:\\UnityGame-Beyond-Survival\\Police Simulation\\assets\\scripts\\ui\\citymapui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{8C656E9D-1DC3-04C4-C7B0-39B9B9246DD1}|Assembly-CSharp.csproj|solutionrelative:assets\\scripts\\ui\\citymapui.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
@@ -283,6 +287,19 @@
             {
               "$type": "Document",
               "DocumentIndex": 0,
+              "Title": "NpcNameListEditor.cs",
+              "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\Editor\\NpcNameListEditor.cs",
+              "RelativeDocumentMoniker": "Assets\\Scripts\\Editor\\NpcNameListEditor.cs",
+              "ToolTip": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\Editor\\NpcNameListEditor.cs",
+              "RelativeToolTip": "Assets\\Scripts\\Editor\\NpcNameListEditor.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-12-20T07:28:00.803Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
               "Title": "ItemDataWindow.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\Editor\\ItemDataWindow.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Editor\\ItemDataWindow.cs",
@@ -295,7 +312,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 2,
               "Title": "ShopDataWindow.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\Editor\\ShopDataWindow.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Editor\\ShopDataWindow.cs",
@@ -303,12 +320,11 @@
               "RelativeToolTip": "Assets\\Scripts\\Editor\\ShopDataWindow.cs",
               "ViewState": "AgIAAA4AAAAAAAAAAAAQwBMAAAA/AAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-17T18:33:03.852Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-17T18:33:03.852Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 3,
               "Title": "CityMapUI.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\UI\\CityMapUI.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\UI\\CityMapUI.cs",
@@ -316,12 +332,11 @@
               "RelativeToolTip": "Assets\\Scripts\\UI\\CityMapUI.cs",
               "ViewState": "AgIAABkBAAAAAAAAAAAuwDQBAAAnAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-12-17T17:15:16.531Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-12-17T17:15:16.531Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 11,
               "Title": "EnemyData.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\ScriptableObject\\EnemyData.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\ScriptableObject\\EnemyData.cs",
@@ -333,7 +348,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 14,
+              "DocumentIndex": 15,
               "Title": "MajorCaseSystem.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\Game\\Police\\MajorCaseSystem.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Game\\Police\\MajorCaseSystem.cs",
@@ -345,7 +360,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 16,
+              "DocumentIndex": 17,
               "Title": "CameraShake.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\Game\\Engine\\CameraShake.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Game\\Engine\\CameraShake.cs",
@@ -357,7 +372,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 17,
+              "DocumentIndex": 18,
               "Title": "AreaAttack.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\Game\\Attack\\AreaAttack.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Game\\Attack\\AreaAttack.cs",
@@ -369,7 +384,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 65,
+              "DocumentIndex": 66,
               "Title": "EditorCameraRenderTextureEditor.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\Editor\\EditorCameraRenderTextureEditor.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Editor\\EditorCameraRenderTextureEditor.cs",
@@ -381,7 +396,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 66,
+              "DocumentIndex": 67,
               "Title": "EditorCameraRenderTexture.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\EditorCameraRenderTexture.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\EditorCameraRenderTexture.cs",
@@ -393,7 +408,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 20,
+              "DocumentIndex": 21,
               "Title": "CriminalPackage.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\ScriptableObject\\CriminalPackage.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\ScriptableObject\\CriminalPackage.cs",
@@ -405,7 +420,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 24,
+              "DocumentIndex": 25,
               "Title": "NpcData.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\ScriptableObject\\NpcData.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\ScriptableObject\\NpcData.cs",
@@ -417,7 +432,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 25,
+              "DocumentIndex": 26,
               "Title": "PointingLight.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\Game\\Engine\\PointingLight.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Game\\Engine\\PointingLight.cs",
@@ -429,7 +444,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 12,
+              "DocumentIndex": 13,
               "Title": "PromptHUD.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\UI\\PromptHUD.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\UI\\PromptHUD.cs",
@@ -441,7 +456,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 13,
+              "DocumentIndex": 14,
               "Title": "PromptEntryUI.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\UI\\PromptEntryUI.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\UI\\PromptEntryUI.cs",
@@ -453,7 +468,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 18,
+              "DocumentIndex": 19,
               "Title": "KeyIconSet.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\UI\\KeyIconSet.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\UI\\KeyIconSet.cs",
@@ -465,7 +480,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 19,
+              "DocumentIndex": 20,
               "Title": "Vehicle.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\Game\\Engine\\Vehicle.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Game\\Engine\\Vehicle.cs",
@@ -477,7 +492,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 23,
+              "DocumentIndex": 24,
               "Title": "NpcNameList.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\ScriptableObject\\NpcNameList.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\ScriptableObject\\NpcNameList.cs",
@@ -489,7 +504,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 27,
+              "DocumentIndex": 28,
               "Title": "ItemObject.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\Game\\Engine\\ItemObject.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Game\\Engine\\ItemObject.cs",
@@ -501,7 +516,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 30,
+              "DocumentIndex": 31,
               "Title": "ItemAttack.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\ScriptableObject\\ItemAttack.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\ScriptableObject\\ItemAttack.cs",
@@ -513,7 +528,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 31,
+              "DocumentIndex": 32,
               "Title": "DropOffZone.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\Game\\Police\\DropOffZone.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Game\\Police\\DropOffZone.cs",
@@ -525,7 +540,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 35,
+              "DocumentIndex": 36,
               "Title": "NpcSpawner.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\Game\\NPC\\NpcSpawner.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Game\\NPC\\NpcSpawner.cs",
@@ -537,7 +552,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 15,
+              "DocumentIndex": 16,
               "Title": "Game.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\Game\\Engine\\Game.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Game\\Engine\\Game.cs",
@@ -549,7 +564,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 36,
+              "DocumentIndex": 37,
               "Title": "FallenScreen.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\UI\\FallenScreen.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\UI\\FallenScreen.cs",
@@ -561,7 +576,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 33,
+              "DocumentIndex": 34,
               "Title": "EffectTable.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\ScriptableObject\\EffectTable.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\ScriptableObject\\EffectTable.cs",
@@ -573,7 +588,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 34,
+              "DocumentIndex": 35,
               "Title": "EffectIconRegistry.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\Effects\\EffectIconRegistry.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Effects\\EffectIconRegistry.cs",
@@ -585,7 +600,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 37,
+              "DocumentIndex": 38,
               "Title": "CriminalSystem.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\Game\\Police\\CriminalSystem.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Game\\Police\\CriminalSystem.cs",
@@ -597,7 +612,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 28,
+              "DocumentIndex": 29,
               "Title": "ClueObject.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\Game\\Police\\ClueObject.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Game\\Police\\ClueObject.cs",
@@ -609,7 +624,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 38,
+              "DocumentIndex": 39,
               "Title": "BuildingSpawner.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\Game\\Police\\BuildingSpawner.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Game\\Police\\BuildingSpawner.cs",
@@ -621,7 +636,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 39,
+              "DocumentIndex": 40,
               "Title": "Building.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\Game\\Police\\Building.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Game\\Police\\Building.cs",
@@ -633,7 +648,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 40,
+              "DocumentIndex": 41,
               "Title": "AdminPoliceUI.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\Admin\\AdminPoliceUI.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Admin\\AdminPoliceUI.cs",
@@ -645,7 +660,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 12,
               "Title": "CharacterAnimDriver.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\Game\\Engine\\CharacterAnimDriver.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Game\\Engine\\CharacterAnimDriver.cs",
@@ -657,7 +672,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 47,
+              "DocumentIndex": 48,
               "Title": "HealthSystem.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\Game\\Engine\\HealthSystem.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Game\\Engine\\HealthSystem.cs",
@@ -669,7 +684,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 32,
+              "DocumentIndex": 33,
               "Title": "EffectSlotUI.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\UI\\EffectSlotUI.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\UI\\EffectSlotUI.cs",
@@ -681,7 +696,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 48,
+              "DocumentIndex": 49,
               "Title": "PlayerInputCollector.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\Game\\Player\\PlayerInputCollector.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Game\\Player\\PlayerInputCollector.cs",
@@ -693,7 +708,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 49,
+              "DocumentIndex": 50,
               "Title": "ItemHolder.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\UI\\ItemHolder.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\UI\\ItemHolder.cs",
@@ -705,7 +720,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 53,
+              "DocumentIndex": 54,
               "Title": "InventoryDragHandler.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\UI\\InventoryDragHandler.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\UI\\InventoryDragHandler.cs",
@@ -717,7 +732,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 51,
+              "DocumentIndex": 52,
               "Title": "StepEffect.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\Effects\\StepEffect.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Effects\\StepEffect.cs",
@@ -729,7 +744,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 55,
+              "DocumentIndex": 56,
               "Title": "StepSound.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\StepSound.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\StepSound.cs",
@@ -740,7 +755,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 56,
+              "DocumentIndex": 57,
               "Title": "EvidenceItem.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\Game\\Police\\EvidenceItem.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Game\\Police\\EvidenceItem.cs",
@@ -752,7 +767,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 57,
+              "DocumentIndex": 58,
               "Title": "ItemEditor.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\Editor\\ItemEditor.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Editor\\ItemEditor.cs",
@@ -764,7 +779,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 58,
+              "DocumentIndex": 59,
               "Title": "PlayerEditor.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\Editor\\PlayerEditor.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Editor\\PlayerEditor.cs",
@@ -776,7 +791,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 54,
+              "DocumentIndex": 55,
               "Title": "GeneratedFromGraph-Glow.shader",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Temp\\GeneratedFromGraph-Glow.shader",
               "RelativeDocumentMoniker": "Temp\\GeneratedFromGraph-Glow.shader",
@@ -788,7 +803,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 46,
+              "DocumentIndex": 47,
               "Title": "ItemInstance.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\Game\\Engine\\ItemInstance.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Game\\Engine\\ItemInstance.cs",
@@ -800,7 +815,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 64,
+              "DocumentIndex": 65,
               "Title": "ItemIconGeneratorWindow.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Editor\\ItemIconGeneratorWindow.cs",
               "RelativeDocumentMoniker": "Assets\\Editor\\ItemIconGeneratorWindow.cs",
@@ -812,7 +827,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 60,
+              "DocumentIndex": 61,
               "Title": "ButtonHoverAnim.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\UI\\ButtonHoverAnim.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\UI\\ButtonHoverAnim.cs",
@@ -824,7 +839,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 26,
+              "DocumentIndex": 27,
               "Title": "FollowObject.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\UI\\FollowObject.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\UI\\FollowObject.cs",
@@ -836,7 +851,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 59,
+              "DocumentIndex": 60,
               "Title": "SelectedUI.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\UI\\SelectedUI.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\UI\\SelectedUI.cs",
@@ -848,7 +863,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 4,
               "Title": "CanvasGroupControl.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\UI\\CanvasGroupControl.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\UI\\CanvasGroupControl.cs",
@@ -860,7 +875,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 29,
+              "DocumentIndex": 30,
               "Title": "GameManager.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\Game\\Engine\\GameManager.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Game\\Engine\\GameManager.cs",
@@ -872,7 +887,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 50,
+              "DocumentIndex": 51,
               "Title": "ItemInstanceButton.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\UI\\ItemInstanceButton.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\UI\\ItemInstanceButton.cs",
@@ -884,7 +899,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 42,
+              "DocumentIndex": 43,
               "Title": "Enemy.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\Game\\Enemy\\Enemy.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Game\\Enemy\\Enemy.cs",
@@ -896,7 +911,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 44,
+              "DocumentIndex": 45,
               "Title": "AdminCommands.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\Admin\\AdminCommands.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Admin\\AdminCommands.cs",
@@ -908,7 +923,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 43,
+              "DocumentIndex": 44,
               "Title": "InteractionHUD.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\Game\\Police\\InteractionHUD.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Game\\Police\\InteractionHUD.cs",
@@ -920,7 +935,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 22,
+              "DocumentIndex": 23,
               "Title": "PlayerInventory.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\Game\\Player\\PlayerInventory.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Game\\Player\\PlayerInventory.cs",
@@ -932,7 +947,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 10,
               "Title": "Item.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\ScriptableObject\\Item.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\ScriptableObject\\Item.cs",
@@ -944,7 +959,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 21,
+              "DocumentIndex": 22,
               "Title": "Npc.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\Game\\NPC\\Npc.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Game\\NPC\\Npc.cs",
@@ -956,7 +971,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 52,
+              "DocumentIndex": 53,
               "Title": "PlayerClass.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\ScriptableObject\\PlayerClass.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\ScriptableObject\\PlayerClass.cs",
@@ -968,7 +983,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 41,
+              "DocumentIndex": 42,
               "Title": "SpawnPlayers.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\Game\\Engine\\SpawnPlayers.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Game\\Engine\\SpawnPlayers.cs",
@@ -980,7 +995,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 6,
               "Title": "Player.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\Game\\Player\\Player.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Game\\Player\\Player.cs",
@@ -992,7 +1007,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 9,
               "Title": "PlayerUI.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\UI\\PlayerUI.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\UI\\PlayerUI.cs",
@@ -1004,7 +1019,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 63,
+              "DocumentIndex": 64,
               "Title": "NetworkSceneManagerDefault.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Photon\\Fusion\\Runtime\\NetworkSceneManagerDefault.cs",
               "RelativeDocumentMoniker": "Assets\\Photon\\Fusion\\Runtime\\NetworkSceneManagerDefault.cs",
@@ -1016,7 +1031,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 45,
+              "DocumentIndex": 46,
               "Title": "Admin.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\Admin\\Admin.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Admin\\Admin.cs",
@@ -1028,7 +1043,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 62,
+              "DocumentIndex": 63,
               "Title": "DayNightCycle2D.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\Game\\Engine\\DayNightCycle2D.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\Game\\Engine\\DayNightCycle2D.cs",
@@ -1040,7 +1055,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 6,
+              "DocumentIndex": 7,
               "Title": "MainMenuUI.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\UI\\MainMenuUI.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\UI\\MainMenuUI.cs",
@@ -1052,7 +1067,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 61,
+              "DocumentIndex": 62,
               "Title": "PlayerEntryUI.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\UI\\PlayerEntryUI.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\UI\\PlayerEntryUI.cs",
@@ -1064,7 +1079,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 8,
               "Title": "RoomEntryUI.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\UI\\RoomEntryUI.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\UI\\RoomEntryUI.cs",
@@ -1076,7 +1091,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 5,
               "Title": "LobbyNetworkManager.cs",
               "DocumentMoniker": "D:\\UnityGame-Beyond-Survival\\Police Simulation\\Assets\\Scripts\\LobbyNetworkManager.cs",
               "RelativeDocumentMoniker": "Assets\\Scripts\\LobbyNetworkManager.cs",

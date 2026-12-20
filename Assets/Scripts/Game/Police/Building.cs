@@ -77,6 +77,12 @@ public class Building : NetworkBehaviour, IInteractable
     [Header("Khi bị cướp (ATM)")]
     public Color robbedColor = new Color(1f, 0.6f, 0.35f, 1f);
 
+    // Vị trí/góc xoay lúc spawn: Runner.Spawn(pos, rot) chỉ áp dụng trên host (trừ khi prefab có NetworkTransform),
+    // nên lưu vào dữ liệu networked để client / người vào sau tự đặt building đúng chỗ thay vì ở (0,0).
+    [Networked] private Vector2 SpawnPosition { get; set; }
+    [Networked] private float SpawnRotationZ { get; set; }
+    [Networked] private NetworkBool HasSpawnPose { get; set; }
+
     [Networked] public int Level { get; set; }
     [Networked] public NetworkBool Collapsed { get; set; }
     /// <summary>Building đang tham gia vụ án và còn item để Inspect (MinorCaseSystem đặt).</summary>
@@ -115,8 +121,24 @@ public class Building : NetworkBehaviour, IInteractable
         }
     }
 
+    /// <summary>Host: spawn building tại vị trí cho trước và đồng bộ vị trí đó cho mọi máy. Dùng thay cho runner.Spawn trực tiếp.</summary>
+    public static NetworkObject SpawnAt(NetworkRunner runner, GameObject prefab, Vector2 position, Quaternion rotation)
+    {
+        return runner.Spawn(prefab, position, rotation, null, (r, obj) =>
+        {
+            Building bd = obj.GetComponent<Building>();
+            if (bd == null) return;
+            bd.SpawnPosition = position;
+            bd.SpawnRotationZ = rotation.eulerAngles.z;
+            bd.HasSpawnPose = true;
+        });
+    }
+
     public override void Spawned()
     {
+        if (HasSpawnPose)
+            transform.SetPositionAndRotation(new Vector3(SpawnPosition.x, SpawnPosition.y, transform.position.z),
+                                             Quaternion.Euler(0f, 0f, SpawnRotationZ));
         if (!All.Contains(this)) All.Add(this);
         EverRegistered = true;
         InteractionSystem.Register(this);

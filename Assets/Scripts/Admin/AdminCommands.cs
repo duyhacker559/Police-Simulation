@@ -219,7 +219,7 @@ public static class AdminCommands
                 BuildingSpawner spawner = UnityEngine.Object.FindObjectOfType<BuildingSpawner>();
                 GameObject prefab = spawner != null ? spawner.buildingPrefabs.Find(g => g != null && g.name == arg) : null;
                 if (prefab == null) return "No building prefab (add BuildingSpawner to the scene)";
-                runner.Spawn(prefab, me + Vector2.up * 3f, Quaternion.identity);
+                Building.SpawnAt(runner, prefab, me + Vector2.up * 3f, Quaternion.identity);
                 return $"Spawned {arg}";
             }
             case AdminCmd.DamageBuilding:

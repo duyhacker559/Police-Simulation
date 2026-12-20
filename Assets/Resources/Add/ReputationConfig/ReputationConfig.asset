@@ -13,8 +13,8 @@ MonoBehaviour:
   m_Name: ReputationConfig
   m_EditorClassIdentifier: 
   startReputation: 0
-  minReputation: -100
-  gameOverReputation: -5
+  minReputation: -500
+  gameOverReputation: -500
   reputationGameOver: 1
   maxReputation: 1000
   baseIncome: 50

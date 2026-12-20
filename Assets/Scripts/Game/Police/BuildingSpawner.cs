@@ -132,7 +132,7 @@ public class BuildingSpawner : MonoBehaviour
             Debug.LogError($"[BuildingSpawner] Prefab '{prefab.name}' không có NetworkObject.", this);
             return false;
         }
-        runner.Spawn(prefab, point.position, point.rotation);
+        Building.SpawnAt(runner, prefab, point.position, point.rotation);   // đồng bộ vị trí cho client (Spawn thường chỉ đặt vị trí trên host)
         return true;
     }
 
