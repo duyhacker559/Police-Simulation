@@ -20,7 +20,11 @@ public static class ReputationSystem
             if (_config == null)
             {
                 _config = Resources.Load<ReputationConfig>("Add/ReputationConfig");
-                if (_config == null) _config = ScriptableObject.CreateInstance<ReputationConfig>();
+                if (_config == null)
+                {
+                    Debug.LogWarning("[Reputation] Không tìm thấy asset Resources/Add/ReputationConfig -> đang dùng giá trị MẶC ĐỊNH (gameOverReputation = -1, hễ âm là thua). Đặt asset đúng đường dẫn Assets/**/Resources/Add/ReputationConfig.asset");
+                    _config = ScriptableObject.CreateInstance<ReputationConfig>();
+                }
             }
             return _config;
         }
@@ -32,6 +36,7 @@ public static class ReputationSystem
     public static void Reset()
     {
         Value = Config.startReputation;
+        Debug.Log($"[Reputation] Config '{Config.name}': start={Config.startReputation}, min={Config.minReputation}, gameOver={Config.gameOverReputation} (bật={Config.reputationGameOver}), max={Config.maxReputation}");
         Changed?.Invoke(Value, 0, "reset");
     }
 

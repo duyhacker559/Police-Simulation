@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0d2229ea08d4ce14cb9659b214e22b95, type: 3}
   m_Name: ReputationConfig
   m_EditorClassIdentifier: 
-  startReputation: 0
+  startReputation: 1000
   minReputation: -500
   gameOverReputation: -500
   reputationGameOver: 1
