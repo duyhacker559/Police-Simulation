@@ -18,17 +18,30 @@ public class OptionsController : MonoBehaviour
     public GameObject optionsPanel;
     public Button backButton;
 
+    // Setting được lưu bằng PlayerPrefs: dùng chung cho mọi prefab OptionsController (Menu / Game) và giữ qua đổi scene, tắt game
+    private const string KeyVolume = "Options_Volume";
+    private const string KeyVfx = "Options_VFXVolume";
+    private const string KeyMute = "Options_Mute";
+    private const string KeyFullscreen = "Options_Fullscreen";
+    private const float DefaultVolume = 0.8f;
+
     void Start()
     {
-        // Setup mặc định
-        volumeSlider.value = 0.8f;
-        VFXvolumeSlider.value = 0.8f;
-        muteToggle.isOn = false;
-        fullscreenToggle.isOn = Screen.fullScreen;
+        // Nạp setting đã lưu (chưa có thì dùng mặc định) rồi áp lên mixer / màn hình
+        float volume = PlayerPrefs.GetFloat(KeyVolume, DefaultVolume);
+        float vfx = PlayerPrefs.GetFloat(KeyVfx, DefaultVolume);
+        bool mute = PlayerPrefs.GetInt(KeyMute, 0) == 1;
+        bool fullscreen = PlayerPrefs.GetInt(KeyFullscreen, Screen.fullScreen ? 1 : 0) == 1;
 
-        // Áp mức mặc định lên mixer (trước đây chỉ đặt slider nên âm thanh thực tế lệch với vị trí slider)
-        SetVolume(volumeSlider.value);
-        VFXSetVolume(VFXvolumeSlider.value);
+        volumeSlider.SetValueWithoutNotify(volume);
+        VFXvolumeSlider.SetValueWithoutNotify(vfx);
+        muteToggle.SetIsOnWithoutNotify(mute);
+        fullscreenToggle.SetIsOnWithoutNotify(fullscreen);
+
+        ApplyVolume(volume);
+        ApplyVfxVolume(vfx);
+        AudioListener.volume = mute ? 0f : 1f;
+        if (Screen.fullScreen != fullscreen) SetFullscreen(fullscreen);   // không đổi nếu đã đúng, tránh set lại độ phân giải mỗi scene
 
         // Gắn sự kiện
         volumeSlider.onValueChanged.AddListener(SetVolume);
@@ -43,22 +56,36 @@ public class OptionsController : MonoBehaviour
     // AUDIO
     public void SetVolume(float volume)
     {
-        audioMixer.SetFloat("Master", Mathf.Log10(volume) * 20);
+        ApplyVolume(volume);
+        PlayerPrefs.SetFloat(KeyVolume, volume);
     }
 
     public void VFXSetVolume(float volume)
     {
-        VFXaudioMixer.SetFloat("Master", Mathf.Log10(volume) * 20);
+        ApplyVfxVolume(volume);
+        PlayerPrefs.SetFloat(KeyVfx, volume);
     }
 
     public void SetMute(bool mute)
     {
         AudioListener.volume = mute ? 0f : 1f;
+        PlayerPrefs.SetInt(KeyMute, mute ? 1 : 0);
+    }
+
+    private void ApplyVolume(float volume)
+    {
+        audioMixer.SetFloat("Master", Mathf.Log10(Mathf.Max(volume, 0.0001f)) * 20);
+    }
+
+    private void ApplyVfxVolume(float volume)
+    {
+        VFXaudioMixer.SetFloat("Master", Mathf.Log10(Mathf.Max(volume, 0.0001f)) * 20);
     }
 
     // GRAPHICS
     public void SetFullscreen(bool isFullscreen)
     {
+        PlayerPrefs.SetInt(KeyFullscreen, isFullscreen ? 1 : 0);
         if (isFullscreen)
         {
             Screen.fullScreen = true;
