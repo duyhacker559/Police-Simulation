@@ -14,9 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   canSell: 0
   shop:
-  - cost: 30
-    item: {fileID: 11400000, guid: a5cb8a1b8764ac34eb2449512709418c, type: 2}
-  - cost: 35
-    item: {fileID: 11400000, guid: 7f479bc914e48994aad7dd2be029f318, type: 2}
-  - cost: 60
-    item: {fileID: 11400000, guid: b16e92bacc47bfa4084c86c79ed19316, type: 2}
+  - cost: 15
+    item: {fileID: 11400000, guid: 2a0cae5d2396529439c93a7f238ee63c, type: 2}
+  - cost: 0
+    item: {fileID: 0}

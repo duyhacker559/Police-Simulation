@@ -1,0 +1,120 @@
+classDiagram
+direction LR
+class MajorCaseSystem {
+ -Run run
+ -MajorCaseData lastCase
+ +bool IsActive
+ +MajorCaseData Current
+ +StartRandom()
+ +ContinueAfterVote()
+ +EndSession()
+ +Tick(dt)
+ +HandleInterrogation(npc, player, choice, bravery)
+ +IsInvolved(npc)
+}
+class Run {
+ <<nested>>
+ +MajorCaseData data
+ +bool exposed
+ +bool bossArrested
+ +NodeState boss
+ +List~NodeState~ nodes
+ +List~Npc~ minions
+ +List~string~ evidence
+}
+class NodeState {
+ <<nested>>
+ +Node def
+ +NodeStatus status
+ +bool known
+ +bool arrested
+ +Npc npc
+ +Building building
+}
+class MajorCaseData {
+ <<ScriptableObject>>
+ +string caseName
+ +Color caseColor
+ +MajorBossMode bossMode
+ +CaseDefinitionSO aiCase
+ +bool mustArrestAllSuspects
+ +int minLoop
+ +int rewardReputation
+ +List~Node~ nodes
+ +Find(id)
+ +FindByAiProfile(profileId)
+ +Validate()
+}
+class Node {
+ <<nested>>
+ +string id
+ +string title
+ +MajorNodeKind kind
+ +List~string~ requires
+ +List~string~ reveals
+ +MajorUnlockMethod methods
+ +float askChance
+ +NpcData npcData
+ +int rewardReputation
+}
+class MinionEntry {
+ <<nested>>
+ +NpcData npcData
+ +int amount
+}
+Node "1" *-- "0..*" MinionEntry : minions
+class Building {
+ +string buildingId
+ +BuildingSubType subType
+ +int Level
+ +NetworkBool Collapsed
+ +NetworkBool Inspectable
+ +NetworkBool Robbed
+ +FindNearestTarget(from, maxDistance)
+ +SetInspectable(value)
+ +SetRobbed(value)
+ +AdminUpgrade()
+ +Interact(player, action)
+}
+class BuildingSpawner {
+ +List~Placement~ placements
+ +List~GameObject~ buildingPrefabs
+ +int count
+}
+class MajorCaseHUD {
+ +Apply(payload)
+ +ApplyChunk(part, parts, chunk)
+ +Recheck()
+}
+class MajorCaseWinUI {
+ +Show(title, color, seconds)
+ +UpdateVotes(cont, leave, total)
+ +Hide()
+}
+class GameManager {
+ +BeginWinVote(title, color)
+ +CastWinVote(continuePlaying)
+ +SyncMajorHud(payload)
+}
+class CaseDefinitionSO
+class Npc
+class CriminalPackage
+class ReputationSystem
+class InterrogationSessionRunner
+MajorCaseSystem "1" *-- "0..1" Run
+Run "1" *-- "1..*" NodeState
+Run "1" --> "1" MajorCaseData
+MajorCaseData "1" *-- "1..*" Node
+NodeState "1" --> "1" Node : def
+NodeState "0..1" --> "0..1" Npc
+NodeState "0..1" --> "0..1" Building
+MajorCaseData "0..1" --> "0..1" CaseDefinitionSO : aiCase
+MajorCaseSystem ..> Npc : gán boss / tay sai
+MajorCaseSystem ..> CriminalPackage : BossPackage / SuspectPackage
+MajorCaseSystem ..> Building : địa điểm vụ án
+MajorCaseSystem ..> ReputationSystem
+MajorCaseSystem ..> InterrogationSessionRunner : mở / đóng vụ án AI
+MajorCaseSystem ..> GameManager : đồng bộ HUD, bỏ phiếu
+GameManager ..> MajorCaseHUD
+GameManager ..> MajorCaseWinUI
+BuildingSpawner ..> Building : sinh

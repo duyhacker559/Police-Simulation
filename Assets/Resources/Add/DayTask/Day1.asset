@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   tasks:
   - tag: Truy na
-    time: 7
+    time: 8
     type: 3
     zoneGroup: 0
     enemyPackage: {fileID: 0}
@@ -28,7 +28,7 @@ MonoBehaviour:
       caseName: 
       announcement: A suspect robbed a store
       mapMarker: 1
-      timeLimitHours: 0
+      timeLimitHours: 12
       rewardReputation: 10
       failReputationPenalty: 5
       district: 1
@@ -56,7 +56,7 @@ MonoBehaviour:
       clueWitnesses: 1
       clueBuilding: 0
   - tag: 
-    time: 7.2
+    time: 10
     type: 3
     zoneGroup: 0
     enemyPackage: {fileID: 0}
@@ -70,7 +70,7 @@ MonoBehaviour:
       caseName: 
       announcement: 
       mapMarker: 1
-      timeLimitHours: 0
+      timeLimitHours: 6
       rewardReputation: 10
       failReputationPenalty: 5
       district: 1
@@ -98,7 +98,7 @@ MonoBehaviour:
       clueWitnesses: 1
       clueBuilding: 0
   - tag: Tich thu
-    time: 7.5
+    time: 12
     type: 3
     zoneGroup: 0
     enemyPackage: {fileID: 0}
@@ -112,7 +112,7 @@ MonoBehaviour:
       caseName: 
       announcement: An illegal gun were arrived at storage. Take it to station!
       mapMarker: 1
-      timeLimitHours: 0
+      timeLimitHours: 24
       rewardReputation: 10
       failReputationPenalty: 5
       district: 3
@@ -140,7 +140,7 @@ MonoBehaviour:
       clueWitnesses: 1
       clueBuilding: 0
   - tag: 
-    time: 8
+    time: 16
     type: 3
     zoneGroup: 0
     enemyPackage: {fileID: 0}
@@ -150,11 +150,11 @@ MonoBehaviour:
     amount: 1
     npcZone: -1
     minorCase:
-      subType: 2
+      subType: 6
       caseName: 
-      announcement: There is a brawl happening
+      announcement: 
       mapMarker: 1
-      timeLimitHours: 0
+      timeLimitHours: 24
       rewardReputation: 10
       failReputationPenalty: 5
       district: 1
@@ -178,6 +178,6 @@ MonoBehaviour:
       robbedReputationPenalty: 5
       cluesNeeded: 2
       clueGroundAmount: 2
-      clueItems: {fileID: 0}
+      clueItems: {fileID: 11400000, guid: 43a9f7da2052b624cbc3be7206087b78, type: 2}
       clueWitnesses: 1
       clueBuilding: 0

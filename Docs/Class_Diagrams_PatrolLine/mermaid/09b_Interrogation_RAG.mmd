@@ -1,0 +1,140 @@
+classDiagram
+direction TB
+class IRAGDocumentBuilder {
+ <<interface>>
+ +Build(case)
+}
+class RAGDocumentBuilder {
+ +Build(caseDefinition)
+ +ComputeContentHash(doc)
+}
+class CaseEmbeddingIndexer {
+ -IRAGDocumentBuilder _documentBuilder
+ -IEmbeddingCache _cache
+ -string _modelId
+ +BuildOrUpdateIndexAsync(...) EmbeddingIndexResult
+}
+class RAGDocument {
+ +string documentId
+ +string npcId
+ +string factId
+ +RAGDocumentType documentType
+ +string content
+ +string[] keywords
+ +DisclosureLevel disclosureLevel
+ +TruthStatus truthStatus
+ +float importance
+ +string contentHash
+}
+class IRAGService {
+ <<interface>>
+ +RetrieveAsync(query, token)
+}
+class HybridRAGService {
+ -IVectorStore _vectorStore
+ -IEmbeddingProvider _embeddingProvider
+ -VietnameseKeywordMatcher _keywordMatcher
+ -RAGSettingsData _settings
+ +RetrieveAsync(query, token)
+}
+class IVectorStore {
+ <<interface>>
+ +Upsert(doc, vector)
+ +UpsertStaticIndex(result)
+ +GetScopedDocuments(query)
+ +SearchSemantic(vector, query, topK)
+}
+class InMemoryVectorStore {
+ +int Count
+ +Upsert(doc, vector)
+ +UpsertMemory(memory, vector)
+ +Clear()
+ +ClearDynamicMemories(saveId)
+ +GetScopedDocuments(query)
+ +SearchKeyword(query, topK)
+}
+class VietnameseKeywordMatcher {
+ +float Bm25K1
+ +float Bm25B
+ +Fold(input)
+ +Tokenize(text)
+}
+class IDisclosureEngine {
+ <<interface>>
+}
+class DisclosureEngine {
+ -ICaseDataRepository _repository
+ -RAGSettingsData _settings
+ +Authorize(candidates, context) AuthorizedContext
+}
+class ICaseDataRepository {
+ <<interface>>
+}
+class IEmbeddingProvider {
+ <<interface>>
+ +EmbedAsync(text, token)
+}
+class IBatchEmbeddingProvider {
+ <<interface>>
+ +EmbedBatchAsync(texts, token)
+}
+class LMStudioEmbeddingProvider {
+ -EmbeddingSettingsData _settings
+ -HttpClient _httpClient
+ +EmbedAsync(text, token)
+ +Dispose()
+}
+class IEmbeddingCache {
+ <<interface>>
+ +TryGet(...)
+ +Upsert(...)
+}
+class JsonEmbeddingCache {
+ -string _filePath
+ +int Count
+ +CreateForCase(caseId, settings)
+ +TryGet(...)
+ +UpsertRange(records)
+ +Load()
+ +Save()
+}
+class ILlmChatClient {
+ <<interface>>
+}
+class LMStudioChatClient {
+ -LLMSettingsData _settings
+ -HttpClient _httpClient
+ -string _endpointUrl
+ +CompleteJsonAsync(system, user, temp, maxTokens, token)
+ +Dispose()
+}
+class MemoryRecord {
+ +string MemoryId
+ +string NPCId
+ +MemoryType MemoryType
+ +string Content
+ +float Importance
+ +TruthStatus TruthStatus
+}
+class RuleContext
+IRAGDocumentBuilder <|.. RAGDocumentBuilder
+IRAGService <|.. HybridRAGService
+IVectorStore <|.. InMemoryVectorStore
+IDisclosureEngine <|.. DisclosureEngine
+IEmbeddingProvider <|-- IBatchEmbeddingProvider
+IBatchEmbeddingProvider <|.. LMStudioEmbeddingProvider
+IEmbeddingCache <|.. JsonEmbeddingCache
+ILlmChatClient <|.. LMStudioChatClient
+RAGDocumentBuilder ..> RAGDocument : tạo
+CaseEmbeddingIndexer --> IRAGDocumentBuilder
+CaseEmbeddingIndexer --> IBatchEmbeddingProvider
+CaseEmbeddingIndexer --> IEmbeddingCache
+CaseEmbeddingIndexer ..> InMemoryVectorStore : nạp chỉ mục
+HybridRAGService --> IVectorStore
+HybridRAGService --> IEmbeddingProvider
+HybridRAGService --> VietnameseKeywordMatcher
+InMemoryVectorStore --> VietnameseKeywordMatcher
+InMemoryVectorStore "1" o-- "0..*" RAGDocument
+InMemoryVectorStore "1" o-- "0..*" MemoryRecord
+DisclosureEngine --> ICaseDataRepository
+DisclosureEngine ..> RuleContext : kiểm tra điều kiện

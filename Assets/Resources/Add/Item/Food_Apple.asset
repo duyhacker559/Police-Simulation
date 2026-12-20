@@ -35,7 +35,7 @@ MonoBehaviour:
   heldModelOffset_L: {x: 0, y: 0}
   weight: 0
   canSell: 1
-  value: 1
+  value: 2
   amountThreshold: 1
   lifeTime: 2
   haveLifeTime: 1
@@ -76,6 +76,12 @@ MonoBehaviour:
     modify_BoolValue: 0
     modify_StringValue: 
     modify_Mode: 0
+  useSound: {fileID: 0}
+  useSoundDelay: 0
+  delayEffectWithSound: 0
+  useSoundVolume: 1
+  useSoundPitchJitter: 0.05
+  useSoundMaxDistance: 15
   isWeapon: 0
   canAttack: 1
   handOffset_X: 0

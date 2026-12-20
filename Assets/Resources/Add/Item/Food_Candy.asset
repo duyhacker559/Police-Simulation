@@ -17,9 +17,7 @@ MonoBehaviour:
   _itemType: 2
   icon: {fileID: -307003493219138920, guid: 88cb60999a356c745b176358144f712d, type: 3}
   itemID: Food_Candy
-  itemDescription: '
-
-    + 15 HP
+  itemDescription: '+ 15 HP
 
     + 25 MP'
   inputKey: 101
@@ -76,6 +74,12 @@ MonoBehaviour:
     modify_BoolValue: 0
     modify_StringValue: 
     modify_Mode: 0
+  useSound: {fileID: 0}
+  useSoundDelay: 0
+  delayEffectWithSound: 0
+  useSoundVolume: 1
+  useSoundPitchJitter: 0.05
+  useSoundMaxDistance: 15
   isWeapon: 0
   canAttack: 1
   handOffset_X: 0

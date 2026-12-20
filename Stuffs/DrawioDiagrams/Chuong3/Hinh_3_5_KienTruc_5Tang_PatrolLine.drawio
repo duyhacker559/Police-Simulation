@@ -1,40 +1,121 @@
-<?xml version="1.0" encoding="UTF-8"?>
-<mxfile host="app.diagrams.net" modified="2026-12-13T01:30:00.000Z" agent="PatrolLineThesis" version="24.7.17">
-  <diagram id="hinh_3_5" name="Hinh 3.5 - Kien truc trien khai 5 tang Patrol Line">
-    <mxGraphModel dx="1200" dy="800" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1090" pageHeight="620" background="#FFFFFF" math="0" shadow="0">
+<?xml version='1.0' encoding='utf-8'?>
+<mxfile host="app.diagrams.net" modified="2026-12-13T09:10:00.000Z" agent="PatrolLineThesis" version="24.7.17">
+  <diagram id="hinh_3_5" name="Hinh 3.5 - Kien truc 5 tang Patrol Line">
+    <mxGraphModel dx="1000" dy="760" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="920" pageHeight="680" background="#FFFFFF" math="0" shadow="0">
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="c2" value="&lt;b&gt;Tầng 1: Giao diện người dùng và Công cụ biên tập — uGUI / Editor&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;rounded=0;startSize=30;fillColor=#FFFFFF;swimlaneFillColor=#FAFAFA;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=11.5;fontColor=#000000;fontStyle=0;collapsible=0;container=1;" vertex="1" parent="1"><mxGeometry x="40" y="20" width="960" height="88" as="geometry" /></mxCell>
-        <mxCell id="c3" value="&lt;b&gt;UI Tuần tra &amp;amp; Sảnh chờ&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:9px' color='#000000'&gt;MainMenuUI, PlayerUI, Minor/MajorCaseHUD&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10;" vertex="1" parent="c2"><mxGeometry x="18" y="38" width="300" height="38" as="geometry" /></mxCell>
-        <mxCell id="c4" value="&lt;b&gt;UI Thẩm vấn AI &amp;amp; Quản trị&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:9px' color='#000000'&gt;InterrogationGameCanvasUI, AdminPoliceUI&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10;" vertex="1" parent="c2"><mxGeometry x="334" y="38" width="300" height="38" as="geometry" /></mxCell>
-        <mxCell id="c5" value="&lt;b&gt;Unity Editor — Game.Interrogation.Editor&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:9px' color='#000000'&gt;InterrogationCaseEditorWindow, CaseDataValidator&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10;" vertex="1" parent="c2"><mxGeometry x="650" y="38" width="292" height="38" as="geometry" /></mxCell>
-        <mxCell id="c6" value="&lt;b&gt;Tầng 2: Gameplay &amp;amp; Mô phỏng — Assembly-CSharp&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;rounded=0;startSize=30;fillColor=#FFFFFF;swimlaneFillColor=#FAFAFA;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=11.5;fontColor=#000000;fontStyle=0;collapsible=0;container=1;" vertex="1" parent="1"><mxGeometry x="40" y="146" width="456" height="174" as="geometry" /></mxCell>
-        <mxCell id="c7" value="&lt;b&gt;Điều phối &amp;amp; Thế giới&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:9px' color='#000000'&gt;GameManager, DayNightCycle2D,&lt;br&gt;ReputationSystem&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10;" vertex="1" parent="c6"><mxGeometry x="16" y="40" width="204" height="52" as="geometry" /></mxCell>
-        <mxCell id="c8" value="&lt;b&gt;Nghiệp vụ Vụ án&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:9px' color='#000000'&gt;MinorCaseSystem, MajorCaseSystem,&lt;br&gt;CriminalSystem&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10;" vertex="1" parent="c6"><mxGeometry x="236" y="40" width="204" height="52" as="geometry" /></mxCell>
-        <mxCell id="c9" value="&lt;b&gt;Thực thể người chơi&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:9px' color='#000000'&gt;Player, PlayerInventory,&lt;br&gt;HealthSystem, EvidenceItem&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10;" vertex="1" parent="c6"><mxGeometry x="16" y="104" width="204" height="52" as="geometry" /></mxCell>
-        <mxCell id="c10" value="&lt;b&gt;NPC &amp;amp; Bối cảnh 2D&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:9px' color='#000000'&gt;Npc, EnemyAI, Vehicle,&lt;br&gt;Building, DropOffZone, MapMarkers&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10;" vertex="1" parent="c6"><mxGeometry x="236" y="104" width="204" height="52" as="geometry" /></mxCell>
-        <mxCell id="c11" value="&lt;b&gt;Cầu nối Host&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:9px' color='#000000'&gt;InterrogationGame&lt;br&gt;Bridge &amp;amp;&lt;br&gt;SessionRunner&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;rounded=0;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.6;fontSize=10.5;" vertex="1" parent="1"><mxGeometry x="514" y="186" width="122" height="98" as="geometry" /></mxCell>
-        <mxCell id="c12" value="&lt;b&gt;Tầng 3: Dịch vụ Thẩm vấn AI — Game.Interrogation&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;rounded=0;startSize=30;fillColor=#FFFFFF;swimlaneFillColor=#FAFAFA;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=11.5;fontColor=#000000;fontStyle=0;collapsible=0;container=1;" vertex="1" parent="1"><mxGeometry x="654" y="146" width="346" height="174" as="geometry" /></mxCell>
-        <mxCell id="c13" value="&lt;b&gt;Điều phối &amp;amp; Ý định&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:9px' color='#000000'&gt;TurnCoordinator,&lt;br&gt;IntentAnalyzer&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10;" vertex="1" parent="c12"><mxGeometry x="14" y="40" width="152" height="52" as="geometry" /></mxCell>
-        <mxCell id="c14" value="&lt;b&gt;RAG &amp;amp; Luật chơi&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:9px' color='#000000'&gt;HybridRAGService,&lt;br&gt;Disclosure &amp;amp; Negotiation&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10;" vertex="1" parent="c12"><mxGeometry x="180" y="40" width="152" height="52" as="geometry" /></mxCell>
-        <mxCell id="c15" value="&lt;b&gt;Sinh thoại &amp;amp; An toàn&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:9px' color='#000000'&gt;StrategyDirector,&lt;br&gt;NPCActorService, Guard&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10;" vertex="1" parent="c12"><mxGeometry x="14" y="104" width="152" height="52" as="geometry" /></mxCell>
-        <mxCell id="c16" value="&lt;b&gt;Mô-đun mở rộng&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:9px' color='#000000'&gt;LMStudioClient,&lt;br&gt;PsychologyEngine — đang tắt&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;dashed=1;dashPattern=4 3;fontSize=10;" vertex="1" parent="c12"><mxGeometry x="180" y="104" width="152" height="52" as="geometry" /></mxCell>
-        <mxCell id="c17" value="&lt;b&gt;Tầng 4: Mạng nhiều người chơi — Photon Fusion v2, Host-authoritative&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;rounded=0;startSize=30;fillColor=#FFFFFF;swimlaneFillColor=#FAFAFA;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=11.5;fontColor=#000000;fontStyle=0;collapsible=0;container=1;" vertex="1" parent="1"><mxGeometry x="40" y="360" width="960" height="96" as="geometry" /></mxCell>
-        <mxCell id="c18" value="&lt;b&gt;Quản lý phòng &amp;amp; Phục hồi&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:9px' color='#000000'&gt;LobbyNetworkManager, PlayerRegistry, HostMigrationManager&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10;" vertex="1" parent="c17"><mxGeometry x="18" y="38" width="294" height="42" as="geometry" /></mxCell>
-        <mxCell id="c19" value="&lt;b&gt;Thu nhận đầu vào &amp;amp; Thực thể mạng&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:9px' color='#000000'&gt;PlayerInputCollector, PlayerNetworkInput, NetworkObject&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10;" vertex="1" parent="c17"><mxGeometry x="332" y="38" width="294" height="42" as="geometry" /></mxCell>
-        <mxCell id="c20" value="&lt;b&gt;Cơ chế đồng bộ trạng thái&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:9px' color='#000000'&gt;[Networked] Properties &amp;amp; [Rpc] Calls — State/InputAuthority&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;fontSize=10;" vertex="1" parent="c17"><mxGeometry x="646" y="38" width="296" height="42" as="geometry" /></mxCell>
-        <mxCell id="c21" value="&lt;b&gt;Tầng 5: Dữ liệu cấu hình và Lưu trữ bền vững (Data &amp;amp; Persistence)&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;rounded=0;startSize=30;fillColor=#FFFFFF;swimlaneFillColor=#FAFAFA;strokeColor=#000000;strokeWidth=1.5;fontFamily=Arial;fontSize=11.5;fontColor=#000000;fontStyle=0;collapsible=0;container=1;" vertex="1" parent="1"><mxGeometry x="40" y="496" width="960" height="104" as="geometry" /></mxCell>
-        <mxCell id="c22" value="&lt;b&gt;Tài sản Gameplay — ScriptableObject&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:9px' color='#000000'&gt;Item, PlayerClass, DailyTask, CriminalPackage,&lt;br&gt;MajorCaseData, MinorCaseData, ReputationConfig&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;fontSize=9.5;" vertex="1" parent="c21"><mxGeometry x="18" y="40" width="294" height="48" as="geometry" /></mxCell>
-        <mxCell id="c23" value="&lt;b&gt;Tài sản Chuyên án AI — GameDataSO&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:9px' color='#000000'&gt;CaseDefinitionSO, NPCProfileSO, CaseFactSO,&lt;br&gt;EvidenceSO, DealSO, AISettingsSO&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;fontSize=9.5;" vertex="1" parent="c21"><mxGeometry x="332" y="40" width="294" height="48" as="geometry" /></mxCell>
-        <mxCell id="c24" value="&lt;b&gt;Lưu trữ &amp;amp; Bộ đệm thời gian chạy&lt;/b&gt;&lt;br&gt;&lt;font style='font-size:9px' color='#000000'&gt;CaseDataRepository, CaseState, CaseSaveRepository,&lt;br&gt;InMemoryVectorStore, JsonEmbeddingCache&lt;/font&gt;" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;fontSize=9.5;" vertex="1" parent="c21"><mxGeometry x="646" y="40" width="296" height="48" as="geometry" /></mxCell>
-        <mxCell id="c25" value="" style="rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#000000;strokeColor=#000000;strokeWidth=1.4;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="268" y="108" as="sourcePoint" /><mxPoint x="268" y="146" as="targetPoint" /></mxGeometry></mxCell>
-        <mxCell id="c26" value="" style="rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#000000;strokeColor=#000000;strokeWidth=1.4;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="820" y="108" as="sourcePoint" /><mxPoint x="820" y="146" as="targetPoint" /></mxGeometry></mxCell>
-        <mxCell id="c27" value="" style="rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#000000;strokeColor=#000000;strokeWidth=1.4;endArrow=classic;endSize=7;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="c6" target="c11"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="c28" value="" style="rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#000000;strokeColor=#000000;strokeWidth=1.4;endArrow=classic;endSize=7;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="c11" target="c12"><mxGeometry relative="1" as="geometry" /></mxCell>
-        <mxCell id="c29" value="" style="rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#000000;strokeColor=#000000;strokeWidth=1.4;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="268" y="320" as="sourcePoint" /><mxPoint x="268" y="360" as="targetPoint" /></mxGeometry></mxCell>
-        <mxCell id="c30" value="" style="rounded=0;html=1;fontFamily=Arial;fontSize=11;fontColor=#000000;strokeColor=#000000;strokeWidth=1.4;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="520" y="456" as="sourcePoint" /><mxPoint x="520" y="496" as="targetPoint" /></mxGeometry></mxCell>
-        <mxCell id="c31" value="đọc/lưu trực tiếp" style="html=1;fontFamily=Arial;fontSize=11;fontColor=#000000;strokeColor=#000000;strokeWidth=1.4;labelBackgroundColor=#FFFFFF;rounded=0;dashed=1;dashPattern=5 4;endArrow=open;endSize=8;fontSize=9;" edge="1" parent="1"><mxGeometry relative="1" as="geometry"><mxPoint x="827" y="320" as="sourcePoint" /><mxPoint x="827" y="496" as="targetPoint" /><Array as="points"><mxPoint x="1032" y="336" /><mxPoint x="1032" y="476" /><mxPoint x="827" y="476" /></Array></mxGeometry></mxCell>
+        <mxCell id="c2" value="&lt;b&gt;Tầng 1: Giao diện người dùng và Công cụ biên tập&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;rounded=0;startSize=34;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.6;fontFamily=Arial;fontSize=15;fontColor=#000000;collapsible=0;container=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="16" width="880" height="102" as="geometry" />
+        </mxCell>
+        <mxCell id="c3" value="&lt;b&gt;UI Sảnh &amp;amp; Tuần tra&lt;/b&gt;&lt;br&gt;Menu, PlayerUI, HUD" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontSize=13.5;align=center;" vertex="1" parent="c2">
+          <mxGeometry x="16" y="44" width="272" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c4" value="&lt;b&gt;UI Thẩm vấn AI&lt;/b&gt;&lt;br&gt;InterrogationCanvasUI" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontSize=13.5;align=center;" vertex="1" parent="c2">
+          <mxGeometry x="304" y="44" width="272" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c5" value="&lt;b&gt;Unity Editor&lt;/b&gt;&lt;br&gt;CaseEditor, Validator" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontSize=13.5;align=center;" vertex="1" parent="c2">
+          <mxGeometry x="592" y="44" width="272" height="46" as="geometry" />
+        </mxCell>
+        <mxCell id="c6" value="&lt;b&gt;Tầng 2: Gameplay &amp;amp; Mô phỏng&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;rounded=0;startSize=34;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.6;fontFamily=Arial;fontSize=15;fontColor=#000000;collapsible=0;container=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="150" width="386" height="198" as="geometry" />
+        </mxCell>
+        <mxCell id="c7" value="&lt;b&gt;Điều phối &amp;amp; Thế giới&lt;/b&gt;&lt;br&gt;GameManager, DayNight" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontSize=13.5;align=center;" vertex="1" parent="c6">
+          <mxGeometry x="14" y="46" width="172" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="c8" value="&lt;b&gt;Hệ thống Vụ án&lt;/b&gt;&lt;br&gt;MajorCase, MinorCase" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontSize=13.5;align=center;" vertex="1" parent="c6">
+          <mxGeometry x="200" y="46" width="172" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="c9" value="&lt;b&gt;Người chơi&lt;/b&gt;&lt;br&gt;Player, Inventory" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontSize=13.5;align=center;" vertex="1" parent="c6">
+          <mxGeometry x="14" y="122" width="172" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="c10" value="&lt;b&gt;NPC &amp;amp; Bối cảnh&lt;/b&gt;&lt;br&gt;Npc, Building, Vehicle" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontSize=13.5;align=center;" vertex="1" parent="c6">
+          <mxGeometry x="200" y="122" width="172" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="c11" value="&lt;b&gt;Cầu nối&lt;br&gt;tích hợp&lt;/b&gt;&lt;br&gt;Bridge &amp;amp;&lt;br&gt;Runner" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.8;fontSize=13.5;align=center;" vertex="1" parent="1">
+          <mxGeometry x="422" y="194" width="114" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="c12" value="&lt;b&gt;Tầng 3: Dịch vụ Thẩm vấn AI&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;rounded=0;startSize=34;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.6;fontFamily=Arial;fontSize=15;fontColor=#000000;collapsible=0;container=1;" vertex="1" parent="1">
+          <mxGeometry x="552" y="150" width="348" height="198" as="geometry" />
+        </mxCell>
+        <mxCell id="c13" value="&lt;b&gt;Điều phối &amp;amp; Ý định&lt;/b&gt;&lt;br&gt;Coordinator, Intent" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontSize=13.5;align=center;" vertex="1" parent="c12">
+          <mxGeometry x="14" y="46" width="154" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="c14" value="&lt;b&gt;RAG &amp;amp; Luật chơi&lt;/b&gt;&lt;br&gt;HybridRAG, Disclosure" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontSize=13.5;align=center;" vertex="1" parent="c12">
+          <mxGeometry x="180" y="46" width="154" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="c15" value="&lt;b&gt;Sinh thoại &amp;amp; Guard&lt;/b&gt;&lt;br&gt;Director, Actor, Guard" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontSize=13.5;align=center;" vertex="1" parent="c12">
+          <mxGeometry x="14" y="122" width="154" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="c16" value="&lt;b&gt;Giao tiếp HTTP&lt;/b&gt;&lt;br&gt;LMStudioClient" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontSize=13.5;align=center;" vertex="1" parent="c12">
+          <mxGeometry x="180" y="122" width="154" height="62" as="geometry" />
+        </mxCell>
+        <mxCell id="c17" value="&lt;b&gt;Tầng 4: Mạng nhiều người chơi — Photon Fusion v2&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;rounded=0;startSize=34;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.6;fontFamily=Arial;fontSize=15;fontColor=#000000;collapsible=0;container=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="384" width="880" height="106" as="geometry" />
+        </mxCell>
+        <mxCell id="c18" value="&lt;b&gt;Quản lý phòng&lt;/b&gt;&lt;br&gt;Lobby, PlayerRegistry" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontSize=13.5;align=center;" vertex="1" parent="c17">
+          <mxGeometry x="16" y="46" width="272" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="c19" value="&lt;b&gt;Đồng bộ thực thể&lt;/b&gt;&lt;br&gt;NetworkObject, Input" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontSize=13.5;align=center;" vertex="1" parent="c17">
+          <mxGeometry x="304" y="46" width="272" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="c20" value="&lt;b&gt;Giao thức Host&lt;/b&gt;&lt;br&gt;[Networked] &amp;amp; [Rpc]" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontSize=13.5;align=center;" vertex="1" parent="c17">
+          <mxGeometry x="592" y="46" width="272" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="c21" value="&lt;b&gt;Tầng 5: Dữ liệu cấu hình và Lưu trữ bền vững&lt;/b&gt;" style="swimlane;whiteSpace=wrap;html=1;rounded=0;startSize=34;fillColor=#FFFFFF;swimlaneFillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.6;fontFamily=Arial;fontSize=15;fontColor=#000000;collapsible=0;container=1;" vertex="1" parent="1">
+          <mxGeometry x="20" y="526" width="880" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="c22" value="&lt;b&gt;Cấu hình Gameplay&lt;/b&gt;&lt;br&gt;MajorCase, MinorCase, Item" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontSize=13.5;align=center;" vertex="1" parent="c21">
+          <mxGeometry x="16" y="46" width="272" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="c23" value="&lt;b&gt;Cấu hình Chuyên án AI&lt;/b&gt;&lt;br&gt;CaseDef, NPC, Fact, Deal" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontSize=13.5;align=center;" vertex="1" parent="c21">
+          <mxGeometry x="304" y="46" width="272" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="c24" value="&lt;b&gt;Lưu trữ &amp;amp; Bộ đệm&lt;/b&gt;&lt;br&gt;CaseState, JSON, Cache" style="rounded=0;whiteSpace=wrap;html=1;fontFamily=Arial;fontColor=#000000;fillColor=#FFFFFF;strokeColor=#000000;strokeWidth=1.5;fontSize=13.5;align=center;" vertex="1" parent="c21">
+          <mxGeometry x="592" y="46" width="272" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="c25" value="" style="rounded=0;html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=5 4;endArrow=open;endSize=9;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="210" y="118" as="sourcePoint" />
+            <mxPoint x="210" y="150" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c26" value="" style="rounded=0;html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=5 4;endArrow=open;endSize=9;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="726" y="118" as="sourcePoint" />
+            <mxPoint x="726" y="150" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c27" value="" style="rounded=0;html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;endArrow=classic;startArrow=classic;endSize=7;startSize=7;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="c6" target="c11">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c28" value="" style="rounded=0;html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;endArrow=classic;startArrow=classic;endSize=7;startSize=7;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="c11" target="c12">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="c29" value="" style="rounded=0;html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=5 4;endArrow=open;endSize=9;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="210" y="348" as="sourcePoint" />
+            <mxPoint x="210" y="384" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c30" value="" style="rounded=0;html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=5 4;endArrow=open;endSize=9;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="460" y="490" as="sourcePoint" />
+            <mxPoint x="460" y="526" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="c31" value="" style="rounded=0;html=1;fontFamily=Arial;fontColor=#000000;strokeColor=#000000;strokeWidth=1.5;labelBackgroundColor=#FFFFFF;dashed=1;dashPattern=5 4;endArrow=open;endSize=9;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="726" y="348" as="sourcePoint" />
+            <mxPoint x="726" y="526" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="726" y="366" />
+              <mxPoint x="912" y="366" />
+              <mxPoint x="912" y="508" />
+              <mxPoint x="726" y="508" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
       </root>
     </mxGraphModel>
   </diagram>

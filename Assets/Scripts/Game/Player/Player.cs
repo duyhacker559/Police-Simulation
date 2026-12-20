@@ -261,6 +261,10 @@ public class Player : NetworkBehaviour, IStunnable, IPromptSource
     [SerializeField] private Transform handR;
     [Tooltip("Skin class cho tay trai")]
     [SerializeField] private Transform handL;
+    [Tooltip("Skin class cho chan phai")]
+    [SerializeField] private Transform legR;
+    [Tooltip("Skin class cho chan trai")]
+    [SerializeField] private Transform legL;
     [Tooltip("Nơi hiển thị model tay phải (Item.model_R)")]
     [SerializeField] private Transform itemR;
     [Tooltip("Nơi hiển thị model tay trái (Item.model_L)")]
@@ -990,8 +994,8 @@ public class Player : NetworkBehaviour, IStunnable, IPromptSource
         // Sprite luôn áp, không phụ thuộc controller
         SetSprite(body, _class.Body);
         SetSprite(hair, _class.Hair);
-        SetSprite(bootL, _class.Leg);
-        SetSprite(bootR, _class.Leg);
+        SetSprite(legL, _class.Leg);
+        SetSprite(legR, _class.Leg);
         SetSprite(handL, _class.Hand);
         SetSprite(handR, _class.Hand);
 

@@ -401,6 +401,8 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
 
     public async void JoinRoom(string roomName)
     {
+        loadingScreen.SetBool("Loading", true);
+
         Debug.Log($"[Action] JoinRoom('{roomName}'), _isTransitioning={_isTransitioning}");
         if (_isTransitioning || string.IsNullOrEmpty(roomName)) return;
         _isTransitioning = true;
@@ -444,6 +446,8 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
         {
             _isTransitioning = false;
         }
+
+        loadingScreen.SetBool("Loading", false);
     }
 
     // ── Solo / Offline ───────────────────────────────────────────────────────
@@ -673,6 +677,12 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
         }
     }
 
+    /// <summary>Bật loading screen (animator loadingScreen, bool "Loading"). Chạy trên mọi máy khi host bấm Start.</summary>
+    public void ShowStartGameLoading()
+    {
+        if (loadingScreen != null) MainMenuUI.Instance.LoadingScene();
+    }
+
     public async void OnStartGamePressed()
     {
         Debug.Log($"[Action] OnStartGamePressed(), _runner={(_runner != null)}, IsServer={(_runner != null && _runner.IsServer)}");
@@ -684,6 +694,11 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
         try
         {
             // Đóng phòng trước rồi mới đếm, để không ai vào thêm giữa chừng
+
+            // Host + mọi client cùng hiện loading (qua PlayerRegistry vì class này không phải NetworkBehaviour)
+            ShowStartGameLoading();
+            if (PlayerRegistry.Instance != null) PlayerRegistry.Instance.BroadcastStartGameLoading();
+
             _runner.SessionInfo.IsOpen = false;
             _runner.SessionInfo.IsVisible = false;
 
@@ -694,7 +709,11 @@ public class LobbyNetworkManager : MonoBehaviour, INetworkRunnerCallbacks
             if (_runner.ActivePlayers.Count() <= 1)
             {
                 Debug.Log("[Room] Only 1 player, switching to Single mode.");
-                if (!await StartSingleAsync()) return;
+                if (!await StartSingleAsync())
+                {
+                    if (loadingScreen != null) loadingScreen.SetBool("Loading", false);
+                    return;
+                }
             }
 
             LoadGameScene();

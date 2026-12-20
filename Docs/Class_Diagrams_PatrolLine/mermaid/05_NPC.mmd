@@ -1,0 +1,104 @@
+classDiagram
+direction LR
+class IInteractable {
+ <<interface>>
+}
+class IStunnable {
+ <<interface>>
+}
+class IPromptSource {
+ <<interface>>
+}
+class NpcState {
+ <<enumeration>>
+ Idle Talking Fleeing Aggro Surrender Down
+}
+class Npc {
+ +List~Npc~ All
+ +NetworkString NpcID
+ +NpcState State
+ +NpcData data
+ +string InterrogationProfileId
+ +float Bravery
+ +int Guilt
+ +InitOnSpawn(id, criminal, ...)
+ +BecomeCriminal(package)
+ +ClearCriminal()
+ +Hold(anchor)
+ +Release()
+ +Detain(player)
+ +CanDetain(player)
+ +Flee(from)
+ +AlertNearby(origin, threat, radius)
+ +StartBrawl(opponent)
+ +Vandalize(building)
+ +AddClue(clue, worldObject)
+ +CollectClue(worldObject, by)
+ +AddGuilt(v)
+ +SayToTalker(player, text, end)
+ +TriggerSurrenderFromInterrogation()
+ +TriggerAggroFromInterrogation(player)
+ +HandleInterrogationChoice(player, choice)
+}
+class NpcData {
+ <<ScriptableObject>>
+ +string ID
+ +string displayName
+ +float health
+ +float speed
+ +float bravery
+ +bool isDangerous
+ +float surrenderHealthRatio
+ +float breakBravery
+ +float fleeDuration
+ +string interrogationProfileId
+ +GetWeight(loop)
+ +ScaledHealth(loop)
+}
+class NpcSpawner {
+ +NpcSpawner Instance
+ +List~NpcData~ population
+ +int targetCount
+ +NpcNameList nameList
+ +SpawnCivilian(data, zone, near)
+ +SpawnCriminal(data, zone, package)
+ +SpawnWanted(data, zone, package)
+ +AssignIdentity(npc)
+ +PickWanderNode(from, radius)
+ +PickFleeNode(from, threat)
+ +PickClueNode(zone, used)
+}
+class NpcNameList {
+ <<ScriptableObject>>
+ +List~string~ firstNames
+ +List~string~ lastNames
+ +GenerateUnique(used)
+}
+class NpcGenderProfile {
+ <<ScriptableObject>>
+ +NpcGender gender
+ +int spawnWeight
+ +List~NpcOutfit~ outfits
+ +GetOutfit(i)
+ +GetHair(i)
+}
+class HealthSystem
+class CriminalPackage
+class ClueData
+class District
+class Player
+Npc ..|> IInteractable
+Npc ..|> IStunnable
+Npc ..|> IPromptSource
+Npc --> NpcState
+Npc "1" --> "1" NpcData
+Npc "1" *-- "1" HealthSystem
+Npc "0..*" --> "0..1" CriminalPackage
+Npc "1" o-- "0..*" ClueData
+Npc "0..*" ..> Player : tương tác
+NpcSpawner "1" o-- "0..*" NpcData : population
+NpcSpawner ..> Npc : sinh
+NpcSpawner "1" --> "1" NpcNameList
+NpcSpawner "1" o-- "1..*" NpcGenderProfile
+NpcGenderProfile "1" --> "1" NpcNameList
+NpcSpawner ..> District : lấy vùng sinh

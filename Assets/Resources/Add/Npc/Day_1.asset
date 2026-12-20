@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ca46334995a3b404283aa87710d221f7, type: 3}
   m_Name: Day_1
   m_EditorClassIdentifier: 
-  ID: Easy
+  ID: Day_1
   displayName: Brian
   path: Add/NpcModel/NPC
   baseWeight: 10
@@ -79,11 +79,11 @@ MonoBehaviour:
   - item:
       Items:
       - itemID: 0
-        amount: 0
+        amount: 5
         holder: {fileID: 0}
         storage: {fileID: 0}
         itemRef: {fileID: 11400000, guid: 3862a6be148332948ac0df68458a50b2, type: 2}
-        ammo: 0
+        ammo: 5
         reloading: 0
         attachments: []
         clueId: 

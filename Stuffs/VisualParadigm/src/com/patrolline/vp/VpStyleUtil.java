@@ -189,20 +189,169 @@ public final class VpStyleUtil {
                                                  IModelElement fromModel, IDiagramElement fromUI,
                                                  IModelElement toModel, IDiagramElement toUI,
                                                  String label, String fromMult, String toMult, Point[] pts) {
+        return connectAssocTyped(dm, d, f, fromModel, fromUI, toModel, toUI, label, fromMult, toMult, null, false, pts);
+    }
+
+    public static IConnectorUIModel connectAssocTyped(DiagramManager dm, IDiagramUIModel d, IModelElementFactory f,
+                                                      IModelElement fromModel, IDiagramElement fromUI,
+                                                      IModelElement toModel, IDiagramElement toUI,
+                                                      String label, String fromMult, String toMult,
+                                                      String fromAggKind, boolean toNavigable, Point[] pts) {
         IAssociation assoc = f.createAssociation();
         if (label != null && !label.isEmpty()) {
             assoc.setName(label);
         }
         assoc.setFrom(fromModel);
         assoc.setTo(toModel);
-        if (fromMult != null && assoc.getFromEnd() instanceof IAssociationEnd) {
-            ((IAssociationEnd) assoc.getFromEnd()).setMultiplicity(fromMult);
+        if (assoc.getFromEnd() instanceof IAssociationEnd) {
+            IAssociationEnd fe = (IAssociationEnd) assoc.getFromEnd();
+            if (fromMult != null && !fromMult.isEmpty()) {
+                fe.setMultiplicity(fromMult);
+            }
+            if (fromAggKind != null && !fromAggKind.isEmpty()) {
+                fe.setAggregationKind(fromAggKind);
+            }
         }
-        if (toMult != null && assoc.getToEnd() instanceof IAssociationEnd) {
-            ((IAssociationEnd) assoc.getToEnd()).setMultiplicity(toMult);
+        if (assoc.getToEnd() instanceof IAssociationEnd) {
+            IAssociationEnd te = (IAssociationEnd) assoc.getToEnd();
+            if (toMult != null && !toMult.isEmpty()) {
+                te.setMultiplicity(toMult);
+            }
+            if (toNavigable) {
+                te.setNavigable(IAssociationEnd.NAVIGABLE_NAVIGABLE);
+            }
         }
         IDiagramElement conn = dm.createConnector(d, assoc, fromUI, toUI, pts);
         return styleConnector(conn, label != null && !label.isEmpty());
+    }
+
+    public static IConnectorUIModel connectComposition(DiagramManager dm, IDiagramUIModel d, IModelElementFactory f,
+                                                       IModelElement wholeModel, IDiagramElement wholeUI,
+                                                       IModelElement partModel, IDiagramElement partUI,
+                                                       String label, String wholeMult, String partMult, Point[] pts) {
+        return connectAssocTyped(dm, d, f, wholeModel, wholeUI, partModel, partUI,
+                label, wholeMult, partMult, IAssociationEnd.AGGREGATION_KIND_COMPOSITED, false, pts);
+    }
+
+    public static IConnectorUIModel connectAggregation(DiagramManager dm, IDiagramUIModel d, IModelElementFactory f,
+                                                       IModelElement wholeModel, IDiagramElement wholeUI,
+                                                       IModelElement partModel, IDiagramElement partUI,
+                                                       String label, String wholeMult, String partMult, Point[] pts) {
+        return connectAssocTyped(dm, d, f, wholeModel, wholeUI, partModel, partUI,
+                label, wholeMult, partMult, IAssociationEnd.AGGREGATION_KIND_SHARED, false, pts);
+    }
+
+    public static IConnectorUIModel connectDirectedAssoc(DiagramManager dm, IDiagramUIModel d, IModelElementFactory f,
+                                                         IModelElement fromModel, IDiagramElement fromUI,
+                                                         IModelElement toModel, IDiagramElement toUI,
+                                                         String label, String fromMult, String toMult, Point[] pts) {
+        return connectAssocTyped(dm, d, f, fromModel, fromUI, toModel, toUI,
+                label, fromMult, toMult, null, true, pts);
+    }
+
+    public static String convertMermaidGenerics(String s) {
+        if (s == null || s.indexOf('~') < 0) return s;
+        StringBuilder out = new StringBuilder();
+        boolean open = true;
+        for (int i = 0; i < s.length(); i++) {
+            char ch = s.charAt(i);
+            if (ch == '~') {
+                out.append(open ? '<' : '>');
+                open = !open;
+            } else {
+                out.append(ch);
+            }
+        }
+        return out.toString();
+    }
+
+    /** Parses Mermaid attribute line like "+List~ItemInstance~ Items" or enum literals. */
+    public static void addMermaidAttr(IClass cls, String rawSpec, boolean isEnum) {
+        String s = convertMermaidGenerics(rawSpec.trim());
+        if (s.isEmpty()) return;
+        if (isEnum) {
+            for (String tok : s.split("\\s+")) {
+                String lit = tok.trim();
+                if (!lit.isEmpty()) {
+                    IAttribute a = cls.createAttribute();
+                    a.setVisibility(IClass.VISIBILITY_PUBLIC);
+                    a.setName(lit);
+                }
+            }
+            return;
+        }
+        String vis = IClass.VISIBILITY_PUBLIC;
+        if (s.startsWith("+")) {
+            vis = IClass.VISIBILITY_PUBLIC;
+            s = s.substring(1).trim();
+        } else if (s.startsWith("-")) {
+            vis = IClass.VISIBILITY_PRIVATE;
+            s = s.substring(1).trim();
+        } else if (s.startsWith("#")) {
+            vis = IClass.VISIBILITY_PROTECTED;
+            s = s.substring(1).trim();
+        }
+        String name = s;
+        String type = null;
+        int lastSp = s.lastIndexOf(' ');
+        if (lastSp > 0) {
+            type = s.substring(0, lastSp).trim();
+            name = s.substring(lastSp + 1).trim();
+        }
+        IAttribute attr = cls.createAttribute();
+        attr.setVisibility(vis);
+        attr.setName(name);
+        if (type != null && !type.isEmpty()) {
+            attr.setType(type);
+        }
+    }
+
+    /** Parses Mermaid operation line like "+ExecuteTurnAsync(...) InterrogationTurnResult". */
+    public static void addMermaidOp(IClass cls, String rawSpec) {
+        String s = convertMermaidGenerics(rawSpec.trim());
+        if (s.isEmpty()) return;
+        String vis = IClass.VISIBILITY_PUBLIC;
+        if (s.startsWith("+")) {
+            vis = IClass.VISIBILITY_PUBLIC;
+            s = s.substring(1).trim();
+        } else if (s.startsWith("-")) {
+            vis = IClass.VISIBILITY_PRIVATE;
+            s = s.substring(1).trim();
+        } else if (s.startsWith("#")) {
+            vis = IClass.VISIBILITY_PROTECTED;
+            s = s.substring(1).trim();
+        }
+        int lp = s.indexOf('(');
+        int rp = s.lastIndexOf(')');
+        String opName = s;
+        String argsInside = "";
+        String retType = null;
+        if (lp > 0 && rp > lp) {
+            opName = s.substring(0, lp).trim();
+            argsInside = s.substring(lp + 1, rp).trim();
+            String tail = s.substring(rp + 1).trim();
+            if (tail.startsWith(":")) {
+                tail = tail.substring(1).trim();
+            }
+            if (!tail.isEmpty()) {
+                retType = tail;
+            }
+        }
+        IOperation op = cls.createOperation();
+        op.setVisibility(vis);
+        op.setName(opName);
+        if (!argsInside.isEmpty()) {
+            for (String rawArg : argsInside.split(",")) {
+                String a = rawArg.trim();
+                if (!a.isEmpty()) {
+                    IParameter p = op.createParameter();
+                    p.setName(a);
+                }
+            }
+        }
+        if (retType != null && !retType.isEmpty()) {
+            op.setReturnType(retType);
+        }
     }
 
     public static IConnectorUIModel connectGeneralization(DiagramManager dm, IDiagramUIModel d, IModelElementFactory f,

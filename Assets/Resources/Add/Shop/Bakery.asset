@@ -14,17 +14,19 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   canSell: 0
   shop:
+  - cost: 15
+    item: {fileID: 11400000, guid: dccf65c81358d5844abd7022e9a496d3, type: 2}
   - cost: 5
-    item: {fileID: 11400000, guid: 2393bdcf2cd69744d81ba71a7bc443cc, type: 2}
-  - cost: 5
-    item: {fileID: 11400000, guid: 25da450f07b793d4fb126e86103ef727, type: 2}
+    item: {fileID: 11400000, guid: 445675ce901a08b498033aad117c6003, type: 2}
   - cost: 10
-    item: {fileID: 11400000, guid: 251f376ce5cccdf4c975e9377b4ff5c5, type: 2}
+    item: {fileID: 11400000, guid: 9cd4de083ad7fb64e8ea4ba3a34cf86a, type: 2}
   - cost: 15
     item: {fileID: 11400000, guid: 268e3344ed18fcf4eadfa4bf25399c7b, type: 2}
   - cost: 25
-    item: {fileID: 11400000, guid: 7e832ece4f2424f4b995a96a9ca4feec, type: 2}
-  - cost: 20
-    item: {fileID: 11400000, guid: ac24f209a733d134f9b5519d8dfc1087, type: 2}
-  - cost: 40
-    item: {fileID: 11400000, guid: efddb1e5bf0eb91429380401b81c7e2d, type: 2}
+    item: {fileID: 11400000, guid: 9a3dc588e5d97944496a9ce00c65916f, type: 2}
+  - cost: 5
+    item: {fileID: 11400000, guid: 81110993fc7816e4596b5dd4b53e2822, type: 2}
+  - cost: 10
+    item: {fileID: 11400000, guid: a7b6e30b0c9e9f44c8b05be0041ff022, type: 2}
+  - cost: 10
+    item: {fileID: 11400000, guid: 59cf17116000ae446b3d546fb5d9d511, type: 2}

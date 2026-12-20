@@ -15,7 +15,7 @@ MonoBehaviour:
   itemName: Bagel
   itemType: Consumable
   _itemType: 2
-  icon: {fileID: 5493336763961894103, guid: 88cb60999a356c745b176358144f712d, type: 3}
+  icon: {fileID: 21300000, guid: 0014998eabb6d2143b7876e349b92014, type: 3}
   itemID: Food_Bagel
   itemDescription: '
 
@@ -76,6 +76,12 @@ MonoBehaviour:
     modify_BoolValue: 0
     modify_StringValue: 
     modify_Mode: 0
+  useSound: {fileID: 0}
+  useSoundDelay: 0
+  delayEffectWithSound: 0
+  useSoundVolume: 1
+  useSoundPitchJitter: 0.05
+  useSoundMaxDistance: 15
   isWeapon: 0
   canAttack: 1
   handOffset_X: 0

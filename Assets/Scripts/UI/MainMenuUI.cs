@@ -4,16 +4,28 @@ public class MainMenuUI : MonoBehaviour
 {
     // Start is called once before the first execution of Update after the MonoBehaviour is created
 
+    public static MainMenuUI Instance;
+
     [SerializeField] private Animator animator;
     [SerializeField] private Animator loadingScreenAnimator;
 
     private void Awake()
     {
+        if (Instance == null)
+        {
+            Instance = this;
+        }
+        else
+        {
+            Destroy(gameObject);
+        }
+
         if (animator == null)
         {
             animator = GetComponent<Animator>();
         }
     }
+
     void Start()
     {
         

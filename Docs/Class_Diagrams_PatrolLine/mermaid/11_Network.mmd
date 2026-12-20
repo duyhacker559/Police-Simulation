@@ -1,0 +1,90 @@
+classDiagram
+direction LR
+class INetworkRunnerCallbacks {
+ <<interface>>
+}
+class IPlayerLeft {
+ <<interface>>
+ +PlayerLeft(player)
+}
+class LobbyNetworkManager {
+ +string LocalPlayerNickName
+ -NetworkRunner _runner
+ -List~RoomEntryUI~ _roomList
+ -List~RoomEntryUI~ _playerList
+ +TMP_InputField roomNameInput
+ +JoinRoom(roomName)
+ +CreateRoom()
+ +PlayOffline()
+ +LeaveRoom()
+}
+class HostMigrationManager {
+ +bool IsResuming
+ +Action~NetworkRunner~ Migrated
+ +Action Failed
+ -bool _migrating
+ +Attach(runner)
+}
+class PlayerRegistry {
+ +PlayerRegistry Instance
+ +Action Changed
+ +Submit(nick, classIndex)
+ +TryGet(player, data)
+ +PruneInactive(activePlayers)
+ +SendChat(message)
+ +PlayerLeft(player)
+}
+class LobbyPlayerData {
+ <<struct>>
+ +NetworkString Nick
+ +int ClassIndex
+}
+class GameManager {
+ +GameManager Instance
+ -bool _gameOver
+ +TriggerGameOver()
+ +BeginWinVote(title, color)
+ +CastWinVote(continuePlaying)
+ +BroadcastReputation(value, delta, reason)
+ +NotifyAll(text)
+ +SpawnNpc(id, pos, criminal)
+ +SpawnEnemy(id, pos)
+ +SpawnVehicle(name, pos)
+ +RestartGame()
+ +ReturnToMenu()
+}
+class Game {
+ +Game Instance
+ +Item[] items
+ +EnemyData[] enemies
+ +NpcData[] npcs
+ +MajorCaseData[] majorCases
+ +PlayerClass[] player_Class
+ +GetNpcData(id)
+ +GetEnemyData(id)
+ +GetItemDataFromName(name)
+ +GetClassFromName(name)
+}
+class StartController {
+ +PlayGame()
+ +OpenOptions()
+ +QuitGame()
+}
+class SpawnPlayers
+class PlayerRoomStats
+class RoomEntryUI
+class PlayerEntryUI
+INetworkRunnerCallbacks <|.. LobbyNetworkManager
+INetworkRunnerCallbacks <|.. HostMigrationManager
+IPlayerLeft <|.. PlayerRegistry
+PlayerRegistry "1" o-- "0..*" LobbyPlayerData
+LobbyNetworkManager "1" *-- "0..*" RoomEntryUI
+LobbyNetworkManager "1" *-- "0..*" PlayerEntryUI
+LobbyNetworkManager ..> PlayerRegistry : tạo / dùng
+LobbyNetworkManager ..> HostMigrationManager : Attach(runner)
+LobbyNetworkManager ..> PlayerRoomStats
+SpawnPlayers ..> PlayerRegistry
+GameManager ..> Game : tra cứu dữ liệu
+GameManager ..> PlayerRegistry
+HostMigrationManager ..> GameManager : khôi phục ván
+StartController ..> LobbyNetworkManager

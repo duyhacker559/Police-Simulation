@@ -13,6 +13,22 @@ public class PlayerUI : NetworkBehaviour
     public static bool inInventory = false;
     public static bool inShop = false;
 
+    /// <summary>Frame mà phím Esc đã được dùng để đóng kho đồ / shop. PauseMenu đọc để không mở menu tạm dừng
+    /// trong cùng frame (thứ tự Update giữa PlayerUI và PauseMenu không cố định nên cờ inInventory / inShop một mình không đủ).</summary>
+    public static int EscHandledFrame = -1;
+
+    // Các cờ static này sống qua việc đổi scene: thoát trận khi đang mở kho / gõ chat thì ván sau bị kẹt, Esc và M không ăn
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatics() { ResetInputFlags(); }
+
+    private static void ResetInputFlags()
+    {
+        isChatting = false;
+        inInventory = false;
+        inShop = false;
+        EscHandledFrame = -1;
+    }
+
     [SerializeField] public static Transform UI = null;
     [SerializeField] public GameObject Current_Player = null;
 
@@ -76,6 +92,10 @@ public class PlayerUI : NetworkBehaviour
     [SerializeField] List<CanvasGroup> HideWhileInterrogating = new List<CanvasGroup>();
     [Tooltip("Các CanvasGroup bị ẩn khi màn hình Win hoặc Fallen đang hiện, tự hiện lại khi đóng. Đừng đưa chính Win/Fallen UI vào đây")]
     [SerializeField] List<CanvasGroup> HideWhileEndScreen = new List<CanvasGroup>();
+    [Tooltip("Các CanvasGroup chỉ bị ẩn khi màn hình Win đang hiện, tự hiện lại khi Win đóng")]
+    [SerializeField] List<CanvasGroup> HideWhileWin = new List<CanvasGroup>();
+    [Tooltip("Các CanvasGroup chỉ bị ẩn khi màn hình Fallen đang hiện, tự hiện lại khi Fallen đóng")]
+    [SerializeField] List<CanvasGroup> HideWhileFallen = new List<CanvasGroup>();
     [Tooltip("Ô nhập chat với NPC (cần ít nhất 2 từ). Có thể để trống nếu chưa dùng chat")]
     [SerializeField] TMPro.TMP_InputField Interrogation_Input = null;
     [SerializeField] UnityEngine.UI.Button Interrogation_SendButton = null;
@@ -365,12 +385,14 @@ public class PlayerUI : NetworkBehaviour
     /// </summary>
     private void RefreshHiddenGroups()
     {
-        bool endScreen = (Win_UI != null && Win_UI.gameObject.activeSelf)
-                      || (Fallen_UI != null && Fallen_UI.gameObject.activeSelf);
+        bool winOpen = Win_UI != null && Win_UI.gameObject.activeSelf;
+        bool fallenOpen = Fallen_UI != null && Fallen_UI.gameObject.activeSelf;
 
         _wantHidden.Clear();
         if (_interrogationOpen) AddGroups(HideWhileInterrogating);
-        if (endScreen) AddGroups(HideWhileEndScreen);
+        if (winOpen || fallenOpen) AddGroups(HideWhileEndScreen);
+        if (winOpen) AddGroups(HideWhileWin);
+        if (fallenOpen) AddGroups(HideWhileFallen);
 
         // Hiện lại những group không còn lý do bị ẩn
         _restoreTmp.Clear();
@@ -409,6 +431,7 @@ public class PlayerUI : NetworkBehaviour
     private void OnDestroy()
     {
         InteractionHUD.Close();
+        ResetInputFlags();
     }
 
     /// <summary>
@@ -531,14 +554,8 @@ public class PlayerUI : NetworkBehaviour
 
         if (player != null)
         {
-            if (player.fallen)
-            {
-                Fallen_UI.gameObject.SetActive(true);
-            }
-            else
-            {
-                Fallen_UI.gameObject.SetActive(false);
-            }
+            // Cả đội gục / thua → màn Game Over (vote restart) thay cho màn Fallen
+            Fallen_UI.gameObject.SetActive(player.fallen && !GameOverUI.IsShown);
         }
 
         timer += Time.deltaTime;
@@ -590,6 +607,7 @@ public class PlayerUI : NetworkBehaviour
 
             if (Input.GetKeyDown(KeyCode.Escape))
             {
+                if (inInventory || inShop) EscHandledFrame = Time.frameCount;
                 HideInventory();
                 CloseShop();
             }
