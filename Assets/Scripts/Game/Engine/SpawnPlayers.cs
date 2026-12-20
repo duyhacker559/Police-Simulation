@@ -47,7 +47,11 @@ public class SpawnPlayers : MonoBehaviour, INetworkRunnerCallbacks
     {
         if (_runner != null)
             _runner.RemoveCallbacks(this);
+        ClearSession();   // scene Game kết thúc (về menu / restart): bỏ cash của người đã thoát, không mang sang ván khác (vd. solo)
     }
+
+    /// <summary>Xoá dữ liệu "người đã thoát" của phiên cũ.</summary>
+    public static void ClearSession() { LeftCash.Clear(); }
 
     /// <summary>Gọi sau host migration: bám runner mới, không spawn lại người chơi đã có.</summary>
     public void Rebind(NetworkRunner newRunner)
