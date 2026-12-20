@@ -22,6 +22,17 @@ public static class InteractionHUD
     public static NetworkId CurrentNpcId => _npcId;
     public static string CurrentNpcName => _npcName;
 
+    /// <summary>Thời gian chờ (giây) giữa 2 lần bấm nút preset khi thẩm vấn. PlayerUI ghi đè từ Inspector.</summary>
+    public static float ChoiceCooldown = 5f;
+
+    /// <summary>Nút "End conversation" luôn bấm được, không bị cooldown.</summary>
+    private const int EndChoiceIndex = 3;
+
+    private static float _choiceReadyTime;
+
+    /// <summary>Số giây còn lại trước khi bấm được nút preset tiếp theo (0 = bấm được).</summary>
+    public static float ChoiceCooldownRemaining => Mathf.Max(0f, _choiceReadyTime - Time.unscaledTime);
+
     private static NetworkId _npcId;
     private static string _npcName;
     private static readonly List<string> _log = new List<string>();
@@ -40,6 +51,7 @@ public static class InteractionHUD
         _npcName = npcName;
         _log.Clear();
         _log.Add($"You start questioning {npcName}.");
+        _choiceReadyTime = 0f; // mỗi lần mở thẩm vấn: lượt đầu bấm ngay
         InterrogationOpen = true;
         InterrogationOpened?.Invoke(npcId, npcName);
     }
@@ -74,6 +86,18 @@ public static class InteractionHUD
     public static void Choose(int choice)
     {
         if (!InterrogationOpen || Game.localPlayer == null) return;
+
+        if (choice != EndChoiceIndex)
+        {
+            float remaining = ChoiceCooldownRemaining;
+            if (remaining > 0f)
+            {
+                ShowToast($"Đợi {Mathf.CeilToInt(remaining)}s nữa mới hỏi tiếp được.");
+                return;
+            }
+            _choiceReadyTime = Time.unscaledTime + ChoiceCooldown;
+        }
+
         Player me = Game.localPlayer.GetComponent<Player>();
         if (me != null) me.RequestInterrogationChoice(_npcId, choice);
     }

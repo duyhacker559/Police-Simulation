@@ -123,6 +123,14 @@ public class PlayerUI : NetworkBehaviour
     };
     const int InterrogationButtonCount = 8;
 
+    [Tooltip("Thời gian chờ (giây) giữa 2 lần bấm nút lựa chọn khi thẩm vấn. Nút End conversation không bị chặn")]
+    [SerializeField] float interrogationChoiceCooldown = 5f;
+    const int InterrogationEndChoice = 3;
+
+    TMP_Text[] _choiceLabels;
+    string[] _choiceBaseText;
+    int _lastCooldownSec = -1;
+
     [Header("Sounds")]
     [SerializeField] public AudioSource audio_purchase;
     [SerializeField] public AudioSource audio_sell;
@@ -240,6 +248,7 @@ public class PlayerUI : NetworkBehaviour
 
     private void SetupPoliceUI()
     {
+        InteractionHUD.ChoiceCooldown = interrogationChoiceCooldown;
         if (Interrogation_UI != null) Interrogation_UI.SetActive(false);
         if (InteractPrompt_Text != null) InteractPrompt_Text.gameObject.SetActive(false);
 
@@ -266,6 +275,9 @@ public class PlayerUI : NetworkBehaviour
             }
         }
 
+        _choiceLabels = new TMP_Text[Interrogation_Buttons.Count];
+        _choiceBaseText = new string[Interrogation_Buttons.Count];
+
         ReputationConfig repCfg = ReputationSystem.Config;
         for (int i = 0; i < Interrogation_Buttons.Count; i++)
         {
@@ -278,13 +290,32 @@ public class PlayerUI : NetworkBehaviour
             string text = i < Interrogation_ButtonLabels.Count && !string.IsNullOrEmpty(Interrogation_ButtonLabels[i])
                 ? Interrogation_ButtonLabels[i]
                 : (i < DefaultInterrogationLabels.Length ? DefaultInterrogationLabels[i] : null);
-            if (!string.IsNullOrEmpty(text))
-            {
-                TMP_Text label = btn.GetComponentInChildren<TMP_Text>(true);
-                if (label != null)
-                    label.text = text.Replace("{threatCost}", repCfg.threatCost.ToString())
-                                     .Replace("{jailCost}", repCfg.jailThreatCost.ToString());
-            }
+            TMP_Text label = btn.GetComponentInChildren<TMP_Text>(true);
+            if (!string.IsNullOrEmpty(text) && label != null)
+                label.text = text.Replace("{threatCost}", repCfg.threatCost.ToString())
+                                 .Replace("{jailCost}", repCfg.jailThreatCost.ToString());
+
+            _choiceLabels[i] = label;
+            _choiceBaseText[i] = label != null ? label.text : null;
+        }
+    }
+
+    /// <summary>Khoá các nút preset + hiện đếm ngược "(Ns)" trong lúc cooldown. Chỉ ghi UI khi số giây đổi.</summary>
+    private void UpdateInterrogationCooldownUI()
+    {
+        int sec = Mathf.CeilToInt(InteractionHUD.ChoiceCooldownRemaining);
+        if (sec == _lastCooldownSec) return;
+        _lastCooldownSec = sec;
+
+        for (int i = 0; i < Interrogation_Buttons.Count; i++)
+        {
+            var btn = Interrogation_Buttons[i];
+            if (btn == null || i == InterrogationEndChoice) continue;
+
+            btn.interactable = sec <= 0;
+
+            if (_choiceLabels != null && i < _choiceLabels.Length && _choiceLabels[i] != null && _choiceBaseText[i] != null)
+                _choiceLabels[i].text = sec > 0 ? $"{_choiceBaseText[i]} ({sec}s)" : _choiceBaseText[i];
         }
     }
 
@@ -354,7 +385,13 @@ public class PlayerUI : NetworkBehaviour
             }
         }
 
-        if (!interrogationOpen) return;
+        if (!interrogationOpen)
+        {
+            _lastCooldownSec = -1; // mở lại lần sau thì làm mới nút
+            return;
+        }
+
+        UpdateInterrogationCooldownUI();
 
         if (Interrogation_Title != null && title != _lastTitle)
         {
