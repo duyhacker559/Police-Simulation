@@ -378,11 +378,27 @@ namespace PoliceInterrogation
                 }
             }
 
+            bool hasAnyProposedMoneyDeal = false;
+            if (profile?.availableDeals != null)
+            {
+                for (int i = 0; i < profile.availableDeals.Count; i++)
+                {
+                    DealSO d = profile.availableDeals[i];
+                    if (d != null && d.benefitType == DealBenefitType.Money &&
+                        CaseState.DealStates.TryGetValue(d.Id, out DealState st) &&
+                        (st.Status == DealStatus.Proposed || st.Status == DealStatus.Negotiating))
+                    {
+                        hasAnyProposedMoneyDeal = true;
+                        break;
+                    }
+                }
+            }
+
             bool isPlayerDealIntent =
                 intentResult.intent == InterrogationIntent.OfferRelevantBenefit ||
                 intentResult.intent == InterrogationIntent.FulfillPromise ||
-                !string.IsNullOrWhiteSpace(intentResult.targetDealId) ||
-                proposedPrice.HasValue;
+                proposedPrice.HasValue ||
+                NegotiationEngine.HasExplicitMoneyEngagement(playerMessage, allowAgreementKeywords: hasAnyProposedMoneyDeal);
 
             if (isPlayerDealIntent)
             {
@@ -397,13 +413,29 @@ namespace PoliceInterrogation
                     proposedPrice);
                 if (deal != null)
                 {
-                    return _negotiationEngine.ProcessDealAction(
-                        deal,
-                        CaseState,
-                        npcState,
-                        ruleContext,
-                        proposedPrice,
-                        deferMoneyConfirmation: true);
+                    bool allowPlayerEngagement = true;
+                    if (deal.benefitType == DealBenefitType.Money)
+                    {
+                        bool dealAlreadyProposed = CaseState.DealStates.TryGetValue(deal.Id, out DealState existingState) &&
+                                                   (existingState.Status == DealStatus.Proposed ||
+                                                    existingState.Status == DealStatus.Negotiating);
+                        bool hasExplicitMoneyCue = proposedPrice.HasValue ||
+                                                   NegotiationEngine.HasExplicitMoneyEngagement(playerMessage, allowAgreementKeywords: dealAlreadyProposed);
+                        bool isConfirmIntent = intentResult.intent == InterrogationIntent.OfferRelevantBenefit ||
+                                               intentResult.intent == InterrogationIntent.FulfillPromise;
+                        allowPlayerEngagement = hasExplicitMoneyCue || (dealAlreadyProposed && isConfirmIntent);
+                    }
+
+                    if (allowPlayerEngagement)
+                    {
+                        return _negotiationEngine.ProcessDealAction(
+                            deal,
+                            CaseState,
+                            npcState,
+                            ruleContext,
+                            proposedPrice,
+                            deferMoneyConfirmation: true);
+                    }
                 }
             }
 
