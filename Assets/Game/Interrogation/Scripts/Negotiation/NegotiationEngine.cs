@@ -92,10 +92,24 @@ namespace PoliceInterrogation
                 }
             }
 
-            // If LLM classified a deal/offer intent (or player entered a price), match the ready/available deal on this NPC.
+            // If LLM classified a deal/offer intent (or player entered a price / explicit money-deal cue), match the ready/available deal on this NPC.
+            bool hasProposedMoneyDeal = false;
+            for (int i = 0; i < npc.availableDeals.Count; i++)
+            {
+                DealSO d = npc.availableDeals[i];
+                if (d != null && d.benefitType == DealBenefitType.Money &&
+                    caseState.DealStates.TryGetValue(d.Id, out DealState st) &&
+                    (st.Status == DealStatus.Proposed || st.Status == DealStatus.Negotiating))
+                {
+                    hasProposedMoneyDeal = true;
+                    break;
+                }
+            }
+
             bool isDealIntent = intent == InterrogationIntent.OfferRelevantBenefit ||
                                 intent == InterrogationIntent.FulfillPromise ||
-                                proposedPrice.HasValue;
+                                proposedPrice.HasValue ||
+                                HasExplicitMoneyEngagement(playerMessage, allowAgreementKeywords: hasProposedMoneyDeal);
             if (isDealIntent)
             {
                 DealSO fallbackDeal = null;
@@ -106,8 +120,13 @@ namespace PoliceInterrogation
                     if (!caseState.DealStates.TryGetValue(deal.Id, out DealState ds)) continue;
                     if (ds.Status == DealStatus.Rewarded && !deal.repeatable) continue;
 
-                    if (proposedPrice.HasValue && deal.benefitType != DealBenefitType.Money)
+                    if ((proposedPrice.HasValue || HasExplicitMoneyEngagement(playerMessage, allowAgreementKeywords: hasProposedMoneyDeal)) &&
+                        intent != InterrogationIntent.OfferRelevantBenefit &&
+                        intent != InterrogationIntent.FulfillPromise &&
+                        deal.benefitType != DealBenefitType.Money)
+                    {
                         continue;
+                    }
 
                     if (context == null || ConditionEvaluator.Evaluate(deal.triggerConditions, context))
                         return deal;
@@ -318,6 +337,52 @@ namespace PoliceInterrogation
                     }
                 }
             }
+            return false;
+        }
+
+        public static bool HasExplicitMoneyEngagement(string playerMessage, bool allowAgreementKeywords = false)
+        {
+            if (string.IsNullOrWhiteSpace(playerMessage)) return false;
+            if (playerMessage.IndexOf('$') >= 0) return true;
+
+            string lowerRaw = " " + playerMessage.ToLowerInvariant() + " ";
+            if (lowerRaw.Contains(" đô ") || lowerRaw.Contains(" đô.") || lowerRaw.Contains(" đô,") ||
+                lowerRaw.Contains(" đô?") || lowerRaw.Contains(" đô!"))
+            {
+                return true;
+            }
+
+            string folded = VietnameseKeywordMatcher.Fold(playerMessage);
+            if (string.IsNullOrWhiteSpace(folded)) return false;
+            string padded = " " + folded + " ";
+
+            string[] moneyKeywords =
+            {
+                "tien", "tra tien", "mua", "mua tin", "gia", "bao nhieu", "do la", "usd",
+                "tra gia", "mac ca", "giam gia",
+                "money", "cash", "pay", "buy", "price", "cost", "how much", "dollar", "dollars", "bucks",
+                "offer", "deal", "bargain", "discount"
+            };
+
+            for (int i = 0; i < moneyKeywords.Length; i++)
+            {
+                if (padded.Contains(" " + moneyKeywords[i] + " "))
+                    return true;
+            }
+
+            if (allowAgreementKeywords)
+            {
+                string[] agreeKeywords =
+                {
+                    "dong y", "chot", "chap nhan", "ok", "duoc", "duoc roi", "accept", "agree", "yes"
+                };
+                for (int i = 0; i < agreeKeywords.Length; i++)
+                {
+                    if (padded.Contains(" " + agreeKeywords[i] + " "))
+                        return true;
+                }
+            }
+
             return false;
         }
 

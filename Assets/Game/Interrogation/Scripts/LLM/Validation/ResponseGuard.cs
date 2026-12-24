@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
+using System.Text.RegularExpressions;
 
 namespace PoliceInterrogation
 {
@@ -11,6 +12,11 @@ namespace PoliceInterrogation
     /// </summary>
     public sealed class ResponseGuard
     {
+        // Matches "$200", "$ 200", "200$", "200 đô", "200 đô la", "200 USD", "200 dollars", "200 bucks"
+        private static readonly Regex CurrencyAmountRegex = new Regex(
+            @"(?<prefix>\$\s*)(?<num>\d+)|(?<num2>\d+)(?<suffix>\s*(?:\$|đô la\b|đô\b|do la\b|usd\b|dollars?\b|bucks?\b))",
+            RegexOptions.IgnoreCase | RegexOptions.Compiled);
+
         public ActorResponse ValidateAndSanitize(
             ActorResponse rawResponse,
             ActorContext context,
@@ -36,6 +42,12 @@ namespace PoliceInterrogation
                 return BuildFallback(fallback, rawResponse.rawModelOutput);
             }
 
+            if (!ValidateAndCorrectDealPrice(ref reply, context))
+            {
+                UnityEngine.Debug.LogWarning($"[ResponseGuard] Blocked hallucinated price outside deal directive in reply: '{reply}'. Using fallback.");
+                return BuildFallback(fallback, rawResponse.rawModelOutput);
+            }
+
             int maxSentences = context?.npc != null && context.npc.maxResponseSentences > 0
                 ? context.npc.maxResponseSentences
                 : 3;
@@ -55,6 +67,53 @@ namespace PoliceInterrogation
                 usedFallback = false,
                 rawModelOutput = rawResponse.rawModelOutput
             };
+        }
+
+        private static bool ValidateAndCorrectDealPrice(ref string reply, ActorContext context)
+        {
+            if (string.IsNullOrWhiteSpace(reply)) return true;
+
+            ActorDealDirective directive = context?.validatedDealDirective;
+            MatchCollection matches = CurrencyAmountRegex.Matches(reply);
+
+            if (directive == null)
+            {
+                // No deal directive this turn: block LLM from hallucinating arbitrary prices.
+                return matches.Count == 0;
+            }
+
+            int expectedPrice = directive.counterOfferPrice.HasValue && directive.counterOfferPrice.Value > 0
+                ? directive.counterOfferPrice.Value
+                : directive.proposedPrice;
+
+            if (expectedPrice <= 0 || matches.Count == 0)
+            {
+                return true;
+            }
+
+            // If reply already mentions the exact expected price anywhere, keep it intact (e.g. "$50 is too low, I need $100").
+            for (int i = 0; i < matches.Count; i++)
+            {
+                string rawNum = matches[i].Groups["num"].Success ? matches[i].Groups["num"].Value : matches[i].Groups["num2"].Value;
+                if (int.TryParse(rawNum, out int parsed) && parsed == expectedPrice)
+                {
+                    return true;
+                }
+            }
+
+            // None of the mentioned prices matched expectedPrice: replace them deterministically while keeping unit formatting.
+            string original = reply;
+            reply = CurrencyAmountRegex.Replace(reply, m =>
+            {
+                if (m.Groups["num"].Success)
+                {
+                    return m.Groups["prefix"].Value + expectedPrice.ToString();
+                }
+                return expectedPrice.ToString() + m.Groups["suffix"].Value;
+            });
+
+            UnityEngine.Debug.LogWarning($"[ResponseGuard] Corrected mismatched deal price in NPC reply to ${expectedPrice}. Before: '{original}' -> After: '{reply}'");
+            return true;
         }
 
         private static bool ContainsUndisclosedSecret(
