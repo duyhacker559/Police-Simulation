@@ -96,13 +96,6 @@ public class OptionsController : MonoBehaviour
         }
     }
 
-    // UI
-    public void OpenOptions()
-    {
-        optionsPanel.SetActive(true);
-        RefreshUI();
-    }
-
     /// <summary>Đọc lại trạng thái thật (mixer, mute, fullscreen) và đặt lại vị trí slider / toggle, không kích hoạt sự kiện.</summary>
     public void RefreshUI()
     {

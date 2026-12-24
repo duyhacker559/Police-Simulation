@@ -63,6 +63,12 @@ MonoBehaviour:
     modify_BoolValue: 0
     modify_StringValue: 
     modify_Mode: 0
+  useSound: {fileID: 0}
+  useSoundDelay: 0
+  delayEffectWithSound: 0
+  useSoundVolume: 1
+  useSoundPitchJitter: 0.05
+  useSoundMaxDistance: 15
   isWeapon: 0
   canAttack: 1
   handOffset_X: 0

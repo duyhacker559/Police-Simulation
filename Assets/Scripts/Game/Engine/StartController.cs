@@ -12,7 +12,7 @@ public class StartController : MonoBehaviour
 
     public void OpenOptions()
     {
-        optionsController.OpenOptions();
+        //optionsController.OpenOptions();
     }
 
     public void QuitGame()
