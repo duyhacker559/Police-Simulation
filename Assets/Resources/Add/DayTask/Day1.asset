@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Day1
   m_EditorClassIdentifier: 
   tasks:
-  - tag: Truy na
+  - tag: "B\u1EAFt gi\u1EEF"
     time: 8
     type: 3
     zoneGroup: 0
@@ -55,7 +55,7 @@ MonoBehaviour:
       clueItems: {fileID: 0}
       clueWitnesses: 1
       clueBuilding: 0
-  - tag: 
+  - tag: "Ph\xE1 ho\u1EA1i"
     time: 10
     type: 3
     zoneGroup: 0
@@ -97,7 +97,7 @@ MonoBehaviour:
       clueItems: {fileID: 0}
       clueWitnesses: 1
       clueBuilding: 0
-  - tag: Tich thu
+  - tag: "T\u1ECBch thu"
     time: 12
     type: 3
     zoneGroup: 0
@@ -139,7 +139,7 @@ MonoBehaviour:
       clueItems: {fileID: 0}
       clueWitnesses: 1
       clueBuilding: 0
-  - tag: 
+  - tag: "Thu th\u1EADp ch\u1EE9ng c\u1EE9"
     time: 16
     type: 3
     zoneGroup: 0

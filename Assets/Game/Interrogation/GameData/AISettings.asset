@@ -18,7 +18,7 @@ MonoBehaviour:
   designerNotes: 
   llm:
     providerType: 0
-    baseUrl: http://localhost:1234/v1
+    baseUrl: http://26.15.140.121:1234/v1
     chatModelId: Qwen 7B Instruct
     intentTemperature: 0.1
     actorTemperature: 0.35
@@ -28,7 +28,7 @@ MonoBehaviour:
     maxRetries: 1
   embedding:
     providerType: 0
-    apiBaseUrl: http://localhost:1234/v1
+    apiBaseUrl: http://26.15.140.121:1234/v1
     embeddingModelId: BGE-M3
     expectedDimension: 1024
     batchSize: 16

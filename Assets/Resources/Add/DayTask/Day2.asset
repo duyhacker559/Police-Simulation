@@ -1,0 +1,183 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 88b4f6ab7ed932740857778add994d0c, type: 3}
+  m_Name: Day2
+  m_EditorClassIdentifier: 
+  tasks:
+  - tag: Truy na
+    time: 8
+    type: 3
+    zoneGroup: 0
+    enemyPackage: {fileID: 0}
+    itemPackage: {fileID: 0}
+    npcData: {fileID: 0}
+    crime: {fileID: 11400000, guid: 6389cc0ddeb0502479f6850a15411296, type: 2}
+    amount: 1
+    npcZone: -1
+    minorCase:
+      subType: 0
+      caseName: 
+      announcement: A suspect robbed a store
+      mapMarker: 1
+      timeLimitHours: 12
+      rewardReputation: 10
+      failReputationPenalty: 5
+      district: 1
+      amount: 1
+      scaleWithPlayers: 0
+      npcZone: -1
+      npcData: {fileID: 0}
+      keepRunning: 1
+      contrabandGroup: {fileID: 0}
+      spawnGuards: 0
+      guardAmount: 1
+      guardNpcData: {fileID: 0}
+      contrabandItem: {fileID: 0}
+      zoneGroup: 0
+      anyBuilding: 1
+      buildingSubType: 1
+      buildingItems: {fileID: 0}
+      buildingItemAmount: 1
+      keepAttacking: 1
+      robSeconds: 30
+      robbedReputationPenalty: 5
+      cluesNeeded: 2
+      clueGroundAmount: 2
+      clueItems: {fileID: 0}
+      clueWitnesses: 1
+      clueBuilding: 0
+  - tag: 
+    time: 10
+    type: 3
+    zoneGroup: 0
+    enemyPackage: {fileID: 0}
+    itemPackage: {fileID: 0}
+    npcData: {fileID: 0}
+    crime: {fileID: 0}
+    amount: 1
+    npcZone: -1
+    minorCase:
+      subType: 4
+      caseName: 
+      announcement: 
+      mapMarker: 1
+      timeLimitHours: 6
+      rewardReputation: 10
+      failReputationPenalty: 5
+      district: 1
+      amount: 1
+      scaleWithPlayers: 0
+      npcZone: -1
+      npcData: {fileID: 11400000, guid: aa587da12666de4448c36e5d1b89d595, type: 2}
+      keepRunning: 1
+      contrabandGroup: {fileID: 0}
+      spawnGuards: 0
+      guardAmount: 1
+      guardNpcData: {fileID: 0}
+      contrabandItem: {fileID: 0}
+      zoneGroup: 0
+      anyBuilding: 0
+      buildingSubType: 0
+      buildingItems: {fileID: 0}
+      buildingItemAmount: 1
+      keepAttacking: 1
+      robSeconds: 30
+      robbedReputationPenalty: 5
+      cluesNeeded: 2
+      clueGroundAmount: 2
+      clueItems: {fileID: 0}
+      clueWitnesses: 1
+      clueBuilding: 0
+  - tag: Tich thu
+    time: 12
+    type: 3
+    zoneGroup: 0
+    enemyPackage: {fileID: 0}
+    itemPackage: {fileID: 11400000, guid: 149022dbb9ec34949b645476b17b5b6e, type: 2}
+    npcData: {fileID: 0}
+    crime: {fileID: 0}
+    amount: 1
+    npcZone: -1
+    minorCase:
+      subType: 1
+      caseName: 
+      announcement: An illegal gun were arrived at storage. Take it to station!
+      mapMarker: 1
+      timeLimitHours: 24
+      rewardReputation: 10
+      failReputationPenalty: 5
+      district: 3
+      amount: 1
+      scaleWithPlayers: 0
+      npcZone: -1
+      npcData: {fileID: 0}
+      keepRunning: 1
+      contrabandGroup: {fileID: 11400000, guid: 43a9f7da2052b624cbc3be7206087b78, type: 2}
+      spawnGuards: 0
+      guardAmount: 1
+      guardNpcData: {fileID: 0}
+      contrabandItem: {fileID: 0}
+      zoneGroup: 0
+      anyBuilding: 1
+      buildingSubType: 1
+      buildingItems: {fileID: 0}
+      buildingItemAmount: 1
+      keepAttacking: 1
+      robSeconds: 30
+      robbedReputationPenalty: 5
+      cluesNeeded: 2
+      clueGroundAmount: 2
+      clueItems: {fileID: 0}
+      clueWitnesses: 1
+      clueBuilding: 0
+  - tag: 
+    time: 16
+    type: 3
+    zoneGroup: 0
+    enemyPackage: {fileID: 0}
+    itemPackage: {fileID: 0}
+    npcData: {fileID: 0}
+    crime: {fileID: 0}
+    amount: 1
+    npcZone: -1
+    minorCase:
+      subType: 6
+      caseName: 
+      announcement: 
+      mapMarker: 1
+      timeLimitHours: 24
+      rewardReputation: 10
+      failReputationPenalty: 5
+      district: 1
+      amount: 1
+      scaleWithPlayers: 0
+      npcZone: -1
+      npcData: {fileID: 0}
+      keepRunning: 1
+      contrabandGroup: {fileID: 0}
+      spawnGuards: 0
+      guardAmount: 1
+      guardNpcData: {fileID: 0}
+      contrabandItem: {fileID: 0}
+      zoneGroup: 0
+      anyBuilding: 1
+      buildingSubType: 1
+      buildingItems: {fileID: 0}
+      buildingItemAmount: 1
+      keepAttacking: 1
+      robSeconds: 30
+      robbedReputationPenalty: 5
+      cluesNeeded: 2
+      clueGroundAmount: 2
+      clueItems: {fileID: 11400000, guid: 43a9f7da2052b624cbc3be7206087b78, type: 2}
+      clueWitnesses: 1
+      clueBuilding: 0

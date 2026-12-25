@@ -157,7 +157,7 @@ public class MajorCaseHUD : MonoBehaviour
         _chunks[part] = chunk ?? "";
         if (_received < parts) return;
 
-        string payload = string.Join("\n", _chunks).Trim('\n');
+        string payload = string.Concat(_chunks).Trim('\n');
         _chunks = null; _received = 0;
         Apply(payload);
     }
@@ -524,6 +524,11 @@ public class MajorCaseHUD : MonoBehaviour
         if (closeBoardButton != null) { closeBoardButton.onClick.RemoveAllListeners(); closeBoardButton.onClick.AddListener(() => SetBoardOpen(false)); }
 
         boardRoot.SetActive(false);
+        // Chặn đánh suốt lúc bảng vụ án đang mở (cả UI tự dựng lẫn UI dựng sẵn / tự làm)
+        AttackBlocker blocker = boardRoot.GetComponent<AttackBlocker>();
+        if (blocker == null) blocker = boardRoot.AddComponent<AttackBlocker>();
+        blocker.blockWhileActive = true;
+
         _boardWired = true;
     }
 
@@ -610,6 +615,7 @@ public class MajorCaseHUD : MonoBehaviour
         boardScroll.scrollSensitivity = 30f;
 
         boardRoot = canvas.gameObject;
+        canvas.gameObject.AddComponent<AttackBlocker>().blockWhileActive = true;   // mở bảng thì không đánh được
         canvas.gameObject.SetActive(false);
     }
 

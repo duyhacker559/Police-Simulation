@@ -1065,33 +1065,33 @@ public static class MajorCaseSystem
         int suspectsTotal = 0;
         foreach (NodeState ns in r.nodes) if (ns.def.kind == MajorNodeKind.Suspect || ns.def.kind == MajorNodeKind.Boss) suspectsTotal++;
 
-        sb.Append("H\t").Append(Clean(r.title, 28)).Append('\t').Append(hex).Append('\t')
+        sb.Append("H\t").Append(Clean(r.title, 80)).Append('\t').Append(hex).Append('\t')
           .Append(r.data.bossMode == MajorBossMode.Known ? 0 : 1).Append('\t').Append(minutes).Append('\t')
           .Append(phase).Append('\t').Append(r.evidence.Count).Append('\t')
           .Append(SuspectsArrested(r)).Append('\t').Append(suspectsTotal).Append('\n');
 
         foreach (string z in r.knownZones)
-            sb.Append("L\t").Append(Clean(z, 22)).Append('\t').Append(IsZoneCleared(r, z) ? 1 : 0).Append('\n');
+            sb.Append("L\t").Append(Clean(z, 60)).Append('\t').Append(IsZoneCleared(r, z) ? 1 : 0).Append('\n');
 
         bool unknown = r.data.bossMode == MajorBossMode.Unknown;
         foreach (NodeState ns in r.nodes)
         {
             if (!ns.known || !ns.def.IsNpc) continue;
-            string name = Clean(IsAlive(ns.npc) ? ns.npc.DisplayName : ns.def.Title, 18);
-            string zone = Clean(ns.zoneName, 22);   // cùng độ dài với dòng L để HUD gom người theo địa điểm
+            string name = Clean(IsAlive(ns.npc) ? ns.npc.DisplayName : ns.def.Title, 50);
+            string zone = Clean(ns.zoneName, 60);   // cùng độ dài với dòng L để HUD gom người theo địa điểm
 
             if (ns.def.kind == MajorNodeKind.Informant)
                 sb.Append("C\t").Append(name).Append('\t').Append(zone).Append('\t')
                   .Append(ns.status == NodeStatus.Done ? 2 : (ns.talked ? 1 : 0)).Append('\t')
-                  .Append(ns.status == NodeStatus.Done ? Clean(!string.IsNullOrWhiteSpace(ns.revealedQuote) ? ns.revealedQuote : ns.def.revealLine, 80) : "").Append('\n');
+                  .Append(ns.status == NodeStatus.Done ? Clean(!string.IsNullOrWhiteSpace(ns.revealedQuote) ? ns.revealedQuote : ns.def.revealLine, 600) : "").Append('\n');
             else
                 sb.Append("S\t").Append(name).Append('\t').Append(zone).Append('\t').Append(ns.arrested ? 1 : 0).Append('\t')
                   .Append(!unknown && ns.def.kind == MajorNodeKind.Boss ? 1 : 0).Append('\n');
         }
 
         for (int i = 0; i < r.evidence.Count; i++)
-            sb.Append("E\t").Append(Clean(r.evidence[i], 24)).Append('\t')
-              .Append(i < r.evidenceFrom.Count ? Clean(r.evidenceFrom[i], 18) : "").Append('\t')
+            sb.Append("E\t").Append(Clean(r.evidence[i], 400)).Append('\t')
+              .Append(i < r.evidenceFrom.Count ? Clean(r.evidenceFrom[i], 100) : "").Append('\t')
               .Append(i < r.evidenceKind.Count ? r.evidenceKind[i] : 0).Append('\n');
         return sb.ToString().TrimEnd('\n');
     }

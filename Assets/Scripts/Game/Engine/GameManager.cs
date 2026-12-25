@@ -91,7 +91,7 @@ public class GameManager : NetworkBehaviour
     private void Rpc_CaseHud(string payload) { MinorCaseHUD.Apply(payload); }
 
     // ── HUD vụ án lớn (MajorCaseHUD) ─────────────────────────────────────
-    // RPC có giới hạn kích thước → cắt payload theo dòng thành các mảnh ≤ MajorHudChunkBytes, client ghép lại rồi mới áp dụng.
+    // RPC có giới hạn kích thước → cắt payload thành các mảnh ≤ MajorHudChunkBytes, client ghép lại rồi mới áp dụng.
     private const int MajorHudChunkBytes = 300;
 
     /// <summary>Host: đẩy bảng vụ án lớn xuống mọi máy cho MajorCaseHUD (payload rỗng = không có vụ án).</summary>
@@ -102,15 +102,17 @@ public class GameManager : NetworkBehaviour
         var chunks = new System.Collections.Generic.List<string>();
         if (!string.IsNullOrEmpty(payload))
         {
-            var cur = new System.Text.StringBuilder();
-            foreach (string line in payload.Split('\n'))
+            // Cắt theo số byte (kể cả giữa dòng) để một dòng dài không vượt giới hạn RPC
+            int start = 0, bytes = 0;
+            for (int i = 0; i < payload.Length; )
             {
-                int curBytes = System.Text.Encoding.UTF8.GetByteCount(cur.ToString());
-                int add = System.Text.Encoding.UTF8.GetByteCount(line) + 1;
-                if (cur.Length > 0 && curBytes + add > MajorHudChunkBytes) { chunks.Add(cur.ToString().TrimEnd('\n')); cur.Clear(); }
-                cur.Append(line).Append('\n');
+                int len = char.IsSurrogatePair(payload, i) ? 2 : 1;   // không cắt đôi một ký tự
+                int add = System.Text.Encoding.UTF8.GetByteCount(payload.Substring(i, len));
+                if (bytes + add > MajorHudChunkBytes) { chunks.Add(payload.Substring(start, i - start)); start = i; bytes = 0; }
+                bytes += add;
+                i += len;
             }
-            if (cur.Length > 0) chunks.Add(cur.ToString().TrimEnd('\n'));
+            chunks.Add(payload.Substring(start));
         }
         if (chunks.Count == 0) chunks.Add("");
 

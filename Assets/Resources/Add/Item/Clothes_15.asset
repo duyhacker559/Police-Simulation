@@ -12,10 +12,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d95becf514a8fab4eba9261a56046be2, type: 3}
   m_Name: Clothes_15
   m_EditorClassIdentifier: 
-  itemName: T_Shirt
+  itemName: Black T_Shirt
   itemType: Evidence
   _itemType: 5
-  icon: {fileID: 2025013521, guid: cc12b6b8c21a1684ebf3f66af0a0ce13, type: 3}
+  icon: {fileID: 388603211, guid: cc12b6b8c21a1684ebf3f66af0a0ce13, type: 3}
   itemID: Clothes_15
   itemDescription: Clothes
   inputKey: 101
